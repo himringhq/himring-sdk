@@ -177,6 +177,36 @@ jobs:
           echo "::error::GitHub refused to open the pull request five times. The next run finds the branch without a pull request and starts over."
           exit 1
 
+      - name: Close the spec pull requests for versions older than the latest
+        if: steps.versions.outputs.latest != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LATEST: ${{ steps.versions.outputs.latest }}
+          PINNED: ${{ steps.versions.outputs.pinned }}
+          BRANCH: ${{ steps.versions.outputs.branch }}
+        run: |
+          replacement="$(gh pr list --head "$BRANCH" --base main --state open --json url --jq '.[0].url // empty')"
+          if [[ "$PINNED" == "$LATEST" ]]; then
+            reason="spec/ on main holds $SPEC_PACKAGE $LATEST, which replaces this pull request."
+          elif [[ -n "$replacement" ]]; then
+            reason="$replacement updates spec/ to $SPEC_PACKAGE $LATEST and replaces this pull request."
+          else
+            echo "No open pull request updates spec/ to $LATEST, so the older pull requests stay open."
+            exit 0
+          fi
+          open_spec_pull_requests="$(gh pr list --base main --state open --limit 100 --json number,headRefName \
+            --jq '.[] | select(.headRefName | startswith("spec/himring-openapi-")) | "\(.number) \(.headRefName)"')"
+          while read -r number head; do
+            if [[ -z "$number" ]]; then continue; fi
+            version="${head#spec/himring-openapi-}"
+            if [[ "$version" == "$LATEST" ]]; then continue; fi
+            if [[ "$(printf '%s\n' "$version" "$LATEST" | sort -V | tail -n 1)" != "$LATEST" ]]; then continue; fi
+            echo "Closing #$number, which updates spec/ to the older $version."
+            gh pr close "$number" --delete-branch --comment "$reason" \
+              || echo "::warning::GitHub refused to close #$number. The next run tries again."
+          done <<< "$open_spec_pull_requests"
+
       - name: Merge the pull request once every check passes
         if: steps.versions.outputs.resume == 'true' || (steps.versions.outputs.update == 'true' && steps.compatibility.outputs.breaking == 'false')
         env:
