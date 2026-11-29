@@ -16,13 +16,13 @@ Each package's README covers installation, authentication, and examples.
 
 ## Where the spec comes from
 
-The Himring API publishes its OpenAPI documents to npm as [`@himring/openapi`](https://www.npmjs.com/package/@himring/openapi). `spec/package.json` pins one exact version, and `spec/` holds a copy of that version's `openapi.json` and `openapi-session.json`, so that every change to the documents arrives as a reviewed diff. Every day, a scheduled workflow checks npm for a newer version, copies its documents into `spec/`, regenerates every SDK, runs every test, and opens a pull request.
+The Himring API publishes its OpenAPI documents to npm as [`@himring/openapi`](https://www.npmjs.com/package/@himring/openapi). `spec/package.json` pins one exact version, and `spec/` holds a copy of that version's `openapi.json` and `openapi-session.json`, so that every change to the documents arrives as a reviewed diff. Every hour, a scheduled workflow checks npm for a newer version, copies its documents into `spec/`, regenerates every SDK, runs every test, and opens a pull request. When the new documents keep every released client working, the workflow merges that pull request once CI passes, and otherwise the pull request waits for a maintainer.
 
 The documents carry values that a client needs beyond the JSON Schema, under `x-himring-` keys: the byte limit of each file upload, the extension of each download, the API key permissions of each operation, and the file kinds that Himring reads. The SDKs, the CLI, and the MCP server read those values from the documents and copy none of them.
 
 ## Verify a release
 
-The spec update workflow accepts an exact published OpenAPI version. A maintainer can retry the same version after an interruption. Once the updated spec has merged, release the TypeScript SDK before the CLI and MCP server so that both can install its exact version. Use the existing release workflows for Python, Go, and Rust.
+The spec update workflow accepts an exact published OpenAPI version. A maintainer can retry the same version after an interruption. Once the updated spec has merged, the client release workflow starts a minor release of the TypeScript SDK, which stages it on npm for a maintainer to approve. Within an hour of that approval, the workflow starts the CLI release, and an hour later the MCP server release, so that both install the exact SDK version. Use the existing release workflows for Python, Go, and Rust.
 
 From an SDK checkout, install the workspace dependencies with `pnpm install --frozen-lockfile`. After the packages are available, use `bash tools/release/check-installation.sh` with the seven exact versions in this order: OpenAPI, TypeScript, CLI, MCP, Python, Go, and Rust. The script installs the packages in a temporary directory and reads the deployed operation catalogue through each client. Set `HIMRING_API_URL` to check a review deployment.
 

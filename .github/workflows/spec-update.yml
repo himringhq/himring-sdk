@@ -2,7 +2,7 @@ name: Update the spec from npm
 
 on:
   schedule:
-    - cron: '17 6 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       version:
@@ -27,7 +27,7 @@ jobs:
     name: Open a pull request when a newer @himring/openapi is on npm
     if: github.ref == 'refs/heads/main'
     runs-on: blacksmith-2vcpu-ubuntu-2404
-    timeout-minutes: 30
+    timeout-minutes: 90
     permissions:
       contents: write
       pull-requests: write
@@ -103,6 +103,7 @@ jobs:
         env:
           LATEST: ${{ steps.versions.outputs.latest }}
         run: |
+          cp -R spec "$RUNNER_TEMP/released-spec"
           pnpm --filter spec add --save-exact --save-dev "$SPEC_PACKAGE@$LATEST"
           pnpm exec nx run spec:sync
           pnpm exec nx run-many -t generate --outputStyle=static
@@ -111,20 +112,59 @@ jobs:
         if: steps.versions.outputs.update == 'true'
         run: pnpm exec nx run-many -t validate generate:check lint typecheck build test --outputStyle=static
 
+      - name: Check whether the new documents break the released clients
+        id: compatibility
+        if: steps.versions.outputs.update == 'true'
+        run: |
+          go install github.com/oasdiff/oasdiff@v1.41.0
+          if node tools/release/check-api.mjs "$RUNNER_TEMP/released-spec" spec; then
+            echo "breaking=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The new documents break the released clients, so the pull request waits for a maintainer."
+            echo "breaking=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Push the branch and open the pull request
         if: steps.versions.outputs.update == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_PAT }}
           LATEST: ${{ steps.versions.outputs.latest }}
           PINNED: ${{ steps.versions.outputs.pinned }}
           BRANCH: ${{ steps.versions.outputs.branch }}
+          BREAKING: ${{ steps.compatibility.outputs.breaking }}
         run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::The RELEASE_PAT secret is required to open a pull request that CI checks."
+            exit 1
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch --create "$BRANCH"
           git add --all spec sdks pnpm-lock.yaml
           git commit --message "chore(spec): update $SPEC_PACKAGE from $PINNED to $LATEST"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
-          gh pr create --draft --base main --head "$BRANCH" \
-            --title "chore(spec): update $SPEC_PACKAGE from $PINNED to $LATEST" \
-            --body "This pull request pins $SPEC_PACKAGE $LATEST, copies its OpenAPI documents into spec/, and regenerates the TypeScript, Python, Go, and Rust SDKs. Every project passed its validate, generate:check, lint, typecheck, build, and test targets before the workflow opened it. Approve the workflow runs on this pull request so that CI checks it too."
+          summary="This pull request pins $SPEC_PACKAGE $LATEST, copies its OpenAPI documents into spec/, and regenerates the TypeScript, Python, Go, and Rust SDKs. Every project passed its validate, generate:check, lint, typecheck, build, and test targets before the workflow opened it."
+          if [[ "$BREAKING" == "true" ]]; then
+            gh pr create --draft --base main --head "$BRANCH" \
+              --title "chore(spec): update $SPEC_PACKAGE from $PINNED to $LATEST" \
+              --body "$summary The new documents break the released clients, so a maintainer reviews and merges this pull request."
+          else
+            gh pr create --base main --head "$BRANCH" \
+              --title "chore(spec): update $SPEC_PACKAGE from $PINNED to $LATEST" \
+              --body "$summary The new documents keep every released client working, so the workflow merges this pull request once CI passes, and the merge starts the npm releases."
+          fi
+
+      - name: Merge the pull request once every check passes
+        if: steps.versions.outputs.update == 'true' && steps.compatibility.outputs.breaking == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PAT }}
+          BRANCH: ${{ steps.versions.outputs.branch }}
+        run: |
+          for attempt in $(seq 1 40); do
+            reported="$(gh pr checks "$BRANCH" --json name --jq 'length' 2> /dev/null || echo 0)"
+            if [[ "$reported" != "0" ]]; then break; fi
+            echo "CI reported no checks yet, attempt $attempt of 40."
+            sleep 15
+          done
+          gh pr checks "$BRANCH" --watch --fail-fast --interval 30
+          gh pr merge "$BRANCH" --merge --delete-branch

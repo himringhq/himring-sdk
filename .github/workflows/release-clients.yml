@@ -1,0 +1,67 @@
+name: Release the npm clients for a new spec
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - spec/package.json
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-clients
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Start the npm releases that the pinned spec needs
+    if: github.ref == 'refs/heads/main'
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+
+    steps:
+      - name: Checkout the full history with actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup Node.js with actions/setup-node v7.1.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+
+      - name: Skip this run while an npm release is queued or running
+        id: busy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          active="$(gh run list --workflow publish-typescript.yml --json status --jq '[.[] | select(.status != "completed")] | length')"
+          if [[ "$active" != "0" ]]; then
+            echo "An npm release is queued or running, so the next run decides what to release."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: List the packages that need a release for the pinned spec
+        id: plan
+        if: steps.busy.outputs.skip == 'false'
+        run: node tools/release/src/pending-typescript-releases.ts
+
+      - name: Start a minor release of the first package, which stages it on npm for a maintainer to approve
+        if: steps.busy.outputs.skip == 'false' && steps.plan.outputs.projects != '[]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROJECTS: ${{ steps.plan.outputs.projects }}
+        run: |
+          project="$(jq --raw-output '.[0]' <<< "$PROJECTS")"
+          gh workflow run publish-typescript.yml --ref main -f project="$project" -f version=minor -f dry-run=false
+          echo "Started the release of $project. The run after it starts the next package, because each release pushes a commit to main."
