@@ -83,20 +83,36 @@ jobs:
             echo "::error::Refusing a downgrade from $pinned to $latest."
             exit 1
           fi
+          update=false
+          resume=false
           if [[ "$latest" == "$pinned" ]]; then
             echo "spec/ already holds $SPEC_PACKAGE $pinned."
-            echo "update=false" >> "$GITHUB_OUTPUT"
           elif git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
-            if [[ "$(gh pr list --head "$branch" --base main --state all --json number --jq 'length')" == 0 ]]; then
-              gh pr create --draft --base main --head "$branch" --title "chore(spec): pin $SPEC_PACKAGE $latest" --body "Regenerates the clients from $SPEC_PACKAGE $latest."
-            fi
-            echo "update=false" >> "$GITHUB_OUTPUT"
+            pull_request="$(gh pr list --head "$branch" --base main --state all --json state,isDraft,title --jq '.[0] // empty | "\(.state) draft=\(.isDraft) breaking=\(.title | test("^[a-z]+(\\([^)]*\\))?!:"))"')"
+            case "$pull_request" in
+              "OPEN draft=false breaking=false")
+                echo "An open pull request already updates spec/ to $latest, so this run merges it once its checks pass."
+                resume=true
+                ;;
+              "")
+                echo "The branch $branch has no pull request, so this run deletes the branch and regenerates it."
+                gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$branch"
+                update=true
+                ;;
+              *)
+                echo "The pull request for $branch is $pull_request, so it waits for a maintainer."
+                ;;
+            esac
           else
-            echo "update=true" >> "$GITHUB_OUTPUT"
+            update=true
           fi
-          echo "latest=$latest" >> "$GITHUB_OUTPUT"
-          echo "pinned=$pinned" >> "$GITHUB_OUTPUT"
-          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          {
+            echo "update=$update"
+            echo "resume=$resume"
+            echo "latest=$latest"
+            echo "pinned=$pinned"
+            echo "branch=$branch"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Pin the new version, copy its documents into spec/, and regenerate the SDKs
         if: steps.versions.outputs.update == 'true'
@@ -144,18 +160,25 @@ jobs:
           git commit --message "chore(spec): update $SPEC_PACKAGE from $PINNED to $LATEST"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
           summary="This pull request pins $SPEC_PACKAGE $LATEST, copies its OpenAPI documents into spec/, and regenerates the TypeScript, Python, Go, and Rust SDKs. Every project passed its validate, generate:check, lint, typecheck, build, and test targets before the workflow opened it."
+          title="chore(spec): update $SPEC_PACKAGE from $PINNED to $LATEST"
           if [[ "$BREAKING" == "true" ]]; then
-            gh pr create --draft --base main --head "$BRANCH" \
-              --title "chore(spec): update $SPEC_PACKAGE from $PINNED to $LATEST" \
-              --body "$summary The new documents break the released clients, so a maintainer reviews and merges this pull request."
+            title="chore(spec)!: update $SPEC_PACKAGE from $PINNED to $LATEST"
+            pull_request_options=(--draft --body "$summary The new documents break the released clients, so a maintainer reviews and merges this pull request.")
           else
-            gh pr create --base main --head "$BRANCH" \
-              --title "chore(spec): update $SPEC_PACKAGE from $PINNED to $LATEST" \
-              --body "$summary The new documents keep every released client working, so the workflow merges this pull request once CI passes, and the merge starts the npm releases."
+            pull_request_options=(--body "$summary The new documents keep every released client working, so the workflow merges this pull request once CI passes, and the merge starts the npm releases.")
           fi
+          for attempt in 1 2 3 4 5; do
+            opened="$(gh pr list --head "$BRANCH" --base main --state open --json number --jq 'length' || echo 0)"
+            if [[ "$opened" != "0" ]]; then exit 0; fi
+            if gh pr create --base main --head "$BRANCH" --title "$title" "${pull_request_options[@]}"; then exit 0; fi
+            echo "::warning::GitHub refused to open the pull request on attempt $attempt of 5."
+            sleep $((attempt * 20))
+          done
+          echo "::error::GitHub refused to open the pull request five times. The next run finds the branch without a pull request and starts over."
+          exit 1
 
       - name: Merge the pull request once every check passes
-        if: steps.versions.outputs.update == 'true' && steps.compatibility.outputs.breaking == 'false'
+        if: steps.versions.outputs.resume == 'true' || (steps.versions.outputs.update == 'true' && steps.compatibility.outputs.breaking == 'false')
         env:
           GH_TOKEN: ${{ secrets.RELEASE_PAT }}
           BRANCH: ${{ steps.versions.outputs.branch }}
@@ -166,5 +189,31 @@ jobs:
             echo "CI reported no checks yet, attempt $attempt of 40."
             sleep 15
           done
-          gh pr checks "$BRANCH" --watch --fail-fast --interval 30
-          gh pr merge "$BRANCH" --merge --delete-branch
+          checks_passed=false
+          for attempt in 1 2 3 4 5; do
+            gh pr checks "$BRANCH" --watch --fail-fast --interval 30 || true
+            buckets="$(gh pr checks "$BRANCH" --json bucket --jq '[.[].bucket] | join(" ")' || echo unknown)"
+            if [[ " $buckets " == *" fail "* || " $buckets " == *" cancel "* ]]; then
+              echo "::error::A check failed on the pull request for $BRANCH, so it waits for a maintainer."
+              exit 1
+            fi
+            if [[ "$buckets" != "unknown" && " $buckets " != *" pending "* ]]; then
+              checks_passed=true
+              break
+            fi
+            echo "::warning::GitHub did not report every check as finished on attempt $attempt of 5."
+            sleep $((attempt * 20))
+          done
+          if [[ "$checks_passed" != "true" ]]; then
+            echo "::error::GitHub did not report every check as finished after five tries. The next run finds the open pull request and merges it once its checks pass."
+            exit 1
+          fi
+          for attempt in 1 2 3 4 5; do
+            state="$(gh pr view "$BRANCH" --json state --jq '.state' || echo unknown)"
+            if [[ "$state" == "MERGED" ]]; then exit 0; fi
+            if gh pr merge "$BRANCH" --merge --delete-branch; then exit 0; fi
+            echo "::warning::GitHub refused the merge on attempt $attempt of 5."
+            sleep $((attempt * 20))
+          done
+          echo "::error::GitHub refused the merge five times. The next run finds the open pull request and merges it once its checks pass."
+          exit 1
