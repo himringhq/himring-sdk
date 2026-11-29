@@ -5,6 +5,7 @@ import { type DocumentedOperation, isObject, objectAt, PublishedDocuments } from
 const LOOPBACK_HOST = '127.0.0.1'
 const BODY_LIMIT_BYTES = 64 * 1024 * 1024
 const CONTROL_PREFIX = '/__contract/'
+const CLIENT_DISCONNECT_CODE = 'ECONNRESET'
 const JSON_MEDIA_TYPE = 'application/json'
 const FILE_MEDIA_TYPE = 'application/octet-stream'
 
@@ -68,6 +69,10 @@ async function bodyOf(request: IncomingMessage): Promise<Buffer | undefined> {
     chunks.push(buffer)
   }
   return Buffer.concat(chunks)
+}
+
+function clientDisconnected(request: IncomingMessage, error: unknown): boolean {
+  return request.destroyed && error instanceof Error && 'code' in error && error.code === CLIENT_DISCONNECT_CODE
 }
 
 function write(response: ServerResponse, reply: ContractReply): void {
@@ -278,6 +283,7 @@ export async function startContractServer(options: ContractServerOptions = {}): 
     answer(request)
       .then(reply => write(response, reply))
       .catch(error => {
+        if (clientDisconnected(request, error)) return
         problems.push(`The contract server failed: ${error instanceof Error ? error.message : String(error)}`)
         write(response, errorReply(500, 'internal_error', 'The contract server failed.'))
       })
