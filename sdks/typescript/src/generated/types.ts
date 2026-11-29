@@ -23,6 +23,14 @@ export type ApplyTableImportInput = OperationInput<ApiOperations["apply_table_im
 
 export type ApplyTableImportOutput = OperationOutput<ApiOperations["apply_table_import"], 201>
 
+export type BeginAuthenticatorReplacementInput = OperationInput<SessionOperations["begin_authenticator_replacement"]>
+
+export type BeginAuthenticatorReplacementOutput = OperationOutput<SessionOperations["begin_authenticator_replacement"], 200>
+
+export type BeginEmailChangeInput = OperationInput<SessionOperations["begin_email_change"]>
+
+export type BeginEmailChangeOutput = OperationOutput<SessionOperations["begin_email_change"], 200>
+
 export type BeginSecondFactorSetupInput = OperationInput<SessionOperations["begin_second_factor_setup"]>
 
 export type BeginSecondFactorSetupOutput = OperationOutput<SessionOperations["begin_second_factor_setup"], 200>
@@ -30,6 +38,10 @@ export type BeginSecondFactorSetupOutput = OperationOutput<SessionOperations["be
 export type CancelUploadInput = OperationInput<ApiOperations["cancel_upload"]>
 
 export type CancelUploadOutput = OperationOutput<ApiOperations["cancel_upload"], 200>
+
+export type ChangeAccountPasswordInput = OperationInput<SessionOperations["change_account_password"]>
+
+export type ChangeAccountPasswordOutput = OperationOutput<SessionOperations["change_account_password"], 200>
 
 export type ChangeTableColumnsInput = OperationInput<ApiOperations["change_table_columns"]>
 
@@ -50,6 +62,14 @@ export type CompareIndexSearchOutput = OperationOutput<ApiOperations["compare_in
 export type CompleteUploadInput = OperationInput<ApiOperations["complete_upload"]>
 
 export type CompleteUploadOutput = OperationOutput<ApiOperations["complete_upload"], 200>
+
+export type ConfirmAuthenticatorReplacementInput = OperationInput<SessionOperations["confirm_authenticator_replacement"]>
+
+export type ConfirmAuthenticatorReplacementOutput = OperationOutput<SessionOperations["confirm_authenticator_replacement"], 200>
+
+export type ConfirmEmailChangeInput = OperationInput<SessionOperations["confirm_email_change"]>
+
+export type ConfirmEmailChangeOutput = OperationOutput<SessionOperations["confirm_email_change"], 200>
 
 export type ConfirmSecondFactorSetupInput = OperationInput<SessionOperations["confirm_second_factor_setup"]>
 
@@ -191,6 +211,10 @@ export type ForgetMemoryInput = OperationInput<ApiOperations["forget_memory"]>
 
 export type ForgetMemoryOutput = OperationOutput<ApiOperations["forget_memory"], 200>
 
+export type GetAccountPhotoInput = OperationInput<SessionOperations["get_account_photo"]>
+
+export type GetAccountPhotoOutput = OperationOutput<SessionOperations["get_account_photo"], 200>
+
 export type GetCorrectionInput = OperationInput<ApiOperations["get_correction"]>
 
 export type GetCorrectionOutput = OperationOutput<ApiOperations["get_correction"], 200>
@@ -202,6 +226,10 @@ export type GetCorrectionPassOutput = OperationOutput<ApiOperations["get_correct
 export type GetDatabaseInput = OperationInput<ApiOperations["get_database"]>
 
 export type GetDatabaseOutput = OperationOutput<ApiOperations["get_database"], 200>
+
+export type GetDatabaseSyncAccessInput = OperationInput<ApiOperations["get_database_sync_access"]>
+
+export type GetDatabaseSyncAccessOutput = OperationOutput<ApiOperations["get_database_sync_access"], 200>
 
 export type GetDownloadLinkInput = OperationInput<ApiOperations["get_download_link"]>
 
@@ -258,6 +286,10 @@ export type GetMessageOutput = OperationOutput<ApiOperations["get_message"], 200
 export type GetProjectInput = OperationInput<ApiOperations["get_project"]>
 
 export type GetProjectOutput = OperationOutput<ApiOperations["get_project"], 200>
+
+export type GetProjectEncryptionInput = OperationInput<SessionOperations["get_project_encryption"]>
+
+export type GetProjectEncryptionOutput = OperationOutput<SessionOperations["get_project_encryption"], 200>
 
 export type GetQuestionSetInput = OperationInput<ApiOperations["get_question_set"]>
 
@@ -342,6 +374,18 @@ export type ListDatabaseTablesOutput = OperationOutput<ApiOperations["list_datab
 export type ListDatabasesInput = OperationInput<ApiOperations["list_databases"]>
 
 export type ListDatabasesOutput = OperationOutput<ApiOperations["list_databases"], 200>
+
+export type ListDevicesInput = OperationInput<ApiOperations["list_devices"]>
+
+export type ListDevicesOutput = OperationOutput<ApiOperations["list_devices"], 200>
+
+export type ListEndUsersInput = OperationInput<SessionOperations["list_end_users"]>
+
+export type ListEndUsersOutput = OperationOutput<SessionOperations["list_end_users"], 200>
+
+export type ListFileGrantsInput = OperationInput<ApiOperations["list_file_grants"]>
+
+export type ListFileGrantsOutput = OperationOutput<ApiOperations["list_file_grants"], 200>
 
 export type ListFileVersionsInput = OperationInput<ApiOperations["list_file_versions"]>
 
@@ -475,6 +519,10 @@ export type ListVersionBlocksInput = OperationInput<ApiOperations["list_version_
 
 export type ListVersionBlocksOutput = OperationOutput<ApiOperations["list_version_blocks"], 200>
 
+export type MintDeviceTokenInput = OperationInput<ApiOperations["mint_device_token"]>
+
+export type MintDeviceTokenOutput = OperationOutput<ApiOperations["mint_device_token"], 201>
+
 export type PreviewCreateTableInput = OperationInput<ApiOperations["preview_create_table"]>
 
 export type PreviewCreateTableOutput = OperationOutput<ApiOperations["preview_create_table"], 200>
@@ -515,6 +563,14 @@ export type RecoverMemoryInput = OperationInput<ApiOperations["recover_memory"]>
 
 export type RecoverMemoryOutput = OperationOutput<ApiOperations["recover_memory"], 200>
 
+export type RegenerateBackupCodesInput = OperationInput<SessionOperations["regenerate_backup_codes"]>
+
+export type RegenerateBackupCodesOutput = OperationOutput<SessionOperations["regenerate_backup_codes"], 200>
+
+export type RemoveAccountPhotoInput = OperationInput<SessionOperations["remove_account_photo"]>
+
+export type RemoveAccountPhotoOutput = OperationOutput<SessionOperations["remove_account_photo"], 200>
+
 export type RemoveMemberInput = OperationInput<SessionOperations["remove_member"]>
 
 export type RemoveMemberOutput = OperationOutput<SessionOperations["remove_member"], 200>
@@ -522,6 +578,10 @@ export type RemoveMemberOutput = OperationOutput<SessionOperations["remove_membe
 export type RemoveMemoryWebhookInput = OperationInput<ApiOperations["remove_memory_webhook"]>
 
 export type RemoveMemoryWebhookOutput = OperationOutput<ApiOperations["remove_memory_webhook"], 200>
+
+export type RemoveProjectCustomerKeyInput = OperationInput<SessionOperations["remove_project_customer_key"]>
+
+export type RemoveProjectCustomerKeyOutput = OperationOutput<SessionOperations["remove_project_customer_key"], 200>
 
 export type RestoreDatabaseInput = OperationInput<ApiOperations["restore_database"]>
 
@@ -559,9 +619,21 @@ export type RevokeApiKeyInput = OperationInput<SessionOperations["revoke_api_key
 
 export type RevokeApiKeyOutput = OperationOutput<SessionOperations["revoke_api_key"], 200>
 
+export type RevokeDatabaseSyncAccessInput = OperationInput<ApiOperations["revoke_database_sync_access"]>
+
+export type RevokeDatabaseSyncAccessOutput = OperationOutput<ApiOperations["revoke_database_sync_access"], 200>
+
+export type RevokeDeviceInput = OperationInput<ApiOperations["revoke_device"]>
+
+export type RevokeDeviceOutput = OperationOutput<ApiOperations["revoke_device"], 200>
+
 export type RevokeInvitationInput = OperationInput<SessionOperations["revoke_invitation"]>
 
 export type RevokeInvitationOutput = OperationOutput<SessionOperations["revoke_invitation"], 200>
+
+export type RotateProjectKeyInput = OperationInput<SessionOperations["rotate_project_key"]>
+
+export type RotateProjectKeyOutput = OperationOutput<SessionOperations["rotate_project_key"], 200>
 
 export type RunDatabaseSqlInput = OperationInput<ApiOperations["run_database_sql"]>
 
@@ -599,9 +671,33 @@ export type SendMemoryFeedbackInput = OperationInput<ApiOperations["send_memory_
 
 export type SendMemoryFeedbackOutput = OperationOutput<ApiOperations["send_memory_feedback"], 201>
 
+export type SetAccountPhotoInput = OperationInput<SessionOperations["set_account_photo"]>
+
+export type SetAccountPhotoOutput = OperationOutput<SessionOperations["set_account_photo"], 200>
+
+export type SetDatabaseSyncInput = OperationInput<ApiOperations["set_database_sync"]>
+
+export type SetDatabaseSyncOutput = OperationOutput<ApiOperations["set_database_sync"], 200>
+
+export type SetDatabaseSyncAccessInput = OperationInput<ApiOperations["set_database_sync_access"]>
+
+export type SetDatabaseSyncAccessOutput = OperationOutput<ApiOperations["set_database_sync_access"], 200>
+
+export type SetFileGrantInput = OperationInput<ApiOperations["set_file_grant"]>
+
+export type SetFileGrantOutput = OperationOutput<ApiOperations["set_file_grant"], 200>
+
+export type SetIndexSyncInput = OperationInput<ApiOperations["set_index_sync"]>
+
+export type SetIndexSyncOutput = OperationOutput<ApiOperations["set_index_sync"], 200>
+
 export type SetMemoryWebhookInput = OperationInput<ApiOperations["set_memory_webhook"]>
 
 export type SetMemoryWebhookOutput = OperationOutput<ApiOperations["set_memory_webhook"], 201>
+
+export type SetProjectCustomerKeyInput = OperationInput<SessionOperations["set_project_customer_key"]>
+
+export type SetProjectCustomerKeyOutput = OperationOutput<SessionOperations["set_project_customer_key"], 200>
 
 export type SettleFlaggedQuestionInput = OperationInput<ApiOperations["settle_flagged_question"]>
 
@@ -622,6 +718,10 @@ export type SignInOutput = OperationOutput<ApiOperations["sign_in"], 200>
 export type SignOutInput = OperationInput<SessionOperations["sign_out"]>
 
 export type SignOutOutput = OperationOutput<SessionOperations["sign_out"], 200>
+
+export type SignOutOtherSessionsInput = OperationInput<SessionOperations["sign_out_other_sessions"]>
+
+export type SignOutOtherSessionsOutput = OperationOutput<SessionOperations["sign_out_other_sessions"], 200>
 
 export type SignUpInput = OperationInput<ApiOperations["sign_up"]>
 
@@ -666,6 +766,10 @@ export type TuneMemoryOutput = OperationOutput<ApiOperations["tune_memory"], 200
 export type UndoLearnedChangeInput = OperationInput<ApiOperations["undo_learned_change"]>
 
 export type UndoLearnedChangeOutput = OperationOutput<ApiOperations["undo_learned_change"], 200>
+
+export type UpdateAccountNameInput = OperationInput<SessionOperations["update_account_name"]>
+
+export type UpdateAccountNameOutput = OperationOutput<SessionOperations["update_account_name"], 200>
 
 export type UpdateApiKeyInput = OperationInput<SessionOperations["update_api_key"]>
 
@@ -717,13 +821,18 @@ export interface HimringOperationInputs {
   add_messages: AddMessagesInput
   answer_question: AnswerQuestionInput
   apply_table_import: ApplyTableImportInput
+  begin_authenticator_replacement: BeginAuthenticatorReplacementInput
+  begin_email_change: BeginEmailChangeInput
   begin_second_factor_setup: BeginSecondFactorSetupInput
   cancel_upload: CancelUploadInput
+  change_account_password: ChangeAccountPasswordInput
   change_table_columns: ChangeTableColumnsInput
   check_table_import: CheckTableImportInput
   compact_database: CompactDatabaseInput
   compare_index_search: CompareIndexSearchInput
   complete_upload: CompleteUploadInput
+  confirm_authenticator_replacement: ConfirmAuthenticatorReplacementInput
+  confirm_email_change: ConfirmEmailChangeInput
   confirm_second_factor_setup: ConfirmSecondFactorSetupInput
   create_api_key: CreateApiKeyInput
   create_correction: CreateCorrectionInput
@@ -759,9 +868,11 @@ export interface HimringOperationInputs {
   export_table_rows: ExportTableRowsInput
   finish_source_sign_in: FinishSourceSignInInput
   forget_memory: ForgetMemoryInput
+  get_account_photo: GetAccountPhotoInput
   get_correction: GetCorrectionInput
   get_correction_pass: GetCorrectionPassInput
   get_database: GetDatabaseInput
+  get_database_sync_access: GetDatabaseSyncAccessInput
   get_download_link: GetDownloadLinkInput
   get_file: GetFileInput
   get_flagged_question: GetFlaggedQuestionInput
@@ -776,6 +887,7 @@ export interface HimringOperationInputs {
   get_memory_webhook: GetMemoryWebhookInput
   get_message: GetMessageInput
   get_project: GetProjectInput
+  get_project_encryption: GetProjectEncryptionInput
   get_question_set: GetQuestionSetInput
   get_saved_question: GetSavedQuestionInput
   get_scorecard: GetScorecardInput
@@ -797,6 +909,9 @@ export interface HimringOperationInputs {
   list_database_migrations: ListDatabaseMigrationsInput
   list_database_tables: ListDatabaseTablesInput
   list_databases: ListDatabasesInput
+  list_devices: ListDevicesInput
+  list_end_users: ListEndUsersInput
+  list_file_grants: ListFileGrantsInput
   list_file_versions: ListFileVersionsInput
   list_files: ListFilesInput
   list_flagged_questions: ListFlaggedQuestionsInput
@@ -830,6 +945,7 @@ export interface HimringOperationInputs {
   list_sources: ListSourcesInput
   list_table_rows: ListTableRowsInput
   list_version_blocks: ListVersionBlocksInput
+  mint_device_token: MintDeviceTokenInput
   preview_create_table: PreviewCreateTableInput
   preview_index_search: PreviewIndexSearchInput
   preview_table_column_changes: PreviewTableColumnChangesInput
@@ -840,8 +956,11 @@ export interface HimringOperationInputs {
   recall_memories: RecallMemoriesInput
   record_answer_events: RecordAnswerEventsInput
   recover_memory: RecoverMemoryInput
+  regenerate_backup_codes: RegenerateBackupCodesInput
+  remove_account_photo: RemoveAccountPhotoInput
   remove_member: RemoveMemberInput
   remove_memory_webhook: RemoveMemoryWebhookInput
+  remove_project_customer_key: RemoveProjectCustomerKeyInput
   restore_database: RestoreDatabaseInput
   restore_file: RestoreFileInput
   restore_index: RestoreIndexInput
@@ -851,7 +970,10 @@ export interface HimringOperationInputs {
   restore_project: RestoreProjectInput
   review_flagged_questions: ReviewFlaggedQuestionsInput
   revoke_api_key: RevokeApiKeyInput
+  revoke_database_sync_access: RevokeDatabaseSyncAccessInput
+  revoke_device: RevokeDeviceInput
   revoke_invitation: RevokeInvitationInput
+  rotate_project_key: RotateProjectKeyInput
   run_database_sql: RunDatabaseSqlInput
   save_index_record: SaveIndexRecordInput
   save_memory_question: SaveMemoryQuestionInput
@@ -861,12 +983,19 @@ export interface HimringOperationInputs {
   search_folders: SearchFoldersInput
   search_knowledge_base: SearchKnowledgeBaseInput
   send_memory_feedback: SendMemoryFeedbackInput
+  set_account_photo: SetAccountPhotoInput
+  set_database_sync: SetDatabaseSyncInput
+  set_database_sync_access: SetDatabaseSyncAccessInput
+  set_file_grant: SetFileGrantInput
+  set_index_sync: SetIndexSyncInput
   set_memory_webhook: SetMemoryWebhookInput
+  set_project_customer_key: SetProjectCustomerKeyInput
   settle_flagged_question: SettleFlaggedQuestionInput
   settle_memory: SettleMemoryInput
   settle_memory_review: SettleMemoryReviewInput
   sign_in: SignInInput
   sign_out: SignOutInput
+  sign_out_other_sessions: SignOutOtherSessionsInput
   sign_up: SignUpInput
   sign_upload_parts: SignUploadPartsInput
   sort_message: SortMessageInput
@@ -878,6 +1007,7 @@ export interface HimringOperationInputs {
   try_corrections: TryCorrectionsInput
   tune_memory: TuneMemoryInput
   undo_learned_change: UndoLearnedChangeInput
+  update_account_name: UpdateAccountNameInput
   update_api_key: UpdateApiKeyInput
   update_database: UpdateDatabaseInput
   update_index: UpdateIndexInput
@@ -897,13 +1027,18 @@ export interface HimringOperationOutputs {
   add_messages: AddMessagesOutput
   answer_question: AnswerQuestionOutput
   apply_table_import: ApplyTableImportOutput
+  begin_authenticator_replacement: BeginAuthenticatorReplacementOutput
+  begin_email_change: BeginEmailChangeOutput
   begin_second_factor_setup: BeginSecondFactorSetupOutput
   cancel_upload: CancelUploadOutput
+  change_account_password: ChangeAccountPasswordOutput
   change_table_columns: ChangeTableColumnsOutput
   check_table_import: CheckTableImportOutput
   compact_database: CompactDatabaseOutput
   compare_index_search: CompareIndexSearchOutput
   complete_upload: CompleteUploadOutput
+  confirm_authenticator_replacement: ConfirmAuthenticatorReplacementOutput
+  confirm_email_change: ConfirmEmailChangeOutput
   confirm_second_factor_setup: ConfirmSecondFactorSetupOutput
   create_api_key: CreateApiKeyOutput
   create_correction: CreateCorrectionOutput
@@ -939,9 +1074,11 @@ export interface HimringOperationOutputs {
   export_table_rows: ExportTableRowsOutput
   finish_source_sign_in: FinishSourceSignInOutput
   forget_memory: ForgetMemoryOutput
+  get_account_photo: GetAccountPhotoOutput
   get_correction: GetCorrectionOutput
   get_correction_pass: GetCorrectionPassOutput
   get_database: GetDatabaseOutput
+  get_database_sync_access: GetDatabaseSyncAccessOutput
   get_download_link: GetDownloadLinkOutput
   get_file: GetFileOutput
   get_flagged_question: GetFlaggedQuestionOutput
@@ -956,6 +1093,7 @@ export interface HimringOperationOutputs {
   get_memory_webhook: GetMemoryWebhookOutput
   get_message: GetMessageOutput
   get_project: GetProjectOutput
+  get_project_encryption: GetProjectEncryptionOutput
   get_question_set: GetQuestionSetOutput
   get_saved_question: GetSavedQuestionOutput
   get_scorecard: GetScorecardOutput
@@ -977,6 +1115,9 @@ export interface HimringOperationOutputs {
   list_database_migrations: ListDatabaseMigrationsOutput
   list_database_tables: ListDatabaseTablesOutput
   list_databases: ListDatabasesOutput
+  list_devices: ListDevicesOutput
+  list_end_users: ListEndUsersOutput
+  list_file_grants: ListFileGrantsOutput
   list_file_versions: ListFileVersionsOutput
   list_files: ListFilesOutput
   list_flagged_questions: ListFlaggedQuestionsOutput
@@ -1010,6 +1151,7 @@ export interface HimringOperationOutputs {
   list_sources: ListSourcesOutput
   list_table_rows: ListTableRowsOutput
   list_version_blocks: ListVersionBlocksOutput
+  mint_device_token: MintDeviceTokenOutput
   preview_create_table: PreviewCreateTableOutput
   preview_index_search: PreviewIndexSearchOutput
   preview_table_column_changes: PreviewTableColumnChangesOutput
@@ -1020,8 +1162,11 @@ export interface HimringOperationOutputs {
   recall_memories: RecallMemoriesOutput
   record_answer_events: RecordAnswerEventsOutput
   recover_memory: RecoverMemoryOutput
+  regenerate_backup_codes: RegenerateBackupCodesOutput
+  remove_account_photo: RemoveAccountPhotoOutput
   remove_member: RemoveMemberOutput
   remove_memory_webhook: RemoveMemoryWebhookOutput
+  remove_project_customer_key: RemoveProjectCustomerKeyOutput
   restore_database: RestoreDatabaseOutput
   restore_file: RestoreFileOutput
   restore_index: RestoreIndexOutput
@@ -1031,7 +1176,10 @@ export interface HimringOperationOutputs {
   restore_project: RestoreProjectOutput
   review_flagged_questions: ReviewFlaggedQuestionsOutput
   revoke_api_key: RevokeApiKeyOutput
+  revoke_database_sync_access: RevokeDatabaseSyncAccessOutput
+  revoke_device: RevokeDeviceOutput
   revoke_invitation: RevokeInvitationOutput
+  rotate_project_key: RotateProjectKeyOutput
   run_database_sql: RunDatabaseSqlOutput
   save_index_record: SaveIndexRecordOutput
   save_memory_question: SaveMemoryQuestionOutput
@@ -1041,12 +1189,19 @@ export interface HimringOperationOutputs {
   search_folders: SearchFoldersOutput
   search_knowledge_base: SearchKnowledgeBaseOutput
   send_memory_feedback: SendMemoryFeedbackOutput
+  set_account_photo: SetAccountPhotoOutput
+  set_database_sync: SetDatabaseSyncOutput
+  set_database_sync_access: SetDatabaseSyncAccessOutput
+  set_file_grant: SetFileGrantOutput
+  set_index_sync: SetIndexSyncOutput
   set_memory_webhook: SetMemoryWebhookOutput
+  set_project_customer_key: SetProjectCustomerKeyOutput
   settle_flagged_question: SettleFlaggedQuestionOutput
   settle_memory: SettleMemoryOutput
   settle_memory_review: SettleMemoryReviewOutput
   sign_in: SignInOutput
   sign_out: SignOutOutput
+  sign_out_other_sessions: SignOutOtherSessionsOutput
   sign_up: SignUpOutput
   sign_upload_parts: SignUploadPartsOutput
   sort_message: SortMessageOutput
@@ -1058,6 +1213,7 @@ export interface HimringOperationOutputs {
   try_corrections: TryCorrectionsOutput
   tune_memory: TuneMemoryOutput
   undo_learned_change: UndoLearnedChangeOutput
+  update_account_name: UpdateAccountNameOutput
   update_api_key: UpdateApiKeyOutput
   update_database: UpdateDatabaseOutput
   update_index: UpdateIndexOutput

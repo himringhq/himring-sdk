@@ -606,6 +606,26 @@ type ApplyTableImportOutput struct {
 	Imported ApplyTableImportOutputImported `json:"imported"`
 }
 
+type BeginAuthenticatorReplacementInput struct {
+	Password string `json:"password"`
+	Code     string `json:"code"`
+}
+
+type BeginAuthenticatorReplacementOutput struct {
+	Challenge string `json:"challenge"`
+	TotpURI   string `json:"totp_uri"`
+}
+
+type BeginEmailChangeInput struct {
+	Password string `json:"password"`
+	Code     string `json:"code"`
+	NewEmail string `json:"new_email"`
+}
+
+type BeginEmailChangeOutput struct {
+	Challenge string `json:"challenge"`
+}
+
 type BeginSecondFactorSetupInput struct {
 	Password string `json:"password"`
 }
@@ -680,6 +700,16 @@ type CancelUploadOutput struct {
 	Failure         *CancelUploadOutputFailure `json:"failure"`
 	CreatedAt       string                     `json:"created_at"`
 	DeadlineAt      string                     `json:"deadline_at"`
+}
+
+type ChangeAccountPasswordInput struct {
+	Password    string `json:"password"`
+	Code        string `json:"code"`
+	NewPassword string `json:"new_password"`
+}
+
+type ChangeAccountPasswordOutput struct {
+	Saved bool `json:"saved"`
 }
 
 type ChangeTableColumnsInputChangesItemAddDefaultValueValue struct {
@@ -852,11 +882,17 @@ type ChangeTableColumnsInputChangesItemDrop struct {
 	Column string `json:"column"`
 }
 
+type ChangeTableColumnsInputChangesItemOrder struct {
+	Kind    string   `json:"kind"`
+	Columns []string `json:"columns"`
+}
+
 type ChangeTableColumnsInputChangesItem struct {
 	Add    *ChangeTableColumnsInputChangesItemAdd
 	Rename *ChangeTableColumnsInputChangesItemRename
 	Alter  *ChangeTableColumnsInputChangesItemAlter
 	Drop   *ChangeTableColumnsInputChangesItemDrop
+	Order  *ChangeTableColumnsInputChangesItemOrder
 }
 
 var changeTableColumnsInputChangesItemMembers = []unionMember{
@@ -864,6 +900,7 @@ var changeTableColumnsInputChangesItemMembers = []unionMember{
 	{kind: unionObject, required: []string{"kind", "column", "new_name"}, properties: []string{"kind", "column", "new_name"}, constants: map[string]any{"kind": "rename"}},
 	{kind: unionObject, required: []string{"kind", "column"}, properties: []string{"kind", "column", "type", "not_null", "default"}, constants: map[string]any{"kind": "alter"}},
 	{kind: unionObject, required: []string{"kind", "column"}, properties: []string{"kind", "column"}, constants: map[string]any{"kind": "drop"}},
+	{kind: unionObject, required: []string{"kind", "columns"}, properties: []string{"kind", "columns"}, constants: map[string]any{"kind": "order"}},
 }
 
 func (union ChangeTableColumnsInputChangesItem) MarshalJSON() ([]byte, error) {
@@ -1093,18 +1130,22 @@ type CompactDatabaseOutputCompaction struct {
 }
 
 type CompactDatabaseOutput struct {
-	ID               string                           `json:"id"`
-	ProjectID        string                           `json:"project_id"`
-	Name             string                           `json:"name"`
-	CreatedAt        string                           `json:"created_at"`
-	CreatedBy        CompactDatabaseOutputCreatedBy   `json:"created_by"`
-	DeletedAt        *string                          `json:"deleted_at"`
-	PurgeAfter       *string                          `json:"purge_after"`
-	MigrationVersion float64                          `json:"migration_version"`
-	SirannonURL      string                           `json:"sirannon_url"`
-	Size             *CompactDatabaseOutputSize       `json:"size"`
-	Compaction       *CompactDatabaseOutputCompaction `json:"compaction"`
-	SQLWritePreview  bool                             `json:"sql_write_preview"`
+	EndUserID           *string                          `json:"end_user_id"`
+	DeviceSync          bool                             `json:"device_sync"`
+	SyncLimitBytes      *float64                         `json:"sync_limit_bytes"`
+	ID                  string                           `json:"id"`
+	ProjectID           string                           `json:"project_id"`
+	Name                string                           `json:"name"`
+	CreatedAt           string                           `json:"created_at"`
+	CreatedBy           CompactDatabaseOutputCreatedBy   `json:"created_by"`
+	DeletedAt           *string                          `json:"deleted_at"`
+	PurgeAfter          *string                          `json:"purge_after"`
+	MigrationVersion    float64                          `json:"migration_version"`
+	SirannonURL         string                           `json:"sirannon_url"`
+	Size                *CompactDatabaseOutputSize       `json:"size"`
+	Compaction          *CompactDatabaseOutputCompaction `json:"compaction"`
+	SQLWritePreview     bool                             `json:"sql_write_preview"`
+	SQLChangedRowsLimit *float64                         `json:"sql_changed_rows_limit"`
 }
 
 type CompareIndexSearchInputBm25 struct {
@@ -1685,8 +1726,28 @@ type CompleteUploadOutput struct {
 	DeadlineAt      string                       `json:"deadline_at"`
 }
 
+type ConfirmAuthenticatorReplacementInput struct {
+	Challenge string `json:"challenge"`
+	Code      string `json:"code"`
+}
+
+type ConfirmAuthenticatorReplacementOutput struct {
+	Saved bool `json:"saved"`
+}
+
+type ConfirmEmailChangeInput struct {
+	Challenge        string `json:"challenge"`
+	CurrentEmailCode string `json:"current_email_code"`
+	NewEmailCode     string `json:"new_email_code"`
+}
+
+type ConfirmEmailChangeOutput struct {
+	Saved bool `json:"saved"`
+}
+
 type ConfirmSecondFactorSetupInput struct {
-	Code string `json:"code"`
+	Code              string  `json:"code"`
+	AccountInvitation *string `json:"account_invitation,omitzero"`
 }
 
 type ConfirmSecondFactorSetupOutputSessionAccount struct {
@@ -1701,6 +1762,7 @@ type ConfirmSecondFactorSetupOutputSessionAccount struct {
 
 type ConfirmSecondFactorSetupOutputSession struct {
 	Account             ConfirmSecondFactorSetupOutputSessionAccount `json:"account"`
+	PhotoVersion        *string                                      `json:"photo_version,omitzero"`
 	SecondFactorEnabled bool                                         `json:"second_factor_enabled"`
 	ExpiresAt           string                                       `json:"expires_at"`
 }
@@ -1733,12 +1795,18 @@ type CreateAPIKeyInputPermissionsRestrictedMemory struct {
 	Level string `json:"level"`
 }
 
+type CreateAPIKeyInputPermissionsRestrictedDevices struct {
+	List   *bool `json:"list,omitzero"`
+	Revoke *bool `json:"revoke,omitzero"`
+}
+
 type CreateAPIKeyInputPermissionsRestricted struct {
 	Access         string                                                `json:"access"`
 	Databases      *CreateAPIKeyInputPermissionsRestrictedDatabases      `json:"databases,omitzero"`
 	Indexes        *CreateAPIKeyInputPermissionsRestrictedIndexes        `json:"indexes,omitzero"`
 	KnowledgeBases *CreateAPIKeyInputPermissionsRestrictedKnowledgeBases `json:"knowledge_bases,omitzero"`
 	Memory         *CreateAPIKeyInputPermissionsRestrictedMemory         `json:"memory,omitzero"`
+	Devices        *CreateAPIKeyInputPermissionsRestrictedDevices        `json:"devices,omitzero"`
 }
 
 type CreateAPIKeyInputPermissions struct {
@@ -1748,7 +1816,7 @@ type CreateAPIKeyInputPermissions struct {
 
 var createAPIKeyInputPermissionsMembers = []unionMember{
 	{kind: unionObject, required: []string{"access"}, properties: []string{"access"}, constants: map[string]any{"access": "full"}},
-	{kind: unionObject, required: []string{"access"}, properties: []string{"access", "databases", "indexes", "knowledge_bases", "memory"}, constants: map[string]any{"access": "restricted"}},
+	{kind: unionObject, required: []string{"access"}, properties: []string{"access", "databases", "indexes", "knowledge_bases", "memory", "devices"}, constants: map[string]any{"access": "restricted"}},
 }
 
 func (union CreateAPIKeyInputPermissions) MarshalJSON() ([]byte, error) {
@@ -1781,6 +1849,11 @@ type CreateAPIKeyOutputAPIKeyPermissionsKnowledgeBases struct {
 	ResourceIDs []string `json:"resource_ids"`
 }
 
+type CreateAPIKeyOutputAPIKeyPermissionsDevices struct {
+	List   bool `json:"list"`
+	Revoke bool `json:"revoke"`
+}
+
 type CreateAPIKeyOutputAPIKeyPermissionsMemory struct {
 	Level string `json:"level"`
 }
@@ -1790,6 +1863,7 @@ type CreateAPIKeyOutputAPIKeyPermissions struct {
 	Databases      CreateAPIKeyOutputAPIKeyPermissionsDatabases      `json:"databases"`
 	Indexes        CreateAPIKeyOutputAPIKeyPermissionsIndexes        `json:"indexes"`
 	KnowledgeBases CreateAPIKeyOutputAPIKeyPermissionsKnowledgeBases `json:"knowledge_bases"`
+	Devices        *CreateAPIKeyOutputAPIKeyPermissionsDevices       `json:"devices,omitzero"`
 	Memory         CreateAPIKeyOutputAPIKeyPermissionsMemory         `json:"memory"`
 }
 
@@ -2151,11 +2225,33 @@ type CreateDatabaseInputMigrationsItem struct {
 	SQL  string `json:"sql"`
 }
 
+type CreateDatabaseInputSQLChangedRowsLimit struct {
+	Integer *int64
+	String  *string
+}
+
+var createDatabaseInputSQLChangedRowsLimitMembers = []unionMember{
+	{kind: unionInteger},
+	{kind: unionString},
+}
+
+func (union CreateDatabaseInputSQLChangedRowsLimit) MarshalJSON() ([]byte, error) {
+	return marshalUnion(union, "CreateDatabaseInputSQLChangedRowsLimit")
+}
+
+func (union *CreateDatabaseInputSQLChangedRowsLimit) UnmarshalJSON(data []byte) error {
+	return unmarshalUnion(data, union, createDatabaseInputSQLChangedRowsLimitMembers, "CreateDatabaseInputSQLChangedRowsLimit")
+}
+
 type CreateDatabaseInput struct {
-	ProjectID       string                              `json:"project_id"`
-	Name            string                              `json:"name"`
-	Migrations      []CreateDatabaseInputMigrationsItem `json:"migrations,omitzero"`
-	SQLWritePreview *bool                               `json:"sql_write_preview,omitzero"`
+	ProjectID           string                                           `json:"project_id"`
+	Name                string                                           `json:"name"`
+	EndUserID           *string                                          `json:"end_user_id,omitzero"`
+	DeviceSync          *bool                                            `json:"device_sync,omitzero"`
+	SyncLimitBytes      *int64                                           `json:"sync_limit_bytes,omitzero"`
+	Migrations          []CreateDatabaseInputMigrationsItem              `json:"migrations,omitzero"`
+	SQLWritePreview     *bool                                            `json:"sql_write_preview,omitzero"`
+	SQLChangedRowsLimit Nullable[CreateDatabaseInputSQLChangedRowsLimit] `json:"sql_changed_rows_limit,omitzero"`
 }
 
 type CreateDatabaseOutputCreatedBy struct {
@@ -2182,18 +2278,22 @@ type CreateDatabaseOutputCompaction struct {
 }
 
 type CreateDatabaseOutput struct {
-	ID               string                          `json:"id"`
-	ProjectID        string                          `json:"project_id"`
-	Name             string                          `json:"name"`
-	CreatedAt        string                          `json:"created_at"`
-	CreatedBy        CreateDatabaseOutputCreatedBy   `json:"created_by"`
-	DeletedAt        *string                         `json:"deleted_at"`
-	PurgeAfter       *string                         `json:"purge_after"`
-	MigrationVersion float64                         `json:"migration_version"`
-	SirannonURL      string                          `json:"sirannon_url"`
-	Size             *CreateDatabaseOutputSize       `json:"size"`
-	Compaction       *CreateDatabaseOutputCompaction `json:"compaction"`
-	SQLWritePreview  bool                            `json:"sql_write_preview"`
+	EndUserID           *string                         `json:"end_user_id"`
+	DeviceSync          bool                            `json:"device_sync"`
+	SyncLimitBytes      *float64                        `json:"sync_limit_bytes"`
+	ID                  string                          `json:"id"`
+	ProjectID           string                          `json:"project_id"`
+	Name                string                          `json:"name"`
+	CreatedAt           string                          `json:"created_at"`
+	CreatedBy           CreateDatabaseOutputCreatedBy   `json:"created_by"`
+	DeletedAt           *string                         `json:"deleted_at"`
+	PurgeAfter          *string                         `json:"purge_after"`
+	MigrationVersion    float64                         `json:"migration_version"`
+	SirannonURL         string                          `json:"sirannon_url"`
+	Size                *CreateDatabaseOutputSize       `json:"size"`
+	Compaction          *CreateDatabaseOutputCompaction `json:"compaction"`
+	SQLWritePreview     bool                            `json:"sql_write_preview"`
+	SQLChangedRowsLimit *float64                        `json:"sql_changed_rows_limit"`
 }
 
 type CreateIndexInputConfigSchemaValueValueValue struct {
@@ -2270,6 +2370,7 @@ func (union *CreateIndexInputConfigEmbeddingFieldsValue) UnmarshalJSON(data []by
 
 type CreateIndexInputConfigEmbedding struct {
 	Fields map[string]CreateIndexInputConfigEmbeddingFieldsValue `json:"fields"`
+	Model  *string                                               `json:"model,omitzero"`
 }
 
 type CreateIndexInputConfigBm25 struct {
@@ -2318,9 +2419,12 @@ type CreateIndexInputConfig struct {
 }
 
 type CreateIndexInput struct {
-	ProjectID string                 `json:"project_id"`
-	Name      string                 `json:"name"`
-	Config    CreateIndexInputConfig `json:"config"`
+	ProjectID      string                 `json:"project_id"`
+	Name           string                 `json:"name"`
+	Config         CreateIndexInputConfig `json:"config"`
+	EndUserID      *string                `json:"end_user_id,omitzero"`
+	DeviceSync     *bool                  `json:"device_sync,omitzero"`
+	SyncLimitBytes *int64                 `json:"sync_limit_bytes,omitzero"`
 }
 
 type CreateIndexOutputCreatedBy struct {
@@ -2330,15 +2434,18 @@ type CreateIndexOutputCreatedBy struct {
 }
 
 type CreateIndexOutput struct {
-	ID         string                     `json:"id"`
-	ProjectID  string                     `json:"project_id"`
-	Name       string                     `json:"name"`
-	CreatedAt  string                     `json:"created_at"`
-	CreatedBy  CreateIndexOutputCreatedBy `json:"created_by"`
-	DeletedAt  *string                    `json:"deleted_at"`
-	PurgeAfter *string                    `json:"purge_after"`
-	Config     map[string]any             `json:"config"`
-	NarsilURL  string                     `json:"narsil_url"`
+	EndUserID      *string                    `json:"end_user_id"`
+	DeviceSync     bool                       `json:"device_sync"`
+	SyncLimitBytes *float64                   `json:"sync_limit_bytes"`
+	ID             string                     `json:"id"`
+	ProjectID      string                     `json:"project_id"`
+	Name           string                     `json:"name"`
+	CreatedAt      string                     `json:"created_at"`
+	CreatedBy      CreateIndexOutputCreatedBy `json:"created_by"`
+	DeletedAt      *string                    `json:"deleted_at"`
+	PurgeAfter     *string                    `json:"purge_after"`
+	Config         map[string]any             `json:"config"`
+	NarsilURL      string                     `json:"narsil_url"`
 }
 
 type CreateKnowledgeBaseInputChunkTokens struct {
@@ -2380,6 +2487,10 @@ func (union *CreateKnowledgeBaseInputQuestionLogRetentionDays) UnmarshalJSON(dat
 type CreateKnowledgeBaseInput struct {
 	ProjectID                string                                                     `json:"project_id"`
 	Name                     string                                                     `json:"name"`
+	EndUserID                *string                                                    `json:"end_user_id,omitzero"`
+	DeviceSync               *bool                                                      `json:"device_sync,omitzero"`
+	SyncLimitBytes           *int64                                                     `json:"sync_limit_bytes,omitzero"`
+	EmbeddingModel           *string                                                    `json:"embedding_model,omitzero"`
 	Language                 *string                                                    `json:"language,omitzero"`
 	ChunkTokens              *CreateKnowledgeBaseInputChunkTokens                       `json:"chunk_tokens,omitzero"`
 	QuestionLogRetentionDays Nullable[CreateKnowledgeBaseInputQuestionLogRetentionDays] `json:"question_log_retention_days,omitzero"`
@@ -2392,6 +2503,9 @@ type CreateKnowledgeBaseOutputCreatedBy struct {
 }
 
 type CreateKnowledgeBaseOutput struct {
+	EndUserID                *string                            `json:"end_user_id"`
+	DeviceSync               bool                               `json:"device_sync"`
+	SyncLimitBytes           *float64                           `json:"sync_limit_bytes"`
 	ID                       string                             `json:"id"`
 	ProjectID                string                             `json:"project_id"`
 	Name                     string                             `json:"name"`
@@ -2770,18 +2884,22 @@ type DeleteDatabaseOutputCompaction struct {
 }
 
 type DeleteDatabaseOutput struct {
-	ID               string                          `json:"id"`
-	ProjectID        string                          `json:"project_id"`
-	Name             string                          `json:"name"`
-	CreatedAt        string                          `json:"created_at"`
-	CreatedBy        DeleteDatabaseOutputCreatedBy   `json:"created_by"`
-	DeletedAt        *string                         `json:"deleted_at"`
-	PurgeAfter       *string                         `json:"purge_after"`
-	MigrationVersion float64                         `json:"migration_version"`
-	SirannonURL      string                          `json:"sirannon_url"`
-	Size             *DeleteDatabaseOutputSize       `json:"size"`
-	Compaction       *DeleteDatabaseOutputCompaction `json:"compaction"`
-	SQLWritePreview  bool                            `json:"sql_write_preview"`
+	EndUserID           *string                         `json:"end_user_id"`
+	DeviceSync          bool                            `json:"device_sync"`
+	SyncLimitBytes      *float64                        `json:"sync_limit_bytes"`
+	ID                  string                          `json:"id"`
+	ProjectID           string                          `json:"project_id"`
+	Name                string                          `json:"name"`
+	CreatedAt           string                          `json:"created_at"`
+	CreatedBy           DeleteDatabaseOutputCreatedBy   `json:"created_by"`
+	DeletedAt           *string                         `json:"deleted_at"`
+	PurgeAfter          *string                         `json:"purge_after"`
+	MigrationVersion    float64                         `json:"migration_version"`
+	SirannonURL         string                          `json:"sirannon_url"`
+	Size                *DeleteDatabaseOutputSize       `json:"size"`
+	Compaction          *DeleteDatabaseOutputCompaction `json:"compaction"`
+	SQLWritePreview     bool                            `json:"sql_write_preview"`
+	SQLChangedRowsLimit *float64                        `json:"sql_changed_rows_limit"`
 }
 
 type DeleteFileInput struct {
@@ -2840,15 +2958,18 @@ type DeleteIndexOutputCreatedBy struct {
 }
 
 type DeleteIndexOutput struct {
-	ID         string                     `json:"id"`
-	ProjectID  string                     `json:"project_id"`
-	Name       string                     `json:"name"`
-	CreatedAt  string                     `json:"created_at"`
-	CreatedBy  DeleteIndexOutputCreatedBy `json:"created_by"`
-	DeletedAt  *string                    `json:"deleted_at"`
-	PurgeAfter *string                    `json:"purge_after"`
-	Config     map[string]any             `json:"config"`
-	NarsilURL  string                     `json:"narsil_url"`
+	EndUserID      *string                    `json:"end_user_id"`
+	DeviceSync     bool                       `json:"device_sync"`
+	SyncLimitBytes *float64                   `json:"sync_limit_bytes"`
+	ID             string                     `json:"id"`
+	ProjectID      string                     `json:"project_id"`
+	Name           string                     `json:"name"`
+	CreatedAt      string                     `json:"created_at"`
+	CreatedBy      DeleteIndexOutputCreatedBy `json:"created_by"`
+	DeletedAt      *string                    `json:"deleted_at"`
+	PurgeAfter     *string                    `json:"purge_after"`
+	Config         map[string]any             `json:"config"`
+	NarsilURL      string                     `json:"narsil_url"`
 }
 
 type DeleteIndexRecordInput struct {
@@ -2873,6 +2994,9 @@ type DeleteKnowledgeBaseOutputCreatedBy struct {
 }
 
 type DeleteKnowledgeBaseOutput struct {
+	EndUserID                *string                            `json:"end_user_id"`
+	DeviceSync               bool                               `json:"device_sync"`
+	SyncLimitBytes           *float64                           `json:"sync_limit_bytes"`
 	ID                       string                             `json:"id"`
 	ProjectID                string                             `json:"project_id"`
 	Name                     string                             `json:"name"`
@@ -4388,6 +4512,12 @@ type ForgetMemoryOutput struct {
 	UpdatedAt          string                                    `json:"updated_at"`
 }
 
+type GetAccountPhotoInput struct{}
+
+type GetAccountPhotoOutput struct {
+	Jpeg *string `json:"jpeg"`
+}
+
 type GetCorrectionInput struct {
 	ProjectID       string `json:"project_id"`
 	KnowledgeBaseID string `json:"knowledge_base_id"`
@@ -4636,18 +4766,32 @@ type GetDatabaseOutputCompaction struct {
 }
 
 type GetDatabaseOutput struct {
-	ID               string                       `json:"id"`
-	ProjectID        string                       `json:"project_id"`
-	Name             string                       `json:"name"`
-	CreatedAt        string                       `json:"created_at"`
-	CreatedBy        GetDatabaseOutputCreatedBy   `json:"created_by"`
-	DeletedAt        *string                      `json:"deleted_at"`
-	PurgeAfter       *string                      `json:"purge_after"`
-	MigrationVersion float64                      `json:"migration_version"`
-	SirannonURL      string                       `json:"sirannon_url"`
-	Size             *GetDatabaseOutputSize       `json:"size"`
-	Compaction       *GetDatabaseOutputCompaction `json:"compaction"`
-	SQLWritePreview  bool                         `json:"sql_write_preview"`
+	EndUserID           *string                      `json:"end_user_id"`
+	DeviceSync          bool                         `json:"device_sync"`
+	SyncLimitBytes      *float64                     `json:"sync_limit_bytes"`
+	ID                  string                       `json:"id"`
+	ProjectID           string                       `json:"project_id"`
+	Name                string                       `json:"name"`
+	CreatedAt           string                       `json:"created_at"`
+	CreatedBy           GetDatabaseOutputCreatedBy   `json:"created_by"`
+	DeletedAt           *string                      `json:"deleted_at"`
+	PurgeAfter          *string                      `json:"purge_after"`
+	MigrationVersion    float64                      `json:"migration_version"`
+	SirannonURL         string                       `json:"sirannon_url"`
+	Size                *GetDatabaseOutputSize       `json:"size"`
+	Compaction          *GetDatabaseOutputCompaction `json:"compaction"`
+	SQLWritePreview     bool                         `json:"sql_write_preview"`
+	SQLChangedRowsLimit *float64                     `json:"sql_changed_rows_limit"`
+}
+
+type GetDatabaseSyncAccessInput struct {
+	ProjectID  string `json:"project_id"`
+	DatabaseID string `json:"database_id"`
+	EndUserID  string `json:"end_user_id"`
+}
+
+type GetDatabaseSyncAccessOutput struct {
+	Access string `json:"access"`
 }
 
 type GetDownloadLinkInput struct {
@@ -4655,6 +4799,7 @@ type GetDownloadLinkInput struct {
 	KnowledgeBaseID string  `json:"knowledge_base_id"`
 	FileID          string  `json:"file_id"`
 	Version         string  `json:"version"`
+	EndUserID       *string `json:"end_user_id,omitzero"`
 	Rendition       *string `json:"rendition,omitzero"`
 	Disposition     *string `json:"disposition,omitzero"`
 }
@@ -5014,15 +5159,18 @@ type GetIndexOutputCreatedBy struct {
 }
 
 type GetIndexOutput struct {
-	ID         string                  `json:"id"`
-	ProjectID  string                  `json:"project_id"`
-	Name       string                  `json:"name"`
-	CreatedAt  string                  `json:"created_at"`
-	CreatedBy  GetIndexOutputCreatedBy `json:"created_by"`
-	DeletedAt  *string                 `json:"deleted_at"`
-	PurgeAfter *string                 `json:"purge_after"`
-	Config     map[string]any          `json:"config"`
-	NarsilURL  string                  `json:"narsil_url"`
+	EndUserID      *string                 `json:"end_user_id"`
+	DeviceSync     bool                    `json:"device_sync"`
+	SyncLimitBytes *float64                `json:"sync_limit_bytes"`
+	ID             string                  `json:"id"`
+	ProjectID      string                  `json:"project_id"`
+	Name           string                  `json:"name"`
+	CreatedAt      string                  `json:"created_at"`
+	CreatedBy      GetIndexOutputCreatedBy `json:"created_by"`
+	DeletedAt      *string                 `json:"deleted_at"`
+	PurgeAfter     *string                 `json:"purge_after"`
+	Config         map[string]any          `json:"config"`
+	NarsilURL      string                  `json:"narsil_url"`
 }
 
 type GetIndexRecordInput struct {
@@ -5084,6 +5232,9 @@ type GetKnowledgeBaseOutputFileProgress struct {
 }
 
 type GetKnowledgeBaseOutput struct {
+	EndUserID                *string                             `json:"end_user_id"`
+	DeviceSync               bool                                `json:"device_sync"`
+	SyncLimitBytes           *float64                            `json:"sync_limit_bytes"`
 	ID                       string                              `json:"id"`
 	ProjectID                string                              `json:"project_id"`
 	Name                     string                              `json:"name"`
@@ -5521,6 +5672,34 @@ type GetProjectOutput struct {
 	PurgeAfter  *string `json:"purge_after"`
 	SirannonURL string  `json:"sirannon_url"`
 	NarsilURL   string  `json:"narsil_url"`
+}
+
+type GetProjectEncryptionInput struct {
+	ProjectID string `json:"project_id"`
+}
+
+type GetProjectEncryptionOutputCustomerKey struct {
+	KeyArn           string  `json:"key_arn"`
+	State            string  `json:"state"`
+	FailureCode      *string `json:"failure_code"`
+	CheckedAt        string  `json:"checked_at"`
+	UnavailableSince *string `json:"unavailable_since"`
+	SetAt            string  `json:"set_at"`
+}
+
+type GetProjectEncryptionOutputRotation struct {
+	DatabasesMoved   float64 `json:"databases_moved"`
+	DatabasesWaiting float64 `json:"databases_waiting"`
+}
+
+type GetProjectEncryptionOutput struct {
+	ProjectID            string                                 `json:"project_id"`
+	KeySource            string                                 `json:"key_source"`
+	CustomerKey          *GetProjectEncryptionOutputCustomerKey `json:"customer_key"`
+	ProjectKeyCreatedAt  string                                 `json:"project_key_created_at"`
+	Rotation             *GetProjectEncryptionOutputRotation    `json:"rotation"`
+	HimringPrincipalArn  *string                                `json:"himring_principal_arn"`
+	EncryptionContextKey string                                 `json:"encryption_context_key"`
 }
 
 type GetQuestionSetInput struct {
@@ -6065,6 +6244,7 @@ type GetSessionOutputAccount struct {
 
 type GetSessionOutput struct {
 	Account             GetSessionOutputAccount `json:"account"`
+	PhotoVersion        *string                 `json:"photo_version,omitzero"`
 	SecondFactorEnabled bool                    `json:"second_factor_enabled"`
 	ExpiresAt           string                  `json:"expires_at"`
 }
@@ -6891,6 +7071,11 @@ type ListAPIKeyPermissionChangesOutputChangesItemPermissionsBeforeKnowledgeBases
 	ResourceIDs []string `json:"resource_ids"`
 }
 
+type ListAPIKeyPermissionChangesOutputChangesItemPermissionsBeforeDevices struct {
+	List   bool `json:"list"`
+	Revoke bool `json:"revoke"`
+}
+
 type ListAPIKeyPermissionChangesOutputChangesItemPermissionsBeforeMemory struct {
 	Level string `json:"level"`
 }
@@ -6900,6 +7085,7 @@ type ListAPIKeyPermissionChangesOutputChangesItemPermissionsBefore struct {
 	Databases      ListAPIKeyPermissionChangesOutputChangesItemPermissionsBeforeDatabases      `json:"databases"`
 	Indexes        ListAPIKeyPermissionChangesOutputChangesItemPermissionsBeforeIndexes        `json:"indexes"`
 	KnowledgeBases ListAPIKeyPermissionChangesOutputChangesItemPermissionsBeforeKnowledgeBases `json:"knowledge_bases"`
+	Devices        *ListAPIKeyPermissionChangesOutputChangesItemPermissionsBeforeDevices       `json:"devices,omitzero"`
 	Memory         ListAPIKeyPermissionChangesOutputChangesItemPermissionsBeforeMemory         `json:"memory"`
 }
 
@@ -6918,6 +7104,11 @@ type ListAPIKeyPermissionChangesOutputChangesItemPermissionsAfterKnowledgeBases 
 	ResourceIDs []string `json:"resource_ids"`
 }
 
+type ListAPIKeyPermissionChangesOutputChangesItemPermissionsAfterDevices struct {
+	List   bool `json:"list"`
+	Revoke bool `json:"revoke"`
+}
+
 type ListAPIKeyPermissionChangesOutputChangesItemPermissionsAfterMemory struct {
 	Level string `json:"level"`
 }
@@ -6927,6 +7118,7 @@ type ListAPIKeyPermissionChangesOutputChangesItemPermissionsAfter struct {
 	Databases      ListAPIKeyPermissionChangesOutputChangesItemPermissionsAfterDatabases      `json:"databases"`
 	Indexes        ListAPIKeyPermissionChangesOutputChangesItemPermissionsAfterIndexes        `json:"indexes"`
 	KnowledgeBases ListAPIKeyPermissionChangesOutputChangesItemPermissionsAfterKnowledgeBases `json:"knowledge_bases"`
+	Devices        *ListAPIKeyPermissionChangesOutputChangesItemPermissionsAfterDevices       `json:"devices,omitzero"`
 	Memory         ListAPIKeyPermissionChangesOutputChangesItemPermissionsAfterMemory         `json:"memory"`
 }
 
@@ -6974,6 +7166,11 @@ type ListAPIKeysOutputAPIKeysItemPermissionsKnowledgeBases struct {
 	ResourceIDs []string `json:"resource_ids"`
 }
 
+type ListAPIKeysOutputAPIKeysItemPermissionsDevices struct {
+	List   bool `json:"list"`
+	Revoke bool `json:"revoke"`
+}
+
 type ListAPIKeysOutputAPIKeysItemPermissionsMemory struct {
 	Level string `json:"level"`
 }
@@ -6983,6 +7180,7 @@ type ListAPIKeysOutputAPIKeysItemPermissions struct {
 	Databases      ListAPIKeysOutputAPIKeysItemPermissionsDatabases      `json:"databases"`
 	Indexes        ListAPIKeysOutputAPIKeysItemPermissionsIndexes        `json:"indexes"`
 	KnowledgeBases ListAPIKeysOutputAPIKeysItemPermissionsKnowledgeBases `json:"knowledge_bases"`
+	Devices        *ListAPIKeysOutputAPIKeysItemPermissionsDevices       `json:"devices,omitzero"`
 	Memory         ListAPIKeysOutputAPIKeysItemPermissionsMemory         `json:"memory"`
 }
 
@@ -7344,18 +7542,22 @@ type ListDatabasesOutputDatabasesItemCompaction struct {
 }
 
 type ListDatabasesOutputDatabasesItem struct {
-	ID               string                                      `json:"id"`
-	ProjectID        string                                      `json:"project_id"`
-	Name             string                                      `json:"name"`
-	CreatedAt        string                                      `json:"created_at"`
-	CreatedBy        ListDatabasesOutputDatabasesItemCreatedBy   `json:"created_by"`
-	DeletedAt        *string                                     `json:"deleted_at"`
-	PurgeAfter       *string                                     `json:"purge_after"`
-	MigrationVersion float64                                     `json:"migration_version"`
-	SirannonURL      string                                      `json:"sirannon_url"`
-	Size             *ListDatabasesOutputDatabasesItemSize       `json:"size"`
-	Compaction       *ListDatabasesOutputDatabasesItemCompaction `json:"compaction"`
-	SQLWritePreview  bool                                        `json:"sql_write_preview"`
+	EndUserID           *string                                     `json:"end_user_id"`
+	DeviceSync          bool                                        `json:"device_sync"`
+	SyncLimitBytes      *float64                                    `json:"sync_limit_bytes"`
+	ID                  string                                      `json:"id"`
+	ProjectID           string                                      `json:"project_id"`
+	Name                string                                      `json:"name"`
+	CreatedAt           string                                      `json:"created_at"`
+	CreatedBy           ListDatabasesOutputDatabasesItemCreatedBy   `json:"created_by"`
+	DeletedAt           *string                                     `json:"deleted_at"`
+	PurgeAfter          *string                                     `json:"purge_after"`
+	MigrationVersion    float64                                     `json:"migration_version"`
+	SirannonURL         string                                      `json:"sirannon_url"`
+	Size                *ListDatabasesOutputDatabasesItemSize       `json:"size"`
+	Compaction          *ListDatabasesOutputDatabasesItemCompaction `json:"compaction"`
+	SQLWritePreview     bool                                        `json:"sql_write_preview"`
+	SQLChangedRowsLimit *float64                                    `json:"sql_changed_rows_limit"`
 }
 
 type ListDatabasesOutput struct {
@@ -7363,6 +7565,49 @@ type ListDatabasesOutput struct {
 	TotalCount float64                            `json:"total_count"`
 	Limit      float64                            `json:"limit"`
 	Offset     float64                            `json:"offset"`
+}
+
+type ListDevicesInput struct {
+	ProjectID string  `json:"project_id"`
+	EndUserID *string `json:"end_user_id,omitzero"`
+	After     *string `json:"after,omitzero"`
+	Search    *string `json:"search,omitzero"`
+	Status    *string `json:"status,omitzero"`
+	Limit     *string `json:"limit,omitzero"`
+}
+
+type ListDevicesOutputDevicesItem struct {
+	DeviceID  string  `json:"device_id"`
+	EndUserID string  `json:"end_user_id"`
+	RevokedAt *string `json:"revoked_at"`
+}
+
+type ListDevicesOutput struct {
+	Devices []ListDevicesOutputDevicesItem `json:"devices"`
+}
+
+type ListEndUsersInput struct {
+	ProjectID  string  `json:"project_id"`
+	DatabaseID *string `json:"database_id,omitzero"`
+	Search     *string `json:"search,omitzero"`
+	After      *string `json:"after,omitzero"`
+	Limit      *string `json:"limit,omitzero"`
+}
+
+type ListEndUsersOutput struct {
+	EndUserIDs []string `json:"end_user_ids"`
+}
+
+type ListFileGrantsInput struct {
+	ProjectID       string  `json:"project_id"`
+	KnowledgeBaseID string  `json:"knowledge_base_id"`
+	FileID          string  `json:"file_id"`
+	After           *string `json:"after,omitzero"`
+	Limit           *string `json:"limit,omitzero"`
+}
+
+type ListFileGrantsOutput struct {
+	EndUserIDs []string `json:"end_user_ids"`
 }
 
 type ListFileVersionsInput struct {
@@ -7721,15 +7966,18 @@ type ListIndexesOutputIndexesItemCreatedBy struct {
 }
 
 type ListIndexesOutputIndexesItem struct {
-	ID         string                                `json:"id"`
-	ProjectID  string                                `json:"project_id"`
-	Name       string                                `json:"name"`
-	CreatedAt  string                                `json:"created_at"`
-	CreatedBy  ListIndexesOutputIndexesItemCreatedBy `json:"created_by"`
-	DeletedAt  *string                               `json:"deleted_at"`
-	PurgeAfter *string                               `json:"purge_after"`
-	Config     map[string]any                        `json:"config"`
-	NarsilURL  string                                `json:"narsil_url"`
+	EndUserID      *string                               `json:"end_user_id"`
+	DeviceSync     bool                                  `json:"device_sync"`
+	SyncLimitBytes *float64                              `json:"sync_limit_bytes"`
+	ID             string                                `json:"id"`
+	ProjectID      string                                `json:"project_id"`
+	Name           string                                `json:"name"`
+	CreatedAt      string                                `json:"created_at"`
+	CreatedBy      ListIndexesOutputIndexesItemCreatedBy `json:"created_by"`
+	DeletedAt      *string                               `json:"deleted_at"`
+	PurgeAfter     *string                               `json:"purge_after"`
+	Config         map[string]any                        `json:"config"`
+	NarsilURL      string                                `json:"narsil_url"`
 }
 
 type ListIndexesOutput struct {
@@ -7791,6 +8039,9 @@ type ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy struct {
 }
 
 type ListKnowledgeBasesOutputKnowledgeBasesItem struct {
+	EndUserID                *string                                             `json:"end_user_id"`
+	DeviceSync               bool                                                `json:"device_sync"`
+	SyncLimitBytes           *float64                                            `json:"sync_limit_bytes"`
 	ID                       string                                              `json:"id"`
 	ProjectID                string                                              `json:"project_id"`
 	Name                     string                                              `json:"name"`
@@ -8398,12 +8649,13 @@ type ListOperationsOutputOperationsItemKeyPermissionsItem struct {
 }
 
 type ListOperationsOutputOperationsItem struct {
-	ID             string                                                 `json:"id"`
-	Method         string                                                 `json:"method"`
-	Path           string                                                 `json:"path"`
-	Access         string                                                 `json:"access"`
-	KeyPermissions []ListOperationsOutputOperationsItemKeyPermissionsItem `json:"key_permissions"`
-	Summary        string                                                 `json:"summary"`
+	ID               string                                                 `json:"id"`
+	Method           string                                                 `json:"method"`
+	Path             string                                                 `json:"path"`
+	Access           string                                                 `json:"access"`
+	KeyPermissions   []ListOperationsOutputOperationsItemKeyPermissionsItem `json:"key_permissions"`
+	DevicePermission *string                                                `json:"device_permission,omitzero"`
+	Summary          string                                                 `json:"summary"`
 }
 
 type ListOperationsOutput struct {
@@ -9606,6 +9858,19 @@ type ListVersionBlocksOutput struct {
 	Offset     float64                             `json:"offset"`
 }
 
+type MintDeviceTokenInput struct {
+	ProjectID           string   `json:"project_id"`
+	DeviceID            string   `json:"device_id"`
+	EndUserID           string   `json:"end_user_id"`
+	ResourceIDs         []string `json:"resource_ids"`
+	ReadOnlyDatabaseIDs []string `json:"read_only_database_ids,omitzero"`
+}
+
+type MintDeviceTokenOutput struct {
+	Token     string `json:"token"`
+	ExpiresAt string `json:"expires_at"`
+}
+
 type PreviewCreateTableInputColumnsItemDefaultValueValue struct {
 	Number *float64
 	String *string
@@ -10347,11 +10612,17 @@ type PreviewTableColumnChangesInputChangesItemDrop struct {
 	Column string `json:"column"`
 }
 
+type PreviewTableColumnChangesInputChangesItemOrder struct {
+	Kind    string   `json:"kind"`
+	Columns []string `json:"columns"`
+}
+
 type PreviewTableColumnChangesInputChangesItem struct {
 	Add    *PreviewTableColumnChangesInputChangesItemAdd
 	Rename *PreviewTableColumnChangesInputChangesItemRename
 	Alter  *PreviewTableColumnChangesInputChangesItemAlter
 	Drop   *PreviewTableColumnChangesInputChangesItemDrop
+	Order  *PreviewTableColumnChangesInputChangesItemOrder
 }
 
 var previewTableColumnChangesInputChangesItemMembers = []unionMember{
@@ -10359,6 +10630,7 @@ var previewTableColumnChangesInputChangesItemMembers = []unionMember{
 	{kind: unionObject, required: []string{"kind", "column", "new_name"}, properties: []string{"kind", "column", "new_name"}, constants: map[string]any{"kind": "rename"}},
 	{kind: unionObject, required: []string{"kind", "column"}, properties: []string{"kind", "column", "type", "not_null", "default"}, constants: map[string]any{"kind": "alter"}},
 	{kind: unionObject, required: []string{"kind", "column"}, properties: []string{"kind", "column"}, constants: map[string]any{"kind": "drop"}},
+	{kind: unionObject, required: []string{"kind", "columns"}, properties: []string{"kind", "columns"}, constants: map[string]any{"kind": "order"}},
 }
 
 func (union PreviewTableColumnChangesInputChangesItem) MarshalJSON() ([]byte, error) {
@@ -11019,6 +11291,21 @@ type RecoverMemoryOutput struct {
 	UpdatedAt          string                                     `json:"updated_at"`
 }
 
+type RegenerateBackupCodesInput struct {
+	Password string `json:"password"`
+	Code     string `json:"code"`
+}
+
+type RegenerateBackupCodesOutput struct {
+	BackupCodes []string `json:"backup_codes"`
+}
+
+type RemoveAccountPhotoInput struct{}
+
+type RemoveAccountPhotoOutput struct {
+	Saved bool `json:"saved"`
+}
+
 type RemoveMemberInput struct {
 	ProjectID string `json:"project_id"`
 	AccountID string `json:"account_id"`
@@ -11037,6 +11324,34 @@ type RemoveMemoryWebhookOutput struct {
 	URL       string `json:"url"`
 	CreatedAt string `json:"created_at"`
 	UpdatedAt string `json:"updated_at"`
+}
+
+type RemoveProjectCustomerKeyInput struct {
+	ProjectID string `json:"project_id"`
+}
+
+type RemoveProjectCustomerKeyOutputCustomerKey struct {
+	KeyArn           string  `json:"key_arn"`
+	State            string  `json:"state"`
+	FailureCode      *string `json:"failure_code"`
+	CheckedAt        string  `json:"checked_at"`
+	UnavailableSince *string `json:"unavailable_since"`
+	SetAt            string  `json:"set_at"`
+}
+
+type RemoveProjectCustomerKeyOutputRotation struct {
+	DatabasesMoved   float64 `json:"databases_moved"`
+	DatabasesWaiting float64 `json:"databases_waiting"`
+}
+
+type RemoveProjectCustomerKeyOutput struct {
+	ProjectID            string                                     `json:"project_id"`
+	KeySource            string                                     `json:"key_source"`
+	CustomerKey          *RemoveProjectCustomerKeyOutputCustomerKey `json:"customer_key"`
+	ProjectKeyCreatedAt  string                                     `json:"project_key_created_at"`
+	Rotation             *RemoveProjectCustomerKeyOutputRotation    `json:"rotation"`
+	HimringPrincipalArn  *string                                    `json:"himring_principal_arn"`
+	EncryptionContextKey string                                     `json:"encryption_context_key"`
 }
 
 type RestoreDatabaseInput struct {
@@ -11068,18 +11383,22 @@ type RestoreDatabaseOutputCompaction struct {
 }
 
 type RestoreDatabaseOutput struct {
-	ID               string                           `json:"id"`
-	ProjectID        string                           `json:"project_id"`
-	Name             string                           `json:"name"`
-	CreatedAt        string                           `json:"created_at"`
-	CreatedBy        RestoreDatabaseOutputCreatedBy   `json:"created_by"`
-	DeletedAt        *string                          `json:"deleted_at"`
-	PurgeAfter       *string                          `json:"purge_after"`
-	MigrationVersion float64                          `json:"migration_version"`
-	SirannonURL      string                           `json:"sirannon_url"`
-	Size             *RestoreDatabaseOutputSize       `json:"size"`
-	Compaction       *RestoreDatabaseOutputCompaction `json:"compaction"`
-	SQLWritePreview  bool                             `json:"sql_write_preview"`
+	EndUserID           *string                          `json:"end_user_id"`
+	DeviceSync          bool                             `json:"device_sync"`
+	SyncLimitBytes      *float64                         `json:"sync_limit_bytes"`
+	ID                  string                           `json:"id"`
+	ProjectID           string                           `json:"project_id"`
+	Name                string                           `json:"name"`
+	CreatedAt           string                           `json:"created_at"`
+	CreatedBy           RestoreDatabaseOutputCreatedBy   `json:"created_by"`
+	DeletedAt           *string                          `json:"deleted_at"`
+	PurgeAfter          *string                          `json:"purge_after"`
+	MigrationVersion    float64                          `json:"migration_version"`
+	SirannonURL         string                           `json:"sirannon_url"`
+	Size                *RestoreDatabaseOutputSize       `json:"size"`
+	Compaction          *RestoreDatabaseOutputCompaction `json:"compaction"`
+	SQLWritePreview     bool                             `json:"sql_write_preview"`
+	SQLChangedRowsLimit *float64                         `json:"sql_changed_rows_limit"`
 }
 
 type RestoreFileInput struct {
@@ -11138,15 +11457,18 @@ type RestoreIndexOutputCreatedBy struct {
 }
 
 type RestoreIndexOutput struct {
-	ID         string                      `json:"id"`
-	ProjectID  string                      `json:"project_id"`
-	Name       string                      `json:"name"`
-	CreatedAt  string                      `json:"created_at"`
-	CreatedBy  RestoreIndexOutputCreatedBy `json:"created_by"`
-	DeletedAt  *string                     `json:"deleted_at"`
-	PurgeAfter *string                     `json:"purge_after"`
-	Config     map[string]any              `json:"config"`
-	NarsilURL  string                      `json:"narsil_url"`
+	EndUserID      *string                     `json:"end_user_id"`
+	DeviceSync     bool                        `json:"device_sync"`
+	SyncLimitBytes *float64                    `json:"sync_limit_bytes"`
+	ID             string                      `json:"id"`
+	ProjectID      string                      `json:"project_id"`
+	Name           string                      `json:"name"`
+	CreatedAt      string                      `json:"created_at"`
+	CreatedBy      RestoreIndexOutputCreatedBy `json:"created_by"`
+	DeletedAt      *string                     `json:"deleted_at"`
+	PurgeAfter     *string                     `json:"purge_after"`
+	Config         map[string]any              `json:"config"`
+	NarsilURL      string                      `json:"narsil_url"`
 }
 
 type RestoreIndexSnapshotInput struct {
@@ -11162,15 +11484,18 @@ type RestoreIndexSnapshotOutputIndexCreatedBy struct {
 }
 
 type RestoreIndexSnapshotOutputIndex struct {
-	ID         string                                   `json:"id"`
-	ProjectID  string                                   `json:"project_id"`
-	Name       string                                   `json:"name"`
-	CreatedAt  string                                   `json:"created_at"`
-	CreatedBy  RestoreIndexSnapshotOutputIndexCreatedBy `json:"created_by"`
-	DeletedAt  *string                                  `json:"deleted_at"`
-	PurgeAfter *string                                  `json:"purge_after"`
-	Config     map[string]any                           `json:"config"`
-	NarsilURL  string                                   `json:"narsil_url"`
+	EndUserID      *string                                  `json:"end_user_id"`
+	DeviceSync     bool                                     `json:"device_sync"`
+	SyncLimitBytes *float64                                 `json:"sync_limit_bytes"`
+	ID             string                                   `json:"id"`
+	ProjectID      string                                   `json:"project_id"`
+	Name           string                                   `json:"name"`
+	CreatedAt      string                                   `json:"created_at"`
+	CreatedBy      RestoreIndexSnapshotOutputIndexCreatedBy `json:"created_by"`
+	DeletedAt      *string                                  `json:"deleted_at"`
+	PurgeAfter     *string                                  `json:"purge_after"`
+	Config         map[string]any                           `json:"config"`
+	NarsilURL      string                                   `json:"narsil_url"`
 }
 
 type RestoreIndexSnapshotOutput struct {
@@ -11190,6 +11515,9 @@ type RestoreKnowledgeBaseOutputCreatedBy struct {
 }
 
 type RestoreKnowledgeBaseOutput struct {
+	EndUserID                *string                             `json:"end_user_id"`
+	DeviceSync               bool                                `json:"device_sync"`
+	SyncLimitBytes           *float64                            `json:"sync_limit_bytes"`
 	ID                       string                              `json:"id"`
 	ProjectID                string                              `json:"project_id"`
 	Name                     string                              `json:"name"`
@@ -11346,6 +11674,11 @@ type RevokeAPIKeyOutputPermissionsKnowledgeBases struct {
 	ResourceIDs []string `json:"resource_ids"`
 }
 
+type RevokeAPIKeyOutputPermissionsDevices struct {
+	List   bool `json:"list"`
+	Revoke bool `json:"revoke"`
+}
+
 type RevokeAPIKeyOutputPermissionsMemory struct {
 	Level string `json:"level"`
 }
@@ -11355,6 +11688,7 @@ type RevokeAPIKeyOutputPermissions struct {
 	Databases      RevokeAPIKeyOutputPermissionsDatabases      `json:"databases"`
 	Indexes        RevokeAPIKeyOutputPermissionsIndexes        `json:"indexes"`
 	KnowledgeBases RevokeAPIKeyOutputPermissionsKnowledgeBases `json:"knowledge_bases"`
+	Devices        *RevokeAPIKeyOutputPermissionsDevices       `json:"devices,omitzero"`
 	Memory         RevokeAPIKeyOutputPermissionsMemory         `json:"memory"`
 }
 
@@ -11374,6 +11708,28 @@ type RevokeAPIKeyOutput struct {
 	RevokedAt                *string                       `json:"revoked_at"`
 }
 
+type RevokeDatabaseSyncAccessInput struct {
+	ProjectID  string `json:"project_id"`
+	DatabaseID string `json:"database_id"`
+	EndUserID  string `json:"end_user_id"`
+}
+
+type RevokeDatabaseSyncAccessOutput struct {
+	Revoked bool `json:"revoked"`
+}
+
+type RevokeDeviceInput struct {
+	ProjectID string  `json:"project_id"`
+	DeviceID  string  `json:"device_id"`
+	EndUserID *string `json:"end_user_id,omitzero"`
+}
+
+type RevokeDeviceOutput struct {
+	DeviceID  string  `json:"device_id"`
+	EndUserID string  `json:"end_user_id"`
+	RevokedAt *string `json:"revoked_at"`
+}
+
 type RevokeInvitationInput struct {
 	ProjectID    string `json:"project_id"`
 	InvitationID string `json:"invitation_id"`
@@ -11389,6 +11745,34 @@ type RevokeInvitationOutput struct {
 	ExpiresAt   string  `json:"expires_at"`
 	AcceptedAt  *string `json:"accepted_at"`
 	RevokedAt   *string `json:"revoked_at"`
+}
+
+type RotateProjectKeyInput struct {
+	ProjectID string `json:"project_id"`
+}
+
+type RotateProjectKeyOutputCustomerKey struct {
+	KeyArn           string  `json:"key_arn"`
+	State            string  `json:"state"`
+	FailureCode      *string `json:"failure_code"`
+	CheckedAt        string  `json:"checked_at"`
+	UnavailableSince *string `json:"unavailable_since"`
+	SetAt            string  `json:"set_at"`
+}
+
+type RotateProjectKeyOutputRotation struct {
+	DatabasesMoved   float64 `json:"databases_moved"`
+	DatabasesWaiting float64 `json:"databases_waiting"`
+}
+
+type RotateProjectKeyOutput struct {
+	ProjectID            string                             `json:"project_id"`
+	KeySource            string                             `json:"key_source"`
+	CustomerKey          *RotateProjectKeyOutputCustomerKey `json:"customer_key"`
+	ProjectKeyCreatedAt  string                             `json:"project_key_created_at"`
+	Rotation             *RotateProjectKeyOutputRotation    `json:"rotation"`
+	HimringPrincipalArn  *string                            `json:"himring_principal_arn"`
+	EncryptionContextKey string                             `json:"encryption_context_key"`
 }
 
 type RunDatabaseSQLInput struct {
@@ -12318,6 +12702,61 @@ type SendMemoryFeedbackOutput struct {
 	CreatedAt      string `json:"created_at"`
 }
 
+type SetAccountPhotoInput struct {
+	Photo string `json:"photo"`
+}
+
+type SetAccountPhotoOutput struct {
+	Saved bool `json:"saved"`
+}
+
+type SetDatabaseSyncInput struct {
+	ProjectID      string `json:"project_id"`
+	DatabaseID     string `json:"database_id"`
+	DeviceSync     bool   `json:"device_sync"`
+	SyncLimitBytes *int64 `json:"sync_limit_bytes,omitzero"`
+}
+
+type SetDatabaseSyncOutput struct {
+	DeviceSync     bool     `json:"device_sync"`
+	SyncLimitBytes *float64 `json:"sync_limit_bytes"`
+}
+
+type SetDatabaseSyncAccessInput struct {
+	ProjectID  string `json:"project_id"`
+	DatabaseID string `json:"database_id"`
+	EndUserID  string `json:"end_user_id"`
+	Access     string `json:"access"`
+}
+
+type SetDatabaseSyncAccessOutput struct {
+	Access string `json:"access"`
+}
+
+type SetFileGrantInput struct {
+	ProjectID       string `json:"project_id"`
+	KnowledgeBaseID string `json:"knowledge_base_id"`
+	FileID          string `json:"file_id"`
+	EndUserID       string `json:"end_user_id"`
+	Granted         bool   `json:"granted"`
+}
+
+type SetFileGrantOutput struct {
+	Granted bool `json:"granted"`
+}
+
+type SetIndexSyncInput struct {
+	ProjectID      string `json:"project_id"`
+	IndexID        string `json:"index_id"`
+	DeviceSync     bool   `json:"device_sync"`
+	SyncLimitBytes *int64 `json:"sync_limit_bytes,omitzero"`
+}
+
+type SetIndexSyncOutput struct {
+	DeviceSync     bool     `json:"device_sync"`
+	SyncLimitBytes *float64 `json:"sync_limit_bytes"`
+}
+
 type SetMemoryWebhookInput struct {
 	ProjectID string `json:"project_id"`
 	MemoryID  string `json:"memory_id"`
@@ -12329,6 +12768,35 @@ type SetMemoryWebhookOutput struct {
 	CreatedAt     string `json:"created_at"`
 	UpdatedAt     string `json:"updated_at"`
 	SigningSecret string `json:"signing_secret"`
+}
+
+type SetProjectCustomerKeyInput struct {
+	ProjectID string `json:"project_id"`
+	KeyArn    string `json:"key_arn"`
+}
+
+type SetProjectCustomerKeyOutputCustomerKey struct {
+	KeyArn           string  `json:"key_arn"`
+	State            string  `json:"state"`
+	FailureCode      *string `json:"failure_code"`
+	CheckedAt        string  `json:"checked_at"`
+	UnavailableSince *string `json:"unavailable_since"`
+	SetAt            string  `json:"set_at"`
+}
+
+type SetProjectCustomerKeyOutputRotation struct {
+	DatabasesMoved   float64 `json:"databases_moved"`
+	DatabasesWaiting float64 `json:"databases_waiting"`
+}
+
+type SetProjectCustomerKeyOutput struct {
+	ProjectID            string                                  `json:"project_id"`
+	KeySource            string                                  `json:"key_source"`
+	CustomerKey          *SetProjectCustomerKeyOutputCustomerKey `json:"customer_key"`
+	ProjectKeyCreatedAt  string                                  `json:"project_key_created_at"`
+	Rotation             *SetProjectCustomerKeyOutputRotation    `json:"rotation"`
+	HimringPrincipalArn  *string                                 `json:"himring_principal_arn"`
+	EncryptionContextKey string                                  `json:"encryption_context_key"`
 }
 
 type SettleFlaggedQuestionInputVersion struct {
@@ -12865,6 +13333,15 @@ type SignOutOutput struct {
 	SignedOut bool `json:"signed_out"`
 }
 
+type SignOutOtherSessionsInput struct {
+	Password string `json:"password"`
+	Code     string `json:"code"`
+}
+
+type SignOutOtherSessionsOutput struct {
+	Saved bool `json:"saved"`
+}
+
 type SignUpInput struct {
 	Email    string `json:"email"`
 	Password string `json:"password"`
@@ -13191,6 +13668,14 @@ type UndoLearnedChangeOutput struct {
 	UndoneAt            *string `json:"undone_at"`
 }
 
+type UpdateAccountNameInput struct {
+	Name string `json:"name"`
+}
+
+type UpdateAccountNameOutput struct {
+	Saved bool `json:"saved"`
+}
+
 type UpdateAPIKeyInputPermissionsFull struct {
 	Access string `json:"access"`
 }
@@ -13214,12 +13699,18 @@ type UpdateAPIKeyInputPermissionsRestrictedMemory struct {
 	Level string `json:"level"`
 }
 
+type UpdateAPIKeyInputPermissionsRestrictedDevices struct {
+	List   *bool `json:"list,omitzero"`
+	Revoke *bool `json:"revoke,omitzero"`
+}
+
 type UpdateAPIKeyInputPermissionsRestricted struct {
 	Access         string                                                `json:"access"`
 	Databases      *UpdateAPIKeyInputPermissionsRestrictedDatabases      `json:"databases,omitzero"`
 	Indexes        *UpdateAPIKeyInputPermissionsRestrictedIndexes        `json:"indexes,omitzero"`
 	KnowledgeBases *UpdateAPIKeyInputPermissionsRestrictedKnowledgeBases `json:"knowledge_bases,omitzero"`
 	Memory         *UpdateAPIKeyInputPermissionsRestrictedMemory         `json:"memory,omitzero"`
+	Devices        *UpdateAPIKeyInputPermissionsRestrictedDevices        `json:"devices,omitzero"`
 }
 
 type UpdateAPIKeyInputPermissions struct {
@@ -13229,7 +13720,7 @@ type UpdateAPIKeyInputPermissions struct {
 
 var updateAPIKeyInputPermissionsMembers = []unionMember{
 	{kind: unionObject, required: []string{"access"}, properties: []string{"access"}, constants: map[string]any{"access": "full"}},
-	{kind: unionObject, required: []string{"access"}, properties: []string{"access", "databases", "indexes", "knowledge_bases", "memory"}, constants: map[string]any{"access": "restricted"}},
+	{kind: unionObject, required: []string{"access"}, properties: []string{"access", "databases", "indexes", "knowledge_bases", "memory", "devices"}, constants: map[string]any{"access": "restricted"}},
 }
 
 func (union UpdateAPIKeyInputPermissions) MarshalJSON() ([]byte, error) {
@@ -13261,6 +13752,11 @@ type UpdateAPIKeyOutputPermissionsKnowledgeBases struct {
 	ResourceIDs []string `json:"resource_ids"`
 }
 
+type UpdateAPIKeyOutputPermissionsDevices struct {
+	List   bool `json:"list"`
+	Revoke bool `json:"revoke"`
+}
+
 type UpdateAPIKeyOutputPermissionsMemory struct {
 	Level string `json:"level"`
 }
@@ -13270,6 +13766,7 @@ type UpdateAPIKeyOutputPermissions struct {
 	Databases      UpdateAPIKeyOutputPermissionsDatabases      `json:"databases"`
 	Indexes        UpdateAPIKeyOutputPermissionsIndexes        `json:"indexes"`
 	KnowledgeBases UpdateAPIKeyOutputPermissionsKnowledgeBases `json:"knowledge_bases"`
+	Devices        *UpdateAPIKeyOutputPermissionsDevices       `json:"devices,omitzero"`
 	Memory         UpdateAPIKeyOutputPermissionsMemory         `json:"memory"`
 }
 
@@ -13289,10 +13786,29 @@ type UpdateAPIKeyOutput struct {
 	RevokedAt                *string                       `json:"revoked_at"`
 }
 
+type UpdateDatabaseInputSQLChangedRowsLimit struct {
+	Integer *int64
+	String  *string
+}
+
+var updateDatabaseInputSQLChangedRowsLimitMembers = []unionMember{
+	{kind: unionInteger},
+	{kind: unionString},
+}
+
+func (union UpdateDatabaseInputSQLChangedRowsLimit) MarshalJSON() ([]byte, error) {
+	return marshalUnion(union, "UpdateDatabaseInputSQLChangedRowsLimit")
+}
+
+func (union *UpdateDatabaseInputSQLChangedRowsLimit) UnmarshalJSON(data []byte) error {
+	return unmarshalUnion(data, union, updateDatabaseInputSQLChangedRowsLimitMembers, "UpdateDatabaseInputSQLChangedRowsLimit")
+}
+
 type UpdateDatabaseInput struct {
-	ProjectID       string `json:"project_id"`
-	DatabaseID      string `json:"database_id"`
-	SQLWritePreview *bool  `json:"sql_write_preview,omitzero"`
+	ProjectID           string                                           `json:"project_id"`
+	DatabaseID          string                                           `json:"database_id"`
+	SQLWritePreview     *bool                                            `json:"sql_write_preview,omitzero"`
+	SQLChangedRowsLimit Nullable[UpdateDatabaseInputSQLChangedRowsLimit] `json:"sql_changed_rows_limit,omitzero"`
 }
 
 type UpdateDatabaseOutputCreatedBy struct {
@@ -13319,18 +13835,22 @@ type UpdateDatabaseOutputCompaction struct {
 }
 
 type UpdateDatabaseOutput struct {
-	ID               string                          `json:"id"`
-	ProjectID        string                          `json:"project_id"`
-	Name             string                          `json:"name"`
-	CreatedAt        string                          `json:"created_at"`
-	CreatedBy        UpdateDatabaseOutputCreatedBy   `json:"created_by"`
-	DeletedAt        *string                         `json:"deleted_at"`
-	PurgeAfter       *string                         `json:"purge_after"`
-	MigrationVersion float64                         `json:"migration_version"`
-	SirannonURL      string                          `json:"sirannon_url"`
-	Size             *UpdateDatabaseOutputSize       `json:"size"`
-	Compaction       *UpdateDatabaseOutputCompaction `json:"compaction"`
-	SQLWritePreview  bool                            `json:"sql_write_preview"`
+	EndUserID           *string                         `json:"end_user_id"`
+	DeviceSync          bool                            `json:"device_sync"`
+	SyncLimitBytes      *float64                        `json:"sync_limit_bytes"`
+	ID                  string                          `json:"id"`
+	ProjectID           string                          `json:"project_id"`
+	Name                string                          `json:"name"`
+	CreatedAt           string                          `json:"created_at"`
+	CreatedBy           UpdateDatabaseOutputCreatedBy   `json:"created_by"`
+	DeletedAt           *string                         `json:"deleted_at"`
+	PurgeAfter          *string                         `json:"purge_after"`
+	MigrationVersion    float64                         `json:"migration_version"`
+	SirannonURL         string                          `json:"sirannon_url"`
+	Size                *UpdateDatabaseOutputSize       `json:"size"`
+	Compaction          *UpdateDatabaseOutputCompaction `json:"compaction"`
+	SQLWritePreview     bool                            `json:"sql_write_preview"`
+	SQLChangedRowsLimit *float64                        `json:"sql_changed_rows_limit"`
 }
 
 type UpdateIndexInputBm25 struct {
@@ -13579,15 +14099,18 @@ type UpdateIndexOutputCreatedBy struct {
 }
 
 type UpdateIndexOutput struct {
-	ID         string                     `json:"id"`
-	ProjectID  string                     `json:"project_id"`
-	Name       string                     `json:"name"`
-	CreatedAt  string                     `json:"created_at"`
-	CreatedBy  UpdateIndexOutputCreatedBy `json:"created_by"`
-	DeletedAt  *string                    `json:"deleted_at"`
-	PurgeAfter *string                    `json:"purge_after"`
-	Config     map[string]any             `json:"config"`
-	NarsilURL  string                     `json:"narsil_url"`
+	EndUserID      *string                    `json:"end_user_id"`
+	DeviceSync     bool                       `json:"device_sync"`
+	SyncLimitBytes *float64                   `json:"sync_limit_bytes"`
+	ID             string                     `json:"id"`
+	ProjectID      string                     `json:"project_id"`
+	Name           string                     `json:"name"`
+	CreatedAt      string                     `json:"created_at"`
+	CreatedBy      UpdateIndexOutputCreatedBy `json:"created_by"`
+	DeletedAt      *string                    `json:"deleted_at"`
+	PurgeAfter     *string                    `json:"purge_after"`
+	Config         map[string]any             `json:"config"`
+	NarsilURL      string                     `json:"narsil_url"`
 }
 
 type UpdateKnowledgeBaseInputQuestionLogRetentionDays struct {
@@ -13679,6 +14202,9 @@ type UpdateKnowledgeBaseOutputCreatedBy struct {
 }
 
 type UpdateKnowledgeBaseOutput struct {
+	EndUserID                *string                            `json:"end_user_id"`
+	DeviceSync               bool                               `json:"device_sync"`
+	SyncLimitBytes           *float64                           `json:"sync_limit_bytes"`
 	ID                       string                             `json:"id"`
 	ProjectID                string                             `json:"project_id"`
 	Name                     string                             `json:"name"`
@@ -14879,9 +15405,10 @@ type UploadTableImportOutput struct {
 }
 
 type VerifySecondFactorInput struct {
-	ChallengeToken string  `json:"challenge_token"`
-	Method         *string `json:"method,omitzero"`
-	Code           string  `json:"code"`
+	AccountInvitation *string `json:"account_invitation,omitzero"`
+	ChallengeToken    string  `json:"challenge_token"`
+	Method            *string `json:"method,omitzero"`
+	Code              string  `json:"code"`
 }
 
 type VerifySecondFactorOutputSessionAccount struct {
@@ -14896,6 +15423,7 @@ type VerifySecondFactorOutputSessionAccount struct {
 
 type VerifySecondFactorOutputSession struct {
 	Account             VerifySecondFactorOutputSessionAccount `json:"account"`
+	PhotoVersion        *string                                `json:"photo_version,omitzero"`
 	SecondFactorEnabled bool                                   `json:"second_factor_enabled"`
 	ExpiresAt           string                                 `json:"expires_at"`
 }

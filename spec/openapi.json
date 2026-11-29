@@ -19,6 +19,12 @@
       "name": "databases"
     },
     {
+      "name": "device-tokens"
+    },
+    {
+      "name": "devices"
+    },
+    {
       "name": "end-users"
     },
     {
@@ -153,6 +159,13 @@
                               }
                             ]
                           },
+                          "device_permission": {
+                            "enum": [
+                              "list",
+                              "revoke"
+                            ],
+                            "type": "string"
+                          },
                           "summary": {
                             "type": "string"
                           }
@@ -182,6 +195,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "operations list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "public",
         "x-himring-changes-state": false
       }
@@ -298,6 +315,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "auth sign-up",
+          "workflow": true
+        },
+        "x-himring-mcp": false,
         "x-himring-access": "public",
         "x-himring-changes-state": true
       }
@@ -429,6 +451,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "auth sign-in",
+          "workflow": true
+        },
+        "x-himring-mcp": false,
         "x-himring-access": "public",
         "x-himring-changes-state": true
       }
@@ -449,6 +476,16 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "account_invitation": {
+                    "type": "string",
+                    "maxLength": 2048,
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=2048"
+                      }
+                    ]
+                  },
                   "challenge_token": {
                     "type": "string",
                     "minLength": 1,
@@ -569,6 +606,16 @@
                             "is_operator"
                           ]
                         },
+                        "photo_version": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "second_factor_enabled": {
                           "type": "boolean"
                         },
@@ -598,6 +645,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "auth verify",
+          "workflow": true
+        },
+        "x-himring-mcp": false,
         "x-himring-access": "public",
         "x-himring-changes-state": true
       }
@@ -717,6 +769,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "projects get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": []
@@ -768,6 +824,35 @@
                       }
                     ]
                   },
+                  "end_user_id": {
+                    "type": "string",
+                    "x-himring-rules": [
+                      {
+                        "kind": "min_length",
+                        "expects": ">=1",
+                        "message": "Send the ID that your system gives the end user."
+                      },
+                      {
+                        "kind": "max_length",
+                        "expects": "<=200",
+                        "message": "Shorten the end user ID to 200 characters or fewer."
+                      },
+                      {
+                        "kind": "check",
+                        "expects": null,
+                        "message": "Remove the control characters from the end user ID."
+                      }
+                    ]
+                  },
+                  "device_sync": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "sync_limit_bytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
                   "migrations": {
                     "type": "array",
                     "items": {
@@ -815,6 +900,45 @@
                     "type": "boolean",
                     "description": "Whether SQL that changes rows first answers with a count of those rows and a confirmation token, and applies only when you send the same SQL again with that token. When it is false, Himring applies the SQL at once and reports the count afterwards.",
                     "default": false
+                  },
+                  "sql_changed_rows_limit": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 999999999
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^\\d{1,9}$",
+                            "x-himring-rules": [
+                              {
+                                "kind": "number",
+                                "expects": "number",
+                                "message": "Send sql_changed_rows_limit as a whole number."
+                              },
+                              {
+                                "kind": "min_value",
+                                "expects": ">=1",
+                                "message": "Send sql_changed_rows_limit of at least 1."
+                              },
+                              {
+                                "kind": "max_value",
+                                "expects": "<=999999999",
+                                "message": "Send sql_changed_rows_limit of at most 999999999."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The most rows that one SQL request can change, counting the rows that triggers and foreign key cascades change. Himring refuses and rolls back SQL that changes more. null sets no limit, which is the default.",
+                    "default": null
                   }
                 },
                 "required": [
@@ -837,6 +961,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -1014,9 +1161,22 @@
                     },
                     "sql_write_preview": {
                       "type": "boolean"
+                    },
+                    "sql_changed_rows_limit": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -1028,7 +1188,8 @@
                     "sirannon_url",
                     "size",
                     "compaction",
-                    "sql_write_preview"
+                    "sql_write_preview",
+                    "sql_changed_rows_limit"
                   ]
                 }
               }
@@ -1041,6 +1202,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "databases create"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -1287,6 +1452,29 @@
                       "items": {
                         "type": "object",
                         "properties": {
+                          "end_user_id": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "device_sync": {
+                            "type": "boolean"
+                          },
+                          "sync_limit_bytes": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "id": {
                             "type": "string"
                           },
@@ -1464,9 +1652,22 @@
                           },
                           "sql_write_preview": {
                             "type": "boolean"
+                          },
+                          "sql_changed_rows_limit": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
+                          "end_user_id",
+                          "device_sync",
+                          "sync_limit_bytes",
                           "id",
                           "project_id",
                           "name",
@@ -1478,7 +1679,8 @@
                           "sirannon_url",
                           "size",
                           "compaction",
-                          "sql_write_preview"
+                          "sql_write_preview",
+                          "sql_changed_rows_limit"
                         ]
                       }
                     },
@@ -1509,6 +1711,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "databases list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -1571,6 +1777,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -1748,9 +1977,22 @@
                     },
                     "sql_write_preview": {
                       "type": "boolean"
+                    },
+                    "sql_changed_rows_limit": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -1762,7 +2004,8 @@
                     "sirannon_url",
                     "size",
                     "compaction",
-                    "sql_write_preview"
+                    "sql_write_preview",
+                    "sql_changed_rows_limit"
                   ]
                 }
               }
@@ -1775,6 +2018,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "databases get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -1792,8 +2039,8 @@
         "tags": [
           "databases"
         ],
-        "summary": "Change the settings of a live database. Send only the settings to change. sql_write_preview decides whether SQL that changes rows answers first with a count and a confirmation token, or applies at once. Either way, Himring refuses and rolls back SQL that changes more than 10,000 rows. A token that Himring issued before the change applies until it expires.",
-        "description": "Change the settings of a live database. Send only the settings to change. sql_write_preview decides whether SQL that changes rows answers first with a count and a confirmation token, or applies at once. Either way, Himring refuses and rolls back SQL that changes more than 10,000 rows. A token that Himring issued before the change applies until it expires.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
+        "summary": "Change the settings of a live database as a signed-in member of its project, since Himring refuses an API key with session_required. Send only the settings to change. sql_write_preview decides whether SQL that changes rows answers first with a count and a confirmation token, or applies at once. sql_changed_rows_limit sets the most rows that one SQL request can change, and null removes the limit. A confirmation token that Himring issued before the change applies until it expires, unless its count of rows passes the new limit.",
+        "description": "Change the settings of a live database as a signed-in member of its project, since Himring refuses an API key with session_required. Send only the settings to change. sql_write_preview decides whether SQL that changes rows answers first with a count and a confirmation token, or applies at once. sql_changed_rows_limit sets the most rows that one SQL request can change, and null removes the limit. A confirmation token that Himring issued before the change applies until it expires, unless its count of rows passes the new limit.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
         "security": [
           {
             "api_key": []
@@ -1832,6 +2079,44 @@
                   "sql_write_preview": {
                     "type": "boolean",
                     "description": "Whether SQL that changes rows first answers with a count of those rows and a confirmation token, and applies only when you send the same SQL again with that token. When it is false, Himring applies the SQL at once and reports the count afterwards."
+                  },
+                  "sql_changed_rows_limit": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 999999999
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^\\d{1,9}$",
+                            "x-himring-rules": [
+                              {
+                                "kind": "number",
+                                "expects": "number",
+                                "message": "Send sql_changed_rows_limit as a whole number."
+                              },
+                              {
+                                "kind": "min_value",
+                                "expects": ">=1",
+                                "message": "Send sql_changed_rows_limit of at least 1."
+                              },
+                              {
+                                "kind": "max_value",
+                                "expects": "<=999999999",
+                                "message": "Send sql_changed_rows_limit of at most 999999999."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The most rows that one SQL request can change, counting the rows that triggers and foreign key cascades change. Himring refuses and rolls back SQL that changes more. null sets no limit, which is the default."
                   }
                 },
                 "required": []
@@ -1852,6 +2137,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -2029,9 +2337,22 @@
                     },
                     "sql_write_preview": {
                       "type": "boolean"
+                    },
+                    "sql_changed_rows_limit": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -2043,7 +2364,8 @@
                     "sirannon_url",
                     "size",
                     "compaction",
-                    "sql_write_preview"
+                    "sql_write_preview",
+                    "sql_changed_rows_limit"
                   ]
                 }
               }
@@ -2056,6 +2378,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "databases update",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -2116,6 +2443,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -2293,9 +2643,22 @@
                     },
                     "sql_write_preview": {
                       "type": "boolean"
+                    },
+                    "sql_changed_rows_limit": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -2307,7 +2670,8 @@
                     "sirannon_url",
                     "size",
                     "compaction",
-                    "sql_write_preview"
+                    "sql_write_preview",
+                    "sql_changed_rows_limit"
                   ]
                 }
               }
@@ -2320,6 +2684,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "databases delete",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -2382,6 +2751,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -2559,9 +2951,22 @@
                     },
                     "sql_write_preview": {
                       "type": "boolean"
+                    },
+                    "sql_changed_rows_limit": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -2573,7 +2978,8 @@
                     "sirannon_url",
                     "size",
                     "compaction",
-                    "sql_write_preview"
+                    "sql_write_preview",
+                    "sql_changed_rows_limit"
                   ]
                 }
               }
@@ -2586,6 +2992,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "databases restore"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -2648,6 +3058,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -2825,9 +3258,22 @@
                     },
                     "sql_write_preview": {
                       "type": "boolean"
+                    },
+                    "sql_changed_rows_limit": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -2839,7 +3285,8 @@
                     "sirannon_url",
                     "size",
                     "compaction",
-                    "sql_write_preview"
+                    "sql_write_preview",
+                    "sql_changed_rows_limit"
                   ]
                 }
               }
@@ -2852,6 +3299,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "databases compact"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -2955,6 +3406,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "migrations list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -3120,6 +3575,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "migrations add"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -3349,6 +3808,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "tables list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-data-access": "read",
@@ -3753,6 +4216,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "tables create"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-data-access": "schema",
@@ -4595,6 +5062,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "rows list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-data-access": "read",
@@ -4894,6 +5365,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "rows get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-data-access": "read",
@@ -5280,6 +5755,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "rows add"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-data-access": "write",
@@ -5836,6 +6315,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "rows update",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-data-access": "write",
@@ -6032,6 +6516,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "rows delete",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-data-access": "write",
@@ -6052,8 +6541,8 @@
         "tags": [
           "databases"
         ],
-        "summary": "Run SQL against a database. Reads answer at once, and statements that change rows apply at once and answer with the number of rows that they changed. When the database has sql_write_preview turned on, statements that change rows first answer with that count and a confirmation token, and they apply only when you send the same SQL again with that token. Himring refuses and rolls back SQL that changes more than 10,000 rows. Schema changes go through migrations.",
-        "description": "Run SQL against a database. Reads answer at once, and statements that change rows apply at once and answer with the number of rows that they changed. When the database has sql_write_preview turned on, statements that change rows first answer with that count and a confirmation token, and they apply only when you send the same SQL again with that token. Himring refuses and rolls back SQL that changes more than 10,000 rows. Schema changes go through migrations.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
+        "summary": "Run SQL against a database. Reads answer at once, and statements that change rows apply at once and answer with the number of rows that they changed. When the database has sql_write_preview turned on, statements that change rows first answer with that count and a confirmation token, and they apply only when you send the same SQL again with that token. When the database has sql_changed_rows_limit set, Himring refuses and rolls back SQL that changes more rows than that limit. Schema changes go through migrations.",
+        "description": "Run SQL against a database. Reads answer at once, and statements that change rows apply at once and answer with the number of rows that they changed. When the database has sql_write_preview turned on, statements that change rows first answer with that count and a confirmation token, and they apply only when you send the same SQL again with that token. When the database has sql_changed_rows_limit set, Himring refuses and rolls back SQL that changes more rows than that limit. Schema changes go through migrations.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
         "security": [
           {
             "api_key": []
@@ -6308,6 +6797,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "sql run"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-data-access": "write",
@@ -6436,6 +6929,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "saved-queries list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-data-access": "read",
@@ -6615,6 +7112,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "saved-queries save"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-data-access": "read",
@@ -6705,6 +7206,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "saved-queries delete",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-data-access": "read",
@@ -6885,6 +7391,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "change-proposals create"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-data-access": "schema",
@@ -7372,6 +7882,40 @@
                             "kind",
                             "column"
                           ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "const": "order"
+                            },
+                            "columns": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 256,
+                                "x-himring-rules": [
+                                  {
+                                    "kind": "max_length",
+                                    "expects": "<=256",
+                                    "message": "Shorten the column name to 256 characters or fewer."
+                                  },
+                                  {
+                                    "kind": "check",
+                                    "expects": null,
+                                    "message": "Remove the control characters from the column name."
+                                  }
+                                ]
+                              },
+                              "minItems": 1,
+                              "maxItems": 2000
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "columns"
+                          ]
                         }
                       ]
                     },
@@ -7523,6 +8067,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "columns preview"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-data-access": "schema",
@@ -8010,6 +8558,40 @@
                             "kind",
                             "column"
                           ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "const": "order"
+                            },
+                            "columns": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 256,
+                                "x-himring-rules": [
+                                  {
+                                    "kind": "max_length",
+                                    "expects": "<=256",
+                                    "message": "Shorten the column name to 256 characters or fewer."
+                                  },
+                                  {
+                                    "kind": "check",
+                                    "expects": null,
+                                    "message": "Remove the control characters from the column name."
+                                  }
+                                ]
+                              },
+                              "minItems": 1,
+                              "maxItems": 2000
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "columns"
+                          ]
                         }
                       ]
                     },
@@ -8216,6 +8798,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "columns change",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-data-access": "schema",
@@ -8567,6 +9154,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "tables preview"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-data-access": "schema",
@@ -8934,6 +9525,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "rows export"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-data-access": "read",
@@ -9141,6 +9736,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "imports upload",
+          "workflow": true
+        },
+        "x-himring-mcp": false,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-data-access": "write",
@@ -9612,6 +10212,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "imports check"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-data-access": "write",
@@ -10126,6 +10730,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "imports apply"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-data-access": "write",
@@ -10216,6 +10824,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "imports discard"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-data-access": "write",
@@ -10653,6 +11265,13 @@
                                 }
                               ]
                             }
+                          },
+                          "model": {
+                            "enum": [
+                              "Qwen/Qwen3-Embedding-0.6B",
+                              "BAAI/bge-m3"
+                            ],
+                            "type": "string"
                           }
                         },
                         "required": [
@@ -10864,6 +11483,35 @@
                         "message": "Shorten the index config to 65536 characters of JSON or fewer."
                       }
                     ]
+                  },
+                  "end_user_id": {
+                    "type": "string",
+                    "x-himring-rules": [
+                      {
+                        "kind": "min_length",
+                        "expects": ">=1",
+                        "message": "Send the ID that your system gives the end user."
+                      },
+                      {
+                        "kind": "max_length",
+                        "expects": "<=200",
+                        "message": "Shorten the end user ID to 200 characters or fewer."
+                      },
+                      {
+                        "kind": "check",
+                        "expects": null,
+                        "message": "Remove the control characters from the end user ID."
+                      }
+                    ]
+                  },
+                  "device_sync": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "sync_limit_bytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
                   }
                 },
                 "required": [
@@ -10887,6 +11535,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -10954,6 +11625,9 @@
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -10975,6 +11649,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "indexes create"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -11221,6 +11899,29 @@
                       "items": {
                         "type": "object",
                         "properties": {
+                          "end_user_id": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "device_sync": {
+                            "type": "boolean"
+                          },
+                          "sync_limit_bytes": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "id": {
                             "type": "string"
                           },
@@ -11288,6 +11989,9 @@
                           }
                         },
                         "required": [
+                          "end_user_id",
+                          "device_sync",
+                          "sync_limit_bytes",
                           "id",
                           "project_id",
                           "name",
@@ -11327,6 +12031,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "indexes list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -11389,6 +12097,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -11456,6 +12187,9 @@
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -11477,6 +12211,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "indexes get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -11537,6 +12275,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -11604,6 +12365,9 @@
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -11625,6 +12389,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "indexes delete",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -12387,6 +13156,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -12454,6 +13246,9 @@
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -12475,6 +13270,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "indexes update"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -12537,6 +13336,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -12604,6 +13426,9 @@
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -12625,6 +13450,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "indexes restore"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -12705,6 +13534,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "indexes download"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -12936,6 +13769,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "records list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -13061,6 +13898,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "records get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -13222,6 +14063,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "records save"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -13337,6 +14182,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "records delete",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -13501,6 +14351,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "records import",
+          "workflow": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -15032,6 +15887,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "indexes preview-search"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -15198,6 +16057,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "indexes suggest"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -17080,6 +17943,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "indexes compare-search"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -17249,6 +18116,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "indexes stats"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -17329,6 +18200,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "records export"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -17387,6 +18262,42 @@
                         "message": "Shorten the name to 63 characters or fewer."
                       }
                     ]
+                  },
+                  "end_user_id": {
+                    "type": "string",
+                    "x-himring-rules": [
+                      {
+                        "kind": "min_length",
+                        "expects": ">=1",
+                        "message": "Send the ID that your system gives the end user."
+                      },
+                      {
+                        "kind": "max_length",
+                        "expects": "<=200",
+                        "message": "Shorten the end user ID to 200 characters or fewer."
+                      },
+                      {
+                        "kind": "check",
+                        "expects": null,
+                        "message": "Remove the control characters from the end user ID."
+                      }
+                    ]
+                  },
+                  "device_sync": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "sync_limit_bytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "embedding_model": {
+                    "enum": [
+                      "Qwen/Qwen3-Embedding-0.6B",
+                      "BAAI/bge-m3"
+                    ],
+                    "type": "string"
                   },
                   "language": {
                     "enum": [
@@ -17594,6 +18505,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -17687,6 +18621,9 @@
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -17713,6 +18650,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "knowledge-bases create"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -17959,6 +18900,29 @@
                       "items": {
                         "type": "object",
                         "properties": {
+                          "end_user_id": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "device_sync": {
+                            "type": "boolean"
+                          },
+                          "sync_limit_bytes": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "id": {
                             "type": "string"
                           },
@@ -18052,6 +19016,9 @@
                           }
                         },
                         "required": [
+                          "end_user_id",
+                          "device_sync",
+                          "sync_limit_bytes",
                           "id",
                           "project_id",
                           "name",
@@ -18096,6 +19063,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "knowledge-bases list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -18158,6 +19129,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -18303,6 +19297,9 @@
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -18330,6 +19327,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "knowledge-bases get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -18540,6 +19541,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -18633,6 +19657,9 @@
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -18659,6 +19686,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "knowledge-bases update",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -18719,6 +19751,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -18812,6 +19867,9 @@
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -18838,6 +19896,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "knowledge-bases delete",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -18900,6 +19963,29 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "end_user_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -18993,6 +20079,9 @@
                     }
                   },
                   "required": [
+                    "end_user_id",
+                    "device_sync",
+                    "sync_limit_bytes",
                     "id",
                     "project_id",
                     "name",
@@ -19019,6 +20108,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "knowledge-bases restore"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -19642,6 +20735,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "uploads create"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -19813,6 +20910,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "uploads sign-parts"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -20230,6 +21331,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "uploads complete"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -20647,6 +21752,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "uploads get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -21062,6 +22171,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "uploads cancel",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -21558,6 +22672,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "files list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -22080,6 +23198,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "files folder"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -22270,6 +23392,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "files folders"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -22459,6 +23585,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "metadata keys"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -22670,12 +23800,1358 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "metadata values"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
           {
             "resource_kind": "knowledge_bases",
             "level": "read",
+            "target": "resource",
+            "resource_id_field": "knowledge_base_id",
+            "only_with_field": null
+          }
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/databases/{database_id}/sync": {
+      "post": {
+        "operationId": "set_database_sync",
+        "tags": [
+          "databases"
+        ],
+        "summary": "Change whole-database Device Sync for a standalone database.",
+        "description": "Change whole-database Device Sync for a standalone database.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "database_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^db_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "device_sync": {
+                    "type": "boolean"
+                  },
+                  "sync_limit_bytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "device_sync"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "device_sync",
+                    "sync_limit_bytes"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "databases set-sync",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": true,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "write",
+            "target": "resource",
+            "resource_id_field": "database_id",
+            "only_with_field": null
+          }
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/databases/{database_id}/sync/access": {
+      "get": {
+        "operationId": "get_database_sync_access",
+        "tags": [
+          "databases"
+        ],
+        "summary": "Read the maximum access that device tokens can grant this end user on this shared database.",
+        "description": "Read the maximum access that device tokens can grant this end user on this shared database.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "database_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^db_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "end_user_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-himring-rules": [
+                {
+                  "kind": "min_length",
+                  "expects": ">=1",
+                  "message": "Send the ID that your system gives the end user."
+                },
+                {
+                  "kind": "max_length",
+                  "expects": "<=200",
+                  "message": "Shorten the end user ID to 200 characters or fewer."
+                },
+                {
+                  "kind": "check",
+                  "expects": null,
+                  "message": "Remove the control characters from the end user ID."
+                }
+              ]
+            },
+            "style": "form",
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access": {
+                      "enum": [
+                        "read_only",
+                        "read_write"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "databases get-sync-access"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": false,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "write",
+            "target": "resource",
+            "resource_id_field": "database_id",
+            "only_with_field": null
+          }
+        ]
+      },
+      "post": {
+        "operationId": "set_database_sync_access",
+        "tags": [
+          "databases"
+        ],
+        "summary": "Set the maximum sync access for one end user on this shared database. Restoring writes requires a fresh replica and token.",
+        "description": "Set the maximum sync access for one end user on this shared database. Restoring writes requires a fresh replica and token.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "database_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^db_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "end_user_id": {
+                    "type": "string",
+                    "x-himring-rules": [
+                      {
+                        "kind": "min_length",
+                        "expects": ">=1",
+                        "message": "Send the ID that your system gives the end user."
+                      },
+                      {
+                        "kind": "max_length",
+                        "expects": "<=200",
+                        "message": "Shorten the end user ID to 200 characters or fewer."
+                      },
+                      {
+                        "kind": "check",
+                        "expects": null,
+                        "message": "Remove the control characters from the end user ID."
+                      }
+                    ]
+                  },
+                  "access": {
+                    "enum": [
+                      "read_only",
+                      "read_write"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "end_user_id",
+                  "access"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access": {
+                      "enum": [
+                        "read_only",
+                        "read_write"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "databases set-sync-access",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": true,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "write",
+            "target": "resource",
+            "resource_id_field": "database_id",
+            "only_with_field": null
+          }
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/databases/{database_id}/sync/revoke": {
+      "post": {
+        "operationId": "revoke_database_sync_access",
+        "tags": [
+          "databases"
+        ],
+        "summary": "Withdraw one end user's sync access to this shared database on all their devices.",
+        "description": "Withdraw one end user's sync access to this shared database on all their devices.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "database_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^db_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "end_user_id": {
+                    "type": "string",
+                    "x-himring-rules": [
+                      {
+                        "kind": "min_length",
+                        "expects": ">=1",
+                        "message": "Send the ID that your system gives the end user."
+                      },
+                      {
+                        "kind": "max_length",
+                        "expects": "<=200",
+                        "message": "Shorten the end user ID to 200 characters or fewer."
+                      },
+                      {
+                        "kind": "check",
+                        "expects": null,
+                        "message": "Remove the control characters from the end user ID."
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "end_user_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "revoked": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "revoked"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "databases revoke-sync-access",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": true,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "write",
+            "target": "resource",
+            "resource_id_field": "database_id",
+            "only_with_field": null
+          }
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/indexes/{index_id}/sync": {
+      "post": {
+        "operationId": "set_index_sync",
+        "tags": [
+          "indexes"
+        ],
+        "summary": "Change Device Sync for a personal index.",
+        "description": "Change Device Sync for a personal index.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "index_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^ix_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "device_sync": {
+                    "type": "boolean"
+                  },
+                  "sync_limit_bytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "device_sync"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "device_sync": {
+                      "type": "boolean"
+                    },
+                    "sync_limit_bytes": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "device_sync",
+                    "sync_limit_bytes"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "indexes set-sync",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": true,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "indexes",
+            "level": "write",
+            "target": "resource",
+            "resource_id_field": "index_id",
+            "only_with_field": null
+          }
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/device-tokens": {
+      "post": {
+        "operationId": "mint_device_token",
+        "tags": [
+          "device-tokens"
+        ],
+        "summary": "Issue a device token for the authorized resources. Include shared databases in read_only_database_ids to allow downloads only.",
+        "description": "Issue a device token for the authorized resources. Include shared databases in read_only_database_ids to allow downloads only.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "device_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,200}$"
+                  },
+                  "end_user_id": {
+                    "type": "string",
+                    "x-himring-rules": [
+                      {
+                        "kind": "min_length",
+                        "expects": ">=1",
+                        "message": "Send the ID that your system gives the end user."
+                      },
+                      {
+                        "kind": "max_length",
+                        "expects": "<=200",
+                        "message": "Shorten the end user ID to 200 characters or fewer."
+                      },
+                      {
+                        "kind": "check",
+                        "expects": null,
+                        "message": "Remove the control characters from the end user ID."
+                      }
+                    ]
+                  },
+                  "resource_ids": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^ix_[0-9a-f]{32}$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^db_[0-9a-f]{32}$"
+                        }
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  },
+                  "read_only_database_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^db_[0-9a-f]{32}$"
+                    },
+                    "maxItems": 100,
+                    "description": "Shared databases from resource_ids that this token may only read. To downgrade tokens already on devices, use set_database_sync_access."
+                  }
+                },
+                "required": [
+                  "device_id",
+                  "end_user_id",
+                  "resource_ids"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string"
+                    },
+                    "expires_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "token",
+                    "expires_at"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "devices mint-token"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": true,
+        "x-himring-key-permissions": []
+      }
+    },
+    "/v1/projects/{project_id}/devices": {
+      "get": {
+        "operationId": "list_devices",
+        "tags": [
+          "devices"
+        ],
+        "summary": "List devices. Project keys must supply the exact end_user_id.",
+        "description": "List devices. Project keys must supply the exact end_user_id.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "end_user_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "x-himring-rules": [
+                {
+                  "kind": "min_length",
+                  "expects": ">=1",
+                  "message": "Send the ID that your system gives the end user."
+                },
+                {
+                  "kind": "max_length",
+                  "expects": "<=200",
+                  "message": "Shorten the end user ID to 200 characters or fewer."
+                },
+                {
+                  "kind": "check",
+                  "expects": null,
+                  "message": "Remove the control characters from the end user ID."
+                }
+              ]
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,200}$"
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "x-himring-rules": [
+                {
+                  "kind": "max_length",
+                  "expects": "<=200",
+                  "message": "Shorten the search to 200 characters or fewer."
+                },
+                {
+                  "kind": "check",
+                  "expects": null,
+                  "message": "Remove the control characters from the search."
+                }
+              ],
+              "x-himring-parsed-default": ""
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "active",
+                "revoked"
+              ],
+              "type": "string"
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,9}$",
+              "x-himring-rules": [
+                {
+                  "kind": "number",
+                  "expects": "number",
+                  "message": "Send the page size as a whole number."
+                },
+                {
+                  "kind": "min_value",
+                  "expects": ">=1",
+                  "message": "Send the page size of at least 1."
+                },
+                {
+                  "kind": "max_value",
+                  "expects": "<=100",
+                  "message": "Send the page size of at most 100."
+                }
+              ],
+              "x-himring-parsed-default": 50
+            },
+            "style": "form",
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "devices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "device_id": {
+                            "type": "string"
+                          },
+                          "end_user_id": {
+                            "type": "string"
+                          },
+                          "revoked_at": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "device_id",
+                          "end_user_id",
+                          "revoked_at"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "devices"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "devices list"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": false,
+        "x-himring-device-permission": "list",
+        "x-himring-key-permissions": []
+      }
+    },
+    "/v1/projects/{project_id}/devices/{device_id}": {
+      "delete": {
+        "operationId": "revoke_device",
+        "tags": [
+          "devices"
+        ],
+        "summary": "Disconnect a device and revoke its tokens. Project keys must supply the exact end_user_id.",
+        "description": "Disconnect a device and revoke its tokens. Project keys must supply the exact end_user_id.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,200}$"
+            }
+          },
+          {
+            "name": "end_user_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "x-himring-rules": [
+                {
+                  "kind": "min_length",
+                  "expects": ">=1",
+                  "message": "Send the ID that your system gives the end user."
+                },
+                {
+                  "kind": "max_length",
+                  "expects": "<=200",
+                  "message": "Shorten the end user ID to 200 characters or fewer."
+                },
+                {
+                  "kind": "check",
+                  "expects": null,
+                  "message": "Remove the control characters from the end user ID."
+                }
+              ]
+            },
+            "style": "form",
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "device_id": {
+                      "type": "string"
+                    },
+                    "end_user_id": {
+                      "type": "string"
+                    },
+                    "revoked_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "device_id",
+                    "end_user_id",
+                    "revoked_at"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "devices revoke",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": true,
+        "x-himring-device-permission": "revoke",
+        "x-himring-key-permissions": []
+      }
+    },
+    "/v1/projects/{project_id}/knowledge-bases/{knowledge_base_id}/files/{file_id}/grants": {
+      "get": {
+        "operationId": "list_file_grants",
+        "tags": [
+          "knowledge-bases"
+        ],
+        "summary": "List the end users who can search and download this file online.",
+        "description": "List the end users who can search and download this file online.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "knowledge_base_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^kb_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^fil_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "x-himring-rules": [
+                {
+                  "kind": "min_length",
+                  "expects": ">=1",
+                  "message": "Send the ID that your system gives the end user."
+                },
+                {
+                  "kind": "max_length",
+                  "expects": "<=200",
+                  "message": "Shorten the end user ID to 200 characters or fewer."
+                },
+                {
+                  "kind": "check",
+                  "expects": null,
+                  "message": "Remove the control characters from the end user ID."
+                }
+              ]
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,9}$",
+              "x-himring-rules": [
+                {
+                  "kind": "number",
+                  "expects": "number",
+                  "message": "Send the page size as a whole number."
+                },
+                {
+                  "kind": "min_value",
+                  "expects": ">=1",
+                  "message": "Send the page size of at least 1."
+                },
+                {
+                  "kind": "max_value",
+                  "expects": "<=100",
+                  "message": "Send the page size of at most 100."
+                }
+              ],
+              "x-himring-parsed-default": 50
+            },
+            "style": "form",
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "end_user_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "end_user_ids"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "files list-grants"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": false,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "knowledge_bases",
+            "level": "read",
+            "target": "resource",
+            "resource_id_field": "knowledge_base_id",
+            "only_with_field": null
+          }
+        ]
+      },
+      "post": {
+        "operationId": "set_file_grant",
+        "tags": [
+          "knowledge-bases"
+        ],
+        "summary": "Grant or revoke online access to a file for one end user.",
+        "description": "Grant or revoke online access to a file for one end user.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "knowledge_base_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^kb_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^fil_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "end_user_id": {
+                    "type": "string",
+                    "x-himring-rules": [
+                      {
+                        "kind": "min_length",
+                        "expects": ">=1",
+                        "message": "Send the ID that your system gives the end user."
+                      },
+                      {
+                        "kind": "max_length",
+                        "expects": "<=200",
+                        "message": "Shorten the end user ID to 200 characters or fewer."
+                      },
+                      {
+                        "kind": "check",
+                        "expects": null,
+                        "message": "Remove the control characters from the end user ID."
+                      }
+                    ]
+                  },
+                  "granted": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "end_user_id",
+                  "granted"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "granted": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "granted"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "files set-grant",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": true,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "knowledge_bases",
+            "level": "write",
             "target": "resource",
             "resource_id_field": "knowledge_base_id",
             "only_with_field": null
@@ -23172,6 +25648,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "files get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -23465,6 +25945,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "files delete",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -23837,6 +26322,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "files versions"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -24187,6 +26676,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "files blocks"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -24482,6 +26975,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "files restore"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -24559,6 +27056,33 @@
                 }
               ]
             }
+          },
+          {
+            "name": "end_user_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "x-himring-rules": [
+                {
+                  "kind": "min_length",
+                  "expects": ">=1",
+                  "message": "Send the ID that your system gives the end user."
+                },
+                {
+                  "kind": "max_length",
+                  "expects": "<=200",
+                  "message": "Shorten the end user ID to 200 characters or fewer."
+                },
+                {
+                  "kind": "check",
+                  "expects": null,
+                  "message": "Remove the control characters from the end user ID."
+                }
+              ]
+            },
+            "style": "form",
+            "explode": false
           },
           {
             "name": "rendition",
@@ -24647,6 +27171,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "files link"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -24846,6 +27374,7 @@
                   },
                   "end_user_id": {
                     "type": "string",
+                    "description": "Send the project-scoped ID of the person asking. In a shared knowledge base, Himring returns passages only from files granted to that person, including when Memory is off. A trusted backend can omit the ID to search the whole knowledge base.",
                     "x-himring-rules": [
                       {
                         "kind": "min_length",
@@ -26205,6 +28734,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "knowledge-bases search"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -26411,6 +28944,7 @@
                   },
                   "end_user_id": {
                     "type": "string",
+                    "description": "Send the project-scoped ID of the person asking. In a shared knowledge base, Himring returns passages only from files granted to that person, including when Memory is off. A trusted backend can omit the ID to search the whole knowledge base.",
                     "x-himring-rules": [
                       {
                         "kind": "min_length",
@@ -27165,6 +29699,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "knowledge-bases answer"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -28397,6 +30935,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "questions list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -28416,8 +30958,8 @@
         "tags": [
           "end-users"
         ],
-        "summary": "Erase every question that one end user asked, from every knowledge base of the project, together with their memories, the raw conversations behind those memories, and every replaced version, at once and with no way to restore it.",
-        "description": "Erase every question that one end user asked, from every knowledge base of the project, together with their memories, the raw conversations behind those memories, and every replaced version, at once and with no way to restore it.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
+        "summary": "Permanently erase the end user's questions, memories, conversations, replaced versions, and file grants in this project. A signed-in project member also revokes their devices and disables sync on their personal resources. The project retains its databases and indexes. Devices can retain previously downloaded data.",
+        "description": "Permanently erase the end user's questions, memories, conversations, replaced versions, and file grants in this project. A signed-in project member also revokes their devices and disables sync on their personal resources. The project retains its databases and indexes. Devices can retain previously downloaded data.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the project whose second factor is set up and whose sign-up an operator approved, may call this operation.",
         "security": [
           {
             "api_key": []
@@ -28521,6 +31063,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "end-users erase",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -29523,6 +32070,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "question-set get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -30222,6 +32773,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "saved-questions save"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -30955,6 +33510,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "saved-questions list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -31565,6 +34124,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "saved-questions import",
+          "workflow": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -32117,6 +34681,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "saved-questions get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -32780,6 +35348,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "saved-questions update"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -33330,6 +35902,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "saved-questions delete",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -33840,6 +36417,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "scorecards score"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -34444,6 +37025,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "scorecards list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -34963,6 +37548,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "scorecards get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -35552,6 +38141,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "scorecards results"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -35785,6 +38378,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "answer-events record"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -35907,6 +38504,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "answer-events import",
+          "workflow": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -36220,6 +38822,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "flagged-questions list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -37225,6 +39831,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "flagged-questions get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -38337,6 +40947,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "flagged-questions settle"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -38532,6 +41146,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "flagged-questions dismiss",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -38612,6 +41231,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "flagged-questions review"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -38788,6 +41411,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "corrections propose"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -40219,6 +42846,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "corrections create"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -41266,6 +43897,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "corrections list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -42158,6 +44793,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "corrections get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -42363,6 +45002,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "corrections try"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -43283,6 +45926,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "corrections promote",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -44203,6 +46851,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "corrections discard",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -44475,6 +47128,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "correction-passes list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -44660,6 +47317,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "correction-passes get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -45040,6 +47701,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "sources create"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -45448,6 +48113,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "sources list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -45757,6 +48426,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "sources get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -46127,6 +48800,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "sources update",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -46434,6 +49112,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "sources delete",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -46668,6 +49351,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "sources syncs"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -46977,6 +49664,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "sources sync"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -47072,6 +49763,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "sources sign-in"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -47211,7 +49906,7 @@
                                 {
                                   "kind": "check",
                                   "expects": null,
-                                  "message": "Send the time in UTC, such as 2026-11-01T00:00:00Z."
+                                  "message": "Send the time in RFC 3339 form with its UTC offset, such as 2026-11-01T00:00:00Z or 2026-11-01T02:00:00+02:00."
                                 }
                               ]
                             },
@@ -47313,7 +50008,7 @@
                                       {
                                         "kind": "check",
                                         "expects": null,
-                                        "message": "Send the time in UTC, such as 2026-11-01T00:00:00Z."
+                                        "message": "Send the time in RFC 3339 form with its UTC offset, such as 2026-11-01T00:00:00Z or 2026-11-01T02:00:00+02:00."
                                       }
                                     ]
                                   },
@@ -47502,7 +50197,7 @@
                                 {
                                   "kind": "check",
                                   "expects": null,
-                                  "message": "Send the time in UTC, such as 2026-11-01T00:00:00Z."
+                                  "message": "Send the time in RFC 3339 form with its UTC offset, such as 2026-11-01T00:00:00Z or 2026-11-01T02:00:00+02:00."
                                 }
                               ]
                             },
@@ -47831,6 +50526,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "source-items ingest"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -48096,6 +50795,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "source-items list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -49742,6 +52445,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory enable"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -50279,6 +52986,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -51821,6 +54532,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory update",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -52311,6 +55027,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory delete",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -52803,6 +55524,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory restore"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -53486,6 +56211,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memories list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -54099,6 +56828,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memories inspect"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -54465,6 +57198,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-decisions forget",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -54872,6 +57610,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memories promote",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -55102,6 +57845,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-owners list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -55218,6 +57965,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memories export"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -55883,6 +58634,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-reviews list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -56490,6 +59245,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-reviews settle",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -56597,7 +59357,7 @@
                       {
                         "kind": "check",
                         "expects": null,
-                        "message": "Send the time in UTC, such as 2026-11-01T00:00:00Z."
+                        "message": "Send the time in RFC 3339 form with its UTC offset, such as 2026-11-01T00:00:00Z or 2026-11-01T02:00:00+02:00."
                       }
                     ]
                   },
@@ -56890,6 +59650,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memories sort"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -57278,6 +60042,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-sources create"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -57686,6 +60454,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-sources list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -57995,6 +60767,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-sources get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -58373,6 +61149,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-sources update",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -58680,6 +61461,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-sources delete",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -58989,6 +61775,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-sources sync"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -59084,6 +61874,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-sources sign-in"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -59223,7 +62017,7 @@
                                 {
                                   "kind": "check",
                                   "expects": null,
-                                  "message": "Send the time in UTC, such as 2026-11-01T00:00:00Z."
+                                  "message": "Send the time in RFC 3339 form with its UTC offset, such as 2026-11-01T00:00:00Z or 2026-11-01T02:00:00+02:00."
                                 }
                               ]
                             },
@@ -59325,7 +62119,7 @@
                                       {
                                         "kind": "check",
                                         "expects": null,
-                                        "message": "Send the time in UTC, such as 2026-11-01T00:00:00Z."
+                                        "message": "Send the time in RFC 3339 form with its UTC offset, such as 2026-11-01T00:00:00Z or 2026-11-01T02:00:00+02:00."
                                       }
                                     ]
                                   },
@@ -59514,7 +62308,7 @@
                                 {
                                   "kind": "check",
                                   "expects": null,
-                                  "message": "Send the time in UTC, such as 2026-11-01T00:00:00Z."
+                                  "message": "Send the time in RFC 3339 form with its UTC offset, such as 2026-11-01T00:00:00Z or 2026-11-01T02:00:00+02:00."
                                 }
                               ]
                             },
@@ -59843,6 +62637,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "messages add"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -60131,6 +62929,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "messages list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -60481,6 +63283,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "messages get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -60597,7 +63403,7 @@
                           {
                             "kind": "check",
                             "expects": null,
-                            "message": "Send the time in UTC, such as 2026-11-01T00:00:00Z."
+                            "message": "Send the time in RFC 3339 form with its UTC offset, such as 2026-11-01T00:00:00Z or 2026-11-01T02:00:00+02:00."
                           }
                         ]
                       },
@@ -60930,6 +63736,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-decisions settle",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -61298,6 +64109,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-decisions recover"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -61738,6 +64553,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-decisions suggestions"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -62477,6 +65296,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-decisions list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -62608,6 +65431,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-decisions feedback"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -62741,6 +65568,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-webhooks set",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -62827,6 +65659,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-webhooks get"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -62913,6 +65749,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-webhooks remove",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -63178,6 +66019,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-webhooks deliveries"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -63313,7 +66158,7 @@
                       {
                         "kind": "check",
                         "expects": null,
-                        "message": "Send the time in UTC, such as 2026-11-01T00:00:00Z."
+                        "message": "Send the time in RFC 3339 form with its UTC offset, such as 2026-11-01T00:00:00Z or 2026-11-01T02:00:00+02:00."
                       }
                     ]
                   },
@@ -64040,6 +66885,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "recall search"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -64155,7 +67004,7 @@
                       {
                         "kind": "check",
                         "expects": null,
-                        "message": "Send the time in UTC, such as 2026-11-01T00:00:00Z."
+                        "message": "Send the time in RFC 3339 form with its UTC offset, such as 2026-11-01T00:00:00Z or 2026-11-01T02:00:00+02:00."
                       }
                     ]
                   }
@@ -64810,6 +67659,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "recall context"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -65049,6 +67902,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-questions save"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -65308,6 +68165,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-questions list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -65482,6 +68343,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-questions delete",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -65723,6 +68589,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-learning scores"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -65964,6 +68834,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-learning tune"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -66171,6 +69045,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-learning list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": false,
         "x-himring-key-permissions": [
@@ -66306,6 +69184,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "memory-learning undo",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project",
         "x-himring-changes-state": true,
         "x-himring-key-permissions": [
@@ -66423,6 +69306,8 @@
           {
             "type": "string",
             "enum": [
+              "device_not_found",
+              "device_not_eligible",
               "validation_failed",
               "invalid_json",
               "invalid_path_parameter",
@@ -66442,6 +69327,10 @@
               "account_rejected",
               "not_an_operator",
               "sign_in_failed",
+              "account_email_failed",
+              "account_change_invalid",
+              "email_unavailable",
+              "photo_invalid",
               "password_wrong",
               "account_locked",
               "challenge_invalid",
@@ -66465,6 +69354,8 @@
               "invitation_for_another_email",
               "api_key_not_found",
               "api_key_permission_missing",
+              "device_sync_revocation_pending",
+              "device_sync_reset_required",
               "database_not_found",
               "database_name_taken",
               "database_deleted",
@@ -66472,6 +69363,13 @@
               "database_migration_failed",
               "database_migration_conflict",
               "database_migration_pending",
+              "customer_key_refused",
+              "customer_key_unavailable",
+              "database_key_unavailable",
+              "customer_key_not_set",
+              "customer_key_changed",
+              "project_key_changed",
+              "project_key_rotating",
               "index_not_found",
               "index_name_taken",
               "index_deleted",
@@ -66606,6 +69504,7 @@
               "database_query_timed_out",
               "database_result_too_large",
               "database_change_too_large",
+              "database_write_timed_out",
               "database_confirmation_invalid",
               "database_workspace_busy",
               "database_writes_busy",
@@ -66660,6 +69559,14 @@
           }
         ],
         "x-himring-error-codes": {
+          "device_not_found": {
+            "status": 404,
+            "message": "The project has no matching device."
+          },
+          "device_not_eligible": {
+            "status": 403,
+            "message": "Check the device owner, the project, and the Device Sync settings for each requested resource."
+          },
           "validation_failed": {
             "status": 400,
             "message": "The API refused some fields of the request. Correct the fields listed under issues, then send it again."
@@ -66735,6 +69642,22 @@
           "sign_in_failed": {
             "status": 401,
             "message": "The email address or the password is wrong. Check both and try again."
+          },
+          "account_email_failed": {
+            "status": 503,
+            "message": "Himring could not send both confirmation codes. Start the email change again."
+          },
+          "account_change_invalid": {
+            "status": 400,
+            "message": "Check the confirmation codes or start the change again."
+          },
+          "email_unavailable": {
+            "status": 409,
+            "message": "Choose a different email address."
+          },
+          "photo_invalid": {
+            "status": 400,
+            "message": "Choose a valid square profile photo."
           },
           "password_wrong": {
             "status": 401,
@@ -66828,6 +69751,14 @@
             "status": 403,
             "message": "The permissions of this API key leave out what this request needs. The missing permission is in missing_permission. Ask a member of the project to give the key that permission, or use another key."
           },
+          "device_sync_revocation_pending": {
+            "status": 503,
+            "message": "Himring withdrew the grants and is waiting for the open feeds to close. Retry the revocation to confirm."
+          },
+          "device_sync_reset_required": {
+            "status": 403,
+            "message": "This replica cannot resume with the requested access. Discard the local database and its queued writes, then sync a fresh copy with a new Sirannon device ID."
+          },
           "database_not_found": {
             "status": 404,
             "message": "No database of this project has this ID. Check the ID in the list of databases."
@@ -66855,6 +69786,34 @@
           "database_migration_pending": {
             "status": 409,
             "message": "Himring is still applying an earlier migration to this database. Send yours again after 10 seconds."
+          },
+          "customer_key_refused": {
+            "status": 422,
+            "message": "AWS KMS refused to let Himring use this key, and details names the AWS error. Check that the key is a symmetric encryption key, that it is enabled, and that its key policy grants Himring kms:Encrypt, kms:Decrypt, and kms:DescribeKey for the encryption context of this project."
+          },
+          "customer_key_unavailable": {
+            "status": 503,
+            "message": "The AWS KMS key of this project is disabled, deleted, or no longer grants Himring access, so Himring keeps the databases of the project closed. Restore the access of Himring to the key."
+          },
+          "database_key_unavailable": {
+            "status": 503,
+            "message": "Himring could not get the key that opens this database, because its key service did not answer or the AWS KMS key of the project refused Himring. Read the encryption of the project for the state of its key, and try again after 10 seconds."
+          },
+          "customer_key_not_set": {
+            "status": 409,
+            "message": "This project uses a key that Himring holds, so it has no AWS KMS key to remove."
+          },
+          "customer_key_changed": {
+            "status": 409,
+            "message": "Another change to the key of this project finished first. Read the encryption of the project, then try again."
+          },
+          "project_key_changed": {
+            "status": 409,
+            "message": "The key of this project changed while Himring worked on it. Try again."
+          },
+          "project_key_rotating": {
+            "status": 409,
+            "message": "Himring is still moving the databases of this project to its last new key. Wait until the rotation in the encryption of the project ends."
           },
           "index_not_found": {
             "status": 404,
@@ -67390,7 +70349,11 @@
           },
           "database_change_too_large": {
             "status": 422,
-            "message": "The SQL changes more rows, or takes longer to try, than the workspace applies at once. The numbers are in details. Split it into smaller changes, or apply it as a migration."
+            "message": "The SQL changes more rows than the sql_changed_rows_limit of the database, so Himring changed nothing. The numbers are in details. Split it into smaller changes, or raise or remove the limit with update_database."
+          },
+          "database_write_timed_out": {
+            "status": 422,
+            "message": "Himring stopped the SQL at its time limit and changed nothing. Narrow it with a WHERE clause or an index, split it into smaller changes, or apply it as a migration."
           },
           "database_confirmation_invalid": {
             "status": 409,

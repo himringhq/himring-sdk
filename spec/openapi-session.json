@@ -13,16 +13,31 @@
   ],
   "tags": [
     {
+      "name": "account"
+    },
+    {
       "name": "api-keys"
     },
     {
       "name": "auth"
     },
     {
+      "name": "customer_key"
+    },
+    {
+      "name": "encryption"
+    },
+    {
+      "name": "end-users"
+    },
+    {
       "name": "indexes"
     },
     {
       "name": "invitations"
+    },
+    {
+      "name": "key_rotations"
     },
     {
       "name": "members"
@@ -38,6 +53,992 @@
     }
   ],
   "paths": {
+    "/v1/account/profile": {
+      "post": {
+        "operationId": "update_account_name",
+        "tags": [
+          "account"
+        ],
+        "summary": "Update the display name of the signed-in account.",
+        "description": "Update the display name of the signed-in account.\n\nA signed-in account may call this operation, even before it sets up its second factor.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "x-himring-rules": [
+                      {
+                        "kind": "min_length",
+                        "expects": ">=1",
+                        "message": "Fill in your name."
+                      },
+                      {
+                        "kind": "max_length",
+                        "expects": "<=120",
+                        "message": "Shorten your name to 120 characters or fewer."
+                      },
+                      {
+                        "kind": "check",
+                        "expects": null,
+                        "message": "Remove the control characters from your name."
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "saved": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "saved"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "session",
+        "x-himring-changes-state": true
+      }
+    },
+    "/v1/account/photo": {
+      "post": {
+        "operationId": "set_account_photo",
+        "tags": [
+          "account"
+        ],
+        "summary": "Upload a square 512-pixel PNG as base64 to replace the signed-in account's profile photo.",
+        "description": "Upload a square 512-pixel PNG as base64 to replace the signed-in account's profile photo.\n\nA signed-in account may call this operation, even before it sets up its second factor.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "photo": {
+                    "type": "string",
+                    "maxLength": 1500000,
+                    "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=1500000"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "photo"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "saved": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "saved"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "session",
+        "x-himring-changes-state": true
+      },
+      "get": {
+        "operationId": "get_account_photo",
+        "tags": [
+          "account"
+        ],
+        "summary": "Read the signed-in account's profile photo.",
+        "description": "Read the signed-in account's profile photo.\n\nA signed-in account may call this operation, even before it sets up its second factor.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jpeg": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "jpeg"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "session",
+        "x-himring-changes-state": false
+      },
+      "delete": {
+        "operationId": "remove_account_photo",
+        "tags": [
+          "account"
+        ],
+        "summary": "Remove the profile photo.",
+        "description": "Remove the profile photo.\n\nA signed-in account may call this operation, even before it sets up its second factor.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "saved": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "saved"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "session",
+        "x-himring-changes-state": true
+      }
+    },
+    "/v1/account/password": {
+      "post": {
+        "operationId": "change_account_password",
+        "tags": [
+          "account"
+        ],
+        "summary": "Change the password and sign out all sessions.",
+        "description": "Change the password and sign out all sessions.\n\nA signed-in account may call this operation, even before it sets up its second factor.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=128"
+                      }
+                    ]
+                  },
+                  "code": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "x-himring-rules": [
+                          {
+                            "kind": "regex",
+                            "expects": "/^\\d{6}$/",
+                            "message": "Send the six digits that your authenticator app shows."
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "x-himring-rules": [
+                          {
+                            "kind": "regex",
+                            "expects": "/^[A-Za-z0-9-]{8,32}$/",
+                            "message": "Send one of the backup codes exactly as Himring showed it."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "new_password": {
+                    "type": "string",
+                    "maxLength": 128,
+                    "x-himring-rules": [
+                      {
+                        "kind": "min_length",
+                        "expects": ">=12",
+                        "message": "Choose a password of at least 12 characters."
+                      },
+                      {
+                        "kind": "max_length",
+                        "expects": "<=128",
+                        "message": "Choose a password of at most 128 characters."
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "password",
+                  "code",
+                  "new_password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "saved": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "saved"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "session",
+        "x-himring-changes-state": true
+      }
+    },
+    "/v1/account/email": {
+      "post": {
+        "operationId": "begin_email_change",
+        "tags": [
+          "account"
+        ],
+        "summary": "Send a confirmation code to each address.",
+        "description": "Send a confirmation code to each address.\n\nA signed-in account may call this operation, even before it sets up its second factor.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=128"
+                      }
+                    ]
+                  },
+                  "code": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "x-himring-rules": [
+                          {
+                            "kind": "regex",
+                            "expects": "/^\\d{6}$/",
+                            "message": "Send the six digits that your authenticator app shows."
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "x-himring-rules": [
+                          {
+                            "kind": "regex",
+                            "expects": "/^[A-Za-z0-9-]{8,32}$/",
+                            "message": "Send one of the backup codes exactly as Himring showed it."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "new_email": {
+                    "type": "string",
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=254",
+                        "message": "Shorten the email address to 254 characters or fewer."
+                      },
+                      {
+                        "kind": "regex",
+                        "expects": "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/",
+                        "message": "Send an email address such as someone@example.com."
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "password",
+                  "code",
+                  "new_email"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "challenge": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    }
+                  },
+                  "required": [
+                    "challenge"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "session",
+        "x-himring-changes-state": true
+      }
+    },
+    "/v1/account/email/confirm": {
+      "post": {
+        "operationId": "confirm_email_change",
+        "tags": [
+          "account"
+        ],
+        "summary": "Confirm both email addresses and sign out all sessions.",
+        "description": "Confirm both email addresses and sign out all sessions.\n\nA signed-in account may call this operation, even before it sets up its second factor.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "challenge": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096,
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=4096"
+                      }
+                    ]
+                  },
+                  "current_email_code": {
+                    "type": "string",
+                    "pattern": "^\\d{8}$"
+                  },
+                  "new_email_code": {
+                    "type": "string",
+                    "pattern": "^\\d{8}$"
+                  }
+                },
+                "required": [
+                  "challenge",
+                  "current_email_code",
+                  "new_email_code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "saved": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "saved"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "session",
+        "x-himring-changes-state": true
+      }
+    },
+    "/v1/account/authenticator": {
+      "post": {
+        "operationId": "begin_authenticator_replacement",
+        "tags": [
+          "account"
+        ],
+        "summary": "Set up a replacement while the current authenticator remains active.",
+        "description": "Set up a replacement while the current authenticator remains active.\n\nA signed-in account may call this operation, even before it sets up its second factor.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=128"
+                      }
+                    ]
+                  },
+                  "code": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "x-himring-rules": [
+                          {
+                            "kind": "regex",
+                            "expects": "/^\\d{6}$/",
+                            "message": "Send the six digits that your authenticator app shows."
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "x-himring-rules": [
+                          {
+                            "kind": "regex",
+                            "expects": "/^[A-Za-z0-9-]{8,32}$/",
+                            "message": "Send one of the backup codes exactly as Himring showed it."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "password",
+                  "code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "challenge": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    "totp_uri": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "challenge",
+                    "totp_uri"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "session",
+        "x-himring-changes-state": true
+      }
+    },
+    "/v1/account/authenticator/confirm": {
+      "post": {
+        "operationId": "confirm_authenticator_replacement",
+        "tags": [
+          "account"
+        ],
+        "summary": "Verify the replacement authenticator and sign out all sessions.",
+        "description": "Verify the replacement authenticator and sign out all sessions.\n\nA signed-in account may call this operation, even before it sets up its second factor.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "challenge": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096,
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=4096"
+                      }
+                    ]
+                  },
+                  "code": {
+                    "type": "string",
+                    "x-himring-rules": [
+                      {
+                        "kind": "regex",
+                        "expects": "/^\\d{6}$/",
+                        "message": "Send the six digits that your authenticator app shows."
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "challenge",
+                  "code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "saved": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "saved"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "session",
+        "x-himring-changes-state": true
+      }
+    },
+    "/v1/account/backup-codes": {
+      "post": {
+        "operationId": "regenerate_backup_codes",
+        "tags": [
+          "account"
+        ],
+        "summary": "Replace the backup codes for this account.",
+        "description": "Replace the backup codes for this account.\n\nA signed-in account may call this operation, even before it sets up its second factor.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=128"
+                      }
+                    ]
+                  },
+                  "code": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "x-himring-rules": [
+                          {
+                            "kind": "regex",
+                            "expects": "/^\\d{6}$/",
+                            "message": "Send the six digits that your authenticator app shows."
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "x-himring-rules": [
+                          {
+                            "kind": "regex",
+                            "expects": "/^[A-Za-z0-9-]{8,32}$/",
+                            "message": "Send one of the backup codes exactly as Himring showed it."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "password",
+                  "code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "backup_codes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "backup_codes"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "session",
+        "x-himring-changes-state": true
+      }
+    },
+    "/v1/account/sessions/revoke-others": {
+      "post": {
+        "operationId": "sign_out_other_sessions",
+        "tags": [
+          "account"
+        ],
+        "summary": "Sign out every other session.",
+        "description": "Sign out every other session.\n\nA signed-in account may call this operation, even before it sets up its second factor.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=128"
+                      }
+                    ]
+                  },
+                  "code": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "x-himring-rules": [
+                          {
+                            "kind": "regex",
+                            "expects": "/^\\d{6}$/",
+                            "message": "Send the six digits that your authenticator app shows."
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "x-himring-rules": [
+                          {
+                            "kind": "regex",
+                            "expects": "/^[A-Za-z0-9-]{8,32}$/",
+                            "message": "Send one of the backup codes exactly as Himring showed it."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "password",
+                  "code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "saved": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "saved"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "session",
+        "x-himring-changes-state": true
+      }
+    },
     "/v1/auth/second-factor/setup": {
       "post": {
         "operationId": "begin_second_factor_setup",
@@ -116,6 +1117,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "auth second-factor setup",
+          "workflow": true
+        },
+        "x-himring-mcp": false,
         "x-himring-access": "session",
         "x-himring-changes-state": true
       }
@@ -147,6 +1153,16 @@
                         "kind": "regex",
                         "expects": "/^\\d{6}$/",
                         "message": "Send the six digits that your authenticator app shows."
+                      }
+                    ]
+                  },
+                  "account_invitation": {
+                    "type": "string",
+                    "maxLength": 2048,
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=2048"
                       }
                     ]
                   }
@@ -224,6 +1240,16 @@
                             "is_operator"
                           ]
                         },
+                        "photo_version": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "second_factor_enabled": {
                           "type": "boolean"
                         },
@@ -253,6 +1279,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "auth second-factor confirm",
+          "workflow": true
+        },
+        "x-himring-mcp": false,
         "x-himring-access": "session",
         "x-himring-changes-state": true
       }
@@ -330,6 +1361,16 @@
                         "is_operator"
                       ]
                     },
+                    "photo_version": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "second_factor_enabled": {
                       "type": "boolean"
                     },
@@ -353,6 +1394,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "auth session"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "session",
         "x-himring-changes-state": false
       }
@@ -401,6 +1446,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "auth sign-out",
+          "workflow": true
+        },
+        "x-himring-mcp": false,
         "x-himring-access": "session",
         "x-himring-changes-state": true
       }
@@ -541,6 +1591,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "projects create"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "account",
         "x-himring-changes-state": true
       },
@@ -884,6 +1938,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "projects list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "account",
         "x-himring-changes-state": false
       }
@@ -1000,6 +2058,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "projects delete",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project_owner",
         "x-himring-changes-state": true
       }
@@ -1116,6 +2179,716 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "projects restore"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project_owner",
+        "x-himring-changes-state": true
+      }
+    },
+    "/v1/projects/{project_id}/encryption": {
+      "get": {
+        "operationId": "get_project_encryption",
+        "tags": [
+          "encryption"
+        ],
+        "summary": "Read whether the databases of a project are encrypted under a key that Himring holds or under your own AWS KMS key, whether Himring can use that key, and the progress of a project key rotation.",
+        "description": "Read whether the databases of a project are encrypted under a key that Himring holds or under your own AWS KMS key, whether Himring can use that key, and the progress of a project key rotation.\n\nA signed-in member of the project whose second factor is set up and whose sign-up an operator approved may call this operation.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "project_id": {
+                      "type": "string"
+                    },
+                    "key_source": {
+                      "enum": [
+                        "himring",
+                        "customer"
+                      ],
+                      "type": "string"
+                    },
+                    "customer_key": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "key_arn": {
+                              "type": "string"
+                            },
+                            "state": {
+                              "enum": [
+                                "available",
+                                "unavailable"
+                              ],
+                              "type": "string"
+                            },
+                            "failure_code": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "checked_at": {
+                              "type": "string"
+                            },
+                            "unavailable_since": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "set_at": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "key_arn",
+                            "state",
+                            "failure_code",
+                            "checked_at",
+                            "unavailable_since",
+                            "set_at"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "project_key_created_at": {
+                      "type": "string"
+                    },
+                    "rotation": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "databases_moved": {
+                              "type": "number"
+                            },
+                            "databases_waiting": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "databases_moved",
+                            "databases_waiting"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "himring_principal_arn": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "encryption_context_key": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project_id",
+                    "key_source",
+                    "customer_key",
+                    "project_key_created_at",
+                    "rotation",
+                    "himring_principal_arn",
+                    "encryption_context_key"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "projects encryption"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project_member",
+        "x-himring-changes-state": false
+      }
+    },
+    "/v1/projects/{project_id}/customer_key": {
+      "post": {
+        "operationId": "set_project_customer_key",
+        "tags": [
+          "customer_key"
+        ],
+        "summary": "Encrypt the key of a project under your own symmetric AWS KMS key. Himring checks that the key policy lets it encrypt and decrypt with the encryption context himring_project_id set to the project ID, then wraps the project key under it. Disabling the key or removing the grant cuts Himring off from the databases of the project within 15 minutes.",
+        "description": "Encrypt the key of a project under your own symmetric AWS KMS key. Himring checks that the key policy lets it encrypt and decrypt with the encryption context himring_project_id set to the project ID, then wraps the project key under it. Disabling the key or removing the grant cuts Himring off from the databases of the project within 15 minutes.\n\nA signed-in owner of the project whose second factor is set up and whose sign-up an operator approved may call this operation.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key_arn": {
+                    "type": "string",
+                    "x-himring-rules": [
+                      {
+                        "kind": "regex",
+                        "expects": "/^arn:aws:kms:[a-z]{2}(?:-[a-z]+)+-\\d:\\d{12}:key\\/(?:mrk-[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/",
+                        "message": "Send the full ARN of a symmetric AWS KMS key, such as arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab. Himring takes no alias."
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "key_arn"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "project_id": {
+                      "type": "string"
+                    },
+                    "key_source": {
+                      "enum": [
+                        "himring",
+                        "customer"
+                      ],
+                      "type": "string"
+                    },
+                    "customer_key": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "key_arn": {
+                              "type": "string"
+                            },
+                            "state": {
+                              "enum": [
+                                "available",
+                                "unavailable"
+                              ],
+                              "type": "string"
+                            },
+                            "failure_code": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "checked_at": {
+                              "type": "string"
+                            },
+                            "unavailable_since": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "set_at": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "key_arn",
+                            "state",
+                            "failure_code",
+                            "checked_at",
+                            "unavailable_since",
+                            "set_at"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "project_key_created_at": {
+                      "type": "string"
+                    },
+                    "rotation": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "databases_moved": {
+                              "type": "number"
+                            },
+                            "databases_waiting": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "databases_moved",
+                            "databases_waiting"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "himring_principal_arn": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "encryption_context_key": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project_id",
+                    "key_source",
+                    "customer_key",
+                    "project_key_created_at",
+                    "rotation",
+                    "himring_principal_arn",
+                    "encryption_context_key"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "projects set-customer-key",
+          "confirm": true
+        },
+        "x-himring-mcp": false,
+        "x-himring-access": "project_owner",
+        "x-himring-changes-state": true
+      },
+      "delete": {
+        "operationId": "remove_project_customer_key",
+        "tags": [
+          "customer_key"
+        ],
+        "summary": "Move the key of a project back under a key that Himring holds. Himring needs your AWS KMS key to be available for this.",
+        "description": "Move the key of a project back under a key that Himring holds. Himring needs your AWS KMS key to be available for this.\n\nA signed-in owner of the project whose second factor is set up and whose sign-up an operator approved may call this operation.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "project_id": {
+                      "type": "string"
+                    },
+                    "key_source": {
+                      "enum": [
+                        "himring",
+                        "customer"
+                      ],
+                      "type": "string"
+                    },
+                    "customer_key": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "key_arn": {
+                              "type": "string"
+                            },
+                            "state": {
+                              "enum": [
+                                "available",
+                                "unavailable"
+                              ],
+                              "type": "string"
+                            },
+                            "failure_code": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "checked_at": {
+                              "type": "string"
+                            },
+                            "unavailable_since": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "set_at": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "key_arn",
+                            "state",
+                            "failure_code",
+                            "checked_at",
+                            "unavailable_since",
+                            "set_at"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "project_key_created_at": {
+                      "type": "string"
+                    },
+                    "rotation": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "databases_moved": {
+                              "type": "number"
+                            },
+                            "databases_waiting": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "databases_moved",
+                            "databases_waiting"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "himring_principal_arn": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "encryption_context_key": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project_id",
+                    "key_source",
+                    "customer_key",
+                    "project_key_created_at",
+                    "rotation",
+                    "himring_principal_arn",
+                    "encryption_context_key"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "projects remove-customer-key",
+          "confirm": true
+        },
+        "x-himring-mcp": false,
+        "x-himring-access": "project_owner",
+        "x-himring-changes-state": true
+      }
+    },
+    "/v1/projects/{project_id}/key_rotations": {
+      "post": {
+        "operationId": "rotate_project_key",
+        "tags": [
+          "key_rotations"
+        ],
+        "summary": "Replace the key of a project with a new one. Himring wraps the key of every database again under the new project key in the background, without re-encrypting any database or closing it.",
+        "description": "Replace the key of a project with a new one. Himring wraps the key of every database again under the new project key in the background, without re-encrypting any database or closing it.\n\nA signed-in owner of the project whose second factor is set up and whose sign-up an operator approved may call this operation.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "project_id": {
+                      "type": "string"
+                    },
+                    "key_source": {
+                      "enum": [
+                        "himring",
+                        "customer"
+                      ],
+                      "type": "string"
+                    },
+                    "customer_key": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "key_arn": {
+                              "type": "string"
+                            },
+                            "state": {
+                              "enum": [
+                                "available",
+                                "unavailable"
+                              ],
+                              "type": "string"
+                            },
+                            "failure_code": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "checked_at": {
+                              "type": "string"
+                            },
+                            "unavailable_since": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "set_at": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "key_arn",
+                            "state",
+                            "failure_code",
+                            "checked_at",
+                            "unavailable_since",
+                            "set_at"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "project_key_created_at": {
+                      "type": "string"
+                    },
+                    "rotation": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "databases_moved": {
+                              "type": "number"
+                            },
+                            "databases_waiting": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "databases_moved",
+                            "databases_waiting"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "himring_principal_arn": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "encryption_context_key": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "project_id",
+                    "key_source",
+                    "customer_key",
+                    "project_key_created_at",
+                    "rotation",
+                    "himring_principal_arn",
+                    "encryption_context_key"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "projects rotate-key",
+          "confirm": true
+        },
+        "x-himring-mcp": false,
         "x-himring-access": "project_owner",
         "x-himring-changes-state": true
       }
@@ -1394,6 +3167,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "members list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project_member",
         "x-himring-changes-state": false
       }
@@ -1471,6 +3248,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "members remove",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project_member",
         "x-himring-changes-state": true
       }
@@ -1626,6 +3408,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "invitations create"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project_owner",
         "x-himring-changes-state": true
       },
@@ -1960,6 +3746,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "invitations list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project_owner",
         "x-himring-changes-state": false
       }
@@ -2078,6 +3868,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "invitations revoke",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project_owner",
         "x-himring-changes-state": true
       }
@@ -2211,6 +4006,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "invitations accept"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "account",
         "x-himring-changes-state": true
       }
@@ -2468,6 +4267,28 @@
                                 "expects": "Omitting the memory permission gives it level none."
                               }
                             ]
+                          },
+                          "devices": {
+                            "type": "object",
+                            "properties": {
+                              "list": {
+                                "type": "boolean",
+                                "default": false
+                              },
+                              "revoke": {
+                                "type": "boolean",
+                                "default": false
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false,
+                            "description": "A restricted key can list or revoke devices only when you grant the corresponding permission. Both permissions default to false.",
+                            "x-himring-rules": [
+                              {
+                                "kind": "default",
+                                "expects": "A restricted key can list or revoke devices only when you grant the corresponding permission. Both permissions default to false."
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -2480,7 +4301,7 @@
                       {
                         "kind": "check",
                         "expects": null,
-                        "message": "Give the key read or write on at least one of databases, indexes, knowledge_bases, or memory, or choose the access full."
+                        "message": "Grant at least one permission or choose full access."
                       }
                     ]
                   },
@@ -2492,7 +4313,7 @@
                           {
                             "kind": "check",
                             "expects": null,
-                            "message": "Send the time in UTC, such as 2026-11-01T00:00:00Z."
+                            "message": "Send the time in RFC 3339 form with its UTC offset, such as 2026-11-01T00:00:00Z or 2026-11-01T02:00:00+02:00."
                           }
                         ]
                       },
@@ -2640,6 +4461,23 @@
                                 "resource_ids"
                               ]
                             },
+                            "devices": {
+                              "type": "object",
+                              "properties": {
+                                "list": {
+                                  "type": "boolean"
+                                },
+                                "revoke": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "list",
+                                "revoke"
+                              ],
+                              "additionalProperties": false,
+                              "description": "A restricted key can list or revoke devices only when you grant the corresponding permission. Both permissions default to false."
+                            },
                             "memory": {
                               "type": "object",
                               "properties": {
@@ -2760,6 +4598,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "api-keys create"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project_member",
         "x-himring-changes-state": true
       },
@@ -3090,6 +4932,23 @@
                                   "resource_ids"
                                 ]
                               },
+                              "devices": {
+                                "type": "object",
+                                "properties": {
+                                  "list": {
+                                    "type": "boolean"
+                                  },
+                                  "revoke": {
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "list",
+                                  "revoke"
+                                ],
+                                "additionalProperties": false,
+                                "description": "A restricted key can list or revoke devices only when you grant the corresponding permission. Both permissions default to false."
+                              },
                               "memory": {
                                 "type": "object",
                                 "properties": {
@@ -3219,6 +5078,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "api-keys list"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project_member",
         "x-himring-changes-state": false
       }
@@ -3465,6 +5328,28 @@
                                 "expects": "Omitting the memory permission gives it level none."
                               }
                             ]
+                          },
+                          "devices": {
+                            "type": "object",
+                            "properties": {
+                              "list": {
+                                "type": "boolean",
+                                "default": false
+                              },
+                              "revoke": {
+                                "type": "boolean",
+                                "default": false
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false,
+                            "description": "A restricted key can list or revoke devices only when you grant the corresponding permission. Both permissions default to false.",
+                            "x-himring-rules": [
+                              {
+                                "kind": "default",
+                                "expects": "A restricted key can list or revoke devices only when you grant the corresponding permission. Both permissions default to false."
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -3477,7 +5362,7 @@
                       {
                         "kind": "check",
                         "expects": null,
-                        "message": "Give the key read or write on at least one of databases, indexes, knowledge_bases, or memory, or choose the access full."
+                        "message": "Grant at least one permission or choose full access."
                       }
                     ]
                   }
@@ -3614,6 +5499,23 @@
                             "resource_ids"
                           ]
                         },
+                        "devices": {
+                          "type": "object",
+                          "properties": {
+                            "list": {
+                              "type": "boolean"
+                            },
+                            "revoke": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "list",
+                            "revoke"
+                          ],
+                          "additionalProperties": false,
+                          "description": "A restricted key can list or revoke devices only when you grant the corresponding permission. Both permissions default to false."
+                        },
                         "memory": {
                           "type": "object",
                           "properties": {
@@ -3725,6 +5627,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "api-keys update"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project_member",
         "x-himring-changes-state": true
       },
@@ -3885,6 +5791,23 @@
                             "resource_ids"
                           ]
                         },
+                        "devices": {
+                          "type": "object",
+                          "properties": {
+                            "list": {
+                              "type": "boolean"
+                            },
+                            "revoke": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "list",
+                            "revoke"
+                          ],
+                          "additionalProperties": false,
+                          "description": "A restricted key can list or revoke devices only when you grant the corresponding permission. Both permissions default to false."
+                        },
                         "memory": {
                           "type": "object",
                           "properties": {
@@ -3996,6 +5919,11 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "api-keys revoke",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project_member",
         "x-himring-changes-state": true
       }
@@ -4226,6 +6154,23 @@
                                       "resource_ids"
                                     ]
                                   },
+                                  "devices": {
+                                    "type": "object",
+                                    "properties": {
+                                      "list": {
+                                        "type": "boolean"
+                                      },
+                                      "revoke": {
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "list",
+                                      "revoke"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A restricted key can list or revoke devices only when you grant the corresponding permission. Both permissions default to false."
+                                  },
                                   "memory": {
                                     "type": "object",
                                     "properties": {
@@ -4356,6 +6301,23 @@
                                   "resource_ids"
                                 ]
                               },
+                              "devices": {
+                                "type": "object",
+                                "properties": {
+                                  "list": {
+                                    "type": "boolean"
+                                  },
+                                  "revoke": {
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "list",
+                                  "revoke"
+                                ],
+                                "additionalProperties": false,
+                                "description": "A restricted key can list or revoke devices only when you grant the corresponding permission. Both permissions default to false."
+                              },
                               "memory": {
                                 "type": "object",
                                 "properties": {
@@ -4420,6 +6382,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "api-keys permission-changes"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "project_member",
         "x-himring-changes-state": false
       }
@@ -4485,6 +6451,29 @@
                     "index": {
                       "type": "object",
                       "properties": {
+                        "end_user_id": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "device_sync": {
+                          "type": "boolean"
+                        },
+                        "sync_limit_bytes": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "id": {
                           "type": "string"
                         },
@@ -4552,6 +6541,9 @@
                         }
                       },
                       "required": [
+                        "end_user_id",
+                        "device_sync",
+                        "sync_limit_bytes",
                         "id",
                         "project_id",
                         "name",
@@ -4582,8 +6574,169 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "indexes restore-snapshot",
+          "confirm": true
+        },
+        "x-himring-mcp": false,
         "x-himring-access": "project_owner",
         "x-himring-changes-state": true
+      }
+    },
+    "/v1/projects/{project_id}/end-users": {
+      "get": {
+        "operationId": "list_end_users",
+        "tags": [
+          "end-users"
+        ],
+        "summary": "Search known end-user IDs in this project, optionally limited to users with sync access to a database.",
+        "description": "Search known end-user IDs in this project, optionally limited to users with sync access to a database.\n\nA signed-in member of the project whose second factor is set up and whose sign-up an operator approved may call this operation.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "database_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^db_[0-9a-f]{32}$"
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "x-himring-rules": [
+                {
+                  "kind": "max_length",
+                  "expects": "<=200",
+                  "message": "Shorten the search to 200 characters or fewer."
+                },
+                {
+                  "kind": "check",
+                  "expects": null,
+                  "message": "Remove the control characters from the search."
+                }
+              ],
+              "x-himring-parsed-default": ""
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "x-himring-rules": [
+                {
+                  "kind": "min_length",
+                  "expects": ">=1",
+                  "message": "Send the ID that your system gives the end user."
+                },
+                {
+                  "kind": "max_length",
+                  "expects": "<=200",
+                  "message": "Shorten the end user ID to 200 characters or fewer."
+                },
+                {
+                  "kind": "check",
+                  "expects": null,
+                  "message": "Remove the control characters from the end user ID."
+                }
+              ]
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,9}$",
+              "x-himring-rules": [
+                {
+                  "kind": "number",
+                  "expects": "number",
+                  "message": "Send the page size as a whole number."
+                },
+                {
+                  "kind": "min_value",
+                  "expects": ">=1",
+                  "message": "Send the page size of at least 1."
+                },
+                {
+                  "kind": "max_value",
+                  "expects": "<=100",
+                  "message": "Send the page size of at most 100."
+                }
+              ],
+              "x-himring-parsed-default": 50
+            },
+            "style": "form",
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "end_user_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "end_user_ids"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "end-users list"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project_member",
+        "x-himring-changes-state": false
       }
     },
     "/v1/source-sign-ins": {
@@ -4883,6 +7036,10 @@
             "$ref": "#/components/responses/error"
           }
         },
+        "x-himring-cli": {
+          "command": "source-sign-ins finish"
+        },
+        "x-himring-mcp": true,
         "x-himring-access": "account",
         "x-himring-changes-state": true
       }
@@ -4991,6 +7148,8 @@
           {
             "type": "string",
             "enum": [
+              "device_not_found",
+              "device_not_eligible",
               "validation_failed",
               "invalid_json",
               "invalid_path_parameter",
@@ -5010,6 +7169,10 @@
               "account_rejected",
               "not_an_operator",
               "sign_in_failed",
+              "account_email_failed",
+              "account_change_invalid",
+              "email_unavailable",
+              "photo_invalid",
               "password_wrong",
               "account_locked",
               "challenge_invalid",
@@ -5033,6 +7196,8 @@
               "invitation_for_another_email",
               "api_key_not_found",
               "api_key_permission_missing",
+              "device_sync_revocation_pending",
+              "device_sync_reset_required",
               "database_not_found",
               "database_name_taken",
               "database_deleted",
@@ -5040,6 +7205,13 @@
               "database_migration_failed",
               "database_migration_conflict",
               "database_migration_pending",
+              "customer_key_refused",
+              "customer_key_unavailable",
+              "database_key_unavailable",
+              "customer_key_not_set",
+              "customer_key_changed",
+              "project_key_changed",
+              "project_key_rotating",
               "index_not_found",
               "index_name_taken",
               "index_deleted",
@@ -5174,6 +7346,7 @@
               "database_query_timed_out",
               "database_result_too_large",
               "database_change_too_large",
+              "database_write_timed_out",
               "database_confirmation_invalid",
               "database_workspace_busy",
               "database_writes_busy",
@@ -5228,6 +7401,14 @@
           }
         ],
         "x-himring-error-codes": {
+          "device_not_found": {
+            "status": 404,
+            "message": "The project has no matching device."
+          },
+          "device_not_eligible": {
+            "status": 403,
+            "message": "Check the device owner, the project, and the Device Sync settings for each requested resource."
+          },
           "validation_failed": {
             "status": 400,
             "message": "The API refused some fields of the request. Correct the fields listed under issues, then send it again."
@@ -5303,6 +7484,22 @@
           "sign_in_failed": {
             "status": 401,
             "message": "The email address or the password is wrong. Check both and try again."
+          },
+          "account_email_failed": {
+            "status": 503,
+            "message": "Himring could not send both confirmation codes. Start the email change again."
+          },
+          "account_change_invalid": {
+            "status": 400,
+            "message": "Check the confirmation codes or start the change again."
+          },
+          "email_unavailable": {
+            "status": 409,
+            "message": "Choose a different email address."
+          },
+          "photo_invalid": {
+            "status": 400,
+            "message": "Choose a valid square profile photo."
           },
           "password_wrong": {
             "status": 401,
@@ -5396,6 +7593,14 @@
             "status": 403,
             "message": "The permissions of this API key leave out what this request needs. The missing permission is in missing_permission. Ask a member of the project to give the key that permission, or use another key."
           },
+          "device_sync_revocation_pending": {
+            "status": 503,
+            "message": "Himring withdrew the grants and is waiting for the open feeds to close. Retry the revocation to confirm."
+          },
+          "device_sync_reset_required": {
+            "status": 403,
+            "message": "This replica cannot resume with the requested access. Discard the local database and its queued writes, then sync a fresh copy with a new Sirannon device ID."
+          },
           "database_not_found": {
             "status": 404,
             "message": "No database of this project has this ID. Check the ID in the list of databases."
@@ -5423,6 +7628,34 @@
           "database_migration_pending": {
             "status": 409,
             "message": "Himring is still applying an earlier migration to this database. Send yours again after 10 seconds."
+          },
+          "customer_key_refused": {
+            "status": 422,
+            "message": "AWS KMS refused to let Himring use this key, and details names the AWS error. Check that the key is a symmetric encryption key, that it is enabled, and that its key policy grants Himring kms:Encrypt, kms:Decrypt, and kms:DescribeKey for the encryption context of this project."
+          },
+          "customer_key_unavailable": {
+            "status": 503,
+            "message": "The AWS KMS key of this project is disabled, deleted, or no longer grants Himring access, so Himring keeps the databases of the project closed. Restore the access of Himring to the key."
+          },
+          "database_key_unavailable": {
+            "status": 503,
+            "message": "Himring could not get the key that opens this database, because its key service did not answer or the AWS KMS key of the project refused Himring. Read the encryption of the project for the state of its key, and try again after 10 seconds."
+          },
+          "customer_key_not_set": {
+            "status": 409,
+            "message": "This project uses a key that Himring holds, so it has no AWS KMS key to remove."
+          },
+          "customer_key_changed": {
+            "status": 409,
+            "message": "Another change to the key of this project finished first. Read the encryption of the project, then try again."
+          },
+          "project_key_changed": {
+            "status": 409,
+            "message": "The key of this project changed while Himring worked on it. Try again."
+          },
+          "project_key_rotating": {
+            "status": 409,
+            "message": "Himring is still moving the databases of this project to its last new key. Wait until the rotation in the encryption of the project ends."
           },
           "index_not_found": {
             "status": 404,
@@ -5958,7 +8191,11 @@
           },
           "database_change_too_large": {
             "status": 422,
-            "message": "The SQL changes more rows, or takes longer to try, than the workspace applies at once. The numbers are in details. Split it into smaller changes, or apply it as a migration."
+            "message": "The SQL changes more rows than the sql_changed_rows_limit of the database, so Himring changed nothing. The numbers are in details. Split it into smaller changes, or raise or remove the limit with update_database."
+          },
+          "database_write_timed_out": {
+            "status": 422,
+            "message": "Himring stopped the SQL at its time limit and changed nothing. Narrow it with a WHERE clause or an index, split it into smaller changes, or apply it as a migration."
           },
           "database_confirmation_invalid": {
             "status": 409,
