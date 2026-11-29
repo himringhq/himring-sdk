@@ -173,6 +173,41 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=201, content_types=("application/json",), file_extension=None
         ),
     ),
+    "begin_authenticator_replacement": OperationDescription(
+        operation_id="begin_authenticator_replacement",
+        method="POST",
+        path="/v1/account/authenticator",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "password",
+            "code",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "begin_email_change": OperationDescription(
+        operation_id="begin_email_change",
+        method="POST",
+        path="/v1/account/email",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "password",
+            "code",
+            "new_email",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "begin_second_factor_setup": OperationDescription(
         operation_id="begin_second_factor_setup",
         method="POST",
@@ -199,6 +234,24 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         query_parameters=(),
         body_kind="none",
         body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "change_account_password": OperationDescription(
+        operation_id="change_account_password",
+        method="POST",
+        path="/v1/account/password",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "password",
+            "code",
+            "new_password",
+        ),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
         response=ResponseDescription(
@@ -321,6 +374,41 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "confirm_authenticator_replacement": OperationDescription(
+        operation_id="confirm_authenticator_replacement",
+        method="POST",
+        path="/v1/account/authenticator/confirm",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "challenge",
+            "code",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "confirm_email_change": OperationDescription(
+        operation_id="confirm_email_change",
+        method="POST",
+        path="/v1/account/email/confirm",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "challenge",
+            "current_email_code",
+            "new_email_code",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "confirm_second_factor_setup": OperationDescription(
         operation_id="confirm_second_factor_setup",
         method="POST",
@@ -328,7 +416,10 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         path_parameters=(),
         query_parameters=(),
         body_kind="json",
-        body_fields=("code",),
+        body_fields=(
+            "code",
+            "account_invitation",
+        ),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
         response=ResponseDescription(
@@ -382,11 +473,15 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         body_kind="json",
         body_fields=(
             "name",
+            "end_user_id",
+            "device_sync",
+            "sync_limit_bytes",
             "migrations",
             "sql_write_preview",
+            "sql_changed_rows_limit",
         ),
         maximum_body_bytes=None,
-        nullable_fields=frozenset(),
+        nullable_fields=frozenset({"sql_changed_rows_limit"}),
         response=ResponseDescription(
             kind="json", status=201, content_types=("application/json",), file_extension=None
         ),
@@ -401,6 +496,9 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         body_fields=(
             "name",
             "config",
+            "end_user_id",
+            "device_sync",
+            "sync_limit_bytes",
         ),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
@@ -417,6 +515,10 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         body_kind="json",
         body_fields=(
             "name",
+            "end_user_id",
+            "device_sync",
+            "sync_limit_bytes",
+            "embedding_model",
             "language",
             "chunk_tokens",
             "question_log_retention_days",
@@ -990,6 +1092,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "get_account_photo": OperationDescription(
+        operation_id="get_account_photo",
+        method="GET",
+        path="/v1/account/photo",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "get_correction": OperationDescription(
         operation_id="get_correction",
         method="GET",
@@ -1043,6 +1159,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "get_database_sync_access": OperationDescription(
+        operation_id="get_database_sync_access",
+        method="GET",
+        path="/v1/projects/{project_id}/databases/{database_id}/sync/access",
+        path_parameters=(
+            "project_id",
+            "database_id",
+        ),
+        query_parameters=("end_user_id",),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "get_download_link": OperationDescription(
         operation_id="get_download_link",
         method="GET",
@@ -1054,6 +1187,7 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "version",
         ),
         query_parameters=(
+            "end_user_id",
             "rendition",
             "disposition",
         ),
@@ -1283,6 +1417,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         operation_id="get_project",
         method="GET",
         path="/v1/projects/{project_id}",
+        path_parameters=("project_id",),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "get_project_encryption": OperationDescription(
+        operation_id="get_project_encryption",
+        method="GET",
+        path="/v1/projects/{project_id}/encryption",
         path_parameters=("project_id",),
         query_parameters=(),
         body_kind="none",
@@ -1673,6 +1821,66 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "direction",
             "limit",
             "offset",
+        ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "list_devices": OperationDescription(
+        operation_id="list_devices",
+        method="GET",
+        path="/v1/projects/{project_id}/devices",
+        path_parameters=("project_id",),
+        query_parameters=(
+            "end_user_id",
+            "after",
+            "search",
+            "status",
+            "limit",
+        ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "list_end_users": OperationDescription(
+        operation_id="list_end_users",
+        method="GET",
+        path="/v1/projects/{project_id}/end-users",
+        path_parameters=("project_id",),
+        query_parameters=(
+            "database_id",
+            "search",
+            "after",
+            "limit",
+        ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "list_file_grants": OperationDescription(
+        operation_id="list_file_grants",
+        method="GET",
+        path="/v1/projects/{project_id}/knowledge-bases/{knowledge_base_id}/files/{file_id}/grants",
+        path_parameters=(
+            "project_id",
+            "knowledge_base_id",
+            "file_id",
+        ),
+        query_parameters=(
+            "after",
+            "limit",
         ),
         body_kind="none",
         body_fields=(),
@@ -2426,6 +2634,25 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "mint_device_token": OperationDescription(
+        operation_id="mint_device_token",
+        method="POST",
+        path="/v1/projects/{project_id}/device-tokens",
+        path_parameters=("project_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "device_id",
+            "end_user_id",
+            "resource_ids",
+            "read_only_database_ids",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=201, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "preview_create_table": OperationDescription(
         operation_id="preview_create_table",
         method="POST",
@@ -2648,6 +2875,37 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "regenerate_backup_codes": OperationDescription(
+        operation_id="regenerate_backup_codes",
+        method="POST",
+        path="/v1/account/backup-codes",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "password",
+            "code",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "remove_account_photo": OperationDescription(
+        operation_id="remove_account_photo",
+        method="DELETE",
+        path="/v1/account/photo",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "remove_member": OperationDescription(
         operation_id="remove_member",
         method="DELETE",
@@ -2673,6 +2931,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "project_id",
             "memory_id",
         ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "remove_project_customer_key": OperationDescription(
+        operation_id="remove_project_customer_key",
+        method="DELETE",
+        path="/v1/projects/{project_id}/customer_key",
+        path_parameters=("project_id",),
         query_parameters=(),
         body_kind="none",
         body_fields=(),
@@ -2833,6 +3105,40 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "revoke_database_sync_access": OperationDescription(
+        operation_id="revoke_database_sync_access",
+        method="POST",
+        path="/v1/projects/{project_id}/databases/{database_id}/sync/revoke",
+        path_parameters=(
+            "project_id",
+            "database_id",
+        ),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("end_user_id",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "revoke_device": OperationDescription(
+        operation_id="revoke_device",
+        method="DELETE",
+        path="/v1/projects/{project_id}/devices/{device_id}",
+        path_parameters=(
+            "project_id",
+            "device_id",
+        ),
+        query_parameters=("end_user_id",),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "revoke_invitation": OperationDescription(
         operation_id="revoke_invitation",
         method="DELETE",
@@ -2841,6 +3147,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "project_id",
             "invitation_id",
         ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "rotate_project_key": OperationDescription(
+        operation_id="rotate_project_key",
+        method="POST",
+        path="/v1/projects/{project_id}/key_rotations",
+        path_parameters=("project_id",),
         query_parameters=(),
         body_kind="none",
         body_fields=(),
@@ -3043,6 +3363,101 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=201, content_types=("application/json",), file_extension=None
         ),
     ),
+    "set_account_photo": OperationDescription(
+        operation_id="set_account_photo",
+        method="POST",
+        path="/v1/account/photo",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("photo",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "set_database_sync": OperationDescription(
+        operation_id="set_database_sync",
+        method="POST",
+        path="/v1/projects/{project_id}/databases/{database_id}/sync",
+        path_parameters=(
+            "project_id",
+            "database_id",
+        ),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "device_sync",
+            "sync_limit_bytes",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "set_database_sync_access": OperationDescription(
+        operation_id="set_database_sync_access",
+        method="POST",
+        path="/v1/projects/{project_id}/databases/{database_id}/sync/access",
+        path_parameters=(
+            "project_id",
+            "database_id",
+        ),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "end_user_id",
+            "access",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "set_file_grant": OperationDescription(
+        operation_id="set_file_grant",
+        method="POST",
+        path="/v1/projects/{project_id}/knowledge-bases/{knowledge_base_id}/files/{file_id}/grants",
+        path_parameters=(
+            "project_id",
+            "knowledge_base_id",
+            "file_id",
+        ),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "end_user_id",
+            "granted",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "set_index_sync": OperationDescription(
+        operation_id="set_index_sync",
+        method="POST",
+        path="/v1/projects/{project_id}/indexes/{index_id}/sync",
+        path_parameters=(
+            "project_id",
+            "index_id",
+        ),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "device_sync",
+            "sync_limit_bytes",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "set_memory_webhook": OperationDescription(
         operation_id="set_memory_webhook",
         method="POST",
@@ -3058,6 +3473,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         nullable_fields=frozenset(),
         response=ResponseDescription(
             kind="json", status=201, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "set_project_customer_key": OperationDescription(
+        operation_id="set_project_customer_key",
+        method="POST",
+        path="/v1/projects/{project_id}/customer_key",
+        path_parameters=("project_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("key_arn",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
     "settle_flagged_question": OperationDescription(
@@ -3158,6 +3587,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         query_parameters=(),
         body_kind="none",
         body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "sign_out_other_sessions": OperationDescription(
+        operation_id="sign_out_other_sessions",
+        method="POST",
+        path="/v1/account/sessions/revoke-others",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "password",
+            "code",
+        ),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
         response=ResponseDescription(
@@ -3374,6 +3820,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "update_account_name": OperationDescription(
+        operation_id="update_account_name",
+        method="POST",
+        path="/v1/account/profile",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("name",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "update_api_key": OperationDescription(
         operation_id="update_api_key",
         method="POST",
@@ -3401,9 +3861,12 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         ),
         query_parameters=(),
         body_kind="json",
-        body_fields=("sql_write_preview",),
+        body_fields=(
+            "sql_write_preview",
+            "sql_changed_rows_limit",
+        ),
         maximum_body_bytes=None,
-        nullable_fields=frozenset(),
+        nullable_fields=frozenset({"sql_changed_rows_limit"}),
         response=ResponseDescription(
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
@@ -3617,6 +4080,7 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         query_parameters=(),
         body_kind="json",
         body_fields=(
+            "account_invitation",
             "challenge_token",
             "method",
             "code",
@@ -3631,6 +4095,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
 
 ERROR_STATUSES: Mapping[str, int] = {
     "account_already_decided": 409,
+    "account_change_invalid": 400,
+    "account_email_failed": 503,
     "account_identity_fixed": 409,
     "account_locked": 429,
     "account_not_found": 404,
@@ -3663,6 +4129,10 @@ ERROR_STATUSES: Mapping[str, int] = {
     "correction_settings_moved": 409,
     "credential_invalid": 401,
     "credential_required": 401,
+    "customer_key_changed": 409,
+    "customer_key_not_set": 409,
+    "customer_key_refused": 422,
+    "customer_key_unavailable": 503,
     "database_access_denied": 403,
     "database_assistant_declined": 422,
     "database_assistant_unavailable": 503,
@@ -3672,6 +4142,7 @@ ERROR_STATUSES: Mapping[str, int] = {
     "database_compaction_too_soon": 429,
     "database_confirmation_invalid": 409,
     "database_deleted": 409,
+    "database_key_unavailable": 503,
     "database_migration_conflict": 409,
     "database_migration_failed": 422,
     "database_migration_pending": 409,
@@ -3687,7 +4158,13 @@ ERROR_STATUSES: Mapping[str, int] = {
     "database_sql_failed": 400,
     "database_sql_refused": 403,
     "database_workspace_busy": 429,
+    "database_write_timed_out": 422,
     "database_writes_busy": 503,
+    "device_not_eligible": 403,
+    "device_not_found": 404,
+    "device_sync_reset_required": 403,
+    "device_sync_revocation_pending": 503,
+    "email_unavailable": 409,
     "embedding_unavailable": 503,
     "erasure_unfinished": 503,
     "file_deleted": 409,
@@ -3770,7 +4247,10 @@ ERROR_STATUSES: Mapping[str, int] = {
     "passage_not_found": 422,
     "password_wrong": 401,
     "payload_too_large": 413,
+    "photo_invalid": 400,
     "project_deleted": 409,
+    "project_key_changed": 409,
+    "project_key_rotating": 409,
     "project_not_found": 404,
     "purge_not_due": 409,
     "question_already_saved": 409,
@@ -3864,6 +4344,8 @@ ERROR_STATUSES: Mapping[str, int] = {
 
 ERROR_MESSAGES: Mapping[str, str] = {
     "account_already_decided": "An operator has already decided this account the other way, and Himring keeps that first decision. Leave the account as it is; an engineer whom an operator rejected can sign up again with another email address.",
+    "account_change_invalid": "Check the confirmation codes or start the change again.",
+    "account_email_failed": "Himring could not send both confirmation codes. Start the email change again.",
     "account_identity_fixed": "An account keeps the ID and the email address that it signed up with. Sign up again for another address.",
     "account_locked": "Too many sign-ins failed for this account. Wait 15 minutes, then try again.",
     "account_not_found": "No account has this ID. Check the ID in the list of accounts.",
@@ -3896,15 +4378,20 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "correction_settings_moved": "The search settings changed after Himring tried this correction, so its score no longer holds. Try the correction again.",
     "credential_invalid": "The credential is unknown, expired, or revoked. Sign in again, or create a new API key.",
     "credential_required": "This operation needs a credential. Send an API key or a session token as a bearer token.",
+    "customer_key_changed": "Another change to the key of this project finished first. Read the encryption of the project, then try again.",
+    "customer_key_not_set": "This project uses a key that Himring holds, so it has no AWS KMS key to remove.",
+    "customer_key_refused": "AWS KMS refused to let Himring use this key, and details names the AWS error. Check that the key is a symmetric encryption key, that it is enabled, and that its key policy grants Himring kms:Encrypt, kms:Decrypt, and kms:DescribeKey for the encryption context of this project.",
+    "customer_key_unavailable": "The AWS KMS key of this project is disabled, deleted, or no longer grants Himring access, so Himring keeps the databases of the project closed. Restore the access of Himring to the key.",
     "database_access_denied": "Your role in the project does not allow this kind of database work. The access that the work needs is in details. Ask an owner of the project.",
     "database_assistant_declined": "The assistant could not write a migration that passes the checks of Himring for this request. The reason is in details. Rephrase the request, or write the migration yourself.",
     "database_assistant_unavailable": "The assistant that writes migrations did not answer, and Himring charged nothing. Try again after 10 seconds.",
-    "database_change_too_large": "The SQL changes more rows, or takes longer to try, than the workspace applies at once. The numbers are in details. Split it into smaller changes, or apply it as a migration.",
+    "database_change_too_large": "The SQL changes more rows than the sql_changed_rows_limit of the database, so Himring changed nothing. The numbers are in details. Split it into smaller changes, or raise or remove the limit with update_database.",
     "database_changed_since_proposal": "Another migration reached the database after the proposal read its schema, so Himring left the database alone. Ask propose_database_change again.",
     "database_compaction_disk_short": "The disk of the database server lacks the free space that a compaction needs, which is twice the size of the database file, so Himring did not start it. Report the code to Himring, because only Himring can free space on that disk.",
     "database_compaction_too_soon": "A compaction of this database is running or started less than an hour ago, and Himring runs one compaction for each database in an hour. Read the compaction field of the database to see when the last one started, and send the request again an hour after that.",
     "database_confirmation_invalid": "The confirmation token expired or was used, or the SQL, schema, or number of changed rows differs from the preview. Run the SQL again without a token for a new count and confirmation.",
     "database_deleted": "The database is deleted. Restore it first.",
+    "database_key_unavailable": "Himring could not get the key that opens this database, because its key service did not answer or the AWS KMS key of the project refused Himring. Read the encryption of the project for the state of its key, and try again after 10 seconds.",
     "database_migration_conflict": "Someone added another migration to the database first. List the migrations, then send yours again.",
     "database_migration_failed": "SQLite failed to apply the migration. Its error is in details. Correct the SQL, then send it again.",
     "database_migration_pending": "Himring is still applying an earlier migration to this database. Send yours again after 10 seconds.",
@@ -3920,7 +4407,13 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "database_sql_failed": "SQLite could not run a statement. Its error is in details. Correct the statement and run it again.",
     "database_sql_refused": "Himring refuses a statement that reaches outside the database, changes its settings, or touches the tables that Sirannon keeps. The refused statement and the reason are in details. Change the statement, then send it again.",
     "database_workspace_busy": "The database is answering as many workspace queries as it allows at once. Try again after 1 second.",
+    "database_write_timed_out": "Himring stopped the SQL at its time limit and changed nothing. Narrow it with a WHERE clause or an index, split it into smaller changes, or apply it as a migration.",
     "database_writes_busy": "Other writes to the database kept running while Himring waited to pause them for a write preview or an import check. Try again after 10 seconds.",
+    "device_not_eligible": "Check the device owner, the project, and the Device Sync settings for each requested resource.",
+    "device_not_found": "The project has no matching device.",
+    "device_sync_reset_required": "This replica cannot resume with the requested access. Discard the local database and its queued writes, then sync a fresh copy with a new Sirannon device ID.",
+    "device_sync_revocation_pending": "Himring withdrew the grants and is waiting for the open feeds to close. Retry the revocation to confirm.",
+    "email_unavailable": "Choose a different email address.",
     "embedding_unavailable": "The embedding service did not turn the question into a vector. Try again after 10 seconds.",
     "erasure_unfinished": "Himring could not reach every knowledge base of the project, so the erasure is unfinished. Send the same request again after 10 seconds to finish it.",
     "file_deleted": "The file is deleted. Restore it first, or send it again under its path.",
@@ -4003,7 +4496,10 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "passage_not_found": "Himring found no passage at that place in a current version of a live file. Give a chunk that search returned, or a block range of the current version.",
     "password_wrong": "The password is wrong. Send the password of your account.",
     "payload_too_large": "The request body is larger than this operation accepts. Send a smaller body.",
+    "photo_invalid": "Choose a valid square profile photo.",
     "project_deleted": "The project is deleted. Restore the project first.",
+    "project_key_changed": "The key of this project changed while Himring worked on it. Try again.",
+    "project_key_rotating": "Himring is still moving the databases of this project to its last new key. Wait until the rotation in the encryption of the project ends.",
     "project_not_found": "No project that you can reach has this ID. Check the ID in your list of projects.",
     "purge_not_due": "The record is still recoverable, so Himring keeps it. Wait until its purge time passes.",
     "question_already_saved": "The knowledge base already holds a saved question with this text. Update that question instead.",

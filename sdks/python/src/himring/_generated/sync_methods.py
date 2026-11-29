@@ -18,11 +18,15 @@ from himring._generated.types import (
     ApplyTableImportInputColumnsItem,
     ApplyTableImportInputNewTableColumnsItem,
     ApplyTableImportOutput,
+    BeginAuthenticatorReplacementOutput,
+    BeginEmailChangeOutput,
     BeginSecondFactorSetupOutput,
     CancelUploadOutput,
+    ChangeAccountPasswordOutput,
     ChangeTableColumnsInputChangesItemAdd,
     ChangeTableColumnsInputChangesItemAlter,
     ChangeTableColumnsInputChangesItemDrop,
+    ChangeTableColumnsInputChangesItemOrder,
     ChangeTableColumnsInputChangesItemRename,
     ChangeTableColumnsOutput,
     CheckTableImportInputColumnsItem,
@@ -32,6 +36,8 @@ from himring._generated.types import (
     CompareIndexSearchInputBm25,
     CompareIndexSearchOutput,
     CompleteUploadOutput,
+    ConfirmAuthenticatorReplacementOutput,
+    ConfirmEmailChangeOutput,
     ConfirmSecondFactorSetupOutput,
     CreateApiKeyInputPermissionsFull,
     CreateApiKeyInputPermissionsRestricted,
@@ -85,9 +91,11 @@ from himring._generated.types import (
     ExportTableRowsInputSortsItem,
     FinishSourceSignInOutput,
     ForgetMemoryOutput,
+    GetAccountPhotoOutput,
     GetCorrectionOutput,
     GetCorrectionPassOutput,
     GetDatabaseOutput,
+    GetDatabaseSyncAccessOutput,
     GetDownloadLinkOutput,
     GetFileOutput,
     GetFlaggedQuestionOutput,
@@ -101,6 +109,7 @@ from himring._generated.types import (
     GetMemorySourceOutput,
     GetMemoryWebhookOutput,
     GetMessageOutput,
+    GetProjectEncryptionOutput,
     GetProjectOutput,
     GetQuestionSetOutput,
     GetSavedQuestionOutput,
@@ -131,6 +140,9 @@ from himring._generated.types import (
     ListDatabaseMigrationsOutput,
     ListDatabasesOutput,
     ListDatabaseTablesOutput,
+    ListDevicesOutput,
+    ListEndUsersOutput,
+    ListFileGrantsOutput,
     ListFilesOutput,
     ListFileVersionsOutput,
     ListFlaggedQuestionsOutput,
@@ -170,6 +182,7 @@ from himring._generated.types import (
     ListTableRowsInputSortsItem,
     ListTableRowsOutput,
     ListVersionBlocksOutput,
+    MintDeviceTokenOutput,
     PreviewCreateTableInputColumnsItem,
     PreviewCreateTableOutput,
     PreviewIndexSearchInputFacetRangesValueItem,
@@ -178,6 +191,7 @@ from himring._generated.types import (
     PreviewTableColumnChangesInputChangesItemAdd,
     PreviewTableColumnChangesInputChangesItemAlter,
     PreviewTableColumnChangesInputChangesItemDrop,
+    PreviewTableColumnChangesInputChangesItemOrder,
     PreviewTableColumnChangesInputChangesItemRename,
     PreviewTableColumnChangesOutput,
     PromoteCorrectionOutput,
@@ -188,8 +202,11 @@ from himring._generated.types import (
     RecordAnswerEventsInputEventsItem,
     RecordAnswerEventsOutput,
     RecoverMemoryOutput,
+    RegenerateBackupCodesOutput,
+    RemoveAccountPhotoOutput,
     RemoveMemberOutput,
     RemoveMemoryWebhookOutput,
+    RemoveProjectCustomerKeyOutput,
     RestoreDatabaseOutput,
     RestoreFileOutput,
     RestoreIndexOutput,
@@ -199,7 +216,10 @@ from himring._generated.types import (
     RestoreProjectOutput,
     ReviewFlaggedQuestionsOutput,
     RevokeApiKeyOutput,
+    RevokeDatabaseSyncAccessOutput,
+    RevokeDeviceOutput,
     RevokeInvitationOutput,
+    RotateProjectKeyOutput,
     RunDatabaseSqlOutput,
     SaveIndexRecordOutput,
     SaveMemoryQuestionOutput,
@@ -209,11 +229,18 @@ from himring._generated.types import (
     SearchFoldersOutput,
     SearchKnowledgeBaseOutput,
     SendMemoryFeedbackOutput,
+    SetAccountPhotoOutput,
+    SetDatabaseSyncAccessOutput,
+    SetDatabaseSyncOutput,
+    SetFileGrantOutput,
+    SetIndexSyncOutput,
     SetMemoryWebhookOutput,
+    SetProjectCustomerKeyOutput,
     SettleFlaggedQuestionOutput,
     SettleMemoryOutput,
     SettleMemoryReviewOutput,
     SignInOutput,
+    SignOutOtherSessionsOutput,
     SignOutOutput,
     SignUploadPartsInputPartsItem,
     SignUploadPartsOutput,
@@ -227,6 +254,7 @@ from himring._generated.types import (
     TryCorrectionsOutput,
     TuneMemoryOutput,
     UndoLearnedChangeOutput,
+    UpdateAccountNameOutput,
     UpdateApiKeyInputPermissionsFull,
     UpdateApiKeyInputPermissionsRestricted,
     UpdateApiKeyOutput,
@@ -394,6 +422,39 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def begin_authenticator_replacement(
+        self,
+        *,
+        password: str,
+        code: str,
+        timeout_seconds: float | None = None,
+    ) -> BeginAuthenticatorReplacementOutput:
+        return cast(
+            "BeginAuthenticatorReplacementOutput",
+            self._call_operation(
+                "begin_authenticator_replacement",
+                {"password": password, "code": code},
+                timeout_seconds,
+            ),
+        )
+
+    def begin_email_change(
+        self,
+        *,
+        password: str,
+        code: str,
+        new_email: str,
+        timeout_seconds: float | None = None,
+    ) -> BeginEmailChangeOutput:
+        return cast(
+            "BeginEmailChangeOutput",
+            self._call_operation(
+                "begin_email_change",
+                {"password": password, "code": code, "new_email": new_email},
+                timeout_seconds,
+            ),
+        )
+
     def begin_second_factor_setup(
         self,
         *,
@@ -428,6 +489,23 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def change_account_password(
+        self,
+        *,
+        password: str,
+        code: str,
+        new_password: str,
+        timeout_seconds: float | None = None,
+    ) -> ChangeAccountPasswordOutput:
+        return cast(
+            "ChangeAccountPasswordOutput",
+            self._call_operation(
+                "change_account_password",
+                {"password": password, "code": code, "new_password": new_password},
+                timeout_seconds,
+            ),
+        )
+
     def change_table_columns(
         self,
         *,
@@ -439,6 +517,7 @@ class SyncOperationMethods(ABC):
             | ChangeTableColumnsInputChangesItemRename
             | ChangeTableColumnsInputChangesItemAlter
             | ChangeTableColumnsInputChangesItemDrop
+            | ChangeTableColumnsInputChangesItemOrder
         ],
         expected_migration_version: int | str,
         timeout_seconds: float | None = None,
@@ -583,15 +662,57 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def confirm_authenticator_replacement(
+        self,
+        *,
+        challenge: str,
+        code: str,
+        timeout_seconds: float | None = None,
+    ) -> ConfirmAuthenticatorReplacementOutput:
+        return cast(
+            "ConfirmAuthenticatorReplacementOutput",
+            self._call_operation(
+                "confirm_authenticator_replacement",
+                {"challenge": challenge, "code": code},
+                timeout_seconds,
+            ),
+        )
+
+    def confirm_email_change(
+        self,
+        *,
+        challenge: str,
+        current_email_code: str,
+        new_email_code: str,
+        timeout_seconds: float | None = None,
+    ) -> ConfirmEmailChangeOutput:
+        return cast(
+            "ConfirmEmailChangeOutput",
+            self._call_operation(
+                "confirm_email_change",
+                {
+                    "challenge": challenge,
+                    "current_email_code": current_email_code,
+                    "new_email_code": new_email_code,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def confirm_second_factor_setup(
         self,
         *,
         code: str,
+        account_invitation: str | None = None,
         timeout_seconds: float | None = None,
     ) -> ConfirmSecondFactorSetupOutput:
         return cast(
             "ConfirmSecondFactorSetupOutput",
-            self._call_operation("confirm_second_factor_setup", {"code": code}, timeout_seconds),
+            self._call_operation(
+                "confirm_second_factor_setup",
+                {"code": code, "account_invitation": account_invitation},
+                timeout_seconds,
+            ),
         )
 
     def create_api_key(
@@ -654,8 +775,12 @@ class SyncOperationMethods(ABC):
         *,
         project_id: str,
         name: str,
+        end_user_id: str | None = None,
+        device_sync: bool | None = None,
+        sync_limit_bytes: int | None = None,
         migrations: Sequence[CreateDatabaseInputMigrationsItem] | None = None,
         sql_write_preview: bool | None = None,
+        sql_changed_rows_limit: int | str | Omitted | None = OMITTED,
         timeout_seconds: float | None = None,
     ) -> CreateDatabaseOutput:
         return cast(
@@ -665,8 +790,12 @@ class SyncOperationMethods(ABC):
                 {
                     "project_id": project_id,
                     "name": name,
+                    "end_user_id": end_user_id,
+                    "device_sync": device_sync,
+                    "sync_limit_bytes": sync_limit_bytes,
                     "migrations": migrations,
                     "sql_write_preview": sql_write_preview,
+                    "sql_changed_rows_limit": sql_changed_rows_limit,
                 },
                 timeout_seconds,
             ),
@@ -678,13 +807,23 @@ class SyncOperationMethods(ABC):
         project_id: str,
         name: str,
         config: CreateIndexInputConfig,
+        end_user_id: str | None = None,
+        device_sync: bool | None = None,
+        sync_limit_bytes: int | None = None,
         timeout_seconds: float | None = None,
     ) -> CreateIndexOutput:
         return cast(
             "CreateIndexOutput",
             self._call_operation(
                 "create_index",
-                {"project_id": project_id, "name": name, "config": config},
+                {
+                    "project_id": project_id,
+                    "name": name,
+                    "config": config,
+                    "end_user_id": end_user_id,
+                    "device_sync": device_sync,
+                    "sync_limit_bytes": sync_limit_bytes,
+                },
                 timeout_seconds,
             ),
         )
@@ -694,6 +833,10 @@ class SyncOperationMethods(ABC):
         *,
         project_id: str,
         name: str,
+        end_user_id: str | None = None,
+        device_sync: bool | None = None,
+        sync_limit_bytes: int | None = None,
+        embedding_model: Literal["Qwen/Qwen3-Embedding-0.6B", "BAAI/bge-m3"] | None = None,
         language: Literal[
             "albanian",
             "amharic",
@@ -815,6 +958,10 @@ class SyncOperationMethods(ABC):
                 {
                     "project_id": project_id,
                     "name": name,
+                    "end_user_id": end_user_id,
+                    "device_sync": device_sync,
+                    "sync_limit_bytes": sync_limit_bytes,
+                    "embedding_model": embedding_model,
                     "language": language,
                     "chunk_tokens": chunk_tokens,
                     "question_log_retention_days": question_log_retention_days,
@@ -1569,6 +1716,15 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def get_account_photo(
+        self,
+        *,
+        timeout_seconds: float | None = None,
+    ) -> GetAccountPhotoOutput:
+        return cast(
+            "GetAccountPhotoOutput", self._call_operation("get_account_photo", {}, timeout_seconds)
+        )
+
     def get_correction(
         self,
         *,
@@ -1627,6 +1783,23 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def get_database_sync_access(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        end_user_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetDatabaseSyncAccessOutput:
+        return cast(
+            "GetDatabaseSyncAccessOutput",
+            self._call_operation(
+                "get_database_sync_access",
+                {"project_id": project_id, "database_id": database_id, "end_user_id": end_user_id},
+                timeout_seconds,
+            ),
+        )
+
     def get_download_link(
         self,
         *,
@@ -1634,6 +1807,7 @@ class SyncOperationMethods(ABC):
         knowledge_base_id: str,
         file_id: str,
         version: str,
+        end_user_id: str | None = None,
         rendition: Literal["pdf"] | None = None,
         disposition: Literal["inline", "attachment"] | None = None,
         timeout_seconds: float | None = None,
@@ -1647,6 +1821,7 @@ class SyncOperationMethods(ABC):
                     "knowledge_base_id": knowledge_base_id,
                     "file_id": file_id,
                     "version": version,
+                    "end_user_id": end_user_id,
                     "rendition": rendition,
                     "disposition": disposition,
                 },
@@ -1881,6 +2056,19 @@ class SyncOperationMethods(ABC):
         return cast(
             "GetProjectOutput",
             self._call_operation("get_project", {"project_id": project_id}, timeout_seconds),
+        )
+
+    def get_project_encryption(
+        self,
+        *,
+        project_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetProjectEncryptionOutput:
+        return cast(
+            "GetProjectEncryptionOutput",
+            self._call_operation(
+                "get_project_encryption", {"project_id": project_id}, timeout_seconds
+            ),
         )
 
     def get_question_set(
@@ -2347,6 +2535,83 @@ class SyncOperationMethods(ABC):
                     "direction": direction,
                     "limit": limit,
                     "offset": offset,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def list_devices(
+        self,
+        *,
+        project_id: str,
+        end_user_id: str | None = None,
+        after: str | None = None,
+        search: str | None = None,
+        status: Literal["active", "revoked"] | None = None,
+        limit: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListDevicesOutput:
+        return cast(
+            "ListDevicesOutput",
+            self._call_operation(
+                "list_devices",
+                {
+                    "project_id": project_id,
+                    "end_user_id": end_user_id,
+                    "after": after,
+                    "search": search,
+                    "status": status,
+                    "limit": limit,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def list_end_users(
+        self,
+        *,
+        project_id: str,
+        database_id: str | None = None,
+        search: str | None = None,
+        after: str | None = None,
+        limit: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListEndUsersOutput:
+        return cast(
+            "ListEndUsersOutput",
+            self._call_operation(
+                "list_end_users",
+                {
+                    "project_id": project_id,
+                    "database_id": database_id,
+                    "search": search,
+                    "after": after,
+                    "limit": limit,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def list_file_grants(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        file_id: str,
+        after: str | None = None,
+        limit: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListFileGrantsOutput:
+        return cast(
+            "ListFileGrantsOutput",
+            self._call_operation(
+                "list_file_grants",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "file_id": file_id,
+                    "after": after,
+                    "limit": limit,
                 },
                 timeout_seconds,
             ),
@@ -3309,6 +3574,31 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def mint_device_token(
+        self,
+        *,
+        project_id: str,
+        device_id: str,
+        end_user_id: str,
+        resource_ids: Sequence[str],
+        read_only_database_ids: Sequence[str] | None = None,
+        timeout_seconds: float | None = None,
+    ) -> MintDeviceTokenOutput:
+        return cast(
+            "MintDeviceTokenOutput",
+            self._call_operation(
+                "mint_device_token",
+                {
+                    "project_id": project_id,
+                    "device_id": device_id,
+                    "end_user_id": end_user_id,
+                    "resource_ids": resource_ids,
+                    "read_only_database_ids": read_only_database_ids,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def preview_create_table(
         self,
         *,
@@ -3421,6 +3711,7 @@ class SyncOperationMethods(ABC):
             | PreviewTableColumnChangesInputChangesItemRename
             | PreviewTableColumnChangesInputChangesItemAlter
             | PreviewTableColumnChangesInputChangesItemDrop
+            | PreviewTableColumnChangesInputChangesItemOrder
         ],
         timeout_seconds: float | None = None,
     ) -> PreviewTableColumnChangesOutput:
@@ -3598,6 +3889,30 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def regenerate_backup_codes(
+        self,
+        *,
+        password: str,
+        code: str,
+        timeout_seconds: float | None = None,
+    ) -> RegenerateBackupCodesOutput:
+        return cast(
+            "RegenerateBackupCodesOutput",
+            self._call_operation(
+                "regenerate_backup_codes", {"password": password, "code": code}, timeout_seconds
+            ),
+        )
+
+    def remove_account_photo(
+        self,
+        *,
+        timeout_seconds: float | None = None,
+    ) -> RemoveAccountPhotoOutput:
+        return cast(
+            "RemoveAccountPhotoOutput",
+            self._call_operation("remove_account_photo", {}, timeout_seconds),
+        )
+
     def remove_member(
         self,
         *,
@@ -3627,6 +3942,19 @@ class SyncOperationMethods(ABC):
                 "remove_memory_webhook",
                 {"project_id": project_id, "memory_id": memory_id},
                 timeout_seconds,
+            ),
+        )
+
+    def remove_project_customer_key(
+        self,
+        *,
+        project_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RemoveProjectCustomerKeyOutput:
+        return cast(
+            "RemoveProjectCustomerKeyOutput",
+            self._call_operation(
+                "remove_project_customer_key", {"project_id": project_id}, timeout_seconds
             ),
         )
 
@@ -3771,6 +4099,40 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def revoke_database_sync_access(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        end_user_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RevokeDatabaseSyncAccessOutput:
+        return cast(
+            "RevokeDatabaseSyncAccessOutput",
+            self._call_operation(
+                "revoke_database_sync_access",
+                {"project_id": project_id, "database_id": database_id, "end_user_id": end_user_id},
+                timeout_seconds,
+            ),
+        )
+
+    def revoke_device(
+        self,
+        *,
+        project_id: str,
+        device_id: str,
+        end_user_id: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> RevokeDeviceOutput:
+        return cast(
+            "RevokeDeviceOutput",
+            self._call_operation(
+                "revoke_device",
+                {"project_id": project_id, "device_id": device_id, "end_user_id": end_user_id},
+                timeout_seconds,
+            ),
+        )
+
     def revoke_invitation(
         self,
         *,
@@ -3785,6 +4147,17 @@ class SyncOperationMethods(ABC):
                 {"project_id": project_id, "invitation_id": invitation_id},
                 timeout_seconds,
             ),
+        )
+
+    def rotate_project_key(
+        self,
+        *,
+        project_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RotateProjectKeyOutput:
+        return cast(
+            "RotateProjectKeyOutput",
+            self._call_operation("rotate_project_key", {"project_id": project_id}, timeout_seconds),
         )
 
     def run_database_sql(
@@ -4023,6 +4396,111 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def set_account_photo(
+        self,
+        *,
+        photo: str,
+        timeout_seconds: float | None = None,
+    ) -> SetAccountPhotoOutput:
+        return cast(
+            "SetAccountPhotoOutput",
+            self._call_operation("set_account_photo", {"photo": photo}, timeout_seconds),
+        )
+
+    def set_database_sync(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        device_sync: bool,
+        sync_limit_bytes: int | None = None,
+        timeout_seconds: float | None = None,
+    ) -> SetDatabaseSyncOutput:
+        return cast(
+            "SetDatabaseSyncOutput",
+            self._call_operation(
+                "set_database_sync",
+                {
+                    "project_id": project_id,
+                    "database_id": database_id,
+                    "device_sync": device_sync,
+                    "sync_limit_bytes": sync_limit_bytes,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def set_database_sync_access(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        end_user_id: str,
+        access: Literal["read_only", "read_write"],
+        timeout_seconds: float | None = None,
+    ) -> SetDatabaseSyncAccessOutput:
+        return cast(
+            "SetDatabaseSyncAccessOutput",
+            self._call_operation(
+                "set_database_sync_access",
+                {
+                    "project_id": project_id,
+                    "database_id": database_id,
+                    "end_user_id": end_user_id,
+                    "access": access,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def set_file_grant(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        file_id: str,
+        end_user_id: str,
+        granted: bool,
+        timeout_seconds: float | None = None,
+    ) -> SetFileGrantOutput:
+        return cast(
+            "SetFileGrantOutput",
+            self._call_operation(
+                "set_file_grant",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "file_id": file_id,
+                    "end_user_id": end_user_id,
+                    "granted": granted,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def set_index_sync(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        device_sync: bool,
+        sync_limit_bytes: int | None = None,
+        timeout_seconds: float | None = None,
+    ) -> SetIndexSyncOutput:
+        return cast(
+            "SetIndexSyncOutput",
+            self._call_operation(
+                "set_index_sync",
+                {
+                    "project_id": project_id,
+                    "index_id": index_id,
+                    "device_sync": device_sync,
+                    "sync_limit_bytes": sync_limit_bytes,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def set_memory_webhook(
         self,
         *,
@@ -4036,6 +4514,22 @@ class SyncOperationMethods(ABC):
             self._call_operation(
                 "set_memory_webhook",
                 {"project_id": project_id, "memory_id": memory_id, "url": url},
+                timeout_seconds,
+            ),
+        )
+
+    def set_project_customer_key(
+        self,
+        *,
+        project_id: str,
+        key_arn: str,
+        timeout_seconds: float | None = None,
+    ) -> SetProjectCustomerKeyOutput:
+        return cast(
+            "SetProjectCustomerKeyOutput",
+            self._call_operation(
+                "set_project_customer_key",
+                {"project_id": project_id, "key_arn": key_arn},
                 timeout_seconds,
             ),
         )
@@ -4156,6 +4650,20 @@ class SyncOperationMethods(ABC):
         timeout_seconds: float | None = None,
     ) -> SignOutOutput:
         return cast("SignOutOutput", self._call_operation("sign_out", {}, timeout_seconds))
+
+    def sign_out_other_sessions(
+        self,
+        *,
+        password: str,
+        code: str,
+        timeout_seconds: float | None = None,
+    ) -> SignOutOtherSessionsOutput:
+        return cast(
+            "SignOutOtherSessionsOutput",
+            self._call_operation(
+                "sign_out_other_sessions", {"password": password, "code": code}, timeout_seconds
+            ),
+        )
 
     def sign_up(
         self,
@@ -4380,6 +4888,17 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def update_account_name(
+        self,
+        *,
+        name: str,
+        timeout_seconds: float | None = None,
+    ) -> UpdateAccountNameOutput:
+        return cast(
+            "UpdateAccountNameOutput",
+            self._call_operation("update_account_name", {"name": name}, timeout_seconds),
+        )
+
     def update_api_key(
         self,
         *,
@@ -4403,6 +4922,7 @@ class SyncOperationMethods(ABC):
         project_id: str,
         database_id: str,
         sql_write_preview: bool | None = None,
+        sql_changed_rows_limit: int | str | Omitted | None = OMITTED,
         timeout_seconds: float | None = None,
     ) -> UpdateDatabaseOutput:
         return cast(
@@ -4413,6 +4933,7 @@ class SyncOperationMethods(ABC):
                     "project_id": project_id,
                     "database_id": database_id,
                     "sql_write_preview": sql_write_preview,
+                    "sql_changed_rows_limit": sql_changed_rows_limit,
                 },
                 timeout_seconds,
             ),
@@ -4807,6 +5328,7 @@ class SyncOperationMethods(ABC):
         *,
         challenge_token: str,
         code: str,
+        account_invitation: str | None = None,
         method: Literal["totp", "backup_code"] | None = None,
         timeout_seconds: float | None = None,
     ) -> VerifySecondFactorOutput:
@@ -4814,7 +5336,12 @@ class SyncOperationMethods(ABC):
             "VerifySecondFactorOutput",
             self._call_operation(
                 "verify_second_factor",
-                {"challenge_token": challenge_token, "code": code, "method": method},
+                {
+                    "challenge_token": challenge_token,
+                    "code": code,
+                    "account_invitation": account_invitation,
+                    "method": method,
+                },
                 timeout_seconds,
             ),
         )

@@ -57,6 +57,10 @@ __all__ = [
     "ApplyTableImportOutput",
     "ApplyTableImportOutputImported",
     "ApplyTableImportOutputImportedMigration",
+    "BeginAuthenticatorReplacementInput",
+    "BeginAuthenticatorReplacementOutput",
+    "BeginEmailChangeInput",
+    "BeginEmailChangeOutput",
     "BeginSecondFactorSetupInput",
     "BeginSecondFactorSetupOutput",
     "CancelUploadInput",
@@ -66,6 +70,8 @@ __all__ = [
     "CancelUploadOutputFileFailure",
     "CancelUploadOutputFileUnreadPartsItem",
     "CancelUploadOutputFileUnreadPartsItemFailure",
+    "ChangeAccountPasswordInput",
+    "ChangeAccountPasswordOutput",
     "ChangeTableColumnsInput",
     "ChangeTableColumnsInputChangesItemAdd",
     "ChangeTableColumnsInputChangesItemAddDefaultCurrentDate",
@@ -80,6 +86,7 @@ __all__ = [
     "ChangeTableColumnsInputChangesItemAlterDefaultCurrentTimestamp",
     "ChangeTableColumnsInputChangesItemAlterDefaultValue",
     "ChangeTableColumnsInputChangesItemDrop",
+    "ChangeTableColumnsInputChangesItemOrder",
     "ChangeTableColumnsInputChangesItemRename",
     "ChangeTableColumnsOutput",
     "ChangeTableColumnsOutputMigration",
@@ -143,6 +150,10 @@ __all__ = [
     "CompleteUploadOutputFileFailure",
     "CompleteUploadOutputFileUnreadPartsItem",
     "CompleteUploadOutputFileUnreadPartsItemFailure",
+    "ConfirmAuthenticatorReplacementInput",
+    "ConfirmAuthenticatorReplacementOutput",
+    "ConfirmEmailChangeInput",
+    "ConfirmEmailChangeOutput",
     "ConfirmSecondFactorSetupInput",
     "ConfirmSecondFactorSetupOutput",
     "ConfirmSecondFactorSetupOutputSession",
@@ -151,6 +162,7 @@ __all__ = [
     "CreateApiKeyInputPermissionsFull",
     "CreateApiKeyInputPermissionsRestricted",
     "CreateApiKeyInputPermissionsRestrictedDatabases",
+    "CreateApiKeyInputPermissionsRestrictedDevices",
     "CreateApiKeyInputPermissionsRestrictedIndexes",
     "CreateApiKeyInputPermissionsRestrictedKnowledgeBases",
     "CreateApiKeyInputPermissionsRestrictedMemory",
@@ -158,6 +170,7 @@ __all__ = [
     "CreateApiKeyOutputApiKey",
     "CreateApiKeyOutputApiKeyPermissions",
     "CreateApiKeyOutputApiKeyPermissionsDatabases",
+    "CreateApiKeyOutputApiKeyPermissionsDevices",
     "CreateApiKeyOutputApiKeyPermissionsIndexes",
     "CreateApiKeyOutputApiKeyPermissionsKnowledgeBases",
     "CreateApiKeyOutputApiKeyPermissionsMemory",
@@ -370,6 +383,8 @@ __all__ = [
     "ForgetMemoryOutput",
     "ForgetMemoryOutputPlan",
     "ForgetMemoryOutputSourcesItem",
+    "GetAccountPhotoInput",
+    "GetAccountPhotoOutput",
     "GetCorrectionInput",
     "GetCorrectionOutput",
     "GetCorrectionOutputAfter",
@@ -399,6 +414,8 @@ __all__ = [
     "GetDatabaseOutputCompaction",
     "GetDatabaseOutputCreatedBy",
     "GetDatabaseOutputSize",
+    "GetDatabaseSyncAccessInput",
+    "GetDatabaseSyncAccessOutput",
     "GetDownloadLinkInput",
     "GetDownloadLinkOutput",
     "GetFileInput",
@@ -490,6 +507,10 @@ __all__ = [
     "GetMessageOutput",
     "GetMessageOutputMemoriesItem",
     "GetMessageOutputTurnsItem",
+    "GetProjectEncryptionInput",
+    "GetProjectEncryptionOutput",
+    "GetProjectEncryptionOutputCustomerKey",
+    "GetProjectEncryptionOutputRotation",
     "GetProjectInput",
     "GetProjectOutput",
     "GetQuestionSetInput",
@@ -626,11 +647,13 @@ __all__ = [
     "ListApiKeyPermissionChangesOutputChangesItem",
     "ListApiKeyPermissionChangesOutputChangesItemPermissionsAfter",
     "ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDatabases",
+    "ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDevices",
     "ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterIndexes",
     "ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterKnowledgeBases",
     "ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterMemory",
     "ListApiKeyPermissionChangesOutputChangesItemPermissionsBefore",
     "ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDatabases",
+    "ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDevices",
     "ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeIndexes",
     "ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeKnowledgeBases",
     "ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeMemory",
@@ -639,6 +662,7 @@ __all__ = [
     "ListApiKeysOutputApiKeysItem",
     "ListApiKeysOutputApiKeysItemPermissions",
     "ListApiKeysOutputApiKeysItemPermissionsDatabases",
+    "ListApiKeysOutputApiKeysItemPermissionsDevices",
     "ListApiKeysOutputApiKeysItemPermissionsIndexes",
     "ListApiKeysOutputApiKeysItemPermissionsKnowledgeBases",
     "ListApiKeysOutputApiKeysItemPermissionsMemory",
@@ -683,6 +707,13 @@ __all__ = [
     "ListDatabasesOutputDatabasesItemCompaction",
     "ListDatabasesOutputDatabasesItemCreatedBy",
     "ListDatabasesOutputDatabasesItemSize",
+    "ListDevicesInput",
+    "ListDevicesOutput",
+    "ListDevicesOutputDevicesItem",
+    "ListEndUsersInput",
+    "ListEndUsersOutput",
+    "ListFileGrantsInput",
+    "ListFileGrantsOutput",
     "ListFileVersionsInput",
     "ListFileVersionsOutput",
     "ListFileVersionsOutputVersionsItem",
@@ -897,6 +928,8 @@ __all__ = [
     "ListVersionBlocksOutput",
     "ListVersionBlocksOutputBlocksItem",
     "ListVersionBlocksOutputBlocksItemPlace",
+    "MintDeviceTokenInput",
+    "MintDeviceTokenOutput",
     "PreviewCreateTableInput",
     "PreviewCreateTableInputColumnsItem",
     "PreviewCreateTableInputColumnsItemDefaultCurrentDate",
@@ -937,6 +970,7 @@ __all__ = [
     "PreviewTableColumnChangesInputChangesItemAlterDefaultCurrentTimestamp",
     "PreviewTableColumnChangesInputChangesItemAlterDefaultValue",
     "PreviewTableColumnChangesInputChangesItemDrop",
+    "PreviewTableColumnChangesInputChangesItemOrder",
     "PreviewTableColumnChangesInputChangesItemRename",
     "PreviewTableColumnChangesOutput",
     "PreviewTableColumnChangesOutputPreview",
@@ -993,10 +1027,18 @@ __all__ = [
     "RecoverMemoryOutput",
     "RecoverMemoryOutputPlan",
     "RecoverMemoryOutputSourcesItem",
+    "RegenerateBackupCodesInput",
+    "RegenerateBackupCodesOutput",
+    "RemoveAccountPhotoInput",
+    "RemoveAccountPhotoOutput",
     "RemoveMemberInput",
     "RemoveMemberOutput",
     "RemoveMemoryWebhookInput",
     "RemoveMemoryWebhookOutput",
+    "RemoveProjectCustomerKeyInput",
+    "RemoveProjectCustomerKeyOutput",
+    "RemoveProjectCustomerKeyOutputCustomerKey",
+    "RemoveProjectCustomerKeyOutputRotation",
     "RestoreDatabaseInput",
     "RestoreDatabaseOutput",
     "RestoreDatabaseOutputCompaction",
@@ -1036,11 +1078,20 @@ __all__ = [
     "RevokeApiKeyOutput",
     "RevokeApiKeyOutputPermissions",
     "RevokeApiKeyOutputPermissionsDatabases",
+    "RevokeApiKeyOutputPermissionsDevices",
     "RevokeApiKeyOutputPermissionsIndexes",
     "RevokeApiKeyOutputPermissionsKnowledgeBases",
     "RevokeApiKeyOutputPermissionsMemory",
+    "RevokeDatabaseSyncAccessInput",
+    "RevokeDatabaseSyncAccessOutput",
+    "RevokeDeviceInput",
+    "RevokeDeviceOutput",
     "RevokeInvitationInput",
     "RevokeInvitationOutput",
+    "RotateProjectKeyInput",
+    "RotateProjectKeyOutput",
+    "RotateProjectKeyOutputCustomerKey",
+    "RotateProjectKeyOutputRotation",
     "RunDatabaseSqlInput",
     "RunDatabaseSqlOutput",
     "RunDatabaseSqlOutputApplied",
@@ -1126,8 +1177,22 @@ __all__ = [
     "SearchKnowledgeBaseOutputPassagesItemMatchTermsItem",
     "SendMemoryFeedbackInput",
     "SendMemoryFeedbackOutput",
+    "SetAccountPhotoInput",
+    "SetAccountPhotoOutput",
+    "SetDatabaseSyncAccessInput",
+    "SetDatabaseSyncAccessOutput",
+    "SetDatabaseSyncInput",
+    "SetDatabaseSyncOutput",
+    "SetFileGrantInput",
+    "SetFileGrantOutput",
+    "SetIndexSyncInput",
+    "SetIndexSyncOutput",
     "SetMemoryWebhookInput",
     "SetMemoryWebhookOutput",
+    "SetProjectCustomerKeyInput",
+    "SetProjectCustomerKeyOutput",
+    "SetProjectCustomerKeyOutputCustomerKey",
+    "SetProjectCustomerKeyOutputRotation",
     "SettleFlaggedQuestionInput",
     "SettleFlaggedQuestionOutput",
     "SettleFlaggedQuestionOutputAnswer",
@@ -1170,6 +1235,8 @@ __all__ = [
     "SignInOutputSecondFactorRequired",
     "SignInOutputSecondFactorSetupRequired",
     "SignOutInput",
+    "SignOutOtherSessionsInput",
+    "SignOutOtherSessionsOutput",
     "SignOutOutput",
     "SignUpInput",
     "SignUpOutput",
@@ -1208,16 +1275,20 @@ __all__ = [
     "TuneMemoryOutputTuning",
     "UndoLearnedChangeInput",
     "UndoLearnedChangeOutput",
+    "UpdateAccountNameInput",
+    "UpdateAccountNameOutput",
     "UpdateApiKeyInput",
     "UpdateApiKeyInputPermissionsFull",
     "UpdateApiKeyInputPermissionsRestricted",
     "UpdateApiKeyInputPermissionsRestrictedDatabases",
+    "UpdateApiKeyInputPermissionsRestrictedDevices",
     "UpdateApiKeyInputPermissionsRestrictedIndexes",
     "UpdateApiKeyInputPermissionsRestrictedKnowledgeBases",
     "UpdateApiKeyInputPermissionsRestrictedMemory",
     "UpdateApiKeyOutput",
     "UpdateApiKeyOutputPermissions",
     "UpdateApiKeyOutputPermissionsDatabases",
+    "UpdateApiKeyOutputPermissionsDevices",
     "UpdateApiKeyOutputPermissionsIndexes",
     "UpdateApiKeyOutputPermissionsKnowledgeBases",
     "UpdateApiKeyOutputPermissionsMemory",
@@ -1730,6 +1801,26 @@ class ApplyTableImportOutput(TypedDict):
     imported: ApplyTableImportOutputImported
 
 
+class BeginAuthenticatorReplacementInput(TypedDict):
+    password: str
+    code: str
+
+
+class BeginAuthenticatorReplacementOutput(TypedDict):
+    challenge: str
+    totp_uri: str
+
+
+class BeginEmailChangeInput(TypedDict):
+    password: str
+    code: str
+    new_email: str
+
+
+class BeginEmailChangeOutput(TypedDict):
+    challenge: str
+
+
 class BeginSecondFactorSetupInput(TypedDict):
     password: str
 
@@ -1804,6 +1895,16 @@ class CancelUploadOutput(TypedDict):
     failure: CancelUploadOutputFailure | None
     created_at: str
     deadline_at: str
+
+
+class ChangeAccountPasswordInput(TypedDict):
+    password: str
+    code: str
+    new_password: str
+
+
+class ChangeAccountPasswordOutput(TypedDict):
+    saved: Literal[True]
 
 
 class ChangeTableColumnsInputChangesItemAddDefaultValue(TypedDict):
@@ -1907,6 +2008,11 @@ class ChangeTableColumnsInputChangesItemDrop(TypedDict):
     column: str
 
 
+class ChangeTableColumnsInputChangesItemOrder(TypedDict):
+    kind: Literal["order"]
+    columns: Sequence[str]
+
+
 class ChangeTableColumnsInput(TypedDict):
     project_id: str
     database_id: str
@@ -1916,6 +2022,7 @@ class ChangeTableColumnsInput(TypedDict):
         | ChangeTableColumnsInputChangesItemRename
         | ChangeTableColumnsInputChangesItemAlter
         | ChangeTableColumnsInputChangesItemDrop
+        | ChangeTableColumnsInputChangesItemOrder
     ]
     expected_migration_version: int | str
 
@@ -2082,6 +2189,9 @@ class CompactDatabaseOutputCompaction(TypedDict):
 
 
 class CompactDatabaseOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -2094,6 +2204,7 @@ class CompactDatabaseOutput(TypedDict):
     size: CompactDatabaseOutputSize | None
     compaction: CompactDatabaseOutputCompaction | None
     sql_write_preview: bool
+    sql_changed_rows_limit: float | None
 
 
 class CompareIndexSearchInputBm25(TypedDict, total=False):
@@ -2463,8 +2574,31 @@ class CompleteUploadOutput(TypedDict):
     deadline_at: str
 
 
-class ConfirmSecondFactorSetupInput(TypedDict):
+class ConfirmAuthenticatorReplacementInput(TypedDict):
+    challenge: str
     code: str
+
+
+class ConfirmAuthenticatorReplacementOutput(TypedDict):
+    saved: Literal[True]
+
+
+class ConfirmEmailChangeInput(TypedDict):
+    challenge: str
+    current_email_code: str
+    new_email_code: str
+
+
+class ConfirmEmailChangeOutput(TypedDict):
+    saved: Literal[True]
+
+
+class _ConfirmSecondFactorSetupInputRequired(TypedDict):
+    code: str
+
+
+class ConfirmSecondFactorSetupInput(_ConfirmSecondFactorSetupInputRequired, total=False):
+    account_invitation: str
 
 
 class ConfirmSecondFactorSetupOutputSessionAccount(TypedDict):
@@ -2477,10 +2611,16 @@ class ConfirmSecondFactorSetupOutputSessionAccount(TypedDict):
     is_operator: bool
 
 
-class ConfirmSecondFactorSetupOutputSession(TypedDict):
+class _ConfirmSecondFactorSetupOutputSessionRequired(TypedDict):
     account: ConfirmSecondFactorSetupOutputSessionAccount
     second_factor_enabled: bool
     expires_at: str
+
+
+class ConfirmSecondFactorSetupOutputSession(
+    _ConfirmSecondFactorSetupOutputSessionRequired, total=False
+):
+    photo_version: str | None
 
 
 class ConfirmSecondFactorSetupOutput(TypedDict):
@@ -2526,6 +2666,11 @@ class CreateApiKeyInputPermissionsRestrictedMemory(TypedDict):
     level: Literal["none", "read", "write"]
 
 
+class CreateApiKeyInputPermissionsRestrictedDevices(TypedDict, total=False):
+    list: bool
+    revoke: bool
+
+
 class _CreateApiKeyInputPermissionsRestrictedRequired(TypedDict):
     access: Literal["restricted"]
 
@@ -2537,6 +2682,7 @@ class CreateApiKeyInputPermissionsRestricted(
     indexes: CreateApiKeyInputPermissionsRestrictedIndexes
     knowledge_bases: CreateApiKeyInputPermissionsRestrictedKnowledgeBases
     memory: CreateApiKeyInputPermissionsRestrictedMemory
+    devices: CreateApiKeyInputPermissionsRestrictedDevices
 
 
 class _CreateApiKeyInputRequired(TypedDict):
@@ -2564,16 +2710,27 @@ class CreateApiKeyOutputApiKeyPermissionsKnowledgeBases(TypedDict):
     resource_ids: list[str] | None
 
 
+class CreateApiKeyOutputApiKeyPermissionsDevices(TypedDict):
+    list: bool
+    revoke: bool
+
+
 class CreateApiKeyOutputApiKeyPermissionsMemory(TypedDict):
     level: Literal["none", "read", "write"]
 
 
-class CreateApiKeyOutputApiKeyPermissions(TypedDict):
+class _CreateApiKeyOutputApiKeyPermissionsRequired(TypedDict):
     access: Literal["full", "restricted"]
     databases: CreateApiKeyOutputApiKeyPermissionsDatabases
     indexes: CreateApiKeyOutputApiKeyPermissionsIndexes
     knowledge_bases: CreateApiKeyOutputApiKeyPermissionsKnowledgeBases
     memory: CreateApiKeyOutputApiKeyPermissionsMemory
+
+
+class CreateApiKeyOutputApiKeyPermissions(
+    _CreateApiKeyOutputApiKeyPermissionsRequired, total=False
+):
+    devices: CreateApiKeyOutputApiKeyPermissionsDevices
 
 
 class CreateApiKeyOutputApiKey(TypedDict):
@@ -3097,8 +3254,12 @@ class _CreateDatabaseInputRequired(TypedDict):
 
 
 class CreateDatabaseInput(_CreateDatabaseInputRequired, total=False):
+    end_user_id: str
+    device_sync: bool
+    sync_limit_bytes: int
     migrations: Sequence[CreateDatabaseInputMigrationsItem]
     sql_write_preview: bool
+    sql_changed_rows_limit: int | str | None
 
 
 class CreateDatabaseOutputCreatedBy(TypedDict):
@@ -3125,6 +3286,9 @@ class CreateDatabaseOutputCompaction(TypedDict):
 
 
 class CreateDatabaseOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -3137,10 +3301,15 @@ class CreateDatabaseOutput(TypedDict):
     size: CreateDatabaseOutputSize | None
     compaction: CreateDatabaseOutputCompaction | None
     sql_write_preview: bool
+    sql_changed_rows_limit: float | None
 
 
-class CreateIndexInputConfigEmbedding(TypedDict):
+class _CreateIndexInputConfigEmbeddingRequired(TypedDict):
     fields: Mapping[str, str | Sequence[str]]
+
+
+class CreateIndexInputConfigEmbedding(_CreateIndexInputConfigEmbeddingRequired, total=False):
+    model: Literal["Qwen/Qwen3-Embedding-0.6B", "BAAI/bge-m3"]
 
 
 class CreateIndexInputConfigBm25(TypedDict, total=False):
@@ -3283,10 +3452,16 @@ class CreateIndexInputConfig(_CreateIndexInputConfigRequired, total=False):
     stopWords: Sequence[str]
 
 
-class CreateIndexInput(TypedDict):
+class _CreateIndexInputRequired(TypedDict):
     project_id: str
     name: str
     config: CreateIndexInputConfig
+
+
+class CreateIndexInput(_CreateIndexInputRequired, total=False):
+    end_user_id: str
+    device_sync: bool
+    sync_limit_bytes: int
 
 
 class CreateIndexOutputCreatedBy(TypedDict):
@@ -3296,6 +3471,9 @@ class CreateIndexOutputCreatedBy(TypedDict):
 
 
 class CreateIndexOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -3313,6 +3491,10 @@ class _CreateKnowledgeBaseInputRequired(TypedDict):
 
 
 class CreateKnowledgeBaseInput(_CreateKnowledgeBaseInputRequired, total=False):
+    end_user_id: str
+    device_sync: bool
+    sync_limit_bytes: int
+    embedding_model: Literal["Qwen/Qwen3-Embedding-0.6B", "BAAI/bge-m3"]
     language: Literal[
         "albanian",
         "amharic",
@@ -3433,6 +3615,9 @@ class CreateKnowledgeBaseOutputCreatedBy(TypedDict):
 
 
 class CreateKnowledgeBaseOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -3816,6 +4001,9 @@ class DeleteDatabaseOutputCompaction(TypedDict):
 
 
 class DeleteDatabaseOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -3828,6 +4016,7 @@ class DeleteDatabaseOutput(TypedDict):
     size: DeleteDatabaseOutputSize | None
     compaction: DeleteDatabaseOutputCompaction | None
     sql_write_preview: bool
+    sql_changed_rows_limit: float | None
 
 
 class DeleteFileInput(TypedDict):
@@ -3886,6 +4075,9 @@ class DeleteIndexOutputCreatedBy(TypedDict):
 
 
 class DeleteIndexOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -3919,6 +4111,9 @@ class DeleteKnowledgeBaseOutputCreatedBy(TypedDict):
 
 
 class DeleteKnowledgeBaseOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -5152,6 +5347,14 @@ class ForgetMemoryOutput(TypedDict):
     updated_at: str
 
 
+class GetAccountPhotoInput(TypedDict):
+    pass
+
+
+class GetAccountPhotoOutput(TypedDict):
+    jpeg: str | None
+
+
 class GetCorrectionInput(TypedDict):
     project_id: str
     knowledge_base_id: str
@@ -5502,6 +5705,9 @@ class GetDatabaseOutputCompaction(TypedDict):
 
 
 class GetDatabaseOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -5514,6 +5720,17 @@ class GetDatabaseOutput(TypedDict):
     size: GetDatabaseOutputSize | None
     compaction: GetDatabaseOutputCompaction | None
     sql_write_preview: bool
+    sql_changed_rows_limit: float | None
+
+
+class GetDatabaseSyncAccessInput(TypedDict):
+    project_id: str
+    database_id: str
+    end_user_id: str
+
+
+class GetDatabaseSyncAccessOutput(TypedDict):
+    access: Literal["read_only", "read_write"]
 
 
 class _GetDownloadLinkInputRequired(TypedDict):
@@ -5524,6 +5741,7 @@ class _GetDownloadLinkInputRequired(TypedDict):
 
 
 class GetDownloadLinkInput(_GetDownloadLinkInputRequired, total=False):
+    end_user_id: str
     rendition: Literal["pdf"]
     disposition: Literal["inline", "attachment"]
 
@@ -5873,6 +6091,9 @@ class GetIndexOutputCreatedBy(TypedDict):
 
 
 class GetIndexOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -5943,6 +6164,9 @@ class GetKnowledgeBaseOutputFileProgress(TypedDict):
 
 
 class GetKnowledgeBaseOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -6403,6 +6627,34 @@ class GetProjectOutput(TypedDict):
     narsil_url: str
 
 
+class GetProjectEncryptionInput(TypedDict):
+    project_id: str
+
+
+class GetProjectEncryptionOutputCustomerKey(TypedDict):
+    key_arn: str
+    state: Literal["available", "unavailable"]
+    failure_code: str | None
+    checked_at: str
+    unavailable_since: str | None
+    set_at: str
+
+
+class GetProjectEncryptionOutputRotation(TypedDict):
+    databases_moved: float
+    databases_waiting: float
+
+
+class GetProjectEncryptionOutput(TypedDict):
+    project_id: str
+    key_source: Literal["himring", "customer"]
+    customer_key: GetProjectEncryptionOutputCustomerKey | None
+    project_key_created_at: str
+    rotation: GetProjectEncryptionOutputRotation | None
+    himring_principal_arn: str | None
+    encryption_context_key: str
+
+
 class GetQuestionSetInput(TypedDict):
     project_id: str
     knowledge_base_id: str
@@ -6837,10 +7089,14 @@ class GetSessionOutputAccount(TypedDict):
     is_operator: bool
 
 
-class GetSessionOutput(TypedDict):
+class _GetSessionOutputRequired(TypedDict):
     account: GetSessionOutputAccount
     second_factor_enabled: bool
     expires_at: str
+
+
+class GetSessionOutput(_GetSessionOutputRequired, total=False):
+    photo_version: str | None
 
 
 class GetSourceInput(TypedDict):
@@ -7525,16 +7781,27 @@ class ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeKnowledgeBase
     resource_ids: list[str] | None
 
 
+class ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDevices(TypedDict):
+    list: bool
+    revoke: bool
+
+
 class ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeMemory(TypedDict):
     level: Literal["none", "read", "write"]
 
 
-class ListApiKeyPermissionChangesOutputChangesItemPermissionsBefore(TypedDict):
+class _ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeRequired(TypedDict):
     access: Literal["full", "restricted"]
     databases: ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDatabases
     indexes: ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeIndexes
     knowledge_bases: ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeKnowledgeBases
     memory: ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeMemory
+
+
+class ListApiKeyPermissionChangesOutputChangesItemPermissionsBefore(
+    _ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeRequired, total=False
+):
+    devices: ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDevices
 
 
 class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDatabases(TypedDict):
@@ -7552,16 +7819,27 @@ class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterKnowledgeBases
     resource_ids: list[str] | None
 
 
+class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDevices(TypedDict):
+    list: bool
+    revoke: bool
+
+
 class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterMemory(TypedDict):
     level: Literal["none", "read", "write"]
 
 
-class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfter(TypedDict):
+class _ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterRequired(TypedDict):
     access: Literal["full", "restricted"]
     databases: ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDatabases
     indexes: ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterIndexes
     knowledge_bases: ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterKnowledgeBases
     memory: ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterMemory
+
+
+class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfter(
+    _ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterRequired, total=False
+):
+    devices: ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDevices
 
 
 class ListApiKeyPermissionChangesOutputChangesItem(TypedDict):
@@ -7611,16 +7889,27 @@ class ListApiKeysOutputApiKeysItemPermissionsKnowledgeBases(TypedDict):
     resource_ids: list[str] | None
 
 
+class ListApiKeysOutputApiKeysItemPermissionsDevices(TypedDict):
+    list: bool
+    revoke: bool
+
+
 class ListApiKeysOutputApiKeysItemPermissionsMemory(TypedDict):
     level: Literal["none", "read", "write"]
 
 
-class ListApiKeysOutputApiKeysItemPermissions(TypedDict):
+class _ListApiKeysOutputApiKeysItemPermissionsRequired(TypedDict):
     access: Literal["full", "restricted"]
     databases: ListApiKeysOutputApiKeysItemPermissionsDatabases
     indexes: ListApiKeysOutputApiKeysItemPermissionsIndexes
     knowledge_bases: ListApiKeysOutputApiKeysItemPermissionsKnowledgeBases
     memory: ListApiKeysOutputApiKeysItemPermissionsMemory
+
+
+class ListApiKeysOutputApiKeysItemPermissions(
+    _ListApiKeysOutputApiKeysItemPermissionsRequired, total=False
+):
+    devices: ListApiKeysOutputApiKeysItemPermissionsDevices
 
 
 class ListApiKeysOutputApiKeysItem(TypedDict):
@@ -8092,6 +8381,9 @@ class ListDatabasesOutputDatabasesItemCompaction(TypedDict):
 
 
 class ListDatabasesOutputDatabasesItem(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -8104,6 +8396,7 @@ class ListDatabasesOutputDatabasesItem(TypedDict):
     size: ListDatabasesOutputDatabasesItemSize | None
     compaction: ListDatabasesOutputDatabasesItemCompaction | None
     sql_write_preview: bool
+    sql_changed_rows_limit: float | None
 
 
 class ListDatabasesOutput(TypedDict):
@@ -8111,6 +8404,58 @@ class ListDatabasesOutput(TypedDict):
     total_count: float
     limit: float
     offset: float
+
+
+class _ListDevicesInputRequired(TypedDict):
+    project_id: str
+
+
+class ListDevicesInput(_ListDevicesInputRequired, total=False):
+    end_user_id: str
+    after: str
+    search: str
+    status: Literal["active", "revoked"]
+    limit: str
+
+
+class ListDevicesOutputDevicesItem(TypedDict):
+    device_id: str
+    end_user_id: str
+    revoked_at: str | None
+
+
+class ListDevicesOutput(TypedDict):
+    devices: list[ListDevicesOutputDevicesItem]
+
+
+class _ListEndUsersInputRequired(TypedDict):
+    project_id: str
+
+
+class ListEndUsersInput(_ListEndUsersInputRequired, total=False):
+    database_id: str
+    search: str
+    after: str
+    limit: str
+
+
+class ListEndUsersOutput(TypedDict):
+    end_user_ids: list[str]
+
+
+class _ListFileGrantsInputRequired(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    file_id: str
+
+
+class ListFileGrantsInput(_ListFileGrantsInputRequired, total=False):
+    after: str
+    limit: str
+
+
+class ListFileGrantsOutput(TypedDict):
+    end_user_ids: list[str]
 
 
 class _ListFileVersionsInputRequired(TypedDict):
@@ -8463,6 +8808,9 @@ class ListIndexesOutputIndexesItemCreatedBy(TypedDict):
 
 
 class ListIndexesOutputIndexesItem(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -8539,6 +8887,9 @@ class ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy(TypedDict):
 
 
 class ListKnowledgeBasesOutputKnowledgeBasesItem(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -9156,13 +9507,17 @@ class ListOperationsOutputOperationsItemKeyPermissionsItem(TypedDict):
     only_with_field: str | None
 
 
-class ListOperationsOutputOperationsItem(TypedDict):
+class _ListOperationsOutputOperationsItemRequired(TypedDict):
     id: str
     method: Literal["GET", "POST", "DELETE"]
     path: str
     access: str
     key_permissions: list[ListOperationsOutputOperationsItemKeyPermissionsItem] | None
     summary: str
+
+
+class ListOperationsOutputOperationsItem(_ListOperationsOutputOperationsItemRequired, total=False):
+    device_permission: Literal["list", "revoke"]
 
 
 class ListOperationsOutput(TypedDict):
@@ -10212,6 +10567,22 @@ class ListVersionBlocksOutput(TypedDict):
     offset: float
 
 
+class _MintDeviceTokenInputRequired(TypedDict):
+    project_id: str
+    device_id: str
+    end_user_id: str
+    resource_ids: Sequence[str]
+
+
+class MintDeviceTokenInput(_MintDeviceTokenInputRequired, total=False):
+    read_only_database_ids: Sequence[str]
+
+
+class MintDeviceTokenOutput(TypedDict):
+    token: str
+    expires_at: str
+
+
 class PreviewCreateTableInputColumnsItemDefaultValue(TypedDict):
     kind: Literal["value"]
     value: float | str
@@ -10560,6 +10931,11 @@ class PreviewTableColumnChangesInputChangesItemDrop(TypedDict):
     column: str
 
 
+class PreviewTableColumnChangesInputChangesItemOrder(TypedDict):
+    kind: Literal["order"]
+    columns: Sequence[str]
+
+
 class PreviewTableColumnChangesInput(TypedDict):
     project_id: str
     database_id: str
@@ -10569,6 +10945,7 @@ class PreviewTableColumnChangesInput(TypedDict):
         | PreviewTableColumnChangesInputChangesItemRename
         | PreviewTableColumnChangesInputChangesItemAlter
         | PreviewTableColumnChangesInputChangesItemDrop
+        | PreviewTableColumnChangesInputChangesItemOrder
     ]
 
 
@@ -11259,6 +11636,23 @@ class RecoverMemoryOutput(TypedDict):
     updated_at: str
 
 
+class RegenerateBackupCodesInput(TypedDict):
+    password: str
+    code: str
+
+
+class RegenerateBackupCodesOutput(TypedDict):
+    backup_codes: list[str]
+
+
+class RemoveAccountPhotoInput(TypedDict):
+    pass
+
+
+class RemoveAccountPhotoOutput(TypedDict):
+    saved: Literal[True]
+
+
 class RemoveMemberInput(TypedDict):
     project_id: str
     account_id: str
@@ -11277,6 +11671,34 @@ class RemoveMemoryWebhookOutput(TypedDict):
     url: str
     created_at: str
     updated_at: str
+
+
+class RemoveProjectCustomerKeyInput(TypedDict):
+    project_id: str
+
+
+class RemoveProjectCustomerKeyOutputCustomerKey(TypedDict):
+    key_arn: str
+    state: Literal["available", "unavailable"]
+    failure_code: str | None
+    checked_at: str
+    unavailable_since: str | None
+    set_at: str
+
+
+class RemoveProjectCustomerKeyOutputRotation(TypedDict):
+    databases_moved: float
+    databases_waiting: float
+
+
+class RemoveProjectCustomerKeyOutput(TypedDict):
+    project_id: str
+    key_source: Literal["himring", "customer"]
+    customer_key: RemoveProjectCustomerKeyOutputCustomerKey | None
+    project_key_created_at: str
+    rotation: RemoveProjectCustomerKeyOutputRotation | None
+    himring_principal_arn: str | None
+    encryption_context_key: str
 
 
 class RestoreDatabaseInput(TypedDict):
@@ -11308,6 +11730,9 @@ class RestoreDatabaseOutputCompaction(TypedDict):
 
 
 class RestoreDatabaseOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -11320,6 +11745,7 @@ class RestoreDatabaseOutput(TypedDict):
     size: RestoreDatabaseOutputSize | None
     compaction: RestoreDatabaseOutputCompaction | None
     sql_write_preview: bool
+    sql_changed_rows_limit: float | None
 
 
 class RestoreFileInput(TypedDict):
@@ -11378,6 +11804,9 @@ class RestoreIndexOutputCreatedBy(TypedDict):
 
 
 class RestoreIndexOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -11402,6 +11831,9 @@ class RestoreIndexSnapshotOutputIndexCreatedBy(TypedDict):
 
 
 class RestoreIndexSnapshotOutputIndex(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -11430,6 +11862,9 @@ class RestoreKnowledgeBaseOutputCreatedBy(TypedDict):
 
 
 class RestoreKnowledgeBaseOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -11586,16 +12021,25 @@ class RevokeApiKeyOutputPermissionsKnowledgeBases(TypedDict):
     resource_ids: list[str] | None
 
 
+class RevokeApiKeyOutputPermissionsDevices(TypedDict):
+    list: bool
+    revoke: bool
+
+
 class RevokeApiKeyOutputPermissionsMemory(TypedDict):
     level: Literal["none", "read", "write"]
 
 
-class RevokeApiKeyOutputPermissions(TypedDict):
+class _RevokeApiKeyOutputPermissionsRequired(TypedDict):
     access: Literal["full", "restricted"]
     databases: RevokeApiKeyOutputPermissionsDatabases
     indexes: RevokeApiKeyOutputPermissionsIndexes
     knowledge_bases: RevokeApiKeyOutputPermissionsKnowledgeBases
     memory: RevokeApiKeyOutputPermissionsMemory
+
+
+class RevokeApiKeyOutputPermissions(_RevokeApiKeyOutputPermissionsRequired, total=False):
+    devices: RevokeApiKeyOutputPermissionsDevices
 
 
 class RevokeApiKeyOutput(TypedDict):
@@ -11614,6 +12058,31 @@ class RevokeApiKeyOutput(TypedDict):
     revoked_at: str | None
 
 
+class RevokeDatabaseSyncAccessInput(TypedDict):
+    project_id: str
+    database_id: str
+    end_user_id: str
+
+
+class RevokeDatabaseSyncAccessOutput(TypedDict):
+    revoked: Literal[True]
+
+
+class _RevokeDeviceInputRequired(TypedDict):
+    project_id: str
+    device_id: str
+
+
+class RevokeDeviceInput(_RevokeDeviceInputRequired, total=False):
+    end_user_id: str
+
+
+class RevokeDeviceOutput(TypedDict):
+    device_id: str
+    end_user_id: str
+    revoked_at: str | None
+
+
 class RevokeInvitationInput(TypedDict):
     project_id: str
     invitation_id: str
@@ -11629,6 +12098,34 @@ class RevokeInvitationOutput(TypedDict):
     expires_at: str
     accepted_at: str | None
     revoked_at: str | None
+
+
+class RotateProjectKeyInput(TypedDict):
+    project_id: str
+
+
+class RotateProjectKeyOutputCustomerKey(TypedDict):
+    key_arn: str
+    state: Literal["available", "unavailable"]
+    failure_code: str | None
+    checked_at: str
+    unavailable_since: str | None
+    set_at: str
+
+
+class RotateProjectKeyOutputRotation(TypedDict):
+    databases_moved: float
+    databases_waiting: float
+
+
+class RotateProjectKeyOutput(TypedDict):
+    project_id: str
+    key_source: Literal["himring", "customer"]
+    customer_key: RotateProjectKeyOutputCustomerKey | None
+    project_key_created_at: str
+    rotation: RotateProjectKeyOutputRotation | None
+    himring_principal_arn: str | None
+    encryption_context_key: str
 
 
 class _RunDatabaseSqlInputRequired(TypedDict):
@@ -12371,6 +12868,67 @@ class SendMemoryFeedbackOutput(TypedDict):
     created_at: str
 
 
+class SetAccountPhotoInput(TypedDict):
+    photo: str
+
+
+class SetAccountPhotoOutput(TypedDict):
+    saved: Literal[True]
+
+
+class _SetDatabaseSyncInputRequired(TypedDict):
+    project_id: str
+    database_id: str
+    device_sync: bool
+
+
+class SetDatabaseSyncInput(_SetDatabaseSyncInputRequired, total=False):
+    sync_limit_bytes: int
+
+
+class SetDatabaseSyncOutput(TypedDict):
+    device_sync: bool
+    sync_limit_bytes: float | None
+
+
+class SetDatabaseSyncAccessInput(TypedDict):
+    project_id: str
+    database_id: str
+    end_user_id: str
+    access: Literal["read_only", "read_write"]
+
+
+class SetDatabaseSyncAccessOutput(TypedDict):
+    access: Literal["read_only", "read_write"]
+
+
+class SetFileGrantInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    file_id: str
+    end_user_id: str
+    granted: bool
+
+
+class SetFileGrantOutput(TypedDict):
+    granted: bool
+
+
+class _SetIndexSyncInputRequired(TypedDict):
+    project_id: str
+    index_id: str
+    device_sync: bool
+
+
+class SetIndexSyncInput(_SetIndexSyncInputRequired, total=False):
+    sync_limit_bytes: int
+
+
+class SetIndexSyncOutput(TypedDict):
+    device_sync: bool
+    sync_limit_bytes: float | None
+
+
 class SetMemoryWebhookInput(TypedDict):
     project_id: str
     memory_id: str
@@ -12382,6 +12940,35 @@ class SetMemoryWebhookOutput(TypedDict):
     created_at: str
     updated_at: str
     signing_secret: str
+
+
+class SetProjectCustomerKeyInput(TypedDict):
+    project_id: str
+    key_arn: str
+
+
+class SetProjectCustomerKeyOutputCustomerKey(TypedDict):
+    key_arn: str
+    state: Literal["available", "unavailable"]
+    failure_code: str | None
+    checked_at: str
+    unavailable_since: str | None
+    set_at: str
+
+
+class SetProjectCustomerKeyOutputRotation(TypedDict):
+    databases_moved: float
+    databases_waiting: float
+
+
+class SetProjectCustomerKeyOutput(TypedDict):
+    project_id: str
+    key_source: Literal["himring", "customer"]
+    customer_key: SetProjectCustomerKeyOutputCustomerKey | None
+    project_key_created_at: str
+    rotation: SetProjectCustomerKeyOutputRotation | None
+    himring_principal_arn: str | None
+    encryption_context_key: str
 
 
 class _SettleFlaggedQuestionInputRequired(TypedDict):
@@ -12820,6 +13407,15 @@ class SignOutOutput(TypedDict):
     signed_out: Literal[True]
 
 
+class SignOutOtherSessionsInput(TypedDict):
+    password: str
+    code: str
+
+
+class SignOutOtherSessionsOutput(TypedDict):
+    saved: Literal[True]
+
+
 class SignUpInput(TypedDict):
     email: str
     password: str
@@ -13155,6 +13751,14 @@ class UndoLearnedChangeOutput(TypedDict):
     undone_at: str | None
 
 
+class UpdateAccountNameInput(TypedDict):
+    name: str
+
+
+class UpdateAccountNameOutput(TypedDict):
+    saved: Literal[True]
+
+
 class UpdateApiKeyInputPermissionsFull(TypedDict):
     access: Literal["full"]
 
@@ -13193,6 +13797,11 @@ class UpdateApiKeyInputPermissionsRestrictedMemory(TypedDict):
     level: Literal["none", "read", "write"]
 
 
+class UpdateApiKeyInputPermissionsRestrictedDevices(TypedDict, total=False):
+    list: bool
+    revoke: bool
+
+
 class _UpdateApiKeyInputPermissionsRestrictedRequired(TypedDict):
     access: Literal["restricted"]
 
@@ -13204,6 +13813,7 @@ class UpdateApiKeyInputPermissionsRestricted(
     indexes: UpdateApiKeyInputPermissionsRestrictedIndexes
     knowledge_bases: UpdateApiKeyInputPermissionsRestrictedKnowledgeBases
     memory: UpdateApiKeyInputPermissionsRestrictedMemory
+    devices: UpdateApiKeyInputPermissionsRestrictedDevices
 
 
 class UpdateApiKeyInput(TypedDict):
@@ -13227,16 +13837,25 @@ class UpdateApiKeyOutputPermissionsKnowledgeBases(TypedDict):
     resource_ids: list[str] | None
 
 
+class UpdateApiKeyOutputPermissionsDevices(TypedDict):
+    list: bool
+    revoke: bool
+
+
 class UpdateApiKeyOutputPermissionsMemory(TypedDict):
     level: Literal["none", "read", "write"]
 
 
-class UpdateApiKeyOutputPermissions(TypedDict):
+class _UpdateApiKeyOutputPermissionsRequired(TypedDict):
     access: Literal["full", "restricted"]
     databases: UpdateApiKeyOutputPermissionsDatabases
     indexes: UpdateApiKeyOutputPermissionsIndexes
     knowledge_bases: UpdateApiKeyOutputPermissionsKnowledgeBases
     memory: UpdateApiKeyOutputPermissionsMemory
+
+
+class UpdateApiKeyOutputPermissions(_UpdateApiKeyOutputPermissionsRequired, total=False):
+    devices: UpdateApiKeyOutputPermissionsDevices
 
 
 class UpdateApiKeyOutput(TypedDict):
@@ -13262,6 +13881,7 @@ class _UpdateDatabaseInputRequired(TypedDict):
 
 class UpdateDatabaseInput(_UpdateDatabaseInputRequired, total=False):
     sql_write_preview: bool
+    sql_changed_rows_limit: int | str | None
 
 
 class UpdateDatabaseOutputCreatedBy(TypedDict):
@@ -13288,6 +13908,9 @@ class UpdateDatabaseOutputCompaction(TypedDict):
 
 
 class UpdateDatabaseOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -13300,6 +13923,7 @@ class UpdateDatabaseOutput(TypedDict):
     size: UpdateDatabaseOutputSize | None
     compaction: UpdateDatabaseOutputCompaction | None
     sql_write_preview: bool
+    sql_changed_rows_limit: float | None
 
 
 class UpdateIndexInputBm25(TypedDict, total=False):
@@ -13461,6 +14085,9 @@ class UpdateIndexOutputCreatedBy(TypedDict):
 
 
 class UpdateIndexOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -13492,6 +14119,9 @@ class UpdateKnowledgeBaseOutputCreatedBy(TypedDict):
 
 
 class UpdateKnowledgeBaseOutput(TypedDict):
+    end_user_id: str | None
+    device_sync: bool
+    sync_limit_bytes: float | None
     id: str
     project_id: str
     name: str
@@ -14073,6 +14703,7 @@ class _VerifySecondFactorInputRequired(TypedDict):
 
 
 class VerifySecondFactorInput(_VerifySecondFactorInputRequired, total=False):
+    account_invitation: str
     method: Literal["totp", "backup_code"]
 
 
@@ -14086,10 +14717,14 @@ class VerifySecondFactorOutputSessionAccount(TypedDict):
     is_operator: bool
 
 
-class VerifySecondFactorOutputSession(TypedDict):
+class _VerifySecondFactorOutputSessionRequired(TypedDict):
     account: VerifySecondFactorOutputSessionAccount
     second_factor_enabled: bool
     expires_at: str
+
+
+class VerifySecondFactorOutputSession(_VerifySecondFactorOutputSessionRequired, total=False):
+    photo_version: str | None
 
 
 class VerifySecondFactorOutput(TypedDict):
