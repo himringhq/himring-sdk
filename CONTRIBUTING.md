@@ -36,12 +36,12 @@ The Python targets call `uv run --frozen`, so uv creates each virtual environmen
 | `packages/mcp-server/` | `mcp-server` | `@himring/mcp-server`, the `himring-mcp` command |
 | `packages/agent-hooks-python/` | `agent-hooks-python` | `himring-agent-hooks`, for LiveKit and Pipecat agents |
 | `tools/contract-server/` | `contract-server` | A stand-in for the Himring API, built from the documents in `spec/` |
-| `tools/release/` | `release` | The scripts that version and tag a release, stage each npm package for a maintainer to approve, and tag the Go module as `sdks/go/vX.Y.Z` |
+| `tools/release/` | `release` | The scripts that list the npm packages that a new spec needs released, version and tag a release, stage each npm package for a maintainer to approve, and tag the Go module as `sdks/go/vX.Y.Z` |
 | `.github/scripts/` | `repository-gates` | The dependency age gate and the supply-chain gate that CI runs |
 
 ### The spec
 
-`spec/package.json` pins one exact version of `@himring/openapi`, and `pnpm exec nx run spec:sync` copies that version's documents into `spec/`. The `spec:validate` target fails when `spec/` differs from the pinned release, so you can change the documents only by pinning a newer release and running the sync. A scheduled workflow opens that pull request when npm has a newer release.
+`spec/package.json` pins one exact version of `@himring/openapi`, and `pnpm exec nx run spec:sync` copies that version's documents into `spec/`. The `spec:validate` target fails when `spec/` differs from the pinned release, so you can change the documents only by pinning a newer release and running the sync. A scheduled workflow opens that pull request within an hour of a newer release on npm, and it merges the pull request once CI passes unless the new documents break the released clients.
 
 The documents carry values that a client needs beyond the JSON Schema under `x-himring-` keys, such as the byte limit of each upload, the extension of each download, and the API key permissions of each operation. The clients read those values from the documents, so client code holds no copy of a limit, an enum, or a file extension.
 
