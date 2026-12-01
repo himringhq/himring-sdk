@@ -66,6 +66,7 @@ class TypeUnion:
     members: tuple[str, ...] = ()
     literals: tuple[str, ...] = ()
     nullable: bool = False
+    extensible: bool = False
 
     def render(self) -> str:
         members = list(dict.fromkeys(self.members))
@@ -79,6 +80,8 @@ class TypeUnion:
         parts = [*members]
         if literals:
             parts.append(f"Literal[{', '.join(literals)}]")
+        if self.extensible and "str" not in members:
+            parts.append("str")
         if self.nullable:
             parts.append(NONE_TYPE)
         if not parts:
@@ -103,6 +106,7 @@ def merged(unions: list[TypeUnion]) -> TypeUnion:
         members=tuple(member for union in unions for member in union.members),
         literals=tuple(literal for union in unions for literal in union.literals),
         nullable=any(union.nullable for union in unions),
+        extensible=any(union.extensible for union in unions),
     )
 
 
@@ -132,6 +136,10 @@ class TypeCollector:
         _check_keywords(schema, context.place)
         if "const" in schema:
             return _literal_union([schema["const"]], context.place)
+        if context.direction == "output" and schema.get("type") == "string":
+            values = schema.get("x-extensible-enum", schema.get("enum"))
+            if values is not None:
+                return replace(_literal_union(list_at(values), context.place), extensible=True)
         if "enum" in schema:
             return _literal_union(list_at(schema["enum"]), context.place)
         if "anyOf" in schema:

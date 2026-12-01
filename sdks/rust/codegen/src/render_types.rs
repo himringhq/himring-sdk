@@ -190,7 +190,32 @@ fn struct_lines(model: &StructModel, collector: &TypeCollector) -> SpecResult<Ve
     Ok(lines)
 }
 
+fn response_enum_lines(model: &LiteralEnumModel) -> Vec<String> {
+    let mut fallback = "Unknown".to_owned();
+    while model.values.iter().any(|(variant, _)| variant == &fallback) {
+        fallback.push_str("Value");
+    }
+    let single = model.values.len() == 1;
+    let mut lines = vec!["crate::response_enum::response_enum! {".to_owned()];
+    if single {
+        lines.push("#[derive(Default)]".to_owned());
+    }
+    lines.push(format!("    {} {{", model.name));
+    for (variant, value) in &model.values {
+        if single {
+            lines.push("        #[default]".to_owned());
+        }
+        lines.push(format!("        {variant} => {value:?},"));
+    }
+    lines.push(format!("        _ => {fallback}"));
+    lines.extend(["    }".to_owned(), "}".to_owned()]);
+    lines
+}
+
 fn literal_lines(model: &LiteralEnumModel) -> Vec<String> {
+    if model.extensible {
+        return response_enum_lines(model);
+    }
     let single = model.values.len() == 1;
     let derives = if single {
         "#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]"

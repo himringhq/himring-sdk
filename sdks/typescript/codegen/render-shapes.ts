@@ -1,5 +1,5 @@
 import { inputSchemaOf } from './input-schema.ts'
-import { inlined } from './render-catalogue.ts'
+import { inlined } from './response-schema.ts'
 import { isRecord, type OperationModel, type SpecModel, SpecModelError } from './spec-model.ts'
 
 const SHAPE_TYPES: ReadonlySet<unknown> = new Set(['string', 'number', 'integer', 'boolean', 'null', 'object', 'array'])

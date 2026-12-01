@@ -65,9 +65,10 @@ func checkedLayout(upload *uploadRecord, sizeBytes int64) (int64, int64, error) 
 	size, sizeIsWhole := wholeNumber(upload.SizeBytes)
 	fits := false
 	if countIsWhole && partBytesIsWhole {
-		if upload.Method == uploadMethodSingle {
+		switch upload.Method {
+		case uploadMethodSingle:
 			fits = count == 1 && partBytes == sizeBytes
-		} else {
+		case "multipart":
 			fits = partBytes >= 1 && count == (sizeBytes+partBytes-1)/partBytes && count <= signablePartNumberMaximum
 		}
 	}

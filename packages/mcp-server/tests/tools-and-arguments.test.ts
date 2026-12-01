@@ -74,6 +74,25 @@ describe('the tools and their arguments', () => {
     ])
   })
 
+  it('returns a new access level and refuses to set it through an older client', async () => {
+    const target = { project_id: PROJECT_ID, database_id: `db_${'3a'.repeat(16)}`, end_user_id: 'account-owner' }
+    const body = { access: 'append_only' }
+    api.stub('get_database_sync_access', {
+      status: 200,
+      raw: JSON.stringify(body),
+      headers: { 'content-type': 'application/json' },
+    })
+
+    const answer = await mcp.callTool('get_database_sync_access', target)
+    expect(answer.structuredContent).toEqual(body)
+    const refused = await mcp.callTool('set_database_sync_access', { ...target, ...body }).then(
+      result => result.isError === true,
+      () => true,
+    )
+    expect(refused).toBe(true)
+    expect(api.requests.map(request => request.operation_id)).toEqual(['get_database_sync_access'])
+  })
+
   it('refuses malformed arguments before it sends any request', async () => {
     const target = { project_id: PROJECT_ID, knowledge_base_id: KNOWLEDGE_BASE_ID }
     const malformed: [string, unknown][] = [

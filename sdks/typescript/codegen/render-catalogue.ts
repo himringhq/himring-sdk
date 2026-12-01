@@ -1,26 +1,10 @@
 import { inputSchemaOf } from './input-schema.ts'
-import { isRecord, type JsonSchema, type OperationModel, type SpecModel } from './spec-model.ts'
-
-const COMPONENT_REFERENCE_PREFIX = '#/components/'
-
-export function inlined(value: unknown, components: JsonSchema, seen: ReadonlySet<string>): unknown {
-  if (Array.isArray(value)) return value.map(item => inlined(item, components, seen))
-  if (!isRecord(value)) return value
-  const reference = value.$ref
-  if (typeof reference === 'string' && reference.startsWith(COMPONENT_REFERENCE_PREFIX)) {
-    if (seen.has(reference)) throw new Error(`The reference ${reference} refers to itself.`)
-    let target: unknown = components
-    for (const part of reference.slice(COMPONENT_REFERENCE_PREFIX.length).split('/')) {
-      target = isRecord(target) ? target[part] : undefined
-    }
-    return inlined(target, components, new Set([...seen, reference]))
-  }
-  return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, inlined(child, components, seen)]))
-}
+import { inlined, responseSchemaOf } from './response-schema.ts'
+import type { JsonSchema, OperationModel, SpecModel } from './spec-model.ts'
 
 function outputSchemaOf(operation: OperationModel, components: JsonSchema): unknown {
   if (operation.response.kind !== 'json') return null
-  return inlined(operation.response.schema, components, new Set())
+  return responseSchemaOf(operation.response.schema, components)
 }
 
 export function renderCatalogue(model: SpecModel): string {

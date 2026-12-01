@@ -15,21 +15,11 @@ impl AcceptInvitationInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum AcceptInvitationOutputRole {
-    #[serde(rename = "owner")]
-    Owner,
-    #[serde(rename = "member")]
-    Member,
-}
-impl AcceptInvitationOutputRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Owner => "owner",
-            Self::Member => "member",
-        }
+crate::response_enum::response_enum! {
+    AcceptInvitationOutputRole {
+        Owner => "owner",
+        Member => "member",
+        _ => Unknown
     }
 }
 
@@ -692,27 +682,13 @@ impl AddMessagesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum AddMessagesOutputResultsItemOutcome {
-    #[serde(rename = "stored")]
-    Stored,
-    #[serde(rename = "duplicate")]
-    Duplicate,
-    #[serde(rename = "stale")]
-    Stale,
-    #[serde(rename = "conflict")]
-    Conflict,
-}
-impl AddMessagesOutputResultsItemOutcome {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Stored => "stored",
-            Self::Duplicate => "duplicate",
-            Self::Stale => "stale",
-            Self::Conflict => "conflict",
-        }
+crate::response_enum::response_enum! {
+    AddMessagesOutputResultsItemOutcome {
+        Stored => "stored",
+        Duplicate => "duplicate",
+        Stale => "stale",
+        Conflict => "conflict",
+        _ => Unknown
     }
 }
 
@@ -835,39 +811,17 @@ impl AnswerQuestionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum AnswerQuestionOutputPassagesItemFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl AnswerQuestionOutputPassagesItemFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    AnswerQuestionOutputPassagesItemFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
@@ -1392,27 +1346,13 @@ pub struct AnswerQuestionOutputPassagesItem {
     pub r#match: AnswerQuestionOutputPassagesItemMatch,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum AnswerQuestionOutputAnswerStatus {
-    #[serde(rename = "answered")]
-    Answered,
-    #[serde(rename = "not_in_passages")]
-    NotInPassages,
-    #[serde(rename = "no_passages")]
-    NoPassages,
-    #[serde(rename = "unavailable")]
-    Unavailable,
-}
-impl AnswerQuestionOutputAnswerStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Answered => "answered",
-            Self::NotInPassages => "not_in_passages",
-            Self::NoPassages => "no_passages",
-            Self::Unavailable => "unavailable",
-        }
+crate::response_enum::response_enum! {
+    AnswerQuestionOutputAnswerStatus {
+        Answered => "answered",
+        NotInPassages => "not_in_passages",
+        NoPassages => "no_passages",
+        Unavailable => "unavailable",
+        _ => Unknown
     }
 }
 
@@ -2027,126 +1967,54 @@ impl CancelUploadInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CancelUploadOutputMethod {
-    #[serde(rename = "single")]
-    Single,
-    #[serde(rename = "multipart")]
-    Multipart,
-}
-impl CancelUploadOutputMethod {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Single => "single",
-            Self::Multipart => "multipart",
-        }
+crate::response_enum::response_enum! {
+    CancelUploadOutputMethod {
+        Single => "single",
+        Multipart => "multipart",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CancelUploadOutputState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "checking")]
-    Checking,
-    #[serde(rename = "completed")]
-    Completed,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl CancelUploadOutputState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Checking => "checking",
-            Self::Completed => "completed",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    CancelUploadOutputState {
+        Open => "open",
+        Checking => "checking",
+        Completed => "completed",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CancelUploadOutputOutcome {
-    #[serde(rename = "added")]
-    Added,
-    #[serde(rename = "new_version")]
-    NewVersion,
-    #[serde(rename = "unchanged")]
-    Unchanged,
-}
-impl CancelUploadOutputOutcome {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Added => "added",
-            Self::NewVersion => "new_version",
-            Self::Unchanged => "unchanged",
-        }
+crate::response_enum::response_enum! {
+    CancelUploadOutputOutcome {
+        Added => "added",
+        NewVersion => "new_version",
+        Unchanged => "unchanged",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CancelUploadOutputFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl CancelUploadOutputFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    CancelUploadOutputFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CancelUploadOutputFileStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "processing")]
-    Processing,
-    #[serde(rename = "ready")]
-    Ready,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl CancelUploadOutputFileStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Processing => "processing",
-            Self::Ready => "ready",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    CancelUploadOutputFileStatus {
+        Queued => "queued",
+        Processing => "processing",
+        Ready => "ready",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -3078,30 +2946,14 @@ pub struct ChangeTableColumnsOutputMigration {
     pub added_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ChangeTableColumnsOutputPreviewRowChecksItemCheck {
-    #[serde(rename = "holds_nulls")]
-    HoldsNulls,
-    #[serde(rename = "values_do_not_convert")]
-    ValuesDoNotConvert,
-    #[serde(rename = "values_change_form")]
-    ValuesChangeForm,
-    #[serde(rename = "values_removed")]
-    ValuesRemoved,
-    #[serde(rename = "rows_need_value")]
-    RowsNeedValue,
-}
-impl ChangeTableColumnsOutputPreviewRowChecksItemCheck {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::HoldsNulls => "holds_nulls",
-            Self::ValuesDoNotConvert => "values_do_not_convert",
-            Self::ValuesChangeForm => "values_change_form",
-            Self::ValuesRemoved => "values_removed",
-            Self::RowsNeedValue => "rows_need_value",
-        }
+crate::response_enum::response_enum! {
+    ChangeTableColumnsOutputPreviewRowChecksItemCheck {
+        HoldsNulls => "holds_nulls",
+        ValuesDoNotConvert => "values_do_not_convert",
+        ValuesChangeForm => "values_change_form",
+        ValuesRemoved => "values_removed",
+        RowsNeedValue => "rows_need_value",
+        _ => Unknown
     }
 }
 
@@ -3625,21 +3477,11 @@ impl CompactDatabaseInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompactDatabaseOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl CompactDatabaseOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    CompactDatabaseOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -3651,27 +3493,13 @@ pub struct CompactDatabaseOutputCreatedBy {
     pub name: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompactDatabaseOutputSizeState {
-    #[serde(rename = "room")]
-    Room,
-    #[serde(rename = "over_80_percent")]
-    Over80Percent,
-    #[serde(rename = "over_95_percent")]
-    Over95Percent,
-    #[serde(rename = "at_limit")]
-    AtLimit,
-}
-impl CompactDatabaseOutputSizeState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Room => "room",
-            Self::Over80Percent => "over_80_percent",
-            Self::Over95Percent => "over_95_percent",
-            Self::AtLimit => "at_limit",
-        }
+crate::response_enum::response_enum! {
+    CompactDatabaseOutputSizeState {
+        Room => "room",
+        Over80Percent => "over_80_percent",
+        Over95Percent => "over_95_percent",
+        AtLimit => "at_limit",
+        _ => Unknown
     }
 }
 
@@ -3685,45 +3513,21 @@ pub struct CompactDatabaseOutputSize {
     pub measured_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompactDatabaseOutputCompactionState {
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "finished")]
-    Finished,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl CompactDatabaseOutputCompactionState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Running => "running",
-            Self::Finished => "finished",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    CompactDatabaseOutputCompactionState {
+        Running => "running",
+        Finished => "finished",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompactDatabaseOutputCompactionFailureCode {
-    #[serde(rename = "interrupted")]
-    Interrupted,
-    #[serde(rename = "disk_full")]
-    DiskFull,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl CompactDatabaseOutputCompactionFailureCode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Interrupted => "interrupted",
-            Self::DiskFull => "disk_full",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    CompactDatabaseOutputCompactionFailureCode {
+        Interrupted => "interrupted",
+        DiskFull => "disk_full",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -4144,60 +3948,28 @@ pub struct CompareIndexSearchOutputSavedBm25 {
     pub b: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompareIndexSearchOutputSavedPreviewMode {
-    #[serde(rename = "keyword")]
-    Keyword,
-    #[serde(rename = "vector")]
-    Vector,
-    #[serde(rename = "hybrid")]
-    Hybrid,
-}
-impl CompareIndexSearchOutputSavedPreviewMode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Keyword => "keyword",
-            Self::Vector => "vector",
-            Self::Hybrid => "hybrid",
-        }
+crate::response_enum::response_enum! {
+    CompareIndexSearchOutputSavedPreviewMode {
+        Keyword => "keyword",
+        Vector => "vector",
+        Hybrid => "hybrid",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompareIndexSearchOutputSavedPreviewFusion {
-    #[serde(rename = "rrf")]
-    Rrf,
-    #[serde(rename = "linear")]
-    Linear,
-}
-impl CompareIndexSearchOutputSavedPreviewFusion {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rrf => "rrf",
-            Self::Linear => "linear",
-        }
+crate::response_enum::response_enum! {
+    CompareIndexSearchOutputSavedPreviewFusion {
+        Rrf => "rrf",
+        Linear => "linear",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompareIndexSearchOutputSavedPreviewSortDirection {
-    #[serde(rename = "asc")]
-    Asc,
-    #[serde(rename = "desc")]
-    Desc,
-}
-impl CompareIndexSearchOutputSavedPreviewSortDirection {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Asc => "asc",
-            Self::Desc => "desc",
-        }
+crate::response_enum::response_enum! {
+    CompareIndexSearchOutputSavedPreviewSortDirection {
+        Asc => "asc",
+        Desc => "desc",
+        _ => Unknown
     }
 }
 
@@ -4208,21 +3980,11 @@ pub struct CompareIndexSearchOutputSavedPreviewSort {
     pub direction: CompareIndexSearchOutputSavedPreviewSortDirection,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompareIndexSearchOutputSavedPreviewTuningTermMatchChoice {
-    #[serde(rename = "all")]
-    All,
-    #[serde(rename = "any")]
-    Any,
-}
-impl CompareIndexSearchOutputSavedPreviewTuningTermMatchChoice {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::All => "all",
-            Self::Any => "any",
-        }
+crate::response_enum::response_enum! {
+    CompareIndexSearchOutputSavedPreviewTuningTermMatchChoice {
+        All => "all",
+        Any => "any",
+        _ => Unknown
     }
 }
 
@@ -4246,21 +4008,11 @@ impl From<f64> for CompareIndexSearchOutputSavedPreviewTuningTermMatch {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompareIndexSearchOutputSavedPreviewTuningFusion {
-    #[serde(rename = "rrf")]
-    Rrf,
-    #[serde(rename = "linear")]
-    Linear,
-}
-impl CompareIndexSearchOutputSavedPreviewTuningFusion {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rrf => "rrf",
-            Self::Linear => "linear",
-        }
+crate::response_enum::response_enum! {
+    CompareIndexSearchOutputSavedPreviewTuningFusion {
+        Rrf => "rrf",
+        Linear => "linear",
+        _ => Unknown
     }
 }
 
@@ -4353,21 +4105,11 @@ pub struct CompareIndexSearchOutputSavedPreviewTuning {
     pub vector_candidates: Option<f64>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompareIndexSearchOutputSavedPreviewFacetsItemCounted {
-    #[serde(rename = "matches")]
-    Matches,
-    #[serde(rename = "result_window")]
-    ResultWindow,
-}
-impl CompareIndexSearchOutputSavedPreviewFacetsItemCounted {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Matches => "matches",
-            Self::ResultWindow => "result_window",
-        }
+crate::response_enum::response_enum! {
+    CompareIndexSearchOutputSavedPreviewFacetsItemCounted {
+        Matches => "matches",
+        ResultWindow => "result_window",
+        _ => Unknown
     }
 }
 
@@ -4517,60 +4259,28 @@ pub struct CompareIndexSearchOutputTunedBm25 {
     pub b: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompareIndexSearchOutputTunedPreviewMode {
-    #[serde(rename = "keyword")]
-    Keyword,
-    #[serde(rename = "vector")]
-    Vector,
-    #[serde(rename = "hybrid")]
-    Hybrid,
-}
-impl CompareIndexSearchOutputTunedPreviewMode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Keyword => "keyword",
-            Self::Vector => "vector",
-            Self::Hybrid => "hybrid",
-        }
+crate::response_enum::response_enum! {
+    CompareIndexSearchOutputTunedPreviewMode {
+        Keyword => "keyword",
+        Vector => "vector",
+        Hybrid => "hybrid",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompareIndexSearchOutputTunedPreviewFusion {
-    #[serde(rename = "rrf")]
-    Rrf,
-    #[serde(rename = "linear")]
-    Linear,
-}
-impl CompareIndexSearchOutputTunedPreviewFusion {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rrf => "rrf",
-            Self::Linear => "linear",
-        }
+crate::response_enum::response_enum! {
+    CompareIndexSearchOutputTunedPreviewFusion {
+        Rrf => "rrf",
+        Linear => "linear",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompareIndexSearchOutputTunedPreviewSortDirection {
-    #[serde(rename = "asc")]
-    Asc,
-    #[serde(rename = "desc")]
-    Desc,
-}
-impl CompareIndexSearchOutputTunedPreviewSortDirection {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Asc => "asc",
-            Self::Desc => "desc",
-        }
+crate::response_enum::response_enum! {
+    CompareIndexSearchOutputTunedPreviewSortDirection {
+        Asc => "asc",
+        Desc => "desc",
+        _ => Unknown
     }
 }
 
@@ -4581,21 +4291,11 @@ pub struct CompareIndexSearchOutputTunedPreviewSort {
     pub direction: CompareIndexSearchOutputTunedPreviewSortDirection,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompareIndexSearchOutputTunedPreviewTuningTermMatchChoice {
-    #[serde(rename = "all")]
-    All,
-    #[serde(rename = "any")]
-    Any,
-}
-impl CompareIndexSearchOutputTunedPreviewTuningTermMatchChoice {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::All => "all",
-            Self::Any => "any",
-        }
+crate::response_enum::response_enum! {
+    CompareIndexSearchOutputTunedPreviewTuningTermMatchChoice {
+        All => "all",
+        Any => "any",
+        _ => Unknown
     }
 }
 
@@ -4619,21 +4319,11 @@ impl From<f64> for CompareIndexSearchOutputTunedPreviewTuningTermMatch {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompareIndexSearchOutputTunedPreviewTuningFusion {
-    #[serde(rename = "rrf")]
-    Rrf,
-    #[serde(rename = "linear")]
-    Linear,
-}
-impl CompareIndexSearchOutputTunedPreviewTuningFusion {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rrf => "rrf",
-            Self::Linear => "linear",
-        }
+crate::response_enum::response_enum! {
+    CompareIndexSearchOutputTunedPreviewTuningFusion {
+        Rrf => "rrf",
+        Linear => "linear",
+        _ => Unknown
     }
 }
 
@@ -4726,21 +4416,11 @@ pub struct CompareIndexSearchOutputTunedPreviewTuning {
     pub vector_candidates: Option<f64>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompareIndexSearchOutputTunedPreviewFacetsItemCounted {
-    #[serde(rename = "matches")]
-    Matches,
-    #[serde(rename = "result_window")]
-    ResultWindow,
-}
-impl CompareIndexSearchOutputTunedPreviewFacetsItemCounted {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Matches => "matches",
-            Self::ResultWindow => "result_window",
-        }
+crate::response_enum::response_enum! {
+    CompareIndexSearchOutputTunedPreviewFacetsItemCounted {
+        Matches => "matches",
+        ResultWindow => "result_window",
+        _ => Unknown
     }
 }
 
@@ -4912,126 +4592,54 @@ impl CompleteUploadInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompleteUploadOutputMethod {
-    #[serde(rename = "single")]
-    Single,
-    #[serde(rename = "multipart")]
-    Multipart,
-}
-impl CompleteUploadOutputMethod {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Single => "single",
-            Self::Multipart => "multipart",
-        }
+crate::response_enum::response_enum! {
+    CompleteUploadOutputMethod {
+        Single => "single",
+        Multipart => "multipart",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompleteUploadOutputState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "checking")]
-    Checking,
-    #[serde(rename = "completed")]
-    Completed,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl CompleteUploadOutputState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Checking => "checking",
-            Self::Completed => "completed",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    CompleteUploadOutputState {
+        Open => "open",
+        Checking => "checking",
+        Completed => "completed",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompleteUploadOutputOutcome {
-    #[serde(rename = "added")]
-    Added,
-    #[serde(rename = "new_version")]
-    NewVersion,
-    #[serde(rename = "unchanged")]
-    Unchanged,
-}
-impl CompleteUploadOutputOutcome {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Added => "added",
-            Self::NewVersion => "new_version",
-            Self::Unchanged => "unchanged",
-        }
+crate::response_enum::response_enum! {
+    CompleteUploadOutputOutcome {
+        Added => "added",
+        NewVersion => "new_version",
+        Unchanged => "unchanged",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompleteUploadOutputFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl CompleteUploadOutputFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    CompleteUploadOutputFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CompleteUploadOutputFileStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "processing")]
-    Processing,
-    #[serde(rename = "ready")]
-    Ready,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl CompleteUploadOutputFileStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Processing => "processing",
-            Self::Ready => "ready",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    CompleteUploadOutputFileStatus {
+        Queued => "queued",
+        Processing => "processing",
+        Ready => "ready",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -5199,24 +4807,12 @@ impl ConfirmSecondFactorSetupInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ConfirmSecondFactorSetupOutputSessionAccountStatus {
-    #[serde(rename = "pending")]
-    Pending,
-    #[serde(rename = "approved")]
-    Approved,
-    #[serde(rename = "rejected")]
-    Rejected,
-}
-impl ConfirmSecondFactorSetupOutputSessionAccountStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pending => "pending",
-            Self::Approved => "approved",
-            Self::Rejected => "rejected",
-        }
+crate::response_enum::response_enum! {
+    ConfirmSecondFactorSetupOutputSessionAccountStatus {
+        Pending => "pending",
+        Approved => "approved",
+        Rejected => "rejected",
+        _ => Unknown
     }
 }
 
@@ -5633,42 +5229,20 @@ impl CreateApiKeyInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateApiKeyOutputApiKeyPermissionsAccess {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "restricted")]
-    Restricted,
-}
-impl CreateApiKeyOutputApiKeyPermissionsAccess {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::Restricted => "restricted",
-        }
+crate::response_enum::response_enum! {
+    CreateApiKeyOutputApiKeyPermissionsAccess {
+        Full => "full",
+        Restricted => "restricted",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateApiKeyOutputApiKeyPermissionsDatabasesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl CreateApiKeyOutputApiKeyPermissionsDatabasesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    CreateApiKeyOutputApiKeyPermissionsDatabasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -5680,24 +5254,12 @@ pub struct CreateApiKeyOutputApiKeyPermissionsDatabases {
     pub resource_ids: Option<Vec<String>>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateApiKeyOutputApiKeyPermissionsIndexesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl CreateApiKeyOutputApiKeyPermissionsIndexesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    CreateApiKeyOutputApiKeyPermissionsIndexesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -5709,24 +5271,12 @@ pub struct CreateApiKeyOutputApiKeyPermissionsIndexes {
     pub resource_ids: Option<Vec<String>>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateApiKeyOutputApiKeyPermissionsKnowledgeBasesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl CreateApiKeyOutputApiKeyPermissionsKnowledgeBasesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    CreateApiKeyOutputApiKeyPermissionsKnowledgeBasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -5745,24 +5295,12 @@ pub struct CreateApiKeyOutputApiKeyPermissionsDevices {
     pub revoke: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateApiKeyOutputApiKeyPermissionsMemoryLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl CreateApiKeyOutputApiKeyPermissionsMemoryLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    CreateApiKeyOutputApiKeyPermissionsMemoryLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -6680,90 +6218,38 @@ impl CreateCorrectionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateCorrectionOutputOrigin {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "engineer")]
-    Engineer,
-}
-impl CreateCorrectionOutputOrigin {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Engineer => "engineer",
-        }
+crate::response_enum::response_enum! {
+    CreateCorrectionOutputOrigin {
+        Himring => "himring",
+        Engineer => "engineer",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateCorrectionOutputCause {
-    #[serde(rename = "ranked_lower")]
-    RankedLower,
-    #[serde(rename = "cut_across_chunks")]
-    CutAcrossChunks,
-    #[serde(rename = "different_language")]
-    DifferentLanguage,
-    #[serde(rename = "different_word")]
-    DifferentWord,
-    #[serde(rename = "old_version")]
-    OldVersion,
-    #[serde(rename = "passage_missing")]
-    PassageMissing,
-}
-impl CreateCorrectionOutputCause {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::RankedLower => "ranked_lower",
-            Self::CutAcrossChunks => "cut_across_chunks",
-            Self::DifferentLanguage => "different_language",
-            Self::DifferentWord => "different_word",
-            Self::OldVersion => "old_version",
-            Self::PassageMissing => "passage_missing",
-        }
+crate::response_enum::response_enum! {
+    CreateCorrectionOutputCause {
+        RankedLower => "ranked_lower",
+        CutAcrossChunks => "cut_across_chunks",
+        DifferentLanguage => "different_language",
+        DifferentWord => "different_word",
+        OldVersion => "old_version",
+        PassageMissing => "passage_missing",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateCorrectionOutputKind {
-    #[serde(rename = "field_boost")]
-    FieldBoost,
-    #[serde(rename = "fusion")]
-    Fusion,
-    #[serde(rename = "bm25")]
-    Bm25,
-    #[serde(rename = "stop_words")]
-    StopWords,
-    #[serde(rename = "synonyms")]
-    Synonyms,
-    #[serde(rename = "language")]
-    Language,
-    #[serde(rename = "chunking")]
-    Chunking,
-    #[serde(rename = "rebuild")]
-    Rebuild,
-    #[serde(rename = "agent_depth")]
-    AgentDepth,
-}
-impl CreateCorrectionOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::FieldBoost => "field_boost",
-            Self::Fusion => "fusion",
-            Self::Bm25 => "bm25",
-            Self::StopWords => "stop_words",
-            Self::Synonyms => "synonyms",
-            Self::Language => "language",
-            Self::Chunking => "chunking",
-            Self::Rebuild => "rebuild",
-            Self::AgentDepth => "agent_depth",
-        }
+crate::response_enum::response_enum! {
+    CreateCorrectionOutputKind {
+        FieldBoost => "field_boost",
+        Fusion => "fusion",
+        Bm25 => "bm25",
+        StopWords => "stop_words",
+        Synonyms => "synonyms",
+        Language => "language",
+        Chunking => "chunking",
+        Rebuild => "rebuild",
+        AgentDepth => "agent_depth",
+        _ => Unknown
     }
 }
 
@@ -6993,336 +6479,116 @@ impl CreateCorrectionOutputSettingLanguageKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateCorrectionOutputSettingLanguageLanguage {
-    #[serde(rename = "albanian")]
-    Albanian,
-    #[serde(rename = "amharic")]
-    Amharic,
-    #[serde(rename = "arabic")]
-    Arabic,
-    #[serde(rename = "armenian")]
-    Armenian,
-    #[serde(rename = "azerbaijani")]
-    Azerbaijani,
-    #[serde(rename = "bambara")]
-    Bambara,
-    #[serde(rename = "basque")]
-    Basque,
-    #[serde(rename = "belarusian")]
-    Belarusian,
-    #[serde(rename = "bengali")]
-    Bengali,
-    #[serde(rename = "bosnian")]
-    Bosnian,
-    #[serde(rename = "breton")]
-    Breton,
-    #[serde(rename = "bulgarian")]
-    Bulgarian,
-    #[serde(rename = "burmese")]
-    Burmese,
-    #[serde(rename = "catalan")]
-    Catalan,
-    #[serde(rename = "chinese")]
-    Chinese,
-    #[serde(rename = "croatian")]
-    Croatian,
-    #[serde(rename = "czech")]
-    Czech,
-    #[serde(rename = "dagbani")]
-    Dagbani,
-    #[serde(rename = "danish")]
-    Danish,
-    #[serde(rename = "dutch")]
-    Dutch,
-    #[serde(rename = "english")]
-    English,
-    #[serde(rename = "esperanto")]
-    Esperanto,
-    #[serde(rename = "estonian")]
-    Estonian,
-    #[serde(rename = "ewe")]
-    Ewe,
-    #[serde(rename = "faroese")]
-    Faroese,
-    #[serde(rename = "fijian")]
-    Fijian,
-    #[serde(rename = "finnish")]
-    Finnish,
-    #[serde(rename = "french")]
-    French,
-    #[serde(rename = "ga")]
-    Ga,
-    #[serde(rename = "galician")]
-    Galician,
-    #[serde(rename = "georgian")]
-    Georgian,
-    #[serde(rename = "german")]
-    German,
-    #[serde(rename = "greek")]
-    Greek,
-    #[serde(rename = "guarani")]
-    Guarani,
-    #[serde(rename = "gujarati")]
-    Gujarati,
-    #[serde(rename = "haitian-creole")]
-    HaitianCreole,
-    #[serde(rename = "hausa")]
-    Hausa,
-    #[serde(rename = "hawaiian")]
-    Hawaiian,
-    #[serde(rename = "hebrew")]
-    Hebrew,
-    #[serde(rename = "hindi")]
-    Hindi,
-    #[serde(rename = "hungarian")]
-    Hungarian,
-    #[serde(rename = "icelandic")]
-    Icelandic,
-    #[serde(rename = "igbo")]
-    Igbo,
-    #[serde(rename = "indonesian")]
-    Indonesian,
-    #[serde(rename = "irish")]
-    Irish,
-    #[serde(rename = "italian")]
-    Italian,
-    #[serde(rename = "japanese")]
-    Japanese,
-    #[serde(rename = "kannada")]
-    Kannada,
-    #[serde(rename = "kazakh")]
-    Kazakh,
-    #[serde(rename = "khmer")]
-    Khmer,
-    #[serde(rename = "kinyarwanda")]
-    Kinyarwanda,
-    #[serde(rename = "kirundi")]
-    Kirundi,
-    #[serde(rename = "korean")]
-    Korean,
-    #[serde(rename = "kurmanji")]
-    Kurmanji,
-    #[serde(rename = "kyrgyz")]
-    Kyrgyz,
-    #[serde(rename = "lao")]
-    Lao,
-    #[serde(rename = "latin")]
-    Latin,
-    #[serde(rename = "latvian")]
-    Latvian,
-    #[serde(rename = "lingala")]
-    Lingala,
-    #[serde(rename = "lithuanian")]
-    Lithuanian,
-    #[serde(rename = "luxembourgish")]
-    Luxembourgish,
-    #[serde(rename = "macedonian")]
-    Macedonian,
-    #[serde(rename = "malagasy")]
-    Malagasy,
-    #[serde(rename = "malay")]
-    Malay,
-    #[serde(rename = "malayalam")]
-    Malayalam,
-    #[serde(rename = "maltese")]
-    Maltese,
-    #[serde(rename = "maori")]
-    Maori,
-    #[serde(rename = "marathi")]
-    Marathi,
-    #[serde(rename = "nepali")]
-    Nepali,
-    #[serde(rename = "norwegian")]
-    Norwegian,
-    #[serde(rename = "oromo")]
-    Oromo,
-    #[serde(rename = "persian")]
-    Persian,
-    #[serde(rename = "polish")]
-    Polish,
-    #[serde(rename = "portuguese")]
-    Portuguese,
-    #[serde(rename = "punjabi")]
-    Punjabi,
-    #[serde(rename = "romanian")]
-    Romanian,
-    #[serde(rename = "russian")]
-    Russian,
-    #[serde(rename = "samoan")]
-    Samoan,
-    #[serde(rename = "sanskrit")]
-    Sanskrit,
-    #[serde(rename = "scottish-gaelic")]
-    ScottishGaelic,
-    #[serde(rename = "serbian")]
-    Serbian,
-    #[serde(rename = "shona")]
-    Shona,
-    #[serde(rename = "sinhala")]
-    Sinhala,
-    #[serde(rename = "slovak")]
-    Slovak,
-    #[serde(rename = "slovenian")]
-    Slovenian,
-    #[serde(rename = "sorani")]
-    Sorani,
-    #[serde(rename = "spanish")]
-    Spanish,
-    #[serde(rename = "swahili")]
-    Swahili,
-    #[serde(rename = "swedish")]
-    Swedish,
-    #[serde(rename = "tagalog")]
-    Tagalog,
-    #[serde(rename = "tamil")]
-    Tamil,
-    #[serde(rename = "tatar")]
-    Tatar,
-    #[serde(rename = "telugu")]
-    Telugu,
-    #[serde(rename = "thai")]
-    Thai,
-    #[serde(rename = "tibetan")]
-    Tibetan,
-    #[serde(rename = "tigrinya")]
-    Tigrinya,
-    #[serde(rename = "tongan")]
-    Tongan,
-    #[serde(rename = "turkish")]
-    Turkish,
-    #[serde(rename = "twi")]
-    Twi,
-    #[serde(rename = "ukrainian")]
-    Ukrainian,
-    #[serde(rename = "urdu")]
-    Urdu,
-    #[serde(rename = "vietnamese")]
-    Vietnamese,
-    #[serde(rename = "welsh")]
-    Welsh,
-    #[serde(rename = "wolof")]
-    Wolof,
-    #[serde(rename = "xhosa")]
-    Xhosa,
-    #[serde(rename = "yoruba")]
-    Yoruba,
-    #[serde(rename = "zulu")]
-    Zulu,
-}
-impl CreateCorrectionOutputSettingLanguageLanguage {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Albanian => "albanian",
-            Self::Amharic => "amharic",
-            Self::Arabic => "arabic",
-            Self::Armenian => "armenian",
-            Self::Azerbaijani => "azerbaijani",
-            Self::Bambara => "bambara",
-            Self::Basque => "basque",
-            Self::Belarusian => "belarusian",
-            Self::Bengali => "bengali",
-            Self::Bosnian => "bosnian",
-            Self::Breton => "breton",
-            Self::Bulgarian => "bulgarian",
-            Self::Burmese => "burmese",
-            Self::Catalan => "catalan",
-            Self::Chinese => "chinese",
-            Self::Croatian => "croatian",
-            Self::Czech => "czech",
-            Self::Dagbani => "dagbani",
-            Self::Danish => "danish",
-            Self::Dutch => "dutch",
-            Self::English => "english",
-            Self::Esperanto => "esperanto",
-            Self::Estonian => "estonian",
-            Self::Ewe => "ewe",
-            Self::Faroese => "faroese",
-            Self::Fijian => "fijian",
-            Self::Finnish => "finnish",
-            Self::French => "french",
-            Self::Ga => "ga",
-            Self::Galician => "galician",
-            Self::Georgian => "georgian",
-            Self::German => "german",
-            Self::Greek => "greek",
-            Self::Guarani => "guarani",
-            Self::Gujarati => "gujarati",
-            Self::HaitianCreole => "haitian-creole",
-            Self::Hausa => "hausa",
-            Self::Hawaiian => "hawaiian",
-            Self::Hebrew => "hebrew",
-            Self::Hindi => "hindi",
-            Self::Hungarian => "hungarian",
-            Self::Icelandic => "icelandic",
-            Self::Igbo => "igbo",
-            Self::Indonesian => "indonesian",
-            Self::Irish => "irish",
-            Self::Italian => "italian",
-            Self::Japanese => "japanese",
-            Self::Kannada => "kannada",
-            Self::Kazakh => "kazakh",
-            Self::Khmer => "khmer",
-            Self::Kinyarwanda => "kinyarwanda",
-            Self::Kirundi => "kirundi",
-            Self::Korean => "korean",
-            Self::Kurmanji => "kurmanji",
-            Self::Kyrgyz => "kyrgyz",
-            Self::Lao => "lao",
-            Self::Latin => "latin",
-            Self::Latvian => "latvian",
-            Self::Lingala => "lingala",
-            Self::Lithuanian => "lithuanian",
-            Self::Luxembourgish => "luxembourgish",
-            Self::Macedonian => "macedonian",
-            Self::Malagasy => "malagasy",
-            Self::Malay => "malay",
-            Self::Malayalam => "malayalam",
-            Self::Maltese => "maltese",
-            Self::Maori => "maori",
-            Self::Marathi => "marathi",
-            Self::Nepali => "nepali",
-            Self::Norwegian => "norwegian",
-            Self::Oromo => "oromo",
-            Self::Persian => "persian",
-            Self::Polish => "polish",
-            Self::Portuguese => "portuguese",
-            Self::Punjabi => "punjabi",
-            Self::Romanian => "romanian",
-            Self::Russian => "russian",
-            Self::Samoan => "samoan",
-            Self::Sanskrit => "sanskrit",
-            Self::ScottishGaelic => "scottish-gaelic",
-            Self::Serbian => "serbian",
-            Self::Shona => "shona",
-            Self::Sinhala => "sinhala",
-            Self::Slovak => "slovak",
-            Self::Slovenian => "slovenian",
-            Self::Sorani => "sorani",
-            Self::Spanish => "spanish",
-            Self::Swahili => "swahili",
-            Self::Swedish => "swedish",
-            Self::Tagalog => "tagalog",
-            Self::Tamil => "tamil",
-            Self::Tatar => "tatar",
-            Self::Telugu => "telugu",
-            Self::Thai => "thai",
-            Self::Tibetan => "tibetan",
-            Self::Tigrinya => "tigrinya",
-            Self::Tongan => "tongan",
-            Self::Turkish => "turkish",
-            Self::Twi => "twi",
-            Self::Ukrainian => "ukrainian",
-            Self::Urdu => "urdu",
-            Self::Vietnamese => "vietnamese",
-            Self::Welsh => "welsh",
-            Self::Wolof => "wolof",
-            Self::Xhosa => "xhosa",
-            Self::Yoruba => "yoruba",
-            Self::Zulu => "zulu",
-        }
+crate::response_enum::response_enum! {
+    CreateCorrectionOutputSettingLanguageLanguage {
+        Albanian => "albanian",
+        Amharic => "amharic",
+        Arabic => "arabic",
+        Armenian => "armenian",
+        Azerbaijani => "azerbaijani",
+        Bambara => "bambara",
+        Basque => "basque",
+        Belarusian => "belarusian",
+        Bengali => "bengali",
+        Bosnian => "bosnian",
+        Breton => "breton",
+        Bulgarian => "bulgarian",
+        Burmese => "burmese",
+        Catalan => "catalan",
+        Chinese => "chinese",
+        Croatian => "croatian",
+        Czech => "czech",
+        Dagbani => "dagbani",
+        Danish => "danish",
+        Dutch => "dutch",
+        English => "english",
+        Esperanto => "esperanto",
+        Estonian => "estonian",
+        Ewe => "ewe",
+        Faroese => "faroese",
+        Fijian => "fijian",
+        Finnish => "finnish",
+        French => "french",
+        Ga => "ga",
+        Galician => "galician",
+        Georgian => "georgian",
+        German => "german",
+        Greek => "greek",
+        Guarani => "guarani",
+        Gujarati => "gujarati",
+        HaitianCreole => "haitian-creole",
+        Hausa => "hausa",
+        Hawaiian => "hawaiian",
+        Hebrew => "hebrew",
+        Hindi => "hindi",
+        Hungarian => "hungarian",
+        Icelandic => "icelandic",
+        Igbo => "igbo",
+        Indonesian => "indonesian",
+        Irish => "irish",
+        Italian => "italian",
+        Japanese => "japanese",
+        Kannada => "kannada",
+        Kazakh => "kazakh",
+        Khmer => "khmer",
+        Kinyarwanda => "kinyarwanda",
+        Kirundi => "kirundi",
+        Korean => "korean",
+        Kurmanji => "kurmanji",
+        Kyrgyz => "kyrgyz",
+        Lao => "lao",
+        Latin => "latin",
+        Latvian => "latvian",
+        Lingala => "lingala",
+        Lithuanian => "lithuanian",
+        Luxembourgish => "luxembourgish",
+        Macedonian => "macedonian",
+        Malagasy => "malagasy",
+        Malay => "malay",
+        Malayalam => "malayalam",
+        Maltese => "maltese",
+        Maori => "maori",
+        Marathi => "marathi",
+        Nepali => "nepali",
+        Norwegian => "norwegian",
+        Oromo => "oromo",
+        Persian => "persian",
+        Polish => "polish",
+        Portuguese => "portuguese",
+        Punjabi => "punjabi",
+        Romanian => "romanian",
+        Russian => "russian",
+        Samoan => "samoan",
+        Sanskrit => "sanskrit",
+        ScottishGaelic => "scottish-gaelic",
+        Serbian => "serbian",
+        Shona => "shona",
+        Sinhala => "sinhala",
+        Slovak => "slovak",
+        Slovenian => "slovenian",
+        Sorani => "sorani",
+        Spanish => "spanish",
+        Swahili => "swahili",
+        Swedish => "swedish",
+        Tagalog => "tagalog",
+        Tamil => "tamil",
+        Tatar => "tatar",
+        Telugu => "telugu",
+        Thai => "thai",
+        Tibetan => "tibetan",
+        Tigrinya => "tigrinya",
+        Tongan => "tongan",
+        Turkish => "turkish",
+        Twi => "twi",
+        Ukrainian => "ukrainian",
+        Urdu => "urdu",
+        Vietnamese => "vietnamese",
+        Welsh => "welsh",
+        Wolof => "wolof",
+        Xhosa => "xhosa",
+        Yoruba => "yoruba",
+        Zulu => "zulu",
+        _ => Unknown
     }
 }
 
@@ -7467,72 +6733,30 @@ impl From<CreateCorrectionOutputSettingAgentDepth> for CreateCorrectionOutputSet
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateCorrectionOutputFileKindsItem {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl CreateCorrectionOutputFileKindsItem {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    CreateCorrectionOutputFileKindsItem {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateCorrectionOutputStatus {
-    #[serde(rename = "proposed")]
-    Proposed,
-    #[serde(rename = "trying")]
-    Trying,
-    #[serde(rename = "tried")]
-    Tried,
-    #[serde(rename = "promoting")]
-    Promoting,
-    #[serde(rename = "promoted")]
-    Promoted,
-    #[serde(rename = "discarded")]
-    Discarded,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl CreateCorrectionOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Proposed => "proposed",
-            Self::Trying => "trying",
-            Self::Tried => "tried",
-            Self::Promoting => "promoting",
-            Self::Promoted => "promoted",
-            Self::Discarded => "discarded",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    CreateCorrectionOutputStatus {
+        Proposed => "proposed",
+        Trying => "trying",
+        Tried => "tried",
+        Promoting => "promoting",
+        Promoted => "promoted",
+        Discarded => "discarded",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -7602,42 +6826,18 @@ pub struct CreateCorrectionOutputAfter {
     pub held_back: CreateCorrectionOutputAfterHeldBack,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateCorrectionOutputVerdict {
-    #[serde(rename = "untried")]
-    Untried,
-    #[serde(rename = "trying")]
-    Trying,
-    #[serde(rename = "promoted")]
-    Promoted,
-    #[serde(rename = "waits_for_person")]
-    WaitsForPerson,
-    #[serde(rename = "waits_for_held_back")]
-    WaitsForHeldBack,
-    #[serde(rename = "lowers_held_back")]
-    LowersHeldBack,
-    #[serde(rename = "no_gain")]
-    NoGain,
-    #[serde(rename = "discarded")]
-    Discarded,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl CreateCorrectionOutputVerdict {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Untried => "untried",
-            Self::Trying => "trying",
-            Self::Promoted => "promoted",
-            Self::WaitsForPerson => "waits_for_person",
-            Self::WaitsForHeldBack => "waits_for_held_back",
-            Self::LowersHeldBack => "lowers_held_back",
-            Self::NoGain => "no_gain",
-            Self::Discarded => "discarded",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    CreateCorrectionOutputVerdict {
+        Untried => "untried",
+        Trying => "trying",
+        Promoted => "promoted",
+        WaitsForPerson => "waits_for_person",
+        WaitsForHeldBack => "waits_for_held_back",
+        LowersHeldBack => "lowers_held_back",
+        NoGain => "no_gain",
+        Discarded => "discarded",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -7650,21 +6850,11 @@ pub struct CreateCorrectionOutputQuestionChanges {
     pub moved_down: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateCorrectionOutputDecidedBy {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "engineer")]
-    Engineer,
-}
-impl CreateCorrectionOutputDecidedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Engineer => "engineer",
-        }
+crate::response_enum::response_enum! {
+    CreateCorrectionOutputDecidedBy {
+        Himring => "himring",
+        Engineer => "engineer",
+        _ => Unknown
     }
 }
 
@@ -7810,21 +7000,11 @@ impl CreateDatabaseInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateDatabaseOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl CreateDatabaseOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    CreateDatabaseOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -7836,27 +7016,13 @@ pub struct CreateDatabaseOutputCreatedBy {
     pub name: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateDatabaseOutputSizeState {
-    #[serde(rename = "room")]
-    Room,
-    #[serde(rename = "over_80_percent")]
-    Over80Percent,
-    #[serde(rename = "over_95_percent")]
-    Over95Percent,
-    #[serde(rename = "at_limit")]
-    AtLimit,
-}
-impl CreateDatabaseOutputSizeState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Room => "room",
-            Self::Over80Percent => "over_80_percent",
-            Self::Over95Percent => "over_95_percent",
-            Self::AtLimit => "at_limit",
-        }
+crate::response_enum::response_enum! {
+    CreateDatabaseOutputSizeState {
+        Room => "room",
+        Over80Percent => "over_80_percent",
+        Over95Percent => "over_95_percent",
+        AtLimit => "at_limit",
+        _ => Unknown
     }
 }
 
@@ -7870,45 +7036,21 @@ pub struct CreateDatabaseOutputSize {
     pub measured_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateDatabaseOutputCompactionState {
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "finished")]
-    Finished,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl CreateDatabaseOutputCompactionState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Running => "running",
-            Self::Finished => "finished",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    CreateDatabaseOutputCompactionState {
+        Running => "running",
+        Finished => "finished",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateDatabaseOutputCompactionFailureCode {
-    #[serde(rename = "interrupted")]
-    Interrupted,
-    #[serde(rename = "disk_full")]
-    DiskFull,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl CreateDatabaseOutputCompactionFailureCode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Interrupted => "interrupted",
-            Self::DiskFull => "disk_full",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    CreateDatabaseOutputCompactionFailureCode {
+        Interrupted => "interrupted",
+        DiskFull => "disk_full",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -8710,21 +7852,11 @@ impl CreateIndexInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateIndexOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl CreateIndexOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    CreateIndexOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -9208,21 +8340,11 @@ impl CreateKnowledgeBaseInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateKnowledgeBaseOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl CreateKnowledgeBaseOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    CreateKnowledgeBaseOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -9395,117 +8517,49 @@ impl CreateMemorySourceInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateMemorySourceOutputKind {
-    #[serde(rename = "push")]
-    Push,
-    #[serde(rename = "vapi")]
-    Vapi,
-    #[serde(rename = "retell")]
-    Retell,
-    #[serde(rename = "elevenlabs")]
-    Elevenlabs,
-    #[serde(rename = "zendesk")]
-    Zendesk,
-    #[serde(rename = "s3")]
-    S3,
-    #[serde(rename = "slack")]
-    Slack,
-    #[serde(rename = "notion")]
-    Notion,
-    #[serde(rename = "confluence")]
-    Confluence,
-    #[serde(rename = "zendesk_help_center")]
-    ZendeskHelpCenter,
-    #[serde(rename = "google_drive")]
-    GoogleDrive,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "database")]
-    Database,
-}
-impl CreateMemorySourceOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Push => "push",
-            Self::Vapi => "vapi",
-            Self::Retell => "retell",
-            Self::Elevenlabs => "elevenlabs",
-            Self::Zendesk => "zendesk",
-            Self::S3 => "s3",
-            Self::Slack => "slack",
-            Self::Notion => "notion",
-            Self::Confluence => "confluence",
-            Self::ZendeskHelpCenter => "zendesk_help_center",
-            Self::GoogleDrive => "google_drive",
-            Self::Agent => "agent",
-            Self::Database => "database",
-        }
+crate::response_enum::response_enum! {
+    CreateMemorySourceOutputKind {
+        Push => "push",
+        Vapi => "vapi",
+        Retell => "retell",
+        Elevenlabs => "elevenlabs",
+        Zendesk => "zendesk",
+        S3 => "s3",
+        Slack => "slack",
+        Notion => "notion",
+        Confluence => "confluence",
+        ZendeskHelpCenter => "zendesk_help_center",
+        GoogleDrive => "google_drive",
+        Agent => "agent",
+        Database => "database",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateMemorySourceOutputSorting {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "rules_only")]
-    RulesOnly,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl CreateMemorySourceOutputSorting {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::RulesOnly => "rules_only",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    CreateMemorySourceOutputSorting {
+        Full => "full",
+        RulesOnly => "rules_only",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateMemorySourceOutputStatus {
-    #[serde(rename = "active")]
-    Active,
-    #[serde(rename = "failing")]
-    Failing,
-    #[serde(rename = "deleting")]
-    Deleting,
-}
-impl CreateMemorySourceOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Active => "active",
-            Self::Failing => "failing",
-            Self::Deleting => "deleting",
-        }
+crate::response_enum::response_enum! {
+    CreateMemorySourceOutputStatus {
+        Active => "active",
+        Failing => "failing",
+        Deleting => "deleting",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateMemorySourceOutputSignInStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "signed_in")]
-    SignedIn,
-    #[serde(rename = "expired")]
-    Expired,
-}
-impl CreateMemorySourceOutputSignInStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::SignedIn => "signed_in",
-            Self::Expired => "expired",
-        }
+crate::response_enum::response_enum! {
+    CreateMemorySourceOutputSignInStatus {
+        Waiting => "waiting",
+        SignedIn => "signed_in",
+        Expired => "expired",
+        _ => Unknown
     }
 }
 
@@ -9517,21 +8571,11 @@ pub struct CreateMemorySourceOutputSignIn {
     pub account: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateMemorySourceOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl CreateMemorySourceOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    CreateMemorySourceOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -9595,21 +8639,11 @@ impl CreateProjectInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateProjectOutputRole {
-    #[serde(rename = "owner")]
-    Owner,
-    #[serde(rename = "member")]
-    Member,
-}
-impl CreateProjectOutputRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Owner => "owner",
-            Self::Member => "member",
-        }
+crate::response_enum::response_enum! {
+    CreateProjectOutputRole {
+        Owner => "owner",
+        Member => "member",
+        _ => Unknown
     }
 }
 
@@ -9730,117 +8764,49 @@ impl CreateSourceInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateSourceOutputKind {
-    #[serde(rename = "push")]
-    Push,
-    #[serde(rename = "vapi")]
-    Vapi,
-    #[serde(rename = "retell")]
-    Retell,
-    #[serde(rename = "elevenlabs")]
-    Elevenlabs,
-    #[serde(rename = "zendesk")]
-    Zendesk,
-    #[serde(rename = "s3")]
-    S3,
-    #[serde(rename = "slack")]
-    Slack,
-    #[serde(rename = "notion")]
-    Notion,
-    #[serde(rename = "confluence")]
-    Confluence,
-    #[serde(rename = "zendesk_help_center")]
-    ZendeskHelpCenter,
-    #[serde(rename = "google_drive")]
-    GoogleDrive,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "database")]
-    Database,
-}
-impl CreateSourceOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Push => "push",
-            Self::Vapi => "vapi",
-            Self::Retell => "retell",
-            Self::Elevenlabs => "elevenlabs",
-            Self::Zendesk => "zendesk",
-            Self::S3 => "s3",
-            Self::Slack => "slack",
-            Self::Notion => "notion",
-            Self::Confluence => "confluence",
-            Self::ZendeskHelpCenter => "zendesk_help_center",
-            Self::GoogleDrive => "google_drive",
-            Self::Agent => "agent",
-            Self::Database => "database",
-        }
+crate::response_enum::response_enum! {
+    CreateSourceOutputKind {
+        Push => "push",
+        Vapi => "vapi",
+        Retell => "retell",
+        Elevenlabs => "elevenlabs",
+        Zendesk => "zendesk",
+        S3 => "s3",
+        Slack => "slack",
+        Notion => "notion",
+        Confluence => "confluence",
+        ZendeskHelpCenter => "zendesk_help_center",
+        GoogleDrive => "google_drive",
+        Agent => "agent",
+        Database => "database",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateSourceOutputSorting {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "rules_only")]
-    RulesOnly,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl CreateSourceOutputSorting {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::RulesOnly => "rules_only",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    CreateSourceOutputSorting {
+        Full => "full",
+        RulesOnly => "rules_only",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateSourceOutputStatus {
-    #[serde(rename = "active")]
-    Active,
-    #[serde(rename = "failing")]
-    Failing,
-    #[serde(rename = "deleting")]
-    Deleting,
-}
-impl CreateSourceOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Active => "active",
-            Self::Failing => "failing",
-            Self::Deleting => "deleting",
-        }
+crate::response_enum::response_enum! {
+    CreateSourceOutputStatus {
+        Active => "active",
+        Failing => "failing",
+        Deleting => "deleting",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateSourceOutputSignInStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "signed_in")]
-    SignedIn,
-    #[serde(rename = "expired")]
-    Expired,
-}
-impl CreateSourceOutputSignInStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::SignedIn => "signed_in",
-            Self::Expired => "expired",
-        }
+crate::response_enum::response_enum! {
+    CreateSourceOutputSignInStatus {
+        Waiting => "waiting",
+        SignedIn => "signed_in",
+        Expired => "expired",
+        _ => Unknown
     }
 }
 
@@ -9852,21 +8818,11 @@ pub struct CreateSourceOutputSignIn {
     pub account: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateSourceOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl CreateSourceOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    CreateSourceOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -10406,126 +9362,54 @@ impl CreateUploadInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateUploadOutputUploadMethod {
-    #[serde(rename = "single")]
-    Single,
-    #[serde(rename = "multipart")]
-    Multipart,
-}
-impl CreateUploadOutputUploadMethod {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Single => "single",
-            Self::Multipart => "multipart",
-        }
+crate::response_enum::response_enum! {
+    CreateUploadOutputUploadMethod {
+        Single => "single",
+        Multipart => "multipart",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateUploadOutputUploadState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "checking")]
-    Checking,
-    #[serde(rename = "completed")]
-    Completed,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl CreateUploadOutputUploadState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Checking => "checking",
-            Self::Completed => "completed",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    CreateUploadOutputUploadState {
+        Open => "open",
+        Checking => "checking",
+        Completed => "completed",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateUploadOutputUploadOutcome {
-    #[serde(rename = "added")]
-    Added,
-    #[serde(rename = "new_version")]
-    NewVersion,
-    #[serde(rename = "unchanged")]
-    Unchanged,
-}
-impl CreateUploadOutputUploadOutcome {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Added => "added",
-            Self::NewVersion => "new_version",
-            Self::Unchanged => "unchanged",
-        }
+crate::response_enum::response_enum! {
+    CreateUploadOutputUploadOutcome {
+        Added => "added",
+        NewVersion => "new_version",
+        Unchanged => "unchanged",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateUploadOutputUploadFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl CreateUploadOutputUploadFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    CreateUploadOutputUploadFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum CreateUploadOutputUploadFileStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "processing")]
-    Processing,
-    #[serde(rename = "ready")]
-    Ready,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl CreateUploadOutputUploadFileStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Processing => "processing",
-            Self::Ready => "ready",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    CreateUploadOutputUploadFileStatus {
+        Queued => "queued",
+        Processing => "processing",
+        Ready => "ready",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -10665,21 +9549,11 @@ impl DeleteDatabaseInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteDatabaseOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl DeleteDatabaseOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    DeleteDatabaseOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -10691,27 +9565,13 @@ pub struct DeleteDatabaseOutputCreatedBy {
     pub name: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteDatabaseOutputSizeState {
-    #[serde(rename = "room")]
-    Room,
-    #[serde(rename = "over_80_percent")]
-    Over80Percent,
-    #[serde(rename = "over_95_percent")]
-    Over95Percent,
-    #[serde(rename = "at_limit")]
-    AtLimit,
-}
-impl DeleteDatabaseOutputSizeState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Room => "room",
-            Self::Over80Percent => "over_80_percent",
-            Self::Over95Percent => "over_95_percent",
-            Self::AtLimit => "at_limit",
-        }
+crate::response_enum::response_enum! {
+    DeleteDatabaseOutputSizeState {
+        Room => "room",
+        Over80Percent => "over_80_percent",
+        Over95Percent => "over_95_percent",
+        AtLimit => "at_limit",
+        _ => Unknown
     }
 }
 
@@ -10725,45 +9585,21 @@ pub struct DeleteDatabaseOutputSize {
     pub measured_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteDatabaseOutputCompactionState {
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "finished")]
-    Finished,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl DeleteDatabaseOutputCompactionState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Running => "running",
-            Self::Finished => "finished",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    DeleteDatabaseOutputCompactionState {
+        Running => "running",
+        Finished => "finished",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteDatabaseOutputCompactionFailureCode {
-    #[serde(rename = "interrupted")]
-    Interrupted,
-    #[serde(rename = "disk_full")]
-    DiskFull,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl DeleteDatabaseOutputCompactionFailureCode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Interrupted => "interrupted",
-            Self::DiskFull => "disk_full",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    DeleteDatabaseOutputCompactionFailureCode {
+        Interrupted => "interrupted",
+        DiskFull => "disk_full",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -10831,63 +9667,27 @@ impl DeleteFileInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteFileOutputKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl DeleteFileOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    DeleteFileOutputKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteFileOutputStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "processing")]
-    Processing,
-    #[serde(rename = "ready")]
-    Ready,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl DeleteFileOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Processing => "processing",
-            Self::Ready => "ready",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    DeleteFileOutputStatus {
+        Queued => "queued",
+        Processing => "processing",
+        Ready => "ready",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -10962,21 +9762,11 @@ impl DeleteIndexInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteIndexOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl DeleteIndexOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    DeleteIndexOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -11053,21 +9843,11 @@ impl DeleteKnowledgeBaseInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteKnowledgeBaseOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl DeleteKnowledgeBaseOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    DeleteKnowledgeBaseOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -11123,21 +9903,11 @@ impl DeleteMemoryInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteMemoryOutputSettingsKnowledgeBaseChoice {
-    #[serde(rename = "every")]
-    Every,
-    #[serde(rename = "listed")]
-    Listed,
-}
-impl DeleteMemoryOutputSettingsKnowledgeBaseChoice {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Every => "every",
-            Self::Listed => "listed",
-        }
+crate::response_enum::response_enum! {
+    DeleteMemoryOutputSettingsKnowledgeBaseChoice {
+        Every => "every",
+        Listed => "listed",
+        _ => Unknown
     }
 }
 
@@ -11150,66 +9920,30 @@ pub struct DeleteMemoryOutputSettingsSubjectsItem {
     pub sensitive: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteMemoryOutputSettingsAgentPermissionsConfirmed {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl DeleteMemoryOutputSettingsAgentPermissionsConfirmed {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    DeleteMemoryOutputSettingsAgentPermissionsConfirmed {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteMemoryOutputSettingsAgentPermissionsLikely {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl DeleteMemoryOutputSettingsAgentPermissionsLikely {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    DeleteMemoryOutputSettingsAgentPermissionsLikely {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteMemoryOutputSettingsAgentPermissionsDisputed {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl DeleteMemoryOutputSettingsAgentPermissionsDisputed {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    DeleteMemoryOutputSettingsAgentPermissionsDisputed {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
@@ -11282,30 +10016,14 @@ pub struct DeleteMemoryOutputSettings {
     pub recall_checked_memories: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
-    #[serde(rename = "over_limit")]
-    OverLimit,
-    #[serde(rename = "deleted")]
-    Deleted,
-    #[serde(rename = "not_found")]
-    NotFound,
-    #[serde(rename = "not_ready")]
-    NotReady,
-    #[serde(rename = "in_another_cell")]
-    InAnotherCell,
-}
-impl DeleteMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::OverLimit => "over_limit",
-            Self::Deleted => "deleted",
-            Self::NotFound => "not_found",
-            Self::NotReady => "not_ready",
-            Self::InAnotherCell => "in_another_cell",
-        }
+crate::response_enum::response_enum! {
+    DeleteMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
+        OverLimit => "over_limit",
+        Deleted => "deleted",
+        NotFound => "not_found",
+        NotReady => "not_ready",
+        InAnotherCell => "in_another_cell",
+        _ => Unknown
     }
 }
 
@@ -11325,21 +10043,11 @@ pub struct DeleteMemoryOutputCheckedKnowledgeBases {
     pub limit: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteMemoryOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl DeleteMemoryOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    DeleteMemoryOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -11391,21 +10099,11 @@ impl DeleteMemorySavedQuestionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteMemorySavedQuestionOutputFlag {
-    #[serde(rename = "memory_replaced")]
-    MemoryReplaced,
-    #[serde(rename = "memory_forgotten")]
-    MemoryForgotten,
-}
-impl DeleteMemorySavedQuestionOutputFlag {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::MemoryReplaced => "memory_replaced",
-            Self::MemoryForgotten => "memory_forgotten",
-        }
+crate::response_enum::response_enum! {
+    DeleteMemorySavedQuestionOutputFlag {
+        MemoryReplaced => "memory_replaced",
+        MemoryForgotten => "memory_forgotten",
+        _ => Unknown
     }
 }
 
@@ -11452,117 +10150,49 @@ impl DeleteMemorySourceInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteMemorySourceOutputKind {
-    #[serde(rename = "push")]
-    Push,
-    #[serde(rename = "vapi")]
-    Vapi,
-    #[serde(rename = "retell")]
-    Retell,
-    #[serde(rename = "elevenlabs")]
-    Elevenlabs,
-    #[serde(rename = "zendesk")]
-    Zendesk,
-    #[serde(rename = "s3")]
-    S3,
-    #[serde(rename = "slack")]
-    Slack,
-    #[serde(rename = "notion")]
-    Notion,
-    #[serde(rename = "confluence")]
-    Confluence,
-    #[serde(rename = "zendesk_help_center")]
-    ZendeskHelpCenter,
-    #[serde(rename = "google_drive")]
-    GoogleDrive,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "database")]
-    Database,
-}
-impl DeleteMemorySourceOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Push => "push",
-            Self::Vapi => "vapi",
-            Self::Retell => "retell",
-            Self::Elevenlabs => "elevenlabs",
-            Self::Zendesk => "zendesk",
-            Self::S3 => "s3",
-            Self::Slack => "slack",
-            Self::Notion => "notion",
-            Self::Confluence => "confluence",
-            Self::ZendeskHelpCenter => "zendesk_help_center",
-            Self::GoogleDrive => "google_drive",
-            Self::Agent => "agent",
-            Self::Database => "database",
-        }
+crate::response_enum::response_enum! {
+    DeleteMemorySourceOutputKind {
+        Push => "push",
+        Vapi => "vapi",
+        Retell => "retell",
+        Elevenlabs => "elevenlabs",
+        Zendesk => "zendesk",
+        S3 => "s3",
+        Slack => "slack",
+        Notion => "notion",
+        Confluence => "confluence",
+        ZendeskHelpCenter => "zendesk_help_center",
+        GoogleDrive => "google_drive",
+        Agent => "agent",
+        Database => "database",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteMemorySourceOutputSorting {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "rules_only")]
-    RulesOnly,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl DeleteMemorySourceOutputSorting {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::RulesOnly => "rules_only",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    DeleteMemorySourceOutputSorting {
+        Full => "full",
+        RulesOnly => "rules_only",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteMemorySourceOutputStatus {
-    #[serde(rename = "active")]
-    Active,
-    #[serde(rename = "failing")]
-    Failing,
-    #[serde(rename = "deleting")]
-    Deleting,
-}
-impl DeleteMemorySourceOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Active => "active",
-            Self::Failing => "failing",
-            Self::Deleting => "deleting",
-        }
+crate::response_enum::response_enum! {
+    DeleteMemorySourceOutputStatus {
+        Active => "active",
+        Failing => "failing",
+        Deleting => "deleting",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteMemorySourceOutputSignInStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "signed_in")]
-    SignedIn,
-    #[serde(rename = "expired")]
-    Expired,
-}
-impl DeleteMemorySourceOutputSignInStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::SignedIn => "signed_in",
-            Self::Expired => "expired",
-        }
+crate::response_enum::response_enum! {
+    DeleteMemorySourceOutputSignInStatus {
+        Waiting => "waiting",
+        SignedIn => "signed_in",
+        Expired => "expired",
+        _ => Unknown
     }
 }
 
@@ -11574,21 +10204,11 @@ pub struct DeleteMemorySourceOutputSignIn {
     pub account: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteMemorySourceOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl DeleteMemorySourceOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    DeleteMemorySourceOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -11652,21 +10272,11 @@ impl DeleteProjectInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteProjectOutputRole {
-    #[serde(rename = "owner")]
-    Owner,
-    #[serde(rename = "member")]
-    Member,
-}
-impl DeleteProjectOutputRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Owner => "owner",
-            Self::Member => "member",
-        }
+crate::response_enum::response_enum! {
+    DeleteProjectOutputRole {
+        Owner => "owner",
+        Member => "member",
+        _ => Unknown
     }
 }
 
@@ -11738,99 +10348,43 @@ impl DeleteSavedQuestionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteSavedQuestionOutputSplit {
-    #[serde(rename = "tuning")]
-    Tuning,
-    #[serde(rename = "held_back")]
-    HeldBack,
-}
-impl DeleteSavedQuestionOutputSplit {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Tuning => "tuning",
-            Self::HeldBack => "held_back",
-        }
+crate::response_enum::response_enum! {
+    DeleteSavedQuestionOutputSplit {
+        Tuning => "tuning",
+        HeldBack => "held_back",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteSavedQuestionOutputSource {
-    #[serde(rename = "question_log")]
-    QuestionLog,
-    #[serde(rename = "file")]
-    File,
-    #[serde(rename = "api")]
-    Api,
-    #[serde(rename = "judge")]
-    Judge,
-}
-impl DeleteSavedQuestionOutputSource {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::QuestionLog => "question_log",
-            Self::File => "file",
-            Self::Api => "api",
-            Self::Judge => "judge",
-        }
+crate::response_enum::response_enum! {
+    DeleteSavedQuestionOutputSource {
+        QuestionLog => "question_log",
+        File => "file",
+        Api => "api",
+        Judge => "judge",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteSavedQuestionOutputPassageFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl DeleteSavedQuestionOutputPassageFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    DeleteSavedQuestionOutputPassageFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteSavedQuestionOutputPassageState {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "unconfirmed")]
-    Unconfirmed,
-}
-impl DeleteSavedQuestionOutputPassageState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Unconfirmed => "unconfirmed",
-        }
+crate::response_enum::response_enum! {
+    DeleteSavedQuestionOutputPassageState {
+        Confirmed => "confirmed",
+        Unconfirmed => "unconfirmed",
+        _ => Unknown
     }
 }
 
@@ -12093,24 +10647,12 @@ pub struct DeleteSavedQuestionOutputPassage {
     pub citation: Option<DeleteSavedQuestionOutputPassageCitation>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteSavedQuestionOutputBrokenChange {
-    #[serde(rename = "changed")]
-    Changed,
-    #[serde(rename = "moved")]
-    Moved,
-    #[serde(rename = "removed")]
-    Removed,
-}
-impl DeleteSavedQuestionOutputBrokenChange {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Changed => "changed",
-            Self::Moved => "moved",
-            Self::Removed => "removed",
-        }
+crate::response_enum::response_enum! {
+    DeleteSavedQuestionOutputBrokenChange {
+        Changed => "changed",
+        Moved => "moved",
+        Removed => "removed",
+        _ => Unknown
     }
 }
 
@@ -12173,117 +10715,49 @@ impl DeleteSourceInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteSourceOutputKind {
-    #[serde(rename = "push")]
-    Push,
-    #[serde(rename = "vapi")]
-    Vapi,
-    #[serde(rename = "retell")]
-    Retell,
-    #[serde(rename = "elevenlabs")]
-    Elevenlabs,
-    #[serde(rename = "zendesk")]
-    Zendesk,
-    #[serde(rename = "s3")]
-    S3,
-    #[serde(rename = "slack")]
-    Slack,
-    #[serde(rename = "notion")]
-    Notion,
-    #[serde(rename = "confluence")]
-    Confluence,
-    #[serde(rename = "zendesk_help_center")]
-    ZendeskHelpCenter,
-    #[serde(rename = "google_drive")]
-    GoogleDrive,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "database")]
-    Database,
-}
-impl DeleteSourceOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Push => "push",
-            Self::Vapi => "vapi",
-            Self::Retell => "retell",
-            Self::Elevenlabs => "elevenlabs",
-            Self::Zendesk => "zendesk",
-            Self::S3 => "s3",
-            Self::Slack => "slack",
-            Self::Notion => "notion",
-            Self::Confluence => "confluence",
-            Self::ZendeskHelpCenter => "zendesk_help_center",
-            Self::GoogleDrive => "google_drive",
-            Self::Agent => "agent",
-            Self::Database => "database",
-        }
+crate::response_enum::response_enum! {
+    DeleteSourceOutputKind {
+        Push => "push",
+        Vapi => "vapi",
+        Retell => "retell",
+        Elevenlabs => "elevenlabs",
+        Zendesk => "zendesk",
+        S3 => "s3",
+        Slack => "slack",
+        Notion => "notion",
+        Confluence => "confluence",
+        ZendeskHelpCenter => "zendesk_help_center",
+        GoogleDrive => "google_drive",
+        Agent => "agent",
+        Database => "database",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteSourceOutputSorting {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "rules_only")]
-    RulesOnly,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl DeleteSourceOutputSorting {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::RulesOnly => "rules_only",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    DeleteSourceOutputSorting {
+        Full => "full",
+        RulesOnly => "rules_only",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteSourceOutputStatus {
-    #[serde(rename = "active")]
-    Active,
-    #[serde(rename = "failing")]
-    Failing,
-    #[serde(rename = "deleting")]
-    Deleting,
-}
-impl DeleteSourceOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Active => "active",
-            Self::Failing => "failing",
-            Self::Deleting => "deleting",
-        }
+crate::response_enum::response_enum! {
+    DeleteSourceOutputStatus {
+        Active => "active",
+        Failing => "failing",
+        Deleting => "deleting",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteSourceOutputSignInStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "signed_in")]
-    SignedIn,
-    #[serde(rename = "expired")]
-    Expired,
-}
-impl DeleteSourceOutputSignInStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::SignedIn => "signed_in",
-            Self::Expired => "expired",
-        }
+crate::response_enum::response_enum! {
+    DeleteSourceOutputSignInStatus {
+        Waiting => "waiting",
+        SignedIn => "signed_in",
+        Expired => "expired",
+        _ => Unknown
     }
 }
 
@@ -12295,21 +10769,11 @@ pub struct DeleteSourceOutputSignIn {
     pub account: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DeleteSourceOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl DeleteSourceOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    DeleteSourceOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -12526,90 +10990,38 @@ impl DiscardCorrectionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DiscardCorrectionOutputOrigin {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "engineer")]
-    Engineer,
-}
-impl DiscardCorrectionOutputOrigin {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Engineer => "engineer",
-        }
+crate::response_enum::response_enum! {
+    DiscardCorrectionOutputOrigin {
+        Himring => "himring",
+        Engineer => "engineer",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DiscardCorrectionOutputCause {
-    #[serde(rename = "ranked_lower")]
-    RankedLower,
-    #[serde(rename = "cut_across_chunks")]
-    CutAcrossChunks,
-    #[serde(rename = "different_language")]
-    DifferentLanguage,
-    #[serde(rename = "different_word")]
-    DifferentWord,
-    #[serde(rename = "old_version")]
-    OldVersion,
-    #[serde(rename = "passage_missing")]
-    PassageMissing,
-}
-impl DiscardCorrectionOutputCause {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::RankedLower => "ranked_lower",
-            Self::CutAcrossChunks => "cut_across_chunks",
-            Self::DifferentLanguage => "different_language",
-            Self::DifferentWord => "different_word",
-            Self::OldVersion => "old_version",
-            Self::PassageMissing => "passage_missing",
-        }
+crate::response_enum::response_enum! {
+    DiscardCorrectionOutputCause {
+        RankedLower => "ranked_lower",
+        CutAcrossChunks => "cut_across_chunks",
+        DifferentLanguage => "different_language",
+        DifferentWord => "different_word",
+        OldVersion => "old_version",
+        PassageMissing => "passage_missing",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DiscardCorrectionOutputKind {
-    #[serde(rename = "field_boost")]
-    FieldBoost,
-    #[serde(rename = "fusion")]
-    Fusion,
-    #[serde(rename = "bm25")]
-    Bm25,
-    #[serde(rename = "stop_words")]
-    StopWords,
-    #[serde(rename = "synonyms")]
-    Synonyms,
-    #[serde(rename = "language")]
-    Language,
-    #[serde(rename = "chunking")]
-    Chunking,
-    #[serde(rename = "rebuild")]
-    Rebuild,
-    #[serde(rename = "agent_depth")]
-    AgentDepth,
-}
-impl DiscardCorrectionOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::FieldBoost => "field_boost",
-            Self::Fusion => "fusion",
-            Self::Bm25 => "bm25",
-            Self::StopWords => "stop_words",
-            Self::Synonyms => "synonyms",
-            Self::Language => "language",
-            Self::Chunking => "chunking",
-            Self::Rebuild => "rebuild",
-            Self::AgentDepth => "agent_depth",
-        }
+crate::response_enum::response_enum! {
+    DiscardCorrectionOutputKind {
+        FieldBoost => "field_boost",
+        Fusion => "fusion",
+        Bm25 => "bm25",
+        StopWords => "stop_words",
+        Synonyms => "synonyms",
+        Language => "language",
+        Chunking => "chunking",
+        Rebuild => "rebuild",
+        AgentDepth => "agent_depth",
+        _ => Unknown
     }
 }
 
@@ -12839,336 +11251,116 @@ impl DiscardCorrectionOutputSettingLanguageKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DiscardCorrectionOutputSettingLanguageLanguage {
-    #[serde(rename = "albanian")]
-    Albanian,
-    #[serde(rename = "amharic")]
-    Amharic,
-    #[serde(rename = "arabic")]
-    Arabic,
-    #[serde(rename = "armenian")]
-    Armenian,
-    #[serde(rename = "azerbaijani")]
-    Azerbaijani,
-    #[serde(rename = "bambara")]
-    Bambara,
-    #[serde(rename = "basque")]
-    Basque,
-    #[serde(rename = "belarusian")]
-    Belarusian,
-    #[serde(rename = "bengali")]
-    Bengali,
-    #[serde(rename = "bosnian")]
-    Bosnian,
-    #[serde(rename = "breton")]
-    Breton,
-    #[serde(rename = "bulgarian")]
-    Bulgarian,
-    #[serde(rename = "burmese")]
-    Burmese,
-    #[serde(rename = "catalan")]
-    Catalan,
-    #[serde(rename = "chinese")]
-    Chinese,
-    #[serde(rename = "croatian")]
-    Croatian,
-    #[serde(rename = "czech")]
-    Czech,
-    #[serde(rename = "dagbani")]
-    Dagbani,
-    #[serde(rename = "danish")]
-    Danish,
-    #[serde(rename = "dutch")]
-    Dutch,
-    #[serde(rename = "english")]
-    English,
-    #[serde(rename = "esperanto")]
-    Esperanto,
-    #[serde(rename = "estonian")]
-    Estonian,
-    #[serde(rename = "ewe")]
-    Ewe,
-    #[serde(rename = "faroese")]
-    Faroese,
-    #[serde(rename = "fijian")]
-    Fijian,
-    #[serde(rename = "finnish")]
-    Finnish,
-    #[serde(rename = "french")]
-    French,
-    #[serde(rename = "ga")]
-    Ga,
-    #[serde(rename = "galician")]
-    Galician,
-    #[serde(rename = "georgian")]
-    Georgian,
-    #[serde(rename = "german")]
-    German,
-    #[serde(rename = "greek")]
-    Greek,
-    #[serde(rename = "guarani")]
-    Guarani,
-    #[serde(rename = "gujarati")]
-    Gujarati,
-    #[serde(rename = "haitian-creole")]
-    HaitianCreole,
-    #[serde(rename = "hausa")]
-    Hausa,
-    #[serde(rename = "hawaiian")]
-    Hawaiian,
-    #[serde(rename = "hebrew")]
-    Hebrew,
-    #[serde(rename = "hindi")]
-    Hindi,
-    #[serde(rename = "hungarian")]
-    Hungarian,
-    #[serde(rename = "icelandic")]
-    Icelandic,
-    #[serde(rename = "igbo")]
-    Igbo,
-    #[serde(rename = "indonesian")]
-    Indonesian,
-    #[serde(rename = "irish")]
-    Irish,
-    #[serde(rename = "italian")]
-    Italian,
-    #[serde(rename = "japanese")]
-    Japanese,
-    #[serde(rename = "kannada")]
-    Kannada,
-    #[serde(rename = "kazakh")]
-    Kazakh,
-    #[serde(rename = "khmer")]
-    Khmer,
-    #[serde(rename = "kinyarwanda")]
-    Kinyarwanda,
-    #[serde(rename = "kirundi")]
-    Kirundi,
-    #[serde(rename = "korean")]
-    Korean,
-    #[serde(rename = "kurmanji")]
-    Kurmanji,
-    #[serde(rename = "kyrgyz")]
-    Kyrgyz,
-    #[serde(rename = "lao")]
-    Lao,
-    #[serde(rename = "latin")]
-    Latin,
-    #[serde(rename = "latvian")]
-    Latvian,
-    #[serde(rename = "lingala")]
-    Lingala,
-    #[serde(rename = "lithuanian")]
-    Lithuanian,
-    #[serde(rename = "luxembourgish")]
-    Luxembourgish,
-    #[serde(rename = "macedonian")]
-    Macedonian,
-    #[serde(rename = "malagasy")]
-    Malagasy,
-    #[serde(rename = "malay")]
-    Malay,
-    #[serde(rename = "malayalam")]
-    Malayalam,
-    #[serde(rename = "maltese")]
-    Maltese,
-    #[serde(rename = "maori")]
-    Maori,
-    #[serde(rename = "marathi")]
-    Marathi,
-    #[serde(rename = "nepali")]
-    Nepali,
-    #[serde(rename = "norwegian")]
-    Norwegian,
-    #[serde(rename = "oromo")]
-    Oromo,
-    #[serde(rename = "persian")]
-    Persian,
-    #[serde(rename = "polish")]
-    Polish,
-    #[serde(rename = "portuguese")]
-    Portuguese,
-    #[serde(rename = "punjabi")]
-    Punjabi,
-    #[serde(rename = "romanian")]
-    Romanian,
-    #[serde(rename = "russian")]
-    Russian,
-    #[serde(rename = "samoan")]
-    Samoan,
-    #[serde(rename = "sanskrit")]
-    Sanskrit,
-    #[serde(rename = "scottish-gaelic")]
-    ScottishGaelic,
-    #[serde(rename = "serbian")]
-    Serbian,
-    #[serde(rename = "shona")]
-    Shona,
-    #[serde(rename = "sinhala")]
-    Sinhala,
-    #[serde(rename = "slovak")]
-    Slovak,
-    #[serde(rename = "slovenian")]
-    Slovenian,
-    #[serde(rename = "sorani")]
-    Sorani,
-    #[serde(rename = "spanish")]
-    Spanish,
-    #[serde(rename = "swahili")]
-    Swahili,
-    #[serde(rename = "swedish")]
-    Swedish,
-    #[serde(rename = "tagalog")]
-    Tagalog,
-    #[serde(rename = "tamil")]
-    Tamil,
-    #[serde(rename = "tatar")]
-    Tatar,
-    #[serde(rename = "telugu")]
-    Telugu,
-    #[serde(rename = "thai")]
-    Thai,
-    #[serde(rename = "tibetan")]
-    Tibetan,
-    #[serde(rename = "tigrinya")]
-    Tigrinya,
-    #[serde(rename = "tongan")]
-    Tongan,
-    #[serde(rename = "turkish")]
-    Turkish,
-    #[serde(rename = "twi")]
-    Twi,
-    #[serde(rename = "ukrainian")]
-    Ukrainian,
-    #[serde(rename = "urdu")]
-    Urdu,
-    #[serde(rename = "vietnamese")]
-    Vietnamese,
-    #[serde(rename = "welsh")]
-    Welsh,
-    #[serde(rename = "wolof")]
-    Wolof,
-    #[serde(rename = "xhosa")]
-    Xhosa,
-    #[serde(rename = "yoruba")]
-    Yoruba,
-    #[serde(rename = "zulu")]
-    Zulu,
-}
-impl DiscardCorrectionOutputSettingLanguageLanguage {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Albanian => "albanian",
-            Self::Amharic => "amharic",
-            Self::Arabic => "arabic",
-            Self::Armenian => "armenian",
-            Self::Azerbaijani => "azerbaijani",
-            Self::Bambara => "bambara",
-            Self::Basque => "basque",
-            Self::Belarusian => "belarusian",
-            Self::Bengali => "bengali",
-            Self::Bosnian => "bosnian",
-            Self::Breton => "breton",
-            Self::Bulgarian => "bulgarian",
-            Self::Burmese => "burmese",
-            Self::Catalan => "catalan",
-            Self::Chinese => "chinese",
-            Self::Croatian => "croatian",
-            Self::Czech => "czech",
-            Self::Dagbani => "dagbani",
-            Self::Danish => "danish",
-            Self::Dutch => "dutch",
-            Self::English => "english",
-            Self::Esperanto => "esperanto",
-            Self::Estonian => "estonian",
-            Self::Ewe => "ewe",
-            Self::Faroese => "faroese",
-            Self::Fijian => "fijian",
-            Self::Finnish => "finnish",
-            Self::French => "french",
-            Self::Ga => "ga",
-            Self::Galician => "galician",
-            Self::Georgian => "georgian",
-            Self::German => "german",
-            Self::Greek => "greek",
-            Self::Guarani => "guarani",
-            Self::Gujarati => "gujarati",
-            Self::HaitianCreole => "haitian-creole",
-            Self::Hausa => "hausa",
-            Self::Hawaiian => "hawaiian",
-            Self::Hebrew => "hebrew",
-            Self::Hindi => "hindi",
-            Self::Hungarian => "hungarian",
-            Self::Icelandic => "icelandic",
-            Self::Igbo => "igbo",
-            Self::Indonesian => "indonesian",
-            Self::Irish => "irish",
-            Self::Italian => "italian",
-            Self::Japanese => "japanese",
-            Self::Kannada => "kannada",
-            Self::Kazakh => "kazakh",
-            Self::Khmer => "khmer",
-            Self::Kinyarwanda => "kinyarwanda",
-            Self::Kirundi => "kirundi",
-            Self::Korean => "korean",
-            Self::Kurmanji => "kurmanji",
-            Self::Kyrgyz => "kyrgyz",
-            Self::Lao => "lao",
-            Self::Latin => "latin",
-            Self::Latvian => "latvian",
-            Self::Lingala => "lingala",
-            Self::Lithuanian => "lithuanian",
-            Self::Luxembourgish => "luxembourgish",
-            Self::Macedonian => "macedonian",
-            Self::Malagasy => "malagasy",
-            Self::Malay => "malay",
-            Self::Malayalam => "malayalam",
-            Self::Maltese => "maltese",
-            Self::Maori => "maori",
-            Self::Marathi => "marathi",
-            Self::Nepali => "nepali",
-            Self::Norwegian => "norwegian",
-            Self::Oromo => "oromo",
-            Self::Persian => "persian",
-            Self::Polish => "polish",
-            Self::Portuguese => "portuguese",
-            Self::Punjabi => "punjabi",
-            Self::Romanian => "romanian",
-            Self::Russian => "russian",
-            Self::Samoan => "samoan",
-            Self::Sanskrit => "sanskrit",
-            Self::ScottishGaelic => "scottish-gaelic",
-            Self::Serbian => "serbian",
-            Self::Shona => "shona",
-            Self::Sinhala => "sinhala",
-            Self::Slovak => "slovak",
-            Self::Slovenian => "slovenian",
-            Self::Sorani => "sorani",
-            Self::Spanish => "spanish",
-            Self::Swahili => "swahili",
-            Self::Swedish => "swedish",
-            Self::Tagalog => "tagalog",
-            Self::Tamil => "tamil",
-            Self::Tatar => "tatar",
-            Self::Telugu => "telugu",
-            Self::Thai => "thai",
-            Self::Tibetan => "tibetan",
-            Self::Tigrinya => "tigrinya",
-            Self::Tongan => "tongan",
-            Self::Turkish => "turkish",
-            Self::Twi => "twi",
-            Self::Ukrainian => "ukrainian",
-            Self::Urdu => "urdu",
-            Self::Vietnamese => "vietnamese",
-            Self::Welsh => "welsh",
-            Self::Wolof => "wolof",
-            Self::Xhosa => "xhosa",
-            Self::Yoruba => "yoruba",
-            Self::Zulu => "zulu",
-        }
+crate::response_enum::response_enum! {
+    DiscardCorrectionOutputSettingLanguageLanguage {
+        Albanian => "albanian",
+        Amharic => "amharic",
+        Arabic => "arabic",
+        Armenian => "armenian",
+        Azerbaijani => "azerbaijani",
+        Bambara => "bambara",
+        Basque => "basque",
+        Belarusian => "belarusian",
+        Bengali => "bengali",
+        Bosnian => "bosnian",
+        Breton => "breton",
+        Bulgarian => "bulgarian",
+        Burmese => "burmese",
+        Catalan => "catalan",
+        Chinese => "chinese",
+        Croatian => "croatian",
+        Czech => "czech",
+        Dagbani => "dagbani",
+        Danish => "danish",
+        Dutch => "dutch",
+        English => "english",
+        Esperanto => "esperanto",
+        Estonian => "estonian",
+        Ewe => "ewe",
+        Faroese => "faroese",
+        Fijian => "fijian",
+        Finnish => "finnish",
+        French => "french",
+        Ga => "ga",
+        Galician => "galician",
+        Georgian => "georgian",
+        German => "german",
+        Greek => "greek",
+        Guarani => "guarani",
+        Gujarati => "gujarati",
+        HaitianCreole => "haitian-creole",
+        Hausa => "hausa",
+        Hawaiian => "hawaiian",
+        Hebrew => "hebrew",
+        Hindi => "hindi",
+        Hungarian => "hungarian",
+        Icelandic => "icelandic",
+        Igbo => "igbo",
+        Indonesian => "indonesian",
+        Irish => "irish",
+        Italian => "italian",
+        Japanese => "japanese",
+        Kannada => "kannada",
+        Kazakh => "kazakh",
+        Khmer => "khmer",
+        Kinyarwanda => "kinyarwanda",
+        Kirundi => "kirundi",
+        Korean => "korean",
+        Kurmanji => "kurmanji",
+        Kyrgyz => "kyrgyz",
+        Lao => "lao",
+        Latin => "latin",
+        Latvian => "latvian",
+        Lingala => "lingala",
+        Lithuanian => "lithuanian",
+        Luxembourgish => "luxembourgish",
+        Macedonian => "macedonian",
+        Malagasy => "malagasy",
+        Malay => "malay",
+        Malayalam => "malayalam",
+        Maltese => "maltese",
+        Maori => "maori",
+        Marathi => "marathi",
+        Nepali => "nepali",
+        Norwegian => "norwegian",
+        Oromo => "oromo",
+        Persian => "persian",
+        Polish => "polish",
+        Portuguese => "portuguese",
+        Punjabi => "punjabi",
+        Romanian => "romanian",
+        Russian => "russian",
+        Samoan => "samoan",
+        Sanskrit => "sanskrit",
+        ScottishGaelic => "scottish-gaelic",
+        Serbian => "serbian",
+        Shona => "shona",
+        Sinhala => "sinhala",
+        Slovak => "slovak",
+        Slovenian => "slovenian",
+        Sorani => "sorani",
+        Spanish => "spanish",
+        Swahili => "swahili",
+        Swedish => "swedish",
+        Tagalog => "tagalog",
+        Tamil => "tamil",
+        Tatar => "tatar",
+        Telugu => "telugu",
+        Thai => "thai",
+        Tibetan => "tibetan",
+        Tigrinya => "tigrinya",
+        Tongan => "tongan",
+        Turkish => "turkish",
+        Twi => "twi",
+        Ukrainian => "ukrainian",
+        Urdu => "urdu",
+        Vietnamese => "vietnamese",
+        Welsh => "welsh",
+        Wolof => "wolof",
+        Xhosa => "xhosa",
+        Yoruba => "yoruba",
+        Zulu => "zulu",
+        _ => Unknown
     }
 }
 
@@ -13313,72 +11505,30 @@ impl From<DiscardCorrectionOutputSettingAgentDepth> for DiscardCorrectionOutputS
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DiscardCorrectionOutputFileKindsItem {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl DiscardCorrectionOutputFileKindsItem {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    DiscardCorrectionOutputFileKindsItem {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DiscardCorrectionOutputStatus {
-    #[serde(rename = "proposed")]
-    Proposed,
-    #[serde(rename = "trying")]
-    Trying,
-    #[serde(rename = "tried")]
-    Tried,
-    #[serde(rename = "promoting")]
-    Promoting,
-    #[serde(rename = "promoted")]
-    Promoted,
-    #[serde(rename = "discarded")]
-    Discarded,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl DiscardCorrectionOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Proposed => "proposed",
-            Self::Trying => "trying",
-            Self::Tried => "tried",
-            Self::Promoting => "promoting",
-            Self::Promoted => "promoted",
-            Self::Discarded => "discarded",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    DiscardCorrectionOutputStatus {
+        Proposed => "proposed",
+        Trying => "trying",
+        Tried => "tried",
+        Promoting => "promoting",
+        Promoted => "promoted",
+        Discarded => "discarded",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -13448,42 +11598,18 @@ pub struct DiscardCorrectionOutputAfter {
     pub held_back: DiscardCorrectionOutputAfterHeldBack,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DiscardCorrectionOutputVerdict {
-    #[serde(rename = "untried")]
-    Untried,
-    #[serde(rename = "trying")]
-    Trying,
-    #[serde(rename = "promoted")]
-    Promoted,
-    #[serde(rename = "waits_for_person")]
-    WaitsForPerson,
-    #[serde(rename = "waits_for_held_back")]
-    WaitsForHeldBack,
-    #[serde(rename = "lowers_held_back")]
-    LowersHeldBack,
-    #[serde(rename = "no_gain")]
-    NoGain,
-    #[serde(rename = "discarded")]
-    Discarded,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl DiscardCorrectionOutputVerdict {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Untried => "untried",
-            Self::Trying => "trying",
-            Self::Promoted => "promoted",
-            Self::WaitsForPerson => "waits_for_person",
-            Self::WaitsForHeldBack => "waits_for_held_back",
-            Self::LowersHeldBack => "lowers_held_back",
-            Self::NoGain => "no_gain",
-            Self::Discarded => "discarded",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    DiscardCorrectionOutputVerdict {
+        Untried => "untried",
+        Trying => "trying",
+        Promoted => "promoted",
+        WaitsForPerson => "waits_for_person",
+        WaitsForHeldBack => "waits_for_held_back",
+        LowersHeldBack => "lowers_held_back",
+        NoGain => "no_gain",
+        Discarded => "discarded",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -13496,21 +11622,11 @@ pub struct DiscardCorrectionOutputQuestionChanges {
     pub moved_down: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DiscardCorrectionOutputDecidedBy {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "engineer")]
-    Engineer,
-}
-impl DiscardCorrectionOutputDecidedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Engineer => "engineer",
-        }
+crate::response_enum::response_enum! {
+    DiscardCorrectionOutputDecidedBy {
+        Himring => "himring",
+        Engineer => "engineer",
+        _ => Unknown
     }
 }
 
@@ -13603,81 +11719,35 @@ impl DismissFlaggedQuestionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DismissFlaggedQuestionOutputStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "saved")]
-    Saved,
-    #[serde(rename = "unsure")]
-    Unsure,
-    #[serde(rename = "unanswerable")]
-    Unanswerable,
-}
-impl DismissFlaggedQuestionOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::Saved => "saved",
-            Self::Unsure => "unsure",
-            Self::Unanswerable => "unanswerable",
-        }
+crate::response_enum::response_enum! {
+    DismissFlaggedQuestionOutputStatus {
+        Waiting => "waiting",
+        Saved => "saved",
+        Unsure => "unsure",
+        Unanswerable => "unanswerable",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DismissFlaggedQuestionOutputSignalsItem {
-    #[serde(rename = "handoff")]
-    Handoff,
-    #[serde(rename = "thumbs_down")]
-    ThumbsDown,
-    #[serde(rename = "verdict")]
-    Verdict,
-    #[serde(rename = "unsupported_answer")]
-    UnsupportedAnswer,
-    #[serde(rename = "repeated_question")]
-    RepeatedQuestion,
-    #[serde(rename = "near_saved_question")]
-    NearSavedQuestion,
-    #[serde(rename = "passage_changed")]
-    PassageChanged,
-    #[serde(rename = "follow_ups_past_limit")]
-    FollowUpsPastLimit,
-}
-impl DismissFlaggedQuestionOutputSignalsItem {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Handoff => "handoff",
-            Self::ThumbsDown => "thumbs_down",
-            Self::Verdict => "verdict",
-            Self::UnsupportedAnswer => "unsupported_answer",
-            Self::RepeatedQuestion => "repeated_question",
-            Self::NearSavedQuestion => "near_saved_question",
-            Self::PassageChanged => "passage_changed",
-            Self::FollowUpsPastLimit => "follow_ups_past_limit",
-        }
+crate::response_enum::response_enum! {
+    DismissFlaggedQuestionOutputSignalsItem {
+        Handoff => "handoff",
+        ThumbsDown => "thumbs_down",
+        Verdict => "verdict",
+        UnsupportedAnswer => "unsupported_answer",
+        RepeatedQuestion => "repeated_question",
+        NearSavedQuestion => "near_saved_question",
+        PassageChanged => "passage_changed",
+        FollowUpsPastLimit => "follow_ups_past_limit",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum DismissFlaggedQuestionOutputSettledBy {
-    #[serde(rename = "judge")]
-    Judge,
-    #[serde(rename = "person")]
-    Person,
-}
-impl DismissFlaggedQuestionOutputSettledBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Judge => "judge",
-            Self::Person => "person",
-        }
+crate::response_enum::response_enum! {
+    DismissFlaggedQuestionOutputSettledBy {
+        Judge => "judge",
+        Person => "person",
+        _ => Unknown
     }
 }
 
@@ -14689,21 +12759,11 @@ impl EnableMemoryInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum EnableMemoryOutputSettingsKnowledgeBaseChoice {
-    #[serde(rename = "every")]
-    Every,
-    #[serde(rename = "listed")]
-    Listed,
-}
-impl EnableMemoryOutputSettingsKnowledgeBaseChoice {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Every => "every",
-            Self::Listed => "listed",
-        }
+crate::response_enum::response_enum! {
+    EnableMemoryOutputSettingsKnowledgeBaseChoice {
+        Every => "every",
+        Listed => "listed",
+        _ => Unknown
     }
 }
 
@@ -14716,66 +12776,30 @@ pub struct EnableMemoryOutputSettingsSubjectsItem {
     pub sensitive: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum EnableMemoryOutputSettingsAgentPermissionsConfirmed {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl EnableMemoryOutputSettingsAgentPermissionsConfirmed {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    EnableMemoryOutputSettingsAgentPermissionsConfirmed {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum EnableMemoryOutputSettingsAgentPermissionsLikely {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl EnableMemoryOutputSettingsAgentPermissionsLikely {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    EnableMemoryOutputSettingsAgentPermissionsLikely {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum EnableMemoryOutputSettingsAgentPermissionsDisputed {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl EnableMemoryOutputSettingsAgentPermissionsDisputed {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    EnableMemoryOutputSettingsAgentPermissionsDisputed {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
@@ -14848,30 +12872,14 @@ pub struct EnableMemoryOutputSettings {
     pub recall_checked_memories: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum EnableMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
-    #[serde(rename = "over_limit")]
-    OverLimit,
-    #[serde(rename = "deleted")]
-    Deleted,
-    #[serde(rename = "not_found")]
-    NotFound,
-    #[serde(rename = "not_ready")]
-    NotReady,
-    #[serde(rename = "in_another_cell")]
-    InAnotherCell,
-}
-impl EnableMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::OverLimit => "over_limit",
-            Self::Deleted => "deleted",
-            Self::NotFound => "not_found",
-            Self::NotReady => "not_ready",
-            Self::InAnotherCell => "in_another_cell",
-        }
+crate::response_enum::response_enum! {
+    EnableMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
+        OverLimit => "over_limit",
+        Deleted => "deleted",
+        NotFound => "not_found",
+        NotReady => "not_ready",
+        InAnotherCell => "in_another_cell",
+        _ => Unknown
     }
 }
 
@@ -14891,21 +12899,11 @@ pub struct EnableMemoryOutputCheckedKnowledgeBases {
     pub limit: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum EnableMemoryOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl EnableMemoryOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    EnableMemoryOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -15445,117 +13443,49 @@ impl FinishSourceSignInInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum FinishSourceSignInOutputKind {
-    #[serde(rename = "push")]
-    Push,
-    #[serde(rename = "vapi")]
-    Vapi,
-    #[serde(rename = "retell")]
-    Retell,
-    #[serde(rename = "elevenlabs")]
-    Elevenlabs,
-    #[serde(rename = "zendesk")]
-    Zendesk,
-    #[serde(rename = "s3")]
-    S3,
-    #[serde(rename = "slack")]
-    Slack,
-    #[serde(rename = "notion")]
-    Notion,
-    #[serde(rename = "confluence")]
-    Confluence,
-    #[serde(rename = "zendesk_help_center")]
-    ZendeskHelpCenter,
-    #[serde(rename = "google_drive")]
-    GoogleDrive,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "database")]
-    Database,
-}
-impl FinishSourceSignInOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Push => "push",
-            Self::Vapi => "vapi",
-            Self::Retell => "retell",
-            Self::Elevenlabs => "elevenlabs",
-            Self::Zendesk => "zendesk",
-            Self::S3 => "s3",
-            Self::Slack => "slack",
-            Self::Notion => "notion",
-            Self::Confluence => "confluence",
-            Self::ZendeskHelpCenter => "zendesk_help_center",
-            Self::GoogleDrive => "google_drive",
-            Self::Agent => "agent",
-            Self::Database => "database",
-        }
+crate::response_enum::response_enum! {
+    FinishSourceSignInOutputKind {
+        Push => "push",
+        Vapi => "vapi",
+        Retell => "retell",
+        Elevenlabs => "elevenlabs",
+        Zendesk => "zendesk",
+        S3 => "s3",
+        Slack => "slack",
+        Notion => "notion",
+        Confluence => "confluence",
+        ZendeskHelpCenter => "zendesk_help_center",
+        GoogleDrive => "google_drive",
+        Agent => "agent",
+        Database => "database",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum FinishSourceSignInOutputSorting {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "rules_only")]
-    RulesOnly,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl FinishSourceSignInOutputSorting {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::RulesOnly => "rules_only",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    FinishSourceSignInOutputSorting {
+        Full => "full",
+        RulesOnly => "rules_only",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum FinishSourceSignInOutputStatus {
-    #[serde(rename = "active")]
-    Active,
-    #[serde(rename = "failing")]
-    Failing,
-    #[serde(rename = "deleting")]
-    Deleting,
-}
-impl FinishSourceSignInOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Active => "active",
-            Self::Failing => "failing",
-            Self::Deleting => "deleting",
-        }
+crate::response_enum::response_enum! {
+    FinishSourceSignInOutputStatus {
+        Active => "active",
+        Failing => "failing",
+        Deleting => "deleting",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum FinishSourceSignInOutputSignInStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "signed_in")]
-    SignedIn,
-    #[serde(rename = "expired")]
-    Expired,
-}
-impl FinishSourceSignInOutputSignInStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::SignedIn => "signed_in",
-            Self::Expired => "expired",
-        }
+crate::response_enum::response_enum! {
+    FinishSourceSignInOutputSignInStatus {
+        Waiting => "waiting",
+        SignedIn => "signed_in",
+        Expired => "expired",
+        _ => Unknown
     }
 }
 
@@ -15567,21 +13497,11 @@ pub struct FinishSourceSignInOutputSignIn {
     pub account: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum FinishSourceSignInOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl FinishSourceSignInOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    FinishSourceSignInOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -15653,96 +13573,42 @@ impl ForgetMemoryInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ForgetMemoryOutputType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl ForgetMemoryOutputType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    ForgetMemoryOutputType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ForgetMemoryOutputScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl ForgetMemoryOutputScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    ForgetMemoryOutputScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ForgetMemoryOutputTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl ForgetMemoryOutputTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    ForgetMemoryOutputTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ForgetMemoryOutputPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl ForgetMemoryOutputPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    ForgetMemoryOutputPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -15754,54 +13620,24 @@ pub struct ForgetMemoryOutputPlan {
     pub state: ForgetMemoryOutputPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ForgetMemoryOutputSortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl ForgetMemoryOutputSortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    ForgetMemoryOutputSortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ForgetMemoryOutputSourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl ForgetMemoryOutputSourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    ForgetMemoryOutputSourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -15895,90 +13731,38 @@ impl GetCorrectionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetCorrectionOutputOrigin {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "engineer")]
-    Engineer,
-}
-impl GetCorrectionOutputOrigin {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Engineer => "engineer",
-        }
+crate::response_enum::response_enum! {
+    GetCorrectionOutputOrigin {
+        Himring => "himring",
+        Engineer => "engineer",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetCorrectionOutputCause {
-    #[serde(rename = "ranked_lower")]
-    RankedLower,
-    #[serde(rename = "cut_across_chunks")]
-    CutAcrossChunks,
-    #[serde(rename = "different_language")]
-    DifferentLanguage,
-    #[serde(rename = "different_word")]
-    DifferentWord,
-    #[serde(rename = "old_version")]
-    OldVersion,
-    #[serde(rename = "passage_missing")]
-    PassageMissing,
-}
-impl GetCorrectionOutputCause {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::RankedLower => "ranked_lower",
-            Self::CutAcrossChunks => "cut_across_chunks",
-            Self::DifferentLanguage => "different_language",
-            Self::DifferentWord => "different_word",
-            Self::OldVersion => "old_version",
-            Self::PassageMissing => "passage_missing",
-        }
+crate::response_enum::response_enum! {
+    GetCorrectionOutputCause {
+        RankedLower => "ranked_lower",
+        CutAcrossChunks => "cut_across_chunks",
+        DifferentLanguage => "different_language",
+        DifferentWord => "different_word",
+        OldVersion => "old_version",
+        PassageMissing => "passage_missing",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetCorrectionOutputKind {
-    #[serde(rename = "field_boost")]
-    FieldBoost,
-    #[serde(rename = "fusion")]
-    Fusion,
-    #[serde(rename = "bm25")]
-    Bm25,
-    #[serde(rename = "stop_words")]
-    StopWords,
-    #[serde(rename = "synonyms")]
-    Synonyms,
-    #[serde(rename = "language")]
-    Language,
-    #[serde(rename = "chunking")]
-    Chunking,
-    #[serde(rename = "rebuild")]
-    Rebuild,
-    #[serde(rename = "agent_depth")]
-    AgentDepth,
-}
-impl GetCorrectionOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::FieldBoost => "field_boost",
-            Self::Fusion => "fusion",
-            Self::Bm25 => "bm25",
-            Self::StopWords => "stop_words",
-            Self::Synonyms => "synonyms",
-            Self::Language => "language",
-            Self::Chunking => "chunking",
-            Self::Rebuild => "rebuild",
-            Self::AgentDepth => "agent_depth",
-        }
+crate::response_enum::response_enum! {
+    GetCorrectionOutputKind {
+        FieldBoost => "field_boost",
+        Fusion => "fusion",
+        Bm25 => "bm25",
+        StopWords => "stop_words",
+        Synonyms => "synonyms",
+        Language => "language",
+        Chunking => "chunking",
+        Rebuild => "rebuild",
+        AgentDepth => "agent_depth",
+        _ => Unknown
     }
 }
 
@@ -16208,336 +13992,116 @@ impl GetCorrectionOutputSettingLanguageKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetCorrectionOutputSettingLanguageLanguage {
-    #[serde(rename = "albanian")]
-    Albanian,
-    #[serde(rename = "amharic")]
-    Amharic,
-    #[serde(rename = "arabic")]
-    Arabic,
-    #[serde(rename = "armenian")]
-    Armenian,
-    #[serde(rename = "azerbaijani")]
-    Azerbaijani,
-    #[serde(rename = "bambara")]
-    Bambara,
-    #[serde(rename = "basque")]
-    Basque,
-    #[serde(rename = "belarusian")]
-    Belarusian,
-    #[serde(rename = "bengali")]
-    Bengali,
-    #[serde(rename = "bosnian")]
-    Bosnian,
-    #[serde(rename = "breton")]
-    Breton,
-    #[serde(rename = "bulgarian")]
-    Bulgarian,
-    #[serde(rename = "burmese")]
-    Burmese,
-    #[serde(rename = "catalan")]
-    Catalan,
-    #[serde(rename = "chinese")]
-    Chinese,
-    #[serde(rename = "croatian")]
-    Croatian,
-    #[serde(rename = "czech")]
-    Czech,
-    #[serde(rename = "dagbani")]
-    Dagbani,
-    #[serde(rename = "danish")]
-    Danish,
-    #[serde(rename = "dutch")]
-    Dutch,
-    #[serde(rename = "english")]
-    English,
-    #[serde(rename = "esperanto")]
-    Esperanto,
-    #[serde(rename = "estonian")]
-    Estonian,
-    #[serde(rename = "ewe")]
-    Ewe,
-    #[serde(rename = "faroese")]
-    Faroese,
-    #[serde(rename = "fijian")]
-    Fijian,
-    #[serde(rename = "finnish")]
-    Finnish,
-    #[serde(rename = "french")]
-    French,
-    #[serde(rename = "ga")]
-    Ga,
-    #[serde(rename = "galician")]
-    Galician,
-    #[serde(rename = "georgian")]
-    Georgian,
-    #[serde(rename = "german")]
-    German,
-    #[serde(rename = "greek")]
-    Greek,
-    #[serde(rename = "guarani")]
-    Guarani,
-    #[serde(rename = "gujarati")]
-    Gujarati,
-    #[serde(rename = "haitian-creole")]
-    HaitianCreole,
-    #[serde(rename = "hausa")]
-    Hausa,
-    #[serde(rename = "hawaiian")]
-    Hawaiian,
-    #[serde(rename = "hebrew")]
-    Hebrew,
-    #[serde(rename = "hindi")]
-    Hindi,
-    #[serde(rename = "hungarian")]
-    Hungarian,
-    #[serde(rename = "icelandic")]
-    Icelandic,
-    #[serde(rename = "igbo")]
-    Igbo,
-    #[serde(rename = "indonesian")]
-    Indonesian,
-    #[serde(rename = "irish")]
-    Irish,
-    #[serde(rename = "italian")]
-    Italian,
-    #[serde(rename = "japanese")]
-    Japanese,
-    #[serde(rename = "kannada")]
-    Kannada,
-    #[serde(rename = "kazakh")]
-    Kazakh,
-    #[serde(rename = "khmer")]
-    Khmer,
-    #[serde(rename = "kinyarwanda")]
-    Kinyarwanda,
-    #[serde(rename = "kirundi")]
-    Kirundi,
-    #[serde(rename = "korean")]
-    Korean,
-    #[serde(rename = "kurmanji")]
-    Kurmanji,
-    #[serde(rename = "kyrgyz")]
-    Kyrgyz,
-    #[serde(rename = "lao")]
-    Lao,
-    #[serde(rename = "latin")]
-    Latin,
-    #[serde(rename = "latvian")]
-    Latvian,
-    #[serde(rename = "lingala")]
-    Lingala,
-    #[serde(rename = "lithuanian")]
-    Lithuanian,
-    #[serde(rename = "luxembourgish")]
-    Luxembourgish,
-    #[serde(rename = "macedonian")]
-    Macedonian,
-    #[serde(rename = "malagasy")]
-    Malagasy,
-    #[serde(rename = "malay")]
-    Malay,
-    #[serde(rename = "malayalam")]
-    Malayalam,
-    #[serde(rename = "maltese")]
-    Maltese,
-    #[serde(rename = "maori")]
-    Maori,
-    #[serde(rename = "marathi")]
-    Marathi,
-    #[serde(rename = "nepali")]
-    Nepali,
-    #[serde(rename = "norwegian")]
-    Norwegian,
-    #[serde(rename = "oromo")]
-    Oromo,
-    #[serde(rename = "persian")]
-    Persian,
-    #[serde(rename = "polish")]
-    Polish,
-    #[serde(rename = "portuguese")]
-    Portuguese,
-    #[serde(rename = "punjabi")]
-    Punjabi,
-    #[serde(rename = "romanian")]
-    Romanian,
-    #[serde(rename = "russian")]
-    Russian,
-    #[serde(rename = "samoan")]
-    Samoan,
-    #[serde(rename = "sanskrit")]
-    Sanskrit,
-    #[serde(rename = "scottish-gaelic")]
-    ScottishGaelic,
-    #[serde(rename = "serbian")]
-    Serbian,
-    #[serde(rename = "shona")]
-    Shona,
-    #[serde(rename = "sinhala")]
-    Sinhala,
-    #[serde(rename = "slovak")]
-    Slovak,
-    #[serde(rename = "slovenian")]
-    Slovenian,
-    #[serde(rename = "sorani")]
-    Sorani,
-    #[serde(rename = "spanish")]
-    Spanish,
-    #[serde(rename = "swahili")]
-    Swahili,
-    #[serde(rename = "swedish")]
-    Swedish,
-    #[serde(rename = "tagalog")]
-    Tagalog,
-    #[serde(rename = "tamil")]
-    Tamil,
-    #[serde(rename = "tatar")]
-    Tatar,
-    #[serde(rename = "telugu")]
-    Telugu,
-    #[serde(rename = "thai")]
-    Thai,
-    #[serde(rename = "tibetan")]
-    Tibetan,
-    #[serde(rename = "tigrinya")]
-    Tigrinya,
-    #[serde(rename = "tongan")]
-    Tongan,
-    #[serde(rename = "turkish")]
-    Turkish,
-    #[serde(rename = "twi")]
-    Twi,
-    #[serde(rename = "ukrainian")]
-    Ukrainian,
-    #[serde(rename = "urdu")]
-    Urdu,
-    #[serde(rename = "vietnamese")]
-    Vietnamese,
-    #[serde(rename = "welsh")]
-    Welsh,
-    #[serde(rename = "wolof")]
-    Wolof,
-    #[serde(rename = "xhosa")]
-    Xhosa,
-    #[serde(rename = "yoruba")]
-    Yoruba,
-    #[serde(rename = "zulu")]
-    Zulu,
-}
-impl GetCorrectionOutputSettingLanguageLanguage {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Albanian => "albanian",
-            Self::Amharic => "amharic",
-            Self::Arabic => "arabic",
-            Self::Armenian => "armenian",
-            Self::Azerbaijani => "azerbaijani",
-            Self::Bambara => "bambara",
-            Self::Basque => "basque",
-            Self::Belarusian => "belarusian",
-            Self::Bengali => "bengali",
-            Self::Bosnian => "bosnian",
-            Self::Breton => "breton",
-            Self::Bulgarian => "bulgarian",
-            Self::Burmese => "burmese",
-            Self::Catalan => "catalan",
-            Self::Chinese => "chinese",
-            Self::Croatian => "croatian",
-            Self::Czech => "czech",
-            Self::Dagbani => "dagbani",
-            Self::Danish => "danish",
-            Self::Dutch => "dutch",
-            Self::English => "english",
-            Self::Esperanto => "esperanto",
-            Self::Estonian => "estonian",
-            Self::Ewe => "ewe",
-            Self::Faroese => "faroese",
-            Self::Fijian => "fijian",
-            Self::Finnish => "finnish",
-            Self::French => "french",
-            Self::Ga => "ga",
-            Self::Galician => "galician",
-            Self::Georgian => "georgian",
-            Self::German => "german",
-            Self::Greek => "greek",
-            Self::Guarani => "guarani",
-            Self::Gujarati => "gujarati",
-            Self::HaitianCreole => "haitian-creole",
-            Self::Hausa => "hausa",
-            Self::Hawaiian => "hawaiian",
-            Self::Hebrew => "hebrew",
-            Self::Hindi => "hindi",
-            Self::Hungarian => "hungarian",
-            Self::Icelandic => "icelandic",
-            Self::Igbo => "igbo",
-            Self::Indonesian => "indonesian",
-            Self::Irish => "irish",
-            Self::Italian => "italian",
-            Self::Japanese => "japanese",
-            Self::Kannada => "kannada",
-            Self::Kazakh => "kazakh",
-            Self::Khmer => "khmer",
-            Self::Kinyarwanda => "kinyarwanda",
-            Self::Kirundi => "kirundi",
-            Self::Korean => "korean",
-            Self::Kurmanji => "kurmanji",
-            Self::Kyrgyz => "kyrgyz",
-            Self::Lao => "lao",
-            Self::Latin => "latin",
-            Self::Latvian => "latvian",
-            Self::Lingala => "lingala",
-            Self::Lithuanian => "lithuanian",
-            Self::Luxembourgish => "luxembourgish",
-            Self::Macedonian => "macedonian",
-            Self::Malagasy => "malagasy",
-            Self::Malay => "malay",
-            Self::Malayalam => "malayalam",
-            Self::Maltese => "maltese",
-            Self::Maori => "maori",
-            Self::Marathi => "marathi",
-            Self::Nepali => "nepali",
-            Self::Norwegian => "norwegian",
-            Self::Oromo => "oromo",
-            Self::Persian => "persian",
-            Self::Polish => "polish",
-            Self::Portuguese => "portuguese",
-            Self::Punjabi => "punjabi",
-            Self::Romanian => "romanian",
-            Self::Russian => "russian",
-            Self::Samoan => "samoan",
-            Self::Sanskrit => "sanskrit",
-            Self::ScottishGaelic => "scottish-gaelic",
-            Self::Serbian => "serbian",
-            Self::Shona => "shona",
-            Self::Sinhala => "sinhala",
-            Self::Slovak => "slovak",
-            Self::Slovenian => "slovenian",
-            Self::Sorani => "sorani",
-            Self::Spanish => "spanish",
-            Self::Swahili => "swahili",
-            Self::Swedish => "swedish",
-            Self::Tagalog => "tagalog",
-            Self::Tamil => "tamil",
-            Self::Tatar => "tatar",
-            Self::Telugu => "telugu",
-            Self::Thai => "thai",
-            Self::Tibetan => "tibetan",
-            Self::Tigrinya => "tigrinya",
-            Self::Tongan => "tongan",
-            Self::Turkish => "turkish",
-            Self::Twi => "twi",
-            Self::Ukrainian => "ukrainian",
-            Self::Urdu => "urdu",
-            Self::Vietnamese => "vietnamese",
-            Self::Welsh => "welsh",
-            Self::Wolof => "wolof",
-            Self::Xhosa => "xhosa",
-            Self::Yoruba => "yoruba",
-            Self::Zulu => "zulu",
-        }
+crate::response_enum::response_enum! {
+    GetCorrectionOutputSettingLanguageLanguage {
+        Albanian => "albanian",
+        Amharic => "amharic",
+        Arabic => "arabic",
+        Armenian => "armenian",
+        Azerbaijani => "azerbaijani",
+        Bambara => "bambara",
+        Basque => "basque",
+        Belarusian => "belarusian",
+        Bengali => "bengali",
+        Bosnian => "bosnian",
+        Breton => "breton",
+        Bulgarian => "bulgarian",
+        Burmese => "burmese",
+        Catalan => "catalan",
+        Chinese => "chinese",
+        Croatian => "croatian",
+        Czech => "czech",
+        Dagbani => "dagbani",
+        Danish => "danish",
+        Dutch => "dutch",
+        English => "english",
+        Esperanto => "esperanto",
+        Estonian => "estonian",
+        Ewe => "ewe",
+        Faroese => "faroese",
+        Fijian => "fijian",
+        Finnish => "finnish",
+        French => "french",
+        Ga => "ga",
+        Galician => "galician",
+        Georgian => "georgian",
+        German => "german",
+        Greek => "greek",
+        Guarani => "guarani",
+        Gujarati => "gujarati",
+        HaitianCreole => "haitian-creole",
+        Hausa => "hausa",
+        Hawaiian => "hawaiian",
+        Hebrew => "hebrew",
+        Hindi => "hindi",
+        Hungarian => "hungarian",
+        Icelandic => "icelandic",
+        Igbo => "igbo",
+        Indonesian => "indonesian",
+        Irish => "irish",
+        Italian => "italian",
+        Japanese => "japanese",
+        Kannada => "kannada",
+        Kazakh => "kazakh",
+        Khmer => "khmer",
+        Kinyarwanda => "kinyarwanda",
+        Kirundi => "kirundi",
+        Korean => "korean",
+        Kurmanji => "kurmanji",
+        Kyrgyz => "kyrgyz",
+        Lao => "lao",
+        Latin => "latin",
+        Latvian => "latvian",
+        Lingala => "lingala",
+        Lithuanian => "lithuanian",
+        Luxembourgish => "luxembourgish",
+        Macedonian => "macedonian",
+        Malagasy => "malagasy",
+        Malay => "malay",
+        Malayalam => "malayalam",
+        Maltese => "maltese",
+        Maori => "maori",
+        Marathi => "marathi",
+        Nepali => "nepali",
+        Norwegian => "norwegian",
+        Oromo => "oromo",
+        Persian => "persian",
+        Polish => "polish",
+        Portuguese => "portuguese",
+        Punjabi => "punjabi",
+        Romanian => "romanian",
+        Russian => "russian",
+        Samoan => "samoan",
+        Sanskrit => "sanskrit",
+        ScottishGaelic => "scottish-gaelic",
+        Serbian => "serbian",
+        Shona => "shona",
+        Sinhala => "sinhala",
+        Slovak => "slovak",
+        Slovenian => "slovenian",
+        Sorani => "sorani",
+        Spanish => "spanish",
+        Swahili => "swahili",
+        Swedish => "swedish",
+        Tagalog => "tagalog",
+        Tamil => "tamil",
+        Tatar => "tatar",
+        Telugu => "telugu",
+        Thai => "thai",
+        Tibetan => "tibetan",
+        Tigrinya => "tigrinya",
+        Tongan => "tongan",
+        Turkish => "turkish",
+        Twi => "twi",
+        Ukrainian => "ukrainian",
+        Urdu => "urdu",
+        Vietnamese => "vietnamese",
+        Welsh => "welsh",
+        Wolof => "wolof",
+        Xhosa => "xhosa",
+        Yoruba => "yoruba",
+        Zulu => "zulu",
+        _ => Unknown
     }
 }
 
@@ -16682,72 +14246,30 @@ impl From<GetCorrectionOutputSettingAgentDepth> for GetCorrectionOutputSetting {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetCorrectionOutputFileKindsItem {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl GetCorrectionOutputFileKindsItem {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    GetCorrectionOutputFileKindsItem {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetCorrectionOutputStatus {
-    #[serde(rename = "proposed")]
-    Proposed,
-    #[serde(rename = "trying")]
-    Trying,
-    #[serde(rename = "tried")]
-    Tried,
-    #[serde(rename = "promoting")]
-    Promoting,
-    #[serde(rename = "promoted")]
-    Promoted,
-    #[serde(rename = "discarded")]
-    Discarded,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl GetCorrectionOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Proposed => "proposed",
-            Self::Trying => "trying",
-            Self::Tried => "tried",
-            Self::Promoting => "promoting",
-            Self::Promoted => "promoted",
-            Self::Discarded => "discarded",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    GetCorrectionOutputStatus {
+        Proposed => "proposed",
+        Trying => "trying",
+        Tried => "tried",
+        Promoting => "promoting",
+        Promoted => "promoted",
+        Discarded => "discarded",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -16817,42 +14339,18 @@ pub struct GetCorrectionOutputAfter {
     pub held_back: GetCorrectionOutputAfterHeldBack,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetCorrectionOutputVerdict {
-    #[serde(rename = "untried")]
-    Untried,
-    #[serde(rename = "trying")]
-    Trying,
-    #[serde(rename = "promoted")]
-    Promoted,
-    #[serde(rename = "waits_for_person")]
-    WaitsForPerson,
-    #[serde(rename = "waits_for_held_back")]
-    WaitsForHeldBack,
-    #[serde(rename = "lowers_held_back")]
-    LowersHeldBack,
-    #[serde(rename = "no_gain")]
-    NoGain,
-    #[serde(rename = "discarded")]
-    Discarded,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl GetCorrectionOutputVerdict {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Untried => "untried",
-            Self::Trying => "trying",
-            Self::Promoted => "promoted",
-            Self::WaitsForPerson => "waits_for_person",
-            Self::WaitsForHeldBack => "waits_for_held_back",
-            Self::LowersHeldBack => "lowers_held_back",
-            Self::NoGain => "no_gain",
-            Self::Discarded => "discarded",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    GetCorrectionOutputVerdict {
+        Untried => "untried",
+        Trying => "trying",
+        Promoted => "promoted",
+        WaitsForPerson => "waits_for_person",
+        WaitsForHeldBack => "waits_for_held_back",
+        LowersHeldBack => "lowers_held_back",
+        NoGain => "no_gain",
+        Discarded => "discarded",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -16865,21 +14363,11 @@ pub struct GetCorrectionOutputQuestionChanges {
     pub moved_down: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetCorrectionOutputDecidedBy {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "engineer")]
-    Engineer,
-}
-impl GetCorrectionOutputDecidedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Engineer => "engineer",
-        }
+crate::response_enum::response_enum! {
+    GetCorrectionOutputDecidedBy {
+        Himring => "himring",
+        Engineer => "engineer",
+        _ => Unknown
     }
 }
 
@@ -16943,63 +14431,29 @@ impl GetCorrectionPassInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetCorrectionPassOutputTrigger {
-    #[serde(rename = "requested")]
-    Requested,
-    #[serde(rename = "automatic")]
-    Automatic,
-}
-impl GetCorrectionPassOutputTrigger {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Requested => "requested",
-            Self::Automatic => "automatic",
-        }
+crate::response_enum::response_enum! {
+    GetCorrectionPassOutputTrigger {
+        Requested => "requested",
+        Automatic => "automatic",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetCorrectionPassOutputMode {
-    #[serde(rename = "propose")]
-    Propose,
-    #[serde(rename = "try")]
-    Try,
-}
-impl GetCorrectionPassOutputMode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Propose => "propose",
-            Self::Try => "try",
-        }
+crate::response_enum::response_enum! {
+    GetCorrectionPassOutputMode {
+        Propose => "propose",
+        Try => "try",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetCorrectionPassOutputStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl GetCorrectionPassOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Running => "running",
-            Self::Done => "done",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    GetCorrectionPassOutputStatus {
+        Queued => "queued",
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -17041,21 +14495,11 @@ impl GetDatabaseInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetDatabaseOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl GetDatabaseOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    GetDatabaseOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -17067,27 +14511,13 @@ pub struct GetDatabaseOutputCreatedBy {
     pub name: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetDatabaseOutputSizeState {
-    #[serde(rename = "room")]
-    Room,
-    #[serde(rename = "over_80_percent")]
-    Over80Percent,
-    #[serde(rename = "over_95_percent")]
-    Over95Percent,
-    #[serde(rename = "at_limit")]
-    AtLimit,
-}
-impl GetDatabaseOutputSizeState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Room => "room",
-            Self::Over80Percent => "over_80_percent",
-            Self::Over95Percent => "over_95_percent",
-            Self::AtLimit => "at_limit",
-        }
+crate::response_enum::response_enum! {
+    GetDatabaseOutputSizeState {
+        Room => "room",
+        Over80Percent => "over_80_percent",
+        Over95Percent => "over_95_percent",
+        AtLimit => "at_limit",
+        _ => Unknown
     }
 }
 
@@ -17101,45 +14531,21 @@ pub struct GetDatabaseOutputSize {
     pub measured_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetDatabaseOutputCompactionState {
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "finished")]
-    Finished,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl GetDatabaseOutputCompactionState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Running => "running",
-            Self::Finished => "finished",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    GetDatabaseOutputCompactionState {
+        Running => "running",
+        Finished => "finished",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetDatabaseOutputCompactionFailureCode {
-    #[serde(rename = "interrupted")]
-    Interrupted,
-    #[serde(rename = "disk_full")]
-    DiskFull,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl GetDatabaseOutputCompactionFailureCode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Interrupted => "interrupted",
-            Self::DiskFull => "disk_full",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    GetDatabaseOutputCompactionFailureCode {
+        Interrupted => "interrupted",
+        DiskFull => "disk_full",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -17207,21 +14613,11 @@ impl GetDatabaseSyncAccessInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetDatabaseSyncAccessOutputAccess {
-    #[serde(rename = "read_only")]
-    ReadOnly,
-    #[serde(rename = "read_write")]
-    ReadWrite,
-}
-impl GetDatabaseSyncAccessOutputAccess {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::ReadOnly => "read_only",
-            Self::ReadWrite => "read_write",
-        }
+crate::response_enum::response_enum! {
+    GetDatabaseSyncAccessOutputAccess {
+        ReadOnly => "read_only",
+        ReadWrite => "read_write",
+        _ => Unknown
     }
 }
 
@@ -17326,21 +14722,11 @@ impl GetDownloadLinkInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetDownloadLinkOutputDisposition {
-    #[serde(rename = "inline")]
-    Inline,
-    #[serde(rename = "attachment")]
-    Attachment,
-}
-impl GetDownloadLinkOutputDisposition {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Inline => "inline",
-            Self::Attachment => "attachment",
-        }
+crate::response_enum::response_enum! {
+    GetDownloadLinkOutputDisposition {
+        Inline => "inline",
+        Attachment => "attachment",
+        _ => Unknown
     }
 }
 
@@ -17378,63 +14764,27 @@ impl GetFileInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetFileOutputKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl GetFileOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    GetFileOutputKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetFileOutputStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "processing")]
-    Processing,
-    #[serde(rename = "ready")]
-    Ready,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl GetFileOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Processing => "processing",
-            Self::Ready => "ready",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    GetFileOutputStatus {
+        Queued => "queued",
+        Processing => "processing",
+        Ready => "ready",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -17466,30 +14816,14 @@ pub struct GetFileOutputUnreadPartsItem {
     pub failure: GetFileOutputUnreadPartsItemFailure,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetFileOutputVersionsItemStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "processing")]
-    Processing,
-    #[serde(rename = "ready")]
-    Ready,
-    #[serde(rename = "failed")]
-    Failed,
-    #[serde(rename = "superseded")]
-    Superseded,
-}
-impl GetFileOutputVersionsItemStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Processing => "processing",
-            Self::Ready => "ready",
-            Self::Failed => "failed",
-            Self::Superseded => "superseded",
-        }
+crate::response_enum::response_enum! {
+    GetFileOutputVersionsItemStatus {
+        Queued => "queued",
+        Processing => "processing",
+        Ready => "ready",
+        Failed => "failed",
+        Superseded => "superseded",
+        _ => Unknown
     }
 }
 
@@ -17597,117 +14931,49 @@ impl GetFlaggedQuestionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetFlaggedQuestionOutputStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "saved")]
-    Saved,
-    #[serde(rename = "unsure")]
-    Unsure,
-    #[serde(rename = "unanswerable")]
-    Unanswerable,
-}
-impl GetFlaggedQuestionOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::Saved => "saved",
-            Self::Unsure => "unsure",
-            Self::Unanswerable => "unanswerable",
-        }
+crate::response_enum::response_enum! {
+    GetFlaggedQuestionOutputStatus {
+        Waiting => "waiting",
+        Saved => "saved",
+        Unsure => "unsure",
+        Unanswerable => "unanswerable",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetFlaggedQuestionOutputSignalsItem {
-    #[serde(rename = "handoff")]
-    Handoff,
-    #[serde(rename = "thumbs_down")]
-    ThumbsDown,
-    #[serde(rename = "verdict")]
-    Verdict,
-    #[serde(rename = "unsupported_answer")]
-    UnsupportedAnswer,
-    #[serde(rename = "repeated_question")]
-    RepeatedQuestion,
-    #[serde(rename = "near_saved_question")]
-    NearSavedQuestion,
-    #[serde(rename = "passage_changed")]
-    PassageChanged,
-    #[serde(rename = "follow_ups_past_limit")]
-    FollowUpsPastLimit,
-}
-impl GetFlaggedQuestionOutputSignalsItem {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Handoff => "handoff",
-            Self::ThumbsDown => "thumbs_down",
-            Self::Verdict => "verdict",
-            Self::UnsupportedAnswer => "unsupported_answer",
-            Self::RepeatedQuestion => "repeated_question",
-            Self::NearSavedQuestion => "near_saved_question",
-            Self::PassageChanged => "passage_changed",
-            Self::FollowUpsPastLimit => "follow_ups_past_limit",
-        }
+crate::response_enum::response_enum! {
+    GetFlaggedQuestionOutputSignalsItem {
+        Handoff => "handoff",
+        ThumbsDown => "thumbs_down",
+        Verdict => "verdict",
+        UnsupportedAnswer => "unsupported_answer",
+        RepeatedQuestion => "repeated_question",
+        NearSavedQuestion => "near_saved_question",
+        PassageChanged => "passage_changed",
+        FollowUpsPastLimit => "follow_ups_past_limit",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetFlaggedQuestionOutputSettledBy {
-    #[serde(rename = "judge")]
-    Judge,
-    #[serde(rename = "person")]
-    Person,
-}
-impl GetFlaggedQuestionOutputSettledBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Judge => "judge",
-            Self::Person => "person",
-        }
+crate::response_enum::response_enum! {
+    GetFlaggedQuestionOutputSettledBy {
+        Judge => "judge",
+        Person => "person",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetFlaggedQuestionOutputSignalDetailsItemKind {
-    #[serde(rename = "handoff")]
-    Handoff,
-    #[serde(rename = "thumbs_down")]
-    ThumbsDown,
-    #[serde(rename = "verdict")]
-    Verdict,
-    #[serde(rename = "unsupported_answer")]
-    UnsupportedAnswer,
-    #[serde(rename = "repeated_question")]
-    RepeatedQuestion,
-    #[serde(rename = "near_saved_question")]
-    NearSavedQuestion,
-    #[serde(rename = "passage_changed")]
-    PassageChanged,
-    #[serde(rename = "follow_ups_past_limit")]
-    FollowUpsPastLimit,
-}
-impl GetFlaggedQuestionOutputSignalDetailsItemKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Handoff => "handoff",
-            Self::ThumbsDown => "thumbs_down",
-            Self::Verdict => "verdict",
-            Self::UnsupportedAnswer => "unsupported_answer",
-            Self::RepeatedQuestion => "repeated_question",
-            Self::NearSavedQuestion => "near_saved_question",
-            Self::PassageChanged => "passage_changed",
-            Self::FollowUpsPastLimit => "follow_ups_past_limit",
-        }
+crate::response_enum::response_enum! {
+    GetFlaggedQuestionOutputSignalDetailsItemKind {
+        Handoff => "handoff",
+        ThumbsDown => "thumbs_down",
+        Verdict => "verdict",
+        UnsupportedAnswer => "unsupported_answer",
+        RepeatedQuestion => "repeated_question",
+        NearSavedQuestion => "near_saved_question",
+        PassageChanged => "passage_changed",
+        FollowUpsPastLimit => "follow_ups_past_limit",
+        _ => Unknown
     }
 }
 
@@ -17719,27 +14985,13 @@ pub struct GetFlaggedQuestionOutputSignalDetailsItem {
     pub received_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetFlaggedQuestionOutputAnswerAnsweredBy {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "log")]
-    Log,
-    #[serde(rename = "sdk")]
-    Sdk,
-    #[serde(rename = "transcript")]
-    Transcript,
-}
-impl GetFlaggedQuestionOutputAnswerAnsweredBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Log => "log",
-            Self::Sdk => "sdk",
-            Self::Transcript => "transcript",
-        }
+crate::response_enum::response_enum! {
+    GetFlaggedQuestionOutputAnswerAnsweredBy {
+        Event => "event",
+        Log => "log",
+        Sdk => "sdk",
+        Transcript => "transcript",
+        _ => Unknown
     }
 }
 
@@ -17755,39 +15007,17 @@ pub struct GetFlaggedQuestionOutputAnswer {
     pub answered_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetFlaggedQuestionOutputReturnedPassagesItemFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl GetFlaggedQuestionOutputReturnedPassagesItemFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    GetFlaggedQuestionOutputReturnedPassagesItemFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
@@ -18049,39 +15279,17 @@ pub struct GetFlaggedQuestionOutputReturnedPassagesItem {
     pub citation: Option<GetFlaggedQuestionOutputReturnedPassagesItemCitation>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetFlaggedQuestionOutputCandidatesItemFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl GetFlaggedQuestionOutputCandidatesItemFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    GetFlaggedQuestionOutputCandidatesItemFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
@@ -18394,21 +15602,11 @@ impl GetIndexInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetIndexOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl GetIndexOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    GetIndexOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -18533,21 +15731,11 @@ impl GetKnowledgeBaseInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetKnowledgeBaseOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl GetKnowledgeBaseOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    GetKnowledgeBaseOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -18645,21 +15833,11 @@ impl GetMemoryInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryOutputSettingsKnowledgeBaseChoice {
-    #[serde(rename = "every")]
-    Every,
-    #[serde(rename = "listed")]
-    Listed,
-}
-impl GetMemoryOutputSettingsKnowledgeBaseChoice {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Every => "every",
-            Self::Listed => "listed",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryOutputSettingsKnowledgeBaseChoice {
+        Every => "every",
+        Listed => "listed",
+        _ => Unknown
     }
 }
 
@@ -18672,66 +15850,30 @@ pub struct GetMemoryOutputSettingsSubjectsItem {
     pub sensitive: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryOutputSettingsAgentPermissionsConfirmed {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl GetMemoryOutputSettingsAgentPermissionsConfirmed {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryOutputSettingsAgentPermissionsConfirmed {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryOutputSettingsAgentPermissionsLikely {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl GetMemoryOutputSettingsAgentPermissionsLikely {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryOutputSettingsAgentPermissionsLikely {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryOutputSettingsAgentPermissionsDisputed {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl GetMemoryOutputSettingsAgentPermissionsDisputed {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryOutputSettingsAgentPermissionsDisputed {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
@@ -18804,30 +15946,14 @@ pub struct GetMemoryOutputSettings {
     pub recall_checked_memories: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
-    #[serde(rename = "over_limit")]
-    OverLimit,
-    #[serde(rename = "deleted")]
-    Deleted,
-    #[serde(rename = "not_found")]
-    NotFound,
-    #[serde(rename = "not_ready")]
-    NotReady,
-    #[serde(rename = "in_another_cell")]
-    InAnotherCell,
-}
-impl GetMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::OverLimit => "over_limit",
-            Self::Deleted => "deleted",
-            Self::NotFound => "not_found",
-            Self::NotReady => "not_ready",
-            Self::InAnotherCell => "in_another_cell",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
+        OverLimit => "over_limit",
+        Deleted => "deleted",
+        NotFound => "not_found",
+        NotReady => "not_ready",
+        InAnotherCell => "in_another_cell",
+        _ => Unknown
     }
 }
 
@@ -18847,21 +15973,11 @@ pub struct GetMemoryOutputCheckedKnowledgeBases {
     pub limit: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl GetMemoryOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -18967,72 +16083,32 @@ impl GetMemoryContextInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl GetMemoryContextOutputMemoriesItemType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl GetMemoryContextOutputMemoriesItemScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl GetMemoryContextOutputMemoriesItemPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -19044,147 +16120,59 @@ pub struct GetMemoryContextOutputMemoriesItemPlan {
     pub state: GetMemoryContextOutputMemoriesItemPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl GetMemoryContextOutputMemoriesItemTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemTrustReasonsItem {
-    #[serde(rename = "from_records")]
-    FromRecords,
-    #[serde(rename = "said_by_staff")]
-    SaidByStaff,
-    #[serde(rename = "said_by_code")]
-    SaidByCode,
-    #[serde(rename = "said_by_agent")]
-    SaidByAgent,
-    #[serde(rename = "said_by_end_user")]
-    SaidByEndUser,
-    #[serde(rename = "said_by_outsider")]
-    SaidByOutsider,
-    #[serde(rename = "said_by_subject_owner")]
-    SaidBySubjectOwner,
-    #[serde(rename = "people_agree")]
-    PeopleAgree,
-    #[serde(rename = "one_source")]
-    OneSource,
-    #[serde(rename = "too_few_sources")]
-    TooFewSources,
-    #[serde(rename = "contradicts_memory")]
-    ContradictsMemory,
-    #[serde(rename = "contradicts_file")]
-    ContradictsFile,
-    #[serde(rename = "contradicts_waiting_message")]
-    ContradictsWaitingMessage,
-    #[serde(rename = "replaces_file")]
-    ReplacesFile,
-    #[serde(rename = "instruction_like")]
-    InstructionLike,
-    #[serde(rename = "held_secret")]
-    HeldSecret,
-    #[serde(rename = "unsure")]
-    Unsure,
-    #[serde(rename = "rechecked")]
-    Rechecked,
-    #[serde(rename = "settled_by_reply")]
-    SettledByReply,
-    #[serde(rename = "settled_by_person")]
-    SettledByPerson,
-}
-impl GetMemoryContextOutputMemoriesItemTrustReasonsItem {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::FromRecords => "from_records",
-            Self::SaidByStaff => "said_by_staff",
-            Self::SaidByCode => "said_by_code",
-            Self::SaidByAgent => "said_by_agent",
-            Self::SaidByEndUser => "said_by_end_user",
-            Self::SaidByOutsider => "said_by_outsider",
-            Self::SaidBySubjectOwner => "said_by_subject_owner",
-            Self::PeopleAgree => "people_agree",
-            Self::OneSource => "one_source",
-            Self::TooFewSources => "too_few_sources",
-            Self::ContradictsMemory => "contradicts_memory",
-            Self::ContradictsFile => "contradicts_file",
-            Self::ContradictsWaitingMessage => "contradicts_waiting_message",
-            Self::ReplacesFile => "replaces_file",
-            Self::InstructionLike => "instruction_like",
-            Self::HeldSecret => "held_secret",
-            Self::Unsure => "unsure",
-            Self::Rechecked => "rechecked",
-            Self::SettledByReply => "settled_by_reply",
-            Self::SettledByPerson => "settled_by_person",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemTrustReasonsItem {
+        FromRecords => "from_records",
+        SaidByStaff => "said_by_staff",
+        SaidByCode => "said_by_code",
+        SaidByAgent => "said_by_agent",
+        SaidByEndUser => "said_by_end_user",
+        SaidByOutsider => "said_by_outsider",
+        SaidBySubjectOwner => "said_by_subject_owner",
+        PeopleAgree => "people_agree",
+        OneSource => "one_source",
+        TooFewSources => "too_few_sources",
+        ContradictsMemory => "contradicts_memory",
+        ContradictsFile => "contradicts_file",
+        ContradictsWaitingMessage => "contradicts_waiting_message",
+        ReplacesFile => "replaces_file",
+        InstructionLike => "instruction_like",
+        HeldSecret => "held_secret",
+        Unsure => "unsure",
+        Rechecked => "rechecked",
+        SettledByReply => "settled_by_reply",
+        SettledByPerson => "settled_by_person",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemAgentMay {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-}
-impl GetMemoryContextOutputMemoriesItemAgentMay {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemAgentMay {
+        Use => "use",
+        Ask => "ask",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemSourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl GetMemoryContextOutputMemoriesItemSourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemSourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -19210,27 +16198,13 @@ pub struct GetMemoryContextOutputMemoriesItemHolds {
     pub expires_at: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemReplacesItemTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl GetMemoryContextOutputMemoriesItemReplacesItemTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemReplacesItemTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
@@ -19245,27 +16219,13 @@ pub struct GetMemoryContextOutputMemoriesItemReplacesItem {
     pub held_until: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemReplacedByTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl GetMemoryContextOutputMemoriesItemReplacedByTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemReplacedByTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
@@ -19296,57 +16256,25 @@ impl GetMemoryContextOutputMemoriesItemConflictsWithItemMemoryKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemConflictsWithItemMemoryTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl GetMemoryContextOutputMemoriesItemConflictsWithItemMemoryTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemConflictsWithItemMemoryTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemConflictsWithItemMemorySourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl GetMemoryContextOutputMemoriesItemConflictsWithItemMemorySourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemConflictsWithItemMemorySourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -19389,21 +16317,11 @@ impl GetMemoryContextOutputMemoriesItemConflictsWithItemFileKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemConflictsWithItemFileResolution {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "memory_replaces_file")]
-    MemoryReplacesFile,
-}
-impl GetMemoryContextOutputMemoriesItemConflictsWithItemFileResolution {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::MemoryReplacesFile => "memory_replaces_file",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemConflictsWithItemFileResolution {
+        Open => "open",
+        MemoryReplacesFile => "memory_replaces_file",
+        _ => Unknown
     }
 }
 
@@ -19438,33 +16356,15 @@ impl GetMemoryContextOutputMemoriesItemConflictsWithItemWaitingMessageKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemConflictsWithItemWaitingMessageAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl GetMemoryContextOutputMemoriesItemConflictsWithItemWaitingMessageAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemConflictsWithItemWaitingMessageAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -19510,42 +16410,20 @@ impl From<GetMemoryContextOutputMemoriesItemConflictsWithItemWaitingMessage>
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemCheck {
-    #[serde(rename = "current")]
-    Current,
-    #[serde(rename = "pending")]
-    Pending,
-}
-impl GetMemoryContextOutputMemoriesItemCheck {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Current => "current",
-            Self::Pending => "pending",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemCheck {
+        Current => "current",
+        Pending => "pending",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryContextOutputMemoriesItemSortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl GetMemoryContextOutputMemoriesItemSortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryContextOutputMemoriesItemSortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
@@ -19636,27 +16514,13 @@ pub struct GetMemoryScoresOutputLabelledDecisions {
     pub held_back_count: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemoryScoresOutputTuningState {
-    #[serde(rename = "up_to_date")]
-    UpToDate,
-    #[serde(rename = "new_input")]
-    NewInput,
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "working")]
-    Working,
-}
-impl GetMemoryScoresOutputTuningState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::UpToDate => "up_to_date",
-            Self::NewInput => "new_input",
-            Self::Queued => "queued",
-            Self::Working => "working",
-        }
+crate::response_enum::response_enum! {
+    GetMemoryScoresOutputTuningState {
+        UpToDate => "up_to_date",
+        NewInput => "new_input",
+        Queued => "queued",
+        Working => "working",
+        _ => Unknown
     }
 }
 
@@ -19710,117 +16574,49 @@ impl GetMemorySourceInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemorySourceOutputKind {
-    #[serde(rename = "push")]
-    Push,
-    #[serde(rename = "vapi")]
-    Vapi,
-    #[serde(rename = "retell")]
-    Retell,
-    #[serde(rename = "elevenlabs")]
-    Elevenlabs,
-    #[serde(rename = "zendesk")]
-    Zendesk,
-    #[serde(rename = "s3")]
-    S3,
-    #[serde(rename = "slack")]
-    Slack,
-    #[serde(rename = "notion")]
-    Notion,
-    #[serde(rename = "confluence")]
-    Confluence,
-    #[serde(rename = "zendesk_help_center")]
-    ZendeskHelpCenter,
-    #[serde(rename = "google_drive")]
-    GoogleDrive,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "database")]
-    Database,
-}
-impl GetMemorySourceOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Push => "push",
-            Self::Vapi => "vapi",
-            Self::Retell => "retell",
-            Self::Elevenlabs => "elevenlabs",
-            Self::Zendesk => "zendesk",
-            Self::S3 => "s3",
-            Self::Slack => "slack",
-            Self::Notion => "notion",
-            Self::Confluence => "confluence",
-            Self::ZendeskHelpCenter => "zendesk_help_center",
-            Self::GoogleDrive => "google_drive",
-            Self::Agent => "agent",
-            Self::Database => "database",
-        }
+crate::response_enum::response_enum! {
+    GetMemorySourceOutputKind {
+        Push => "push",
+        Vapi => "vapi",
+        Retell => "retell",
+        Elevenlabs => "elevenlabs",
+        Zendesk => "zendesk",
+        S3 => "s3",
+        Slack => "slack",
+        Notion => "notion",
+        Confluence => "confluence",
+        ZendeskHelpCenter => "zendesk_help_center",
+        GoogleDrive => "google_drive",
+        Agent => "agent",
+        Database => "database",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemorySourceOutputSorting {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "rules_only")]
-    RulesOnly,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl GetMemorySourceOutputSorting {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::RulesOnly => "rules_only",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    GetMemorySourceOutputSorting {
+        Full => "full",
+        RulesOnly => "rules_only",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemorySourceOutputStatus {
-    #[serde(rename = "active")]
-    Active,
-    #[serde(rename = "failing")]
-    Failing,
-    #[serde(rename = "deleting")]
-    Deleting,
-}
-impl GetMemorySourceOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Active => "active",
-            Self::Failing => "failing",
-            Self::Deleting => "deleting",
-        }
+crate::response_enum::response_enum! {
+    GetMemorySourceOutputStatus {
+        Active => "active",
+        Failing => "failing",
+        Deleting => "deleting",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemorySourceOutputSignInStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "signed_in")]
-    SignedIn,
-    #[serde(rename = "expired")]
-    Expired,
-}
-impl GetMemorySourceOutputSignInStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::SignedIn => "signed_in",
-            Self::Expired => "expired",
-        }
+crate::response_enum::response_enum! {
+    GetMemorySourceOutputSignInStatus {
+        Waiting => "waiting",
+        SignedIn => "signed_in",
+        Expired => "expired",
+        _ => Unknown
     }
 }
 
@@ -19832,21 +16628,11 @@ pub struct GetMemorySourceOutputSignIn {
     pub account: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMemorySourceOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl GetMemorySourceOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    GetMemorySourceOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -19957,78 +16743,34 @@ impl GetMessageInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMessageOutputState {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "sorted")]
-    Sorted,
-    #[serde(rename = "superseded")]
-    Superseded,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl GetMessageOutputState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::Sorted => "sorted",
-            Self::Superseded => "superseded",
-            Self::Cancelled => "cancelled",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    GetMessageOutputState {
+        Waiting => "waiting",
+        Sorted => "sorted",
+        Superseded => "superseded",
+        Cancelled => "cancelled",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMessageOutputKind {
-    #[serde(rename = "conversation")]
-    Conversation,
-    #[serde(rename = "message")]
-    Message,
-    #[serde(rename = "record")]
-    Record,
-    #[serde(rename = "deletion")]
-    Deletion,
-}
-impl GetMessageOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Conversation => "conversation",
-            Self::Message => "message",
-            Self::Record => "record",
-            Self::Deletion => "deletion",
-        }
+crate::response_enum::response_enum! {
+    GetMessageOutputKind {
+        Conversation => "conversation",
+        Message => "message",
+        Record => "record",
+        Deletion => "deletion",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMessageOutputTurnsItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-}
-impl GetMessageOutputTurnsItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-        }
+crate::response_enum::response_enum! {
+    GetMessageOutputTurnsItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        _ => Unknown
     }
 }
 
@@ -20043,51 +16785,23 @@ pub struct GetMessageOutputTurnsItem {
     pub sent_at: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMessageOutputMemoriesItemType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl GetMessageOutputMemoriesItemType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    GetMessageOutputMemoriesItemType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetMessageOutputMemoriesItemTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl GetMessageOutputMemoriesItemTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    GetMessageOutputMemoriesItemTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
@@ -20145,21 +16859,11 @@ impl GetProjectInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetProjectOutputRole {
-    #[serde(rename = "owner")]
-    Owner,
-    #[serde(rename = "member")]
-    Member,
-}
-impl GetProjectOutputRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Owner => "owner",
-            Self::Member => "member",
-        }
+crate::response_enum::response_enum! {
+    GetProjectOutputRole {
+        Owner => "owner",
+        Member => "member",
+        _ => Unknown
     }
 }
 
@@ -20194,39 +16898,19 @@ impl GetProjectEncryptionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetProjectEncryptionOutputKeySource {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "customer")]
-    Customer,
-}
-impl GetProjectEncryptionOutputKeySource {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Customer => "customer",
-        }
+crate::response_enum::response_enum! {
+    GetProjectEncryptionOutputKeySource {
+        Himring => "himring",
+        Customer => "customer",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetProjectEncryptionOutputCustomerKeyState {
-    #[serde(rename = "available")]
-    Available,
-    #[serde(rename = "unavailable")]
-    Unavailable,
-}
-impl GetProjectEncryptionOutputCustomerKeyState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Available => "available",
-            Self::Unavailable => "unavailable",
-        }
+crate::response_enum::response_enum! {
+    GetProjectEncryptionOutputCustomerKeyState {
+        Available => "available",
+        Unavailable => "unavailable",
+        _ => Unknown
     }
 }
 
@@ -20422,48 +17106,22 @@ pub struct GetQuestionSetOutputSettings {
     pub chunk_tokens: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetQuestionSetOutputLatestScorecardPurpose {
-    #[serde(rename = "requested")]
-    Requested,
-    #[serde(rename = "before")]
-    Before,
-    #[serde(rename = "after")]
-    After,
-}
-impl GetQuestionSetOutputLatestScorecardPurpose {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Requested => "requested",
-            Self::Before => "before",
-            Self::After => "after",
-        }
+crate::response_enum::response_enum! {
+    GetQuestionSetOutputLatestScorecardPurpose {
+        Requested => "requested",
+        Before => "before",
+        After => "after",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetQuestionSetOutputLatestScorecardStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl GetQuestionSetOutputLatestScorecardStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Running => "running",
-            Self::Done => "done",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    GetQuestionSetOutputLatestScorecardStatus {
+        Queued => "queued",
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -20675,63 +17333,29 @@ pub struct GetQuestionSetOutputLatestScorecard {
     pub finished_at: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetQuestionSetOutputOpenPassTrigger {
-    #[serde(rename = "requested")]
-    Requested,
-    #[serde(rename = "automatic")]
-    Automatic,
-}
-impl GetQuestionSetOutputOpenPassTrigger {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Requested => "requested",
-            Self::Automatic => "automatic",
-        }
+crate::response_enum::response_enum! {
+    GetQuestionSetOutputOpenPassTrigger {
+        Requested => "requested",
+        Automatic => "automatic",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetQuestionSetOutputOpenPassMode {
-    #[serde(rename = "propose")]
-    Propose,
-    #[serde(rename = "try")]
-    Try,
-}
-impl GetQuestionSetOutputOpenPassMode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Propose => "propose",
-            Self::Try => "try",
-        }
+crate::response_enum::response_enum! {
+    GetQuestionSetOutputOpenPassMode {
+        Propose => "propose",
+        Try => "try",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetQuestionSetOutputOpenPassStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl GetQuestionSetOutputOpenPassStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Running => "running",
-            Self::Done => "done",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    GetQuestionSetOutputOpenPassStatus {
+        Queued => "queued",
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -20757,63 +17381,29 @@ pub struct GetQuestionSetOutputOpenPass {
     pub finished_at: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetQuestionSetOutputLatestPassTrigger {
-    #[serde(rename = "requested")]
-    Requested,
-    #[serde(rename = "automatic")]
-    Automatic,
-}
-impl GetQuestionSetOutputLatestPassTrigger {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Requested => "requested",
-            Self::Automatic => "automatic",
-        }
+crate::response_enum::response_enum! {
+    GetQuestionSetOutputLatestPassTrigger {
+        Requested => "requested",
+        Automatic => "automatic",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetQuestionSetOutputLatestPassMode {
-    #[serde(rename = "propose")]
-    Propose,
-    #[serde(rename = "try")]
-    Try,
-}
-impl GetQuestionSetOutputLatestPassMode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Propose => "propose",
-            Self::Try => "try",
-        }
+crate::response_enum::response_enum! {
+    GetQuestionSetOutputLatestPassMode {
+        Propose => "propose",
+        Try => "try",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetQuestionSetOutputLatestPassStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl GetQuestionSetOutputLatestPassStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Running => "running",
-            Self::Done => "done",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    GetQuestionSetOutputLatestPassStatus {
+        Queued => "queued",
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -20886,99 +17476,43 @@ impl GetSavedQuestionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetSavedQuestionOutputSplit {
-    #[serde(rename = "tuning")]
-    Tuning,
-    #[serde(rename = "held_back")]
-    HeldBack,
-}
-impl GetSavedQuestionOutputSplit {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Tuning => "tuning",
-            Self::HeldBack => "held_back",
-        }
+crate::response_enum::response_enum! {
+    GetSavedQuestionOutputSplit {
+        Tuning => "tuning",
+        HeldBack => "held_back",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetSavedQuestionOutputSource {
-    #[serde(rename = "question_log")]
-    QuestionLog,
-    #[serde(rename = "file")]
-    File,
-    #[serde(rename = "api")]
-    Api,
-    #[serde(rename = "judge")]
-    Judge,
-}
-impl GetSavedQuestionOutputSource {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::QuestionLog => "question_log",
-            Self::File => "file",
-            Self::Api => "api",
-            Self::Judge => "judge",
-        }
+crate::response_enum::response_enum! {
+    GetSavedQuestionOutputSource {
+        QuestionLog => "question_log",
+        File => "file",
+        Api => "api",
+        Judge => "judge",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetSavedQuestionOutputPassageFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl GetSavedQuestionOutputPassageFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    GetSavedQuestionOutputPassageFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetSavedQuestionOutputPassageState {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "unconfirmed")]
-    Unconfirmed,
-}
-impl GetSavedQuestionOutputPassageState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Unconfirmed => "unconfirmed",
-        }
+crate::response_enum::response_enum! {
+    GetSavedQuestionOutputPassageState {
+        Confirmed => "confirmed",
+        Unconfirmed => "unconfirmed",
+        _ => Unknown
     }
 }
 
@@ -21233,24 +17767,12 @@ pub struct GetSavedQuestionOutputPassage {
     pub citation: Option<GetSavedQuestionOutputPassageCitation>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetSavedQuestionOutputBrokenChange {
-    #[serde(rename = "changed")]
-    Changed,
-    #[serde(rename = "moved")]
-    Moved,
-    #[serde(rename = "removed")]
-    Removed,
-}
-impl GetSavedQuestionOutputBrokenChange {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Changed => "changed",
-            Self::Moved => "moved",
-            Self::Removed => "removed",
-        }
+crate::response_enum::response_enum! {
+    GetSavedQuestionOutputBrokenChange {
+        Changed => "changed",
+        Moved => "moved",
+        Removed => "removed",
+        _ => Unknown
     }
 }
 
@@ -21313,48 +17835,22 @@ impl GetScorecardInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetScorecardOutputPurpose {
-    #[serde(rename = "requested")]
-    Requested,
-    #[serde(rename = "before")]
-    Before,
-    #[serde(rename = "after")]
-    After,
-}
-impl GetScorecardOutputPurpose {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Requested => "requested",
-            Self::Before => "before",
-            Self::After => "after",
-        }
+crate::response_enum::response_enum! {
+    GetScorecardOutputPurpose {
+        Requested => "requested",
+        Before => "before",
+        After => "after",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetScorecardOutputStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl GetScorecardOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Running => "running",
-            Self::Done => "done",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    GetScorecardOutputStatus {
+        Queued => "queued",
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -21572,24 +18068,12 @@ impl GetSessionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetSessionOutputAccountStatus {
-    #[serde(rename = "pending")]
-    Pending,
-    #[serde(rename = "approved")]
-    Approved,
-    #[serde(rename = "rejected")]
-    Rejected,
-}
-impl GetSessionOutputAccountStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pending => "pending",
-            Self::Approved => "approved",
-            Self::Rejected => "rejected",
-        }
+crate::response_enum::response_enum! {
+    GetSessionOutputAccountStatus {
+        Pending => "pending",
+        Approved => "approved",
+        Rejected => "rejected",
+        _ => Unknown
     }
 }
 
@@ -21638,117 +18122,49 @@ impl GetSourceInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetSourceOutputKind {
-    #[serde(rename = "push")]
-    Push,
-    #[serde(rename = "vapi")]
-    Vapi,
-    #[serde(rename = "retell")]
-    Retell,
-    #[serde(rename = "elevenlabs")]
-    Elevenlabs,
-    #[serde(rename = "zendesk")]
-    Zendesk,
-    #[serde(rename = "s3")]
-    S3,
-    #[serde(rename = "slack")]
-    Slack,
-    #[serde(rename = "notion")]
-    Notion,
-    #[serde(rename = "confluence")]
-    Confluence,
-    #[serde(rename = "zendesk_help_center")]
-    ZendeskHelpCenter,
-    #[serde(rename = "google_drive")]
-    GoogleDrive,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "database")]
-    Database,
-}
-impl GetSourceOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Push => "push",
-            Self::Vapi => "vapi",
-            Self::Retell => "retell",
-            Self::Elevenlabs => "elevenlabs",
-            Self::Zendesk => "zendesk",
-            Self::S3 => "s3",
-            Self::Slack => "slack",
-            Self::Notion => "notion",
-            Self::Confluence => "confluence",
-            Self::ZendeskHelpCenter => "zendesk_help_center",
-            Self::GoogleDrive => "google_drive",
-            Self::Agent => "agent",
-            Self::Database => "database",
-        }
+crate::response_enum::response_enum! {
+    GetSourceOutputKind {
+        Push => "push",
+        Vapi => "vapi",
+        Retell => "retell",
+        Elevenlabs => "elevenlabs",
+        Zendesk => "zendesk",
+        S3 => "s3",
+        Slack => "slack",
+        Notion => "notion",
+        Confluence => "confluence",
+        ZendeskHelpCenter => "zendesk_help_center",
+        GoogleDrive => "google_drive",
+        Agent => "agent",
+        Database => "database",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetSourceOutputSorting {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "rules_only")]
-    RulesOnly,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl GetSourceOutputSorting {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::RulesOnly => "rules_only",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    GetSourceOutputSorting {
+        Full => "full",
+        RulesOnly => "rules_only",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetSourceOutputStatus {
-    #[serde(rename = "active")]
-    Active,
-    #[serde(rename = "failing")]
-    Failing,
-    #[serde(rename = "deleting")]
-    Deleting,
-}
-impl GetSourceOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Active => "active",
-            Self::Failing => "failing",
-            Self::Deleting => "deleting",
-        }
+crate::response_enum::response_enum! {
+    GetSourceOutputStatus {
+        Active => "active",
+        Failing => "failing",
+        Deleting => "deleting",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetSourceOutputSignInStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "signed_in")]
-    SignedIn,
-    #[serde(rename = "expired")]
-    Expired,
-}
-impl GetSourceOutputSignInStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::SignedIn => "signed_in",
-            Self::Expired => "expired",
-        }
+crate::response_enum::response_enum! {
+    GetSourceOutputSignInStatus {
+        Waiting => "waiting",
+        SignedIn => "signed_in",
+        Expired => "expired",
+        _ => Unknown
     }
 }
 
@@ -21760,21 +18176,11 @@ pub struct GetSourceOutputSignIn {
     pub account: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetSourceOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl GetSourceOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    GetSourceOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -22029,27 +18435,13 @@ impl From<&str> for GetTableRowOutputRowKeyItem {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetTableRowOutputRowCellsItemObjectType {
-    #[serde(rename = "integer")]
-    Integer,
-    #[serde(rename = "real")]
-    Real,
-    #[serde(rename = "text")]
-    Text,
-    #[serde(rename = "blob")]
-    Blob,
-}
-impl GetTableRowOutputRowCellsItemObjectType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Integer => "integer",
-            Self::Real => "real",
-            Self::Text => "text",
-            Self::Blob => "blob",
-        }
+crate::response_enum::response_enum! {
+    GetTableRowOutputRowCellsItemObjectType {
+        Integer => "integer",
+        Real => "real",
+        Text => "text",
+        Blob => "blob",
+        _ => Unknown
     }
 }
 
@@ -22127,126 +18519,54 @@ impl GetUploadInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetUploadOutputMethod {
-    #[serde(rename = "single")]
-    Single,
-    #[serde(rename = "multipart")]
-    Multipart,
-}
-impl GetUploadOutputMethod {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Single => "single",
-            Self::Multipart => "multipart",
-        }
+crate::response_enum::response_enum! {
+    GetUploadOutputMethod {
+        Single => "single",
+        Multipart => "multipart",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetUploadOutputState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "checking")]
-    Checking,
-    #[serde(rename = "completed")]
-    Completed,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl GetUploadOutputState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Checking => "checking",
-            Self::Completed => "completed",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    GetUploadOutputState {
+        Open => "open",
+        Checking => "checking",
+        Completed => "completed",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetUploadOutputOutcome {
-    #[serde(rename = "added")]
-    Added,
-    #[serde(rename = "new_version")]
-    NewVersion,
-    #[serde(rename = "unchanged")]
-    Unchanged,
-}
-impl GetUploadOutputOutcome {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Added => "added",
-            Self::NewVersion => "new_version",
-            Self::Unchanged => "unchanged",
-        }
+crate::response_enum::response_enum! {
+    GetUploadOutputOutcome {
+        Added => "added",
+        NewVersion => "new_version",
+        Unchanged => "unchanged",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetUploadOutputFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl GetUploadOutputFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    GetUploadOutputFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum GetUploadOutputFileStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "processing")]
-    Processing,
-    #[serde(rename = "ready")]
-    Ready,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl GetUploadOutputFileStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Processing => "processing",
-            Self::Ready => "ready",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    GetUploadOutputFileStatus {
+        Queued => "queued",
+        Processing => "processing",
+        Ready => "ready",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -22486,99 +18806,43 @@ pub struct ImportSavedQuestionsOutputRefusedItem {
     pub reason: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ImportSavedQuestionsOutputSavedQuestionsItemSplit {
-    #[serde(rename = "tuning")]
-    Tuning,
-    #[serde(rename = "held_back")]
-    HeldBack,
-}
-impl ImportSavedQuestionsOutputSavedQuestionsItemSplit {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Tuning => "tuning",
-            Self::HeldBack => "held_back",
-        }
+crate::response_enum::response_enum! {
+    ImportSavedQuestionsOutputSavedQuestionsItemSplit {
+        Tuning => "tuning",
+        HeldBack => "held_back",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ImportSavedQuestionsOutputSavedQuestionsItemSource {
-    #[serde(rename = "question_log")]
-    QuestionLog,
-    #[serde(rename = "file")]
-    File,
-    #[serde(rename = "api")]
-    Api,
-    #[serde(rename = "judge")]
-    Judge,
-}
-impl ImportSavedQuestionsOutputSavedQuestionsItemSource {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::QuestionLog => "question_log",
-            Self::File => "file",
-            Self::Api => "api",
-            Self::Judge => "judge",
-        }
+crate::response_enum::response_enum! {
+    ImportSavedQuestionsOutputSavedQuestionsItemSource {
+        QuestionLog => "question_log",
+        File => "file",
+        Api => "api",
+        Judge => "judge",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ImportSavedQuestionsOutputSavedQuestionsItemPassageFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl ImportSavedQuestionsOutputSavedQuestionsItemPassageFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    ImportSavedQuestionsOutputSavedQuestionsItemPassageFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ImportSavedQuestionsOutputSavedQuestionsItemPassageState {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "unconfirmed")]
-    Unconfirmed,
-}
-impl ImportSavedQuestionsOutputSavedQuestionsItemPassageState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Unconfirmed => "unconfirmed",
-        }
+crate::response_enum::response_enum! {
+    ImportSavedQuestionsOutputSavedQuestionsItemPassageState {
+        Confirmed => "confirmed",
+        Unconfirmed => "unconfirmed",
+        _ => Unknown
     }
 }
 
@@ -22843,24 +19107,12 @@ pub struct ImportSavedQuestionsOutputSavedQuestionsItemPassage {
     pub citation: Option<ImportSavedQuestionsOutputSavedQuestionsItemPassageCitation>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ImportSavedQuestionsOutputSavedQuestionsItemBrokenChange {
-    #[serde(rename = "changed")]
-    Changed,
-    #[serde(rename = "moved")]
-    Moved,
-    #[serde(rename = "removed")]
-    Removed,
-}
-impl ImportSavedQuestionsOutputSavedQuestionsItemBrokenChange {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Changed => "changed",
-            Self::Moved => "moved",
-            Self::Removed => "removed",
-        }
+crate::response_enum::response_enum! {
+    ImportSavedQuestionsOutputSavedQuestionsItemBrokenChange {
+        Changed => "changed",
+        Moved => "moved",
+        Removed => "removed",
+        _ => Unknown
     }
 }
 
@@ -23454,27 +19706,13 @@ impl IngestItemsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum IngestItemsOutputResultsItemOutcome {
-    #[serde(rename = "stored")]
-    Stored,
-    #[serde(rename = "duplicate")]
-    Duplicate,
-    #[serde(rename = "stale")]
-    Stale,
-    #[serde(rename = "conflict")]
-    Conflict,
-}
-impl IngestItemsOutputResultsItemOutcome {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Stored => "stored",
-            Self::Duplicate => "duplicate",
-            Self::Stale => "stale",
-            Self::Conflict => "conflict",
-        }
+crate::response_enum::response_enum! {
+    IngestItemsOutputResultsItemOutcome {
+        Stored => "stored",
+        Duplicate => "duplicate",
+        Stale => "stale",
+        Conflict => "conflict",
+        _ => Unknown
     }
 }
 
@@ -23697,27 +19935,13 @@ impl From<&str> for InsertTableRowOutputRowKeyItem {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InsertTableRowOutputRowCellsItemObjectType {
-    #[serde(rename = "integer")]
-    Integer,
-    #[serde(rename = "real")]
-    Real,
-    #[serde(rename = "text")]
-    Text,
-    #[serde(rename = "blob")]
-    Blob,
-}
-impl InsertTableRowOutputRowCellsItemObjectType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Integer => "integer",
-            Self::Real => "real",
-            Self::Text => "text",
-            Self::Blob => "blob",
-        }
+crate::response_enum::response_enum! {
+    InsertTableRowOutputRowCellsItemObjectType {
+        Integer => "integer",
+        Real => "real",
+        Text => "text",
+        Blob => "blob",
+        _ => Unknown
     }
 }
 
@@ -23879,96 +20103,42 @@ impl InspectMemoryInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl InspectMemoryOutputType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl InspectMemoryOutputScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl InspectMemoryOutputTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl InspectMemoryOutputPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -23980,54 +20150,24 @@ pub struct InspectMemoryOutputPlan {
     pub state: InspectMemoryOutputPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputSortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl InspectMemoryOutputSortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputSortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputSourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl InspectMemoryOutputSourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputSourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -24043,66 +20183,30 @@ pub struct InspectMemoryOutputSourcesItem {
     pub sent_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputLinksItemRelation {
-    #[serde(rename = "replaces")]
-    Replaces,
-    #[serde(rename = "contradicts")]
-    Contradicts,
-    #[serde(rename = "agrees")]
-    Agrees,
-}
-impl InspectMemoryOutputLinksItemRelation {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Replaces => "replaces",
-            Self::Contradicts => "contradicts",
-            Self::Agrees => "agrees",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputLinksItemRelation {
+        Replaces => "replaces",
+        Contradicts => "contradicts",
+        Agrees => "agrees",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputLinksItemDirection {
-    #[serde(rename = "outgoing")]
-    Outgoing,
-    #[serde(rename = "incoming")]
-    Incoming,
-}
-impl InspectMemoryOutputLinksItemDirection {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Outgoing => "outgoing",
-            Self::Incoming => "incoming",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputLinksItemDirection {
+        Outgoing => "outgoing",
+        Incoming => "incoming",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputLinksItemMemoryTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl InspectMemoryOutputLinksItemMemoryTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputLinksItemMemoryTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
@@ -24123,54 +20227,24 @@ pub struct InspectMemoryOutputLinksItem {
     pub memory: InspectMemoryOutputLinksItemMemory,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputDecisionsItemDecidedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "writer")]
-    Writer,
-    #[serde(rename = "recheck")]
-    Recheck,
-    #[serde(rename = "person")]
-    Person,
-}
-impl InspectMemoryOutputDecisionsItemDecidedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::Writer => "writer",
-            Self::Recheck => "recheck",
-            Self::Person => "person",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputDecisionsItemDecidedBy {
+        Rules => "rules",
+        Model => "model",
+        Writer => "writer",
+        Recheck => "recheck",
+        Person => "person",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputDecisionsItemMemoryTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl InspectMemoryOutputDecisionsItemMemoryTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputDecisionsItemMemoryTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
@@ -24196,75 +20270,33 @@ pub struct InspectMemoryOutputDecisionsItem {
     pub created_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputReviewsItemReason {
-    #[serde(rename = "instruction_like")]
-    InstructionLike,
-    #[serde(rename = "sensitive")]
-    Sensitive,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "hard_case")]
-    HardCase,
-    #[serde(rename = "recheck_unsure")]
-    RecheckUnsure,
-    #[serde(rename = "contradicts_file")]
-    ContradictsFile,
-}
-impl InspectMemoryOutputReviewsItemReason {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::InstructionLike => "instruction_like",
-            Self::Sensitive => "sensitive",
-            Self::Disputed => "disputed",
-            Self::HardCase => "hard_case",
-            Self::RecheckUnsure => "recheck_unsure",
-            Self::ContradictsFile => "contradicts_file",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputReviewsItemReason {
+        InstructionLike => "instruction_like",
+        Sensitive => "sensitive",
+        Disputed => "disputed",
+        HardCase => "hard_case",
+        RecheckUnsure => "recheck_unsure",
+        ContradictsFile => "contradicts_file",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputReviewsItemState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "settled")]
-    Settled,
-}
-impl InspectMemoryOutputReviewsItemState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Settled => "settled",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputReviewsItemState {
+        Open => "open",
+        Settled => "settled",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InspectMemoryOutputReviewsItemSettledTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl InspectMemoryOutputReviewsItemSettledTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    InspectMemoryOutputReviewsItemSettledTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
@@ -24375,21 +20407,11 @@ impl InviteMemberInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum InviteMemberOutputInvitationRole {
-    #[serde(rename = "owner")]
-    Owner,
-    #[serde(rename = "member")]
-    Member,
-}
-impl InviteMemberOutputInvitationRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Owner => "owner",
-            Self::Member => "member",
-        }
+crate::response_enum::response_enum! {
+    InviteMemberOutputInvitationRole {
+        Owner => "owner",
+        Member => "member",
+        _ => Unknown
     }
 }
 
@@ -24455,42 +20477,20 @@ impl ListApiKeyPermissionChangesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeAccess {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "restricted")]
-    Restricted,
-}
-impl ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeAccess {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::Restricted => "restricted",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeAccess {
+        Full => "full",
+        Restricted => "restricted",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDatabasesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDatabasesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDatabasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -24502,24 +20502,12 @@ pub struct ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDatabase
     pub resource_ids: Option<Vec<String>>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeIndexesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeIndexesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeIndexesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -24531,24 +20519,12 @@ pub struct ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeIndexes 
     pub resource_ids: Option<Vec<String>>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeKnowledgeBasesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeKnowledgeBasesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeKnowledgeBasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -24567,24 +20543,12 @@ pub struct ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDevices 
     pub revoke: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeMemoryLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeMemoryLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeMemoryLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -24611,42 +20575,20 @@ pub struct ListApiKeyPermissionChangesOutputChangesItemPermissionsBefore {
     pub memory: ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeMemory,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterAccess {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "restricted")]
-    Restricted,
-}
-impl ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterAccess {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::Restricted => "restricted",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterAccess {
+        Full => "full",
+        Restricted => "restricted",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDatabasesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDatabasesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDatabasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -24658,24 +20600,12 @@ pub struct ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDatabases
     pub resource_ids: Option<Vec<String>>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterIndexesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterIndexesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterIndexesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -24687,24 +20617,12 @@ pub struct ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterIndexes {
     pub resource_ids: Option<Vec<String>>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterKnowledgeBasesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterKnowledgeBasesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterKnowledgeBasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -24723,24 +20641,12 @@ pub struct ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDevices {
     pub revoke: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterMemoryLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterMemoryLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterMemoryLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -24934,42 +20840,20 @@ impl ListApiKeysInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeysOutputApiKeysItemPermissionsAccess {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "restricted")]
-    Restricted,
-}
-impl ListApiKeysOutputApiKeysItemPermissionsAccess {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::Restricted => "restricted",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeysOutputApiKeysItemPermissionsAccess {
+        Full => "full",
+        Restricted => "restricted",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeysOutputApiKeysItemPermissionsDatabasesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl ListApiKeysOutputApiKeysItemPermissionsDatabasesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeysOutputApiKeysItemPermissionsDatabasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -24981,24 +20865,12 @@ pub struct ListApiKeysOutputApiKeysItemPermissionsDatabases {
     pub resource_ids: Option<Vec<String>>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeysOutputApiKeysItemPermissionsIndexesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl ListApiKeysOutputApiKeysItemPermissionsIndexesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeysOutputApiKeysItemPermissionsIndexesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -25010,24 +20882,12 @@ pub struct ListApiKeysOutputApiKeysItemPermissionsIndexes {
     pub resource_ids: Option<Vec<String>>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeysOutputApiKeysItemPermissionsKnowledgeBasesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl ListApiKeysOutputApiKeysItemPermissionsKnowledgeBasesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeysOutputApiKeysItemPermissionsKnowledgeBasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -25046,24 +20906,12 @@ pub struct ListApiKeysOutputApiKeysItemPermissionsDevices {
     pub revoke: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListApiKeysOutputApiKeysItemPermissionsMemoryLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl ListApiKeysOutputApiKeysItemPermissionsMemoryLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    ListApiKeysOutputApiKeysItemPermissionsMemoryLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -25191,63 +21039,29 @@ impl ListCorrectionPassesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListCorrectionPassesOutputPassesItemTrigger {
-    #[serde(rename = "requested")]
-    Requested,
-    #[serde(rename = "automatic")]
-    Automatic,
-}
-impl ListCorrectionPassesOutputPassesItemTrigger {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Requested => "requested",
-            Self::Automatic => "automatic",
-        }
+crate::response_enum::response_enum! {
+    ListCorrectionPassesOutputPassesItemTrigger {
+        Requested => "requested",
+        Automatic => "automatic",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListCorrectionPassesOutputPassesItemMode {
-    #[serde(rename = "propose")]
-    Propose,
-    #[serde(rename = "try")]
-    Try,
-}
-impl ListCorrectionPassesOutputPassesItemMode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Propose => "propose",
-            Self::Try => "try",
-        }
+crate::response_enum::response_enum! {
+    ListCorrectionPassesOutputPassesItemMode {
+        Propose => "propose",
+        Try => "try",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListCorrectionPassesOutputPassesItemStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl ListCorrectionPassesOutputPassesItemStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Running => "running",
-            Self::Done => "done",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    ListCorrectionPassesOutputPassesItemStatus {
+        Queued => "queued",
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -25388,90 +21202,38 @@ impl ListCorrectionsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListCorrectionsOutputCorrectionsItemOrigin {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "engineer")]
-    Engineer,
-}
-impl ListCorrectionsOutputCorrectionsItemOrigin {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Engineer => "engineer",
-        }
+crate::response_enum::response_enum! {
+    ListCorrectionsOutputCorrectionsItemOrigin {
+        Himring => "himring",
+        Engineer => "engineer",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListCorrectionsOutputCorrectionsItemCause {
-    #[serde(rename = "ranked_lower")]
-    RankedLower,
-    #[serde(rename = "cut_across_chunks")]
-    CutAcrossChunks,
-    #[serde(rename = "different_language")]
-    DifferentLanguage,
-    #[serde(rename = "different_word")]
-    DifferentWord,
-    #[serde(rename = "old_version")]
-    OldVersion,
-    #[serde(rename = "passage_missing")]
-    PassageMissing,
-}
-impl ListCorrectionsOutputCorrectionsItemCause {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::RankedLower => "ranked_lower",
-            Self::CutAcrossChunks => "cut_across_chunks",
-            Self::DifferentLanguage => "different_language",
-            Self::DifferentWord => "different_word",
-            Self::OldVersion => "old_version",
-            Self::PassageMissing => "passage_missing",
-        }
+crate::response_enum::response_enum! {
+    ListCorrectionsOutputCorrectionsItemCause {
+        RankedLower => "ranked_lower",
+        CutAcrossChunks => "cut_across_chunks",
+        DifferentLanguage => "different_language",
+        DifferentWord => "different_word",
+        OldVersion => "old_version",
+        PassageMissing => "passage_missing",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListCorrectionsOutputCorrectionsItemKind {
-    #[serde(rename = "field_boost")]
-    FieldBoost,
-    #[serde(rename = "fusion")]
-    Fusion,
-    #[serde(rename = "bm25")]
-    Bm25,
-    #[serde(rename = "stop_words")]
-    StopWords,
-    #[serde(rename = "synonyms")]
-    Synonyms,
-    #[serde(rename = "language")]
-    Language,
-    #[serde(rename = "chunking")]
-    Chunking,
-    #[serde(rename = "rebuild")]
-    Rebuild,
-    #[serde(rename = "agent_depth")]
-    AgentDepth,
-}
-impl ListCorrectionsOutputCorrectionsItemKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::FieldBoost => "field_boost",
-            Self::Fusion => "fusion",
-            Self::Bm25 => "bm25",
-            Self::StopWords => "stop_words",
-            Self::Synonyms => "synonyms",
-            Self::Language => "language",
-            Self::Chunking => "chunking",
-            Self::Rebuild => "rebuild",
-            Self::AgentDepth => "agent_depth",
-        }
+crate::response_enum::response_enum! {
+    ListCorrectionsOutputCorrectionsItemKind {
+        FieldBoost => "field_boost",
+        Fusion => "fusion",
+        Bm25 => "bm25",
+        StopWords => "stop_words",
+        Synonyms => "synonyms",
+        Language => "language",
+        Chunking => "chunking",
+        Rebuild => "rebuild",
+        AgentDepth => "agent_depth",
+        _ => Unknown
     }
 }
 
@@ -25701,336 +21463,116 @@ impl ListCorrectionsOutputCorrectionsItemSettingLanguageKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListCorrectionsOutputCorrectionsItemSettingLanguageLanguage {
-    #[serde(rename = "albanian")]
-    Albanian,
-    #[serde(rename = "amharic")]
-    Amharic,
-    #[serde(rename = "arabic")]
-    Arabic,
-    #[serde(rename = "armenian")]
-    Armenian,
-    #[serde(rename = "azerbaijani")]
-    Azerbaijani,
-    #[serde(rename = "bambara")]
-    Bambara,
-    #[serde(rename = "basque")]
-    Basque,
-    #[serde(rename = "belarusian")]
-    Belarusian,
-    #[serde(rename = "bengali")]
-    Bengali,
-    #[serde(rename = "bosnian")]
-    Bosnian,
-    #[serde(rename = "breton")]
-    Breton,
-    #[serde(rename = "bulgarian")]
-    Bulgarian,
-    #[serde(rename = "burmese")]
-    Burmese,
-    #[serde(rename = "catalan")]
-    Catalan,
-    #[serde(rename = "chinese")]
-    Chinese,
-    #[serde(rename = "croatian")]
-    Croatian,
-    #[serde(rename = "czech")]
-    Czech,
-    #[serde(rename = "dagbani")]
-    Dagbani,
-    #[serde(rename = "danish")]
-    Danish,
-    #[serde(rename = "dutch")]
-    Dutch,
-    #[serde(rename = "english")]
-    English,
-    #[serde(rename = "esperanto")]
-    Esperanto,
-    #[serde(rename = "estonian")]
-    Estonian,
-    #[serde(rename = "ewe")]
-    Ewe,
-    #[serde(rename = "faroese")]
-    Faroese,
-    #[serde(rename = "fijian")]
-    Fijian,
-    #[serde(rename = "finnish")]
-    Finnish,
-    #[serde(rename = "french")]
-    French,
-    #[serde(rename = "ga")]
-    Ga,
-    #[serde(rename = "galician")]
-    Galician,
-    #[serde(rename = "georgian")]
-    Georgian,
-    #[serde(rename = "german")]
-    German,
-    #[serde(rename = "greek")]
-    Greek,
-    #[serde(rename = "guarani")]
-    Guarani,
-    #[serde(rename = "gujarati")]
-    Gujarati,
-    #[serde(rename = "haitian-creole")]
-    HaitianCreole,
-    #[serde(rename = "hausa")]
-    Hausa,
-    #[serde(rename = "hawaiian")]
-    Hawaiian,
-    #[serde(rename = "hebrew")]
-    Hebrew,
-    #[serde(rename = "hindi")]
-    Hindi,
-    #[serde(rename = "hungarian")]
-    Hungarian,
-    #[serde(rename = "icelandic")]
-    Icelandic,
-    #[serde(rename = "igbo")]
-    Igbo,
-    #[serde(rename = "indonesian")]
-    Indonesian,
-    #[serde(rename = "irish")]
-    Irish,
-    #[serde(rename = "italian")]
-    Italian,
-    #[serde(rename = "japanese")]
-    Japanese,
-    #[serde(rename = "kannada")]
-    Kannada,
-    #[serde(rename = "kazakh")]
-    Kazakh,
-    #[serde(rename = "khmer")]
-    Khmer,
-    #[serde(rename = "kinyarwanda")]
-    Kinyarwanda,
-    #[serde(rename = "kirundi")]
-    Kirundi,
-    #[serde(rename = "korean")]
-    Korean,
-    #[serde(rename = "kurmanji")]
-    Kurmanji,
-    #[serde(rename = "kyrgyz")]
-    Kyrgyz,
-    #[serde(rename = "lao")]
-    Lao,
-    #[serde(rename = "latin")]
-    Latin,
-    #[serde(rename = "latvian")]
-    Latvian,
-    #[serde(rename = "lingala")]
-    Lingala,
-    #[serde(rename = "lithuanian")]
-    Lithuanian,
-    #[serde(rename = "luxembourgish")]
-    Luxembourgish,
-    #[serde(rename = "macedonian")]
-    Macedonian,
-    #[serde(rename = "malagasy")]
-    Malagasy,
-    #[serde(rename = "malay")]
-    Malay,
-    #[serde(rename = "malayalam")]
-    Malayalam,
-    #[serde(rename = "maltese")]
-    Maltese,
-    #[serde(rename = "maori")]
-    Maori,
-    #[serde(rename = "marathi")]
-    Marathi,
-    #[serde(rename = "nepali")]
-    Nepali,
-    #[serde(rename = "norwegian")]
-    Norwegian,
-    #[serde(rename = "oromo")]
-    Oromo,
-    #[serde(rename = "persian")]
-    Persian,
-    #[serde(rename = "polish")]
-    Polish,
-    #[serde(rename = "portuguese")]
-    Portuguese,
-    #[serde(rename = "punjabi")]
-    Punjabi,
-    #[serde(rename = "romanian")]
-    Romanian,
-    #[serde(rename = "russian")]
-    Russian,
-    #[serde(rename = "samoan")]
-    Samoan,
-    #[serde(rename = "sanskrit")]
-    Sanskrit,
-    #[serde(rename = "scottish-gaelic")]
-    ScottishGaelic,
-    #[serde(rename = "serbian")]
-    Serbian,
-    #[serde(rename = "shona")]
-    Shona,
-    #[serde(rename = "sinhala")]
-    Sinhala,
-    #[serde(rename = "slovak")]
-    Slovak,
-    #[serde(rename = "slovenian")]
-    Slovenian,
-    #[serde(rename = "sorani")]
-    Sorani,
-    #[serde(rename = "spanish")]
-    Spanish,
-    #[serde(rename = "swahili")]
-    Swahili,
-    #[serde(rename = "swedish")]
-    Swedish,
-    #[serde(rename = "tagalog")]
-    Tagalog,
-    #[serde(rename = "tamil")]
-    Tamil,
-    #[serde(rename = "tatar")]
-    Tatar,
-    #[serde(rename = "telugu")]
-    Telugu,
-    #[serde(rename = "thai")]
-    Thai,
-    #[serde(rename = "tibetan")]
-    Tibetan,
-    #[serde(rename = "tigrinya")]
-    Tigrinya,
-    #[serde(rename = "tongan")]
-    Tongan,
-    #[serde(rename = "turkish")]
-    Turkish,
-    #[serde(rename = "twi")]
-    Twi,
-    #[serde(rename = "ukrainian")]
-    Ukrainian,
-    #[serde(rename = "urdu")]
-    Urdu,
-    #[serde(rename = "vietnamese")]
-    Vietnamese,
-    #[serde(rename = "welsh")]
-    Welsh,
-    #[serde(rename = "wolof")]
-    Wolof,
-    #[serde(rename = "xhosa")]
-    Xhosa,
-    #[serde(rename = "yoruba")]
-    Yoruba,
-    #[serde(rename = "zulu")]
-    Zulu,
-}
-impl ListCorrectionsOutputCorrectionsItemSettingLanguageLanguage {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Albanian => "albanian",
-            Self::Amharic => "amharic",
-            Self::Arabic => "arabic",
-            Self::Armenian => "armenian",
-            Self::Azerbaijani => "azerbaijani",
-            Self::Bambara => "bambara",
-            Self::Basque => "basque",
-            Self::Belarusian => "belarusian",
-            Self::Bengali => "bengali",
-            Self::Bosnian => "bosnian",
-            Self::Breton => "breton",
-            Self::Bulgarian => "bulgarian",
-            Self::Burmese => "burmese",
-            Self::Catalan => "catalan",
-            Self::Chinese => "chinese",
-            Self::Croatian => "croatian",
-            Self::Czech => "czech",
-            Self::Dagbani => "dagbani",
-            Self::Danish => "danish",
-            Self::Dutch => "dutch",
-            Self::English => "english",
-            Self::Esperanto => "esperanto",
-            Self::Estonian => "estonian",
-            Self::Ewe => "ewe",
-            Self::Faroese => "faroese",
-            Self::Fijian => "fijian",
-            Self::Finnish => "finnish",
-            Self::French => "french",
-            Self::Ga => "ga",
-            Self::Galician => "galician",
-            Self::Georgian => "georgian",
-            Self::German => "german",
-            Self::Greek => "greek",
-            Self::Guarani => "guarani",
-            Self::Gujarati => "gujarati",
-            Self::HaitianCreole => "haitian-creole",
-            Self::Hausa => "hausa",
-            Self::Hawaiian => "hawaiian",
-            Self::Hebrew => "hebrew",
-            Self::Hindi => "hindi",
-            Self::Hungarian => "hungarian",
-            Self::Icelandic => "icelandic",
-            Self::Igbo => "igbo",
-            Self::Indonesian => "indonesian",
-            Self::Irish => "irish",
-            Self::Italian => "italian",
-            Self::Japanese => "japanese",
-            Self::Kannada => "kannada",
-            Self::Kazakh => "kazakh",
-            Self::Khmer => "khmer",
-            Self::Kinyarwanda => "kinyarwanda",
-            Self::Kirundi => "kirundi",
-            Self::Korean => "korean",
-            Self::Kurmanji => "kurmanji",
-            Self::Kyrgyz => "kyrgyz",
-            Self::Lao => "lao",
-            Self::Latin => "latin",
-            Self::Latvian => "latvian",
-            Self::Lingala => "lingala",
-            Self::Lithuanian => "lithuanian",
-            Self::Luxembourgish => "luxembourgish",
-            Self::Macedonian => "macedonian",
-            Self::Malagasy => "malagasy",
-            Self::Malay => "malay",
-            Self::Malayalam => "malayalam",
-            Self::Maltese => "maltese",
-            Self::Maori => "maori",
-            Self::Marathi => "marathi",
-            Self::Nepali => "nepali",
-            Self::Norwegian => "norwegian",
-            Self::Oromo => "oromo",
-            Self::Persian => "persian",
-            Self::Polish => "polish",
-            Self::Portuguese => "portuguese",
-            Self::Punjabi => "punjabi",
-            Self::Romanian => "romanian",
-            Self::Russian => "russian",
-            Self::Samoan => "samoan",
-            Self::Sanskrit => "sanskrit",
-            Self::ScottishGaelic => "scottish-gaelic",
-            Self::Serbian => "serbian",
-            Self::Shona => "shona",
-            Self::Sinhala => "sinhala",
-            Self::Slovak => "slovak",
-            Self::Slovenian => "slovenian",
-            Self::Sorani => "sorani",
-            Self::Spanish => "spanish",
-            Self::Swahili => "swahili",
-            Self::Swedish => "swedish",
-            Self::Tagalog => "tagalog",
-            Self::Tamil => "tamil",
-            Self::Tatar => "tatar",
-            Self::Telugu => "telugu",
-            Self::Thai => "thai",
-            Self::Tibetan => "tibetan",
-            Self::Tigrinya => "tigrinya",
-            Self::Tongan => "tongan",
-            Self::Turkish => "turkish",
-            Self::Twi => "twi",
-            Self::Ukrainian => "ukrainian",
-            Self::Urdu => "urdu",
-            Self::Vietnamese => "vietnamese",
-            Self::Welsh => "welsh",
-            Self::Wolof => "wolof",
-            Self::Xhosa => "xhosa",
-            Self::Yoruba => "yoruba",
-            Self::Zulu => "zulu",
-        }
+crate::response_enum::response_enum! {
+    ListCorrectionsOutputCorrectionsItemSettingLanguageLanguage {
+        Albanian => "albanian",
+        Amharic => "amharic",
+        Arabic => "arabic",
+        Armenian => "armenian",
+        Azerbaijani => "azerbaijani",
+        Bambara => "bambara",
+        Basque => "basque",
+        Belarusian => "belarusian",
+        Bengali => "bengali",
+        Bosnian => "bosnian",
+        Breton => "breton",
+        Bulgarian => "bulgarian",
+        Burmese => "burmese",
+        Catalan => "catalan",
+        Chinese => "chinese",
+        Croatian => "croatian",
+        Czech => "czech",
+        Dagbani => "dagbani",
+        Danish => "danish",
+        Dutch => "dutch",
+        English => "english",
+        Esperanto => "esperanto",
+        Estonian => "estonian",
+        Ewe => "ewe",
+        Faroese => "faroese",
+        Fijian => "fijian",
+        Finnish => "finnish",
+        French => "french",
+        Ga => "ga",
+        Galician => "galician",
+        Georgian => "georgian",
+        German => "german",
+        Greek => "greek",
+        Guarani => "guarani",
+        Gujarati => "gujarati",
+        HaitianCreole => "haitian-creole",
+        Hausa => "hausa",
+        Hawaiian => "hawaiian",
+        Hebrew => "hebrew",
+        Hindi => "hindi",
+        Hungarian => "hungarian",
+        Icelandic => "icelandic",
+        Igbo => "igbo",
+        Indonesian => "indonesian",
+        Irish => "irish",
+        Italian => "italian",
+        Japanese => "japanese",
+        Kannada => "kannada",
+        Kazakh => "kazakh",
+        Khmer => "khmer",
+        Kinyarwanda => "kinyarwanda",
+        Kirundi => "kirundi",
+        Korean => "korean",
+        Kurmanji => "kurmanji",
+        Kyrgyz => "kyrgyz",
+        Lao => "lao",
+        Latin => "latin",
+        Latvian => "latvian",
+        Lingala => "lingala",
+        Lithuanian => "lithuanian",
+        Luxembourgish => "luxembourgish",
+        Macedonian => "macedonian",
+        Malagasy => "malagasy",
+        Malay => "malay",
+        Malayalam => "malayalam",
+        Maltese => "maltese",
+        Maori => "maori",
+        Marathi => "marathi",
+        Nepali => "nepali",
+        Norwegian => "norwegian",
+        Oromo => "oromo",
+        Persian => "persian",
+        Polish => "polish",
+        Portuguese => "portuguese",
+        Punjabi => "punjabi",
+        Romanian => "romanian",
+        Russian => "russian",
+        Samoan => "samoan",
+        Sanskrit => "sanskrit",
+        ScottishGaelic => "scottish-gaelic",
+        Serbian => "serbian",
+        Shona => "shona",
+        Sinhala => "sinhala",
+        Slovak => "slovak",
+        Slovenian => "slovenian",
+        Sorani => "sorani",
+        Spanish => "spanish",
+        Swahili => "swahili",
+        Swedish => "swedish",
+        Tagalog => "tagalog",
+        Tamil => "tamil",
+        Tatar => "tatar",
+        Telugu => "telugu",
+        Thai => "thai",
+        Tibetan => "tibetan",
+        Tigrinya => "tigrinya",
+        Tongan => "tongan",
+        Turkish => "turkish",
+        Twi => "twi",
+        Ukrainian => "ukrainian",
+        Urdu => "urdu",
+        Vietnamese => "vietnamese",
+        Welsh => "welsh",
+        Wolof => "wolof",
+        Xhosa => "xhosa",
+        Yoruba => "yoruba",
+        Zulu => "zulu",
+        _ => Unknown
     }
 }
 
@@ -26195,72 +21737,30 @@ impl From<ListCorrectionsOutputCorrectionsItemSettingAgentDepth>
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListCorrectionsOutputCorrectionsItemFileKindsItem {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl ListCorrectionsOutputCorrectionsItemFileKindsItem {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    ListCorrectionsOutputCorrectionsItemFileKindsItem {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListCorrectionsOutputCorrectionsItemStatus {
-    #[serde(rename = "proposed")]
-    Proposed,
-    #[serde(rename = "trying")]
-    Trying,
-    #[serde(rename = "tried")]
-    Tried,
-    #[serde(rename = "promoting")]
-    Promoting,
-    #[serde(rename = "promoted")]
-    Promoted,
-    #[serde(rename = "discarded")]
-    Discarded,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl ListCorrectionsOutputCorrectionsItemStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Proposed => "proposed",
-            Self::Trying => "trying",
-            Self::Tried => "tried",
-            Self::Promoting => "promoting",
-            Self::Promoted => "promoted",
-            Self::Discarded => "discarded",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    ListCorrectionsOutputCorrectionsItemStatus {
+        Proposed => "proposed",
+        Trying => "trying",
+        Tried => "tried",
+        Promoting => "promoting",
+        Promoted => "promoted",
+        Discarded => "discarded",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -26330,42 +21830,18 @@ pub struct ListCorrectionsOutputCorrectionsItemAfter {
     pub held_back: ListCorrectionsOutputCorrectionsItemAfterHeldBack,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListCorrectionsOutputCorrectionsItemVerdict {
-    #[serde(rename = "untried")]
-    Untried,
-    #[serde(rename = "trying")]
-    Trying,
-    #[serde(rename = "promoted")]
-    Promoted,
-    #[serde(rename = "waits_for_person")]
-    WaitsForPerson,
-    #[serde(rename = "waits_for_held_back")]
-    WaitsForHeldBack,
-    #[serde(rename = "lowers_held_back")]
-    LowersHeldBack,
-    #[serde(rename = "no_gain")]
-    NoGain,
-    #[serde(rename = "discarded")]
-    Discarded,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl ListCorrectionsOutputCorrectionsItemVerdict {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Untried => "untried",
-            Self::Trying => "trying",
-            Self::Promoted => "promoted",
-            Self::WaitsForPerson => "waits_for_person",
-            Self::WaitsForHeldBack => "waits_for_held_back",
-            Self::LowersHeldBack => "lowers_held_back",
-            Self::NoGain => "no_gain",
-            Self::Discarded => "discarded",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    ListCorrectionsOutputCorrectionsItemVerdict {
+        Untried => "untried",
+        Trying => "trying",
+        Promoted => "promoted",
+        WaitsForPerson => "waits_for_person",
+        WaitsForHeldBack => "waits_for_held_back",
+        LowersHeldBack => "lowers_held_back",
+        NoGain => "no_gain",
+        Discarded => "discarded",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -26378,21 +21854,11 @@ pub struct ListCorrectionsOutputCorrectionsItemQuestionChanges {
     pub moved_down: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListCorrectionsOutputCorrectionsItemDecidedBy {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "engineer")]
-    Engineer,
-}
-impl ListCorrectionsOutputCorrectionsItemDecidedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Engineer => "engineer",
-        }
+crate::response_enum::response_enum! {
+    ListCorrectionsOutputCorrectionsItemDecidedBy {
+        Himring => "himring",
+        Engineer => "engineer",
+        _ => Unknown
     }
 }
 
@@ -26490,21 +21956,11 @@ impl ListDatabaseTablesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListDatabaseTablesOutputTablesItemKind {
-    #[serde(rename = "table")]
-    Table,
-    #[serde(rename = "view")]
-    View,
-}
-impl ListDatabaseTablesOutputTablesItemKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Table => "table",
-            Self::View => "view",
-        }
+crate::response_enum::response_enum! {
+    ListDatabaseTablesOutputTablesItemKind {
+        Table => "table",
+        View => "view",
+        _ => Unknown
     }
 }
 
@@ -26737,21 +22193,11 @@ impl ListDatabasesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListDatabasesOutputDatabasesItemCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl ListDatabasesOutputDatabasesItemCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    ListDatabasesOutputDatabasesItemCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -26763,27 +22209,13 @@ pub struct ListDatabasesOutputDatabasesItemCreatedBy {
     pub name: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListDatabasesOutputDatabasesItemSizeState {
-    #[serde(rename = "room")]
-    Room,
-    #[serde(rename = "over_80_percent")]
-    Over80Percent,
-    #[serde(rename = "over_95_percent")]
-    Over95Percent,
-    #[serde(rename = "at_limit")]
-    AtLimit,
-}
-impl ListDatabasesOutputDatabasesItemSizeState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Room => "room",
-            Self::Over80Percent => "over_80_percent",
-            Self::Over95Percent => "over_95_percent",
-            Self::AtLimit => "at_limit",
-        }
+crate::response_enum::response_enum! {
+    ListDatabasesOutputDatabasesItemSizeState {
+        Room => "room",
+        Over80Percent => "over_80_percent",
+        Over95Percent => "over_95_percent",
+        AtLimit => "at_limit",
+        _ => Unknown
     }
 }
 
@@ -26797,45 +22229,21 @@ pub struct ListDatabasesOutputDatabasesItemSize {
     pub measured_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListDatabasesOutputDatabasesItemCompactionState {
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "finished")]
-    Finished,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl ListDatabasesOutputDatabasesItemCompactionState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Running => "running",
-            Self::Finished => "finished",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    ListDatabasesOutputDatabasesItemCompactionState {
+        Running => "running",
+        Finished => "finished",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListDatabasesOutputDatabasesItemCompactionFailureCode {
-    #[serde(rename = "interrupted")]
-    Interrupted,
-    #[serde(rename = "disk_full")]
-    DiskFull,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl ListDatabasesOutputDatabasesItemCompactionFailureCode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Interrupted => "interrupted",
-            Self::DiskFull => "disk_full",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    ListDatabasesOutputDatabasesItemCompactionFailureCode {
+        Interrupted => "interrupted",
+        DiskFull => "disk_full",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -27193,30 +22601,14 @@ impl ListFileVersionsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListFileVersionsOutputVersionsItemStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "processing")]
-    Processing,
-    #[serde(rename = "ready")]
-    Ready,
-    #[serde(rename = "failed")]
-    Failed,
-    #[serde(rename = "superseded")]
-    Superseded,
-}
-impl ListFileVersionsOutputVersionsItemStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Processing => "processing",
-            Self::Ready => "ready",
-            Self::Failed => "failed",
-            Self::Superseded => "superseded",
-        }
+crate::response_enum::response_enum! {
+    ListFileVersionsOutputVersionsItemStatus {
+        Queued => "queued",
+        Processing => "processing",
+        Ready => "ready",
+        Failed => "failed",
+        Superseded => "superseded",
+        _ => Unknown
     }
 }
 
@@ -27457,63 +22849,27 @@ impl ListFilesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListFilesOutputFilesItemKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl ListFilesOutputFilesItemKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    ListFilesOutputFilesItemKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListFilesOutputFilesItemStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "processing")]
-    Processing,
-    #[serde(rename = "ready")]
-    Ready,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl ListFilesOutputFilesItemStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Processing => "processing",
-            Self::Ready => "ready",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    ListFilesOutputFilesItemStatus {
+        Queued => "queued",
+        Processing => "processing",
+        Ready => "ready",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -27663,81 +23019,35 @@ impl ListFlaggedQuestionsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListFlaggedQuestionsOutputFlaggedQuestionsItemStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "saved")]
-    Saved,
-    #[serde(rename = "unsure")]
-    Unsure,
-    #[serde(rename = "unanswerable")]
-    Unanswerable,
-}
-impl ListFlaggedQuestionsOutputFlaggedQuestionsItemStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::Saved => "saved",
-            Self::Unsure => "unsure",
-            Self::Unanswerable => "unanswerable",
-        }
+crate::response_enum::response_enum! {
+    ListFlaggedQuestionsOutputFlaggedQuestionsItemStatus {
+        Waiting => "waiting",
+        Saved => "saved",
+        Unsure => "unsure",
+        Unanswerable => "unanswerable",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListFlaggedQuestionsOutputFlaggedQuestionsItemSignalsItem {
-    #[serde(rename = "handoff")]
-    Handoff,
-    #[serde(rename = "thumbs_down")]
-    ThumbsDown,
-    #[serde(rename = "verdict")]
-    Verdict,
-    #[serde(rename = "unsupported_answer")]
-    UnsupportedAnswer,
-    #[serde(rename = "repeated_question")]
-    RepeatedQuestion,
-    #[serde(rename = "near_saved_question")]
-    NearSavedQuestion,
-    #[serde(rename = "passage_changed")]
-    PassageChanged,
-    #[serde(rename = "follow_ups_past_limit")]
-    FollowUpsPastLimit,
-}
-impl ListFlaggedQuestionsOutputFlaggedQuestionsItemSignalsItem {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Handoff => "handoff",
-            Self::ThumbsDown => "thumbs_down",
-            Self::Verdict => "verdict",
-            Self::UnsupportedAnswer => "unsupported_answer",
-            Self::RepeatedQuestion => "repeated_question",
-            Self::NearSavedQuestion => "near_saved_question",
-            Self::PassageChanged => "passage_changed",
-            Self::FollowUpsPastLimit => "follow_ups_past_limit",
-        }
+crate::response_enum::response_enum! {
+    ListFlaggedQuestionsOutputFlaggedQuestionsItemSignalsItem {
+        Handoff => "handoff",
+        ThumbsDown => "thumbs_down",
+        Verdict => "verdict",
+        UnsupportedAnswer => "unsupported_answer",
+        RepeatedQuestion => "repeated_question",
+        NearSavedQuestion => "near_saved_question",
+        PassageChanged => "passage_changed",
+        FollowUpsPastLimit => "follow_ups_past_limit",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListFlaggedQuestionsOutputFlaggedQuestionsItemSettledBy {
-    #[serde(rename = "judge")]
-    Judge,
-    #[serde(rename = "person")]
-    Person,
-}
-impl ListFlaggedQuestionsOutputFlaggedQuestionsItemSettledBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Judge => "judge",
-            Self::Person => "person",
-        }
+crate::response_enum::response_enum! {
+    ListFlaggedQuestionsOutputFlaggedQuestionsItemSettledBy {
+        Judge => "judge",
+        Person => "person",
+        _ => Unknown
     }
 }
 
@@ -27934,63 +23244,27 @@ impl ListFolderOutputEntriesItemFileType {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListFolderOutputEntriesItemFileFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl ListFolderOutputEntriesItemFileFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    ListFolderOutputEntriesItemFileFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListFolderOutputEntriesItemFileFileStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "processing")]
-    Processing,
-    #[serde(rename = "ready")]
-    Ready,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl ListFolderOutputEntriesItemFileFileStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Processing => "processing",
-            Self::Ready => "ready",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    ListFolderOutputEntriesItemFileFileStatus {
+        Queued => "queued",
+        Processing => "processing",
+        Ready => "ready",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -28130,96 +23404,42 @@ impl ListForgettingSuggestionsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListForgettingSuggestionsOutputMemoriesItemType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl ListForgettingSuggestionsOutputMemoriesItemType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    ListForgettingSuggestionsOutputMemoriesItemType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListForgettingSuggestionsOutputMemoriesItemScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl ListForgettingSuggestionsOutputMemoriesItemScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    ListForgettingSuggestionsOutputMemoriesItemScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListForgettingSuggestionsOutputMemoriesItemTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl ListForgettingSuggestionsOutputMemoriesItemTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    ListForgettingSuggestionsOutputMemoriesItemTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListForgettingSuggestionsOutputMemoriesItemPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl ListForgettingSuggestionsOutputMemoriesItemPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    ListForgettingSuggestionsOutputMemoriesItemPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -28231,54 +23451,24 @@ pub struct ListForgettingSuggestionsOutputMemoriesItemPlan {
     pub state: ListForgettingSuggestionsOutputMemoriesItemPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListForgettingSuggestionsOutputMemoriesItemSortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl ListForgettingSuggestionsOutputMemoriesItemSortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    ListForgettingSuggestionsOutputMemoriesItemSortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListForgettingSuggestionsOutputMemoriesItemSourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl ListForgettingSuggestionsOutputMemoriesItemSourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    ListForgettingSuggestionsOutputMemoriesItemSourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -28614,21 +23804,11 @@ impl ListIndexesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListIndexesOutputIndexesItemCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl ListIndexesOutputIndexesItemCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    ListIndexesOutputIndexesItemCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -28831,21 +24011,11 @@ impl ListInvitationsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListInvitationsOutputInvitationsItemRole {
-    #[serde(rename = "owner")]
-    Owner,
-    #[serde(rename = "member")]
-    Member,
-}
-impl ListInvitationsOutputInvitationsItemRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Owner => "owner",
-            Self::Member => "member",
-        }
+crate::response_enum::response_enum! {
+    ListInvitationsOutputInvitationsItemRole {
+        Owner => "owner",
+        Member => "member",
+        _ => Unknown
     }
 }
 
@@ -29053,21 +24223,11 @@ impl ListKnowledgeBasesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListKnowledgeBasesOutputKnowledgeBasesItemCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl ListKnowledgeBasesOutputKnowledgeBasesItemCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    ListKnowledgeBasesOutputKnowledgeBasesItemCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -29333,21 +24493,11 @@ impl ListMembersInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMembersOutputMembersItemRole {
-    #[serde(rename = "owner")]
-    Owner,
-    #[serde(rename = "member")]
-    Member,
-}
-impl ListMembersOutputMembersItemRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Owner => "owner",
-            Self::Member => "member",
-        }
+crate::response_enum::response_enum! {
+    ListMembersOutputMembersItemRole {
+        Owner => "owner",
+        Member => "member",
+        _ => Unknown
     }
 }
 
@@ -29566,96 +24716,42 @@ impl ListMemoriesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoriesOutputMemoriesItemType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl ListMemoriesOutputMemoriesItemType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    ListMemoriesOutputMemoriesItemType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoriesOutputMemoriesItemScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl ListMemoriesOutputMemoriesItemScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    ListMemoriesOutputMemoriesItemScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoriesOutputMemoriesItemTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl ListMemoriesOutputMemoriesItemTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    ListMemoriesOutputMemoriesItemTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoriesOutputMemoriesItemPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl ListMemoriesOutputMemoriesItemPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    ListMemoriesOutputMemoriesItemPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -29667,54 +24763,24 @@ pub struct ListMemoriesOutputMemoriesItemPlan {
     pub state: ListMemoriesOutputMemoriesItemPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoriesOutputMemoriesItemSortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl ListMemoriesOutputMemoriesItemSortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    ListMemoriesOutputMemoriesItemSortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoriesOutputMemoriesItemSourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl ListMemoriesOutputMemoriesItemSourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    ListMemoriesOutputMemoriesItemSourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -29884,192 +24950,80 @@ impl ListMemoryDecisionsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryDecisionsOutputDecisionsItemKind {
-    #[serde(rename = "kept")]
-    Kept,
-    #[serde(rename = "merged")]
-    Merged,
-    #[serde(rename = "replaced")]
-    Replaced,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "dropped")]
-    Dropped,
-    #[serde(rename = "rechecked")]
-    Rechecked,
-    #[serde(rename = "flagged")]
-    Flagged,
-    #[serde(rename = "file_conflict")]
-    FileConflict,
-    #[serde(rename = "settled")]
-    Settled,
-    #[serde(rename = "forgotten")]
-    Forgotten,
-    #[serde(rename = "recovered")]
-    Recovered,
-}
-impl ListMemoryDecisionsOutputDecisionsItemKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Kept => "kept",
-            Self::Merged => "merged",
-            Self::Replaced => "replaced",
-            Self::Disputed => "disputed",
-            Self::Dropped => "dropped",
-            Self::Rechecked => "rechecked",
-            Self::Flagged => "flagged",
-            Self::FileConflict => "file_conflict",
-            Self::Settled => "settled",
-            Self::Forgotten => "forgotten",
-            Self::Recovered => "recovered",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryDecisionsOutputDecisionsItemKind {
+        Kept => "kept",
+        Merged => "merged",
+        Replaced => "replaced",
+        Disputed => "disputed",
+        Dropped => "dropped",
+        Rechecked => "rechecked",
+        Flagged => "flagged",
+        FileConflict => "file_conflict",
+        Settled => "settled",
+        Forgotten => "forgotten",
+        Recovered => "recovered",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryDecisionsOutputDecisionsItemDecidedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "writer")]
-    Writer,
-    #[serde(rename = "recheck")]
-    Recheck,
-    #[serde(rename = "person")]
-    Person,
-}
-impl ListMemoryDecisionsOutputDecisionsItemDecidedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::Writer => "writer",
-            Self::Recheck => "recheck",
-            Self::Person => "person",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryDecisionsOutputDecisionsItemDecidedBy {
+        Rules => "rules",
+        Model => "model",
+        Writer => "writer",
+        Recheck => "recheck",
+        Person => "person",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryDecisionsOutputDecisionsItemTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl ListMemoryDecisionsOutputDecisionsItemTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryDecisionsOutputDecisionsItemTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryDecisionsOutputDecisionsItemMemoryType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl ListMemoryDecisionsOutputDecisionsItemMemoryType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryDecisionsOutputDecisionsItemMemoryType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryDecisionsOutputDecisionsItemMemoryScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl ListMemoryDecisionsOutputDecisionsItemMemoryScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryDecisionsOutputDecisionsItemMemoryScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryDecisionsOutputDecisionsItemMemoryTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl ListMemoryDecisionsOutputDecisionsItemMemoryTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryDecisionsOutputDecisionsItemMemoryTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryDecisionsOutputDecisionsItemMemoryPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl ListMemoryDecisionsOutputDecisionsItemMemoryPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryDecisionsOutputDecisionsItemMemoryPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -30081,54 +25035,24 @@ pub struct ListMemoryDecisionsOutputDecisionsItemMemoryPlan {
     pub state: ListMemoryDecisionsOutputDecisionsItemMemoryPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryDecisionsOutputDecisionsItemMemorySortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl ListMemoryDecisionsOutputDecisionsItemMemorySortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryDecisionsOutputDecisionsItemMemorySortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryDecisionsOutputDecisionsItemMemorySourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl ListMemoryDecisionsOutputDecisionsItemMemorySourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryDecisionsOutputDecisionsItemMemorySourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -30183,27 +25107,13 @@ pub struct ListMemoryDecisionsOutputDecisionsItemMemory {
     pub updated_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryDecisionsOutputDecisionsItemOtherMemoryTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl ListMemoryDecisionsOutputDecisionsItemOtherMemoryTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryDecisionsOutputDecisionsItemOtherMemoryTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
@@ -30330,21 +25240,11 @@ impl ListMemoryOwnersInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryOwnersOutputOwnersItemScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-}
-impl ListMemoryOwnersOutputOwnersItemScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryOwnersOutputOwnersItemScope {
+        EndUser => "end_user",
+        Team => "team",
+        _ => Unknown
     }
 }
 
@@ -30448,51 +25348,23 @@ impl ListMemoryReviewsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryReviewsOutputReviewsItemReason {
-    #[serde(rename = "instruction_like")]
-    InstructionLike,
-    #[serde(rename = "sensitive")]
-    Sensitive,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "hard_case")]
-    HardCase,
-    #[serde(rename = "recheck_unsure")]
-    RecheckUnsure,
-    #[serde(rename = "contradicts_file")]
-    ContradictsFile,
-}
-impl ListMemoryReviewsOutputReviewsItemReason {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::InstructionLike => "instruction_like",
-            Self::Sensitive => "sensitive",
-            Self::Disputed => "disputed",
-            Self::HardCase => "hard_case",
-            Self::RecheckUnsure => "recheck_unsure",
-            Self::ContradictsFile => "contradicts_file",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryReviewsOutputReviewsItemReason {
+        InstructionLike => "instruction_like",
+        Sensitive => "sensitive",
+        Disputed => "disputed",
+        HardCase => "hard_case",
+        RecheckUnsure => "recheck_unsure",
+        ContradictsFile => "contradicts_file",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryReviewsOutputReviewsItemState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "settled")]
-    Settled,
-}
-impl ListMemoryReviewsOutputReviewsItemState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Settled => "settled",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryReviewsOutputReviewsItemState {
+        Open => "open",
+        Settled => "settled",
+        _ => Unknown
     }
 }
 
@@ -30509,27 +25381,13 @@ pub struct ListMemoryReviewsOutputReviewsItemContradictingRecordsItem {
     pub file_id: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryReviewsOutputReviewsItemContradictedMemoriesItemTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl ListMemoryReviewsOutputReviewsItemContradictedMemoriesItemTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryReviewsOutputReviewsItemContradictedMemoriesItemTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
@@ -30542,120 +25400,52 @@ pub struct ListMemoryReviewsOutputReviewsItemContradictedMemoriesItem {
     pub replaced: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryReviewsOutputReviewsItemSettledTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl ListMemoryReviewsOutputReviewsItemSettledTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryReviewsOutputReviewsItemSettledTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryReviewsOutputReviewsItemMemoryType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl ListMemoryReviewsOutputReviewsItemMemoryType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryReviewsOutputReviewsItemMemoryType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryReviewsOutputReviewsItemMemoryScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl ListMemoryReviewsOutputReviewsItemMemoryScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryReviewsOutputReviewsItemMemoryScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryReviewsOutputReviewsItemMemoryTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl ListMemoryReviewsOutputReviewsItemMemoryTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryReviewsOutputReviewsItemMemoryTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryReviewsOutputReviewsItemMemoryPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl ListMemoryReviewsOutputReviewsItemMemoryPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryReviewsOutputReviewsItemMemoryPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -30667,54 +25457,24 @@ pub struct ListMemoryReviewsOutputReviewsItemMemoryPlan {
     pub state: ListMemoryReviewsOutputReviewsItemMemoryPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryReviewsOutputReviewsItemMemorySortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl ListMemoryReviewsOutputReviewsItemMemorySortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryReviewsOutputReviewsItemMemorySortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryReviewsOutputReviewsItemMemorySourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl ListMemoryReviewsOutputReviewsItemMemorySourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryReviewsOutputReviewsItemMemorySourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -30869,21 +25629,11 @@ impl ListMemorySavedQuestionsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemorySavedQuestionsOutputSavedQuestionsItemFlag {
-    #[serde(rename = "memory_replaced")]
-    MemoryReplaced,
-    #[serde(rename = "memory_forgotten")]
-    MemoryForgotten,
-}
-impl ListMemorySavedQuestionsOutputSavedQuestionsItemFlag {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::MemoryReplaced => "memory_replaced",
-            Self::MemoryForgotten => "memory_forgotten",
-        }
+crate::response_enum::response_enum! {
+    ListMemorySavedQuestionsOutputSavedQuestionsItemFlag {
+        MemoryReplaced => "memory_replaced",
+        MemoryForgotten => "memory_forgotten",
+        _ => Unknown
     }
 }
 
@@ -30969,117 +25719,49 @@ impl ListMemorySourcesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemorySourcesOutputSourcesItemKind {
-    #[serde(rename = "push")]
-    Push,
-    #[serde(rename = "vapi")]
-    Vapi,
-    #[serde(rename = "retell")]
-    Retell,
-    #[serde(rename = "elevenlabs")]
-    Elevenlabs,
-    #[serde(rename = "zendesk")]
-    Zendesk,
-    #[serde(rename = "s3")]
-    S3,
-    #[serde(rename = "slack")]
-    Slack,
-    #[serde(rename = "notion")]
-    Notion,
-    #[serde(rename = "confluence")]
-    Confluence,
-    #[serde(rename = "zendesk_help_center")]
-    ZendeskHelpCenter,
-    #[serde(rename = "google_drive")]
-    GoogleDrive,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "database")]
-    Database,
-}
-impl ListMemorySourcesOutputSourcesItemKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Push => "push",
-            Self::Vapi => "vapi",
-            Self::Retell => "retell",
-            Self::Elevenlabs => "elevenlabs",
-            Self::Zendesk => "zendesk",
-            Self::S3 => "s3",
-            Self::Slack => "slack",
-            Self::Notion => "notion",
-            Self::Confluence => "confluence",
-            Self::ZendeskHelpCenter => "zendesk_help_center",
-            Self::GoogleDrive => "google_drive",
-            Self::Agent => "agent",
-            Self::Database => "database",
-        }
+crate::response_enum::response_enum! {
+    ListMemorySourcesOutputSourcesItemKind {
+        Push => "push",
+        Vapi => "vapi",
+        Retell => "retell",
+        Elevenlabs => "elevenlabs",
+        Zendesk => "zendesk",
+        S3 => "s3",
+        Slack => "slack",
+        Notion => "notion",
+        Confluence => "confluence",
+        ZendeskHelpCenter => "zendesk_help_center",
+        GoogleDrive => "google_drive",
+        Agent => "agent",
+        Database => "database",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemorySourcesOutputSourcesItemSorting {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "rules_only")]
-    RulesOnly,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl ListMemorySourcesOutputSourcesItemSorting {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::RulesOnly => "rules_only",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    ListMemorySourcesOutputSourcesItemSorting {
+        Full => "full",
+        RulesOnly => "rules_only",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemorySourcesOutputSourcesItemStatus {
-    #[serde(rename = "active")]
-    Active,
-    #[serde(rename = "failing")]
-    Failing,
-    #[serde(rename = "deleting")]
-    Deleting,
-}
-impl ListMemorySourcesOutputSourcesItemStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Active => "active",
-            Self::Failing => "failing",
-            Self::Deleting => "deleting",
-        }
+crate::response_enum::response_enum! {
+    ListMemorySourcesOutputSourcesItemStatus {
+        Active => "active",
+        Failing => "failing",
+        Deleting => "deleting",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemorySourcesOutputSourcesItemSignInStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "signed_in")]
-    SignedIn,
-    #[serde(rename = "expired")]
-    Expired,
-}
-impl ListMemorySourcesOutputSourcesItemSignInStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::SignedIn => "signed_in",
-            Self::Expired => "expired",
-        }
+crate::response_enum::response_enum! {
+    ListMemorySourcesOutputSourcesItemSignInStatus {
+        Waiting => "waiting",
+        SignedIn => "signed_in",
+        Expired => "expired",
+        _ => Unknown
     }
 }
 
@@ -31091,21 +25773,11 @@ pub struct ListMemorySourcesOutputSourcesItemSignIn {
     pub account: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemorySourcesOutputSourcesItemCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl ListMemorySourcesOutputSourcesItemCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    ListMemorySourcesOutputSourcesItemCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -31216,40 +25888,21 @@ impl ListMemoryWebhookDeliveriesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryWebhookDeliveriesOutputDeliveriesItemType {
-    #[default]
-    #[serde(rename = "decision_applied")]
-    DecisionApplied,
-}
-impl ListMemoryWebhookDeliveriesOutputDeliveriesItemType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::DecisionApplied => "decision_applied",
-        }
+crate::response_enum::response_enum! {
+#[derive(Default)]
+    ListMemoryWebhookDeliveriesOutputDeliveriesItemType {
+        #[default]
+        DecisionApplied => "decision_applied",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMemoryWebhookDeliveriesOutputDeliveriesItemState {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "delivered")]
-    Delivered,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl ListMemoryWebhookDeliveriesOutputDeliveriesItemState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::Delivered => "delivered",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    ListMemoryWebhookDeliveriesOutputDeliveriesItemState {
+        Waiting => "waiting",
+        Delivered => "delivered",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -31357,30 +26010,14 @@ impl ListMessagesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListMessagesOutputMessagesItemState {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "sorted")]
-    Sorted,
-    #[serde(rename = "superseded")]
-    Superseded,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl ListMessagesOutputMessagesItemState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::Sorted => "sorted",
-            Self::Superseded => "superseded",
-            Self::Cancelled => "cancelled",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    ListMessagesOutputMessagesItemState {
+        Waiting => "waiting",
+        Sorted => "sorted",
+        Superseded => "superseded",
+        Cancelled => "cancelled",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -31564,108 +26201,48 @@ impl ListOperationsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListOperationsOutputOperationsItemMethod {
-    #[serde(rename = "GET")]
-    GET,
-    #[serde(rename = "POST")]
-    POST,
-    #[serde(rename = "DELETE")]
-    DELETE,
-}
-impl ListOperationsOutputOperationsItemMethod {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::GET => "GET",
-            Self::POST => "POST",
-            Self::DELETE => "DELETE",
-        }
+crate::response_enum::response_enum! {
+    ListOperationsOutputOperationsItemMethod {
+        GET => "GET",
+        POST => "POST",
+        DELETE => "DELETE",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListOperationsOutputOperationsItemKeyPermissionsItemResourceKind {
-    #[serde(rename = "databases")]
-    Databases,
-    #[serde(rename = "indexes")]
-    Indexes,
-    #[serde(rename = "knowledge_bases")]
-    KnowledgeBases,
-    #[serde(rename = "memory")]
-    Memory,
-}
-impl ListOperationsOutputOperationsItemKeyPermissionsItemResourceKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Databases => "databases",
-            Self::Indexes => "indexes",
-            Self::KnowledgeBases => "knowledge_bases",
-            Self::Memory => "memory",
-        }
+crate::response_enum::response_enum! {
+    ListOperationsOutputOperationsItemKeyPermissionsItemResourceKind {
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memory => "memory",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListOperationsOutputOperationsItemKeyPermissionsItemLevel {
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl ListOperationsOutputOperationsItemKeyPermissionsItemLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    ListOperationsOutputOperationsItemKeyPermissionsItemLevel {
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListOperationsOutputOperationsItemKeyPermissionsItemTarget {
-    #[serde(rename = "resource")]
-    Resource,
-    #[serde(rename = "every")]
-    Every,
-    #[serde(rename = "any")]
-    Any,
-}
-impl ListOperationsOutputOperationsItemKeyPermissionsItemTarget {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Resource => "resource",
-            Self::Every => "every",
-            Self::Any => "any",
-        }
+crate::response_enum::response_enum! {
+    ListOperationsOutputOperationsItemKeyPermissionsItemTarget {
+        Resource => "resource",
+        Every => "every",
+        Any => "any",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListOperationsOutputOperationsItemKeyPermissionsItemResourceIdField {
-    #[serde(rename = "database_id")]
-    DatabaseId,
-    #[serde(rename = "index_id")]
-    IndexId,
-    #[serde(rename = "knowledge_base_id")]
-    KnowledgeBaseId,
-}
-impl ListOperationsOutputOperationsItemKeyPermissionsItemResourceIdField {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::DatabaseId => "database_id",
-            Self::IndexId => "index_id",
-            Self::KnowledgeBaseId => "knowledge_base_id",
-        }
+crate::response_enum::response_enum! {
+    ListOperationsOutputOperationsItemKeyPermissionsItemResourceIdField {
+        DatabaseId => "database_id",
+        IndexId => "index_id",
+        KnowledgeBaseId => "knowledge_base_id",
+        _ => Unknown
     }
 }
 
@@ -31682,21 +26259,11 @@ pub struct ListOperationsOutputOperationsItemKeyPermissionsItem {
     pub only_with_field: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListOperationsOutputOperationsItemDevicePermission {
-    #[serde(rename = "list")]
-    List,
-    #[serde(rename = "revoke")]
-    Revoke,
-}
-impl ListOperationsOutputOperationsItemDevicePermission {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::List => "list",
-            Self::Revoke => "revoke",
-        }
+crate::response_enum::response_enum! {
+    ListOperationsOutputOperationsItemDevicePermission {
+        List => "list",
+        Revoke => "revoke",
+        _ => Unknown
     }
 }
 
@@ -31904,21 +26471,11 @@ impl ListProjectsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListProjectsOutputProjectsItemRole {
-    #[serde(rename = "owner")]
-    Owner,
-    #[serde(rename = "member")]
-    Member,
-}
-impl ListProjectsOutputProjectsItemRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Owner => "owner",
-            Self::Member => "member",
-        }
+crate::response_enum::response_enum! {
+    ListProjectsOutputProjectsItemRole {
+        Owner => "owner",
+        Member => "member",
+        _ => Unknown
     }
 }
 
@@ -32076,39 +26633,17 @@ impl ListQuestionsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListQuestionsOutputQuestionsItemPassagesItemFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl ListQuestionsOutputQuestionsItemPassagesItemFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    ListQuestionsOutputQuestionsItemPassagesItemFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
@@ -32614,57 +27149,25 @@ pub struct ListQuestionsOutputQuestionsItemPassagesItem {
     pub match_citation: Option<ListQuestionsOutputQuestionsItemPassagesItemMatchCitation>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListQuestionsOutputQuestionsItemSavedAnswerPassageFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl ListQuestionsOutputQuestionsItemSavedAnswerPassageFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    ListQuestionsOutputQuestionsItemSavedAnswerPassageFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListQuestionsOutputQuestionsItemSavedAnswerPassageState {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "unconfirmed")]
-    Unconfirmed,
-}
-impl ListQuestionsOutputQuestionsItemSavedAnswerPassageState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Unconfirmed => "unconfirmed",
-        }
+crate::response_enum::response_enum! {
+    ListQuestionsOutputQuestionsItemSavedAnswerPassageState {
+        Confirmed => "confirmed",
+        Unconfirmed => "unconfirmed",
+        _ => Unknown
     }
 }
 
@@ -33139,99 +27642,43 @@ impl ListSavedQuestionsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListSavedQuestionsOutputSavedQuestionsItemSplit {
-    #[serde(rename = "tuning")]
-    Tuning,
-    #[serde(rename = "held_back")]
-    HeldBack,
-}
-impl ListSavedQuestionsOutputSavedQuestionsItemSplit {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Tuning => "tuning",
-            Self::HeldBack => "held_back",
-        }
+crate::response_enum::response_enum! {
+    ListSavedQuestionsOutputSavedQuestionsItemSplit {
+        Tuning => "tuning",
+        HeldBack => "held_back",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListSavedQuestionsOutputSavedQuestionsItemSource {
-    #[serde(rename = "question_log")]
-    QuestionLog,
-    #[serde(rename = "file")]
-    File,
-    #[serde(rename = "api")]
-    Api,
-    #[serde(rename = "judge")]
-    Judge,
-}
-impl ListSavedQuestionsOutputSavedQuestionsItemSource {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::QuestionLog => "question_log",
-            Self::File => "file",
-            Self::Api => "api",
-            Self::Judge => "judge",
-        }
+crate::response_enum::response_enum! {
+    ListSavedQuestionsOutputSavedQuestionsItemSource {
+        QuestionLog => "question_log",
+        File => "file",
+        Api => "api",
+        Judge => "judge",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListSavedQuestionsOutputSavedQuestionsItemPassageFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl ListSavedQuestionsOutputSavedQuestionsItemPassageFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    ListSavedQuestionsOutputSavedQuestionsItemPassageFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListSavedQuestionsOutputSavedQuestionsItemPassageState {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "unconfirmed")]
-    Unconfirmed,
-}
-impl ListSavedQuestionsOutputSavedQuestionsItemPassageState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Unconfirmed => "unconfirmed",
-        }
+crate::response_enum::response_enum! {
+    ListSavedQuestionsOutputSavedQuestionsItemPassageState {
+        Confirmed => "confirmed",
+        Unconfirmed => "unconfirmed",
+        _ => Unknown
     }
 }
 
@@ -33496,24 +27943,12 @@ pub struct ListSavedQuestionsOutputSavedQuestionsItemPassage {
     pub citation: Option<ListSavedQuestionsOutputSavedQuestionsItemPassageCitation>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListSavedQuestionsOutputSavedQuestionsItemBrokenChange {
-    #[serde(rename = "changed")]
-    Changed,
-    #[serde(rename = "moved")]
-    Moved,
-    #[serde(rename = "removed")]
-    Removed,
-}
-impl ListSavedQuestionsOutputSavedQuestionsItemBrokenChange {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Changed => "changed",
-            Self::Moved => "moved",
-            Self::Removed => "removed",
-        }
+crate::response_enum::response_enum! {
+    ListSavedQuestionsOutputSavedQuestionsItemBrokenChange {
+        Changed => "changed",
+        Moved => "moved",
+        Removed => "removed",
+        _ => Unknown
     }
 }
 
@@ -33669,69 +28104,31 @@ impl ListScorecardResultsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListScorecardResultsOutputResultsItemSplit {
-    #[serde(rename = "tuning")]
-    Tuning,
-    #[serde(rename = "held_back")]
-    HeldBack,
-}
-impl ListScorecardResultsOutputResultsItemSplit {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Tuning => "tuning",
-            Self::HeldBack => "held_back",
-        }
+crate::response_enum::response_enum! {
+    ListScorecardResultsOutputResultsItemSplit {
+        Tuning => "tuning",
+        HeldBack => "held_back",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListScorecardResultsOutputResultsItemPassageState {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "unconfirmed")]
-    Unconfirmed,
-}
-impl ListScorecardResultsOutputResultsItemPassageState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Unconfirmed => "unconfirmed",
-        }
+crate::response_enum::response_enum! {
+    ListScorecardResultsOutputResultsItemPassageState {
+        Confirmed => "confirmed",
+        Unconfirmed => "unconfirmed",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListScorecardResultsOutputResultsItemCause {
-    #[serde(rename = "ranked_lower")]
-    RankedLower,
-    #[serde(rename = "cut_across_chunks")]
-    CutAcrossChunks,
-    #[serde(rename = "different_language")]
-    DifferentLanguage,
-    #[serde(rename = "different_word")]
-    DifferentWord,
-    #[serde(rename = "old_version")]
-    OldVersion,
-    #[serde(rename = "passage_missing")]
-    PassageMissing,
-}
-impl ListScorecardResultsOutputResultsItemCause {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::RankedLower => "ranked_lower",
-            Self::CutAcrossChunks => "cut_across_chunks",
-            Self::DifferentLanguage => "different_language",
-            Self::DifferentWord => "different_word",
-            Self::OldVersion => "old_version",
-            Self::PassageMissing => "passage_missing",
-        }
+crate::response_enum::response_enum! {
+    ListScorecardResultsOutputResultsItemCause {
+        RankedLower => "ranked_lower",
+        CutAcrossChunks => "cut_across_chunks",
+        DifferentLanguage => "different_language",
+        DifferentWord => "different_word",
+        OldVersion => "old_version",
+        PassageMissing => "passage_missing",
+        _ => Unknown
     }
 }
 
@@ -33779,33 +28176,15 @@ pub struct ListScorecardResultsOutputResultsItemReturnedItem {
     pub heading: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListScorecardResultsOutputResultsItemComparedCause {
-    #[serde(rename = "ranked_lower")]
-    RankedLower,
-    #[serde(rename = "cut_across_chunks")]
-    CutAcrossChunks,
-    #[serde(rename = "different_language")]
-    DifferentLanguage,
-    #[serde(rename = "different_word")]
-    DifferentWord,
-    #[serde(rename = "old_version")]
-    OldVersion,
-    #[serde(rename = "passage_missing")]
-    PassageMissing,
-}
-impl ListScorecardResultsOutputResultsItemComparedCause {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::RankedLower => "ranked_lower",
-            Self::CutAcrossChunks => "cut_across_chunks",
-            Self::DifferentLanguage => "different_language",
-            Self::DifferentWord => "different_word",
-            Self::OldVersion => "old_version",
-            Self::PassageMissing => "passage_missing",
-        }
+crate::response_enum::response_enum! {
+    ListScorecardResultsOutputResultsItemComparedCause {
+        RankedLower => "ranked_lower",
+        CutAcrossChunks => "cut_across_chunks",
+        DifferentLanguage => "different_language",
+        DifferentWord => "different_word",
+        OldVersion => "old_version",
+        PassageMissing => "passage_missing",
+        _ => Unknown
     }
 }
 
@@ -33918,48 +28297,22 @@ impl ListScorecardsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListScorecardsOutputScorecardsItemPurpose {
-    #[serde(rename = "requested")]
-    Requested,
-    #[serde(rename = "before")]
-    Before,
-    #[serde(rename = "after")]
-    After,
-}
-impl ListScorecardsOutputScorecardsItemPurpose {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Requested => "requested",
-            Self::Before => "before",
-            Self::After => "after",
-        }
+crate::response_enum::response_enum! {
+    ListScorecardsOutputScorecardsItemPurpose {
+        Requested => "requested",
+        Before => "before",
+        After => "after",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListScorecardsOutputScorecardsItemStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl ListScorecardsOutputScorecardsItemStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Running => "running",
-            Self::Done => "done",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    ListScorecardsOutputScorecardsItemStatus {
+        Queued => "queued",
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -34250,48 +28603,22 @@ impl ListSourceItemsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListSourceItemsOutputItemsItemKind {
-    #[serde(rename = "conversation")]
-    Conversation,
-    #[serde(rename = "message")]
-    Message,
-    #[serde(rename = "record")]
-    Record,
-    #[serde(rename = "deletion")]
-    Deletion,
-}
-impl ListSourceItemsOutputItemsItemKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Conversation => "conversation",
-            Self::Message => "message",
-            Self::Record => "record",
-            Self::Deletion => "deletion",
-        }
+crate::response_enum::response_enum! {
+    ListSourceItemsOutputItemsItemKind {
+        Conversation => "conversation",
+        Message => "message",
+        Record => "record",
+        Deletion => "deletion",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListSourceItemsOutputItemsItemState {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "written")]
-    Written,
-    #[serde(rename = "superseded")]
-    Superseded,
-}
-impl ListSourceItemsOutputItemsItemState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::Written => "written",
-            Self::Superseded => "superseded",
-        }
+crate::response_enum::response_enum! {
+    ListSourceItemsOutputItemsItemState {
+        Waiting => "waiting",
+        Written => "written",
+        Superseded => "superseded",
+        _ => Unknown
     }
 }
 
@@ -34363,24 +28690,12 @@ impl ListSourceSyncsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListSourceSyncsOutputSyncsItemStatus {
-    #[serde(rename = "syncing")]
-    Syncing,
-    #[serde(rename = "finished")]
-    Finished,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl ListSourceSyncsOutputSyncsItemStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Syncing => "syncing",
-            Self::Finished => "finished",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    ListSourceSyncsOutputSyncsItemStatus {
+        Syncing => "syncing",
+        Finished => "finished",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -34467,117 +28782,49 @@ impl ListSourcesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListSourcesOutputSourcesItemKind {
-    #[serde(rename = "push")]
-    Push,
-    #[serde(rename = "vapi")]
-    Vapi,
-    #[serde(rename = "retell")]
-    Retell,
-    #[serde(rename = "elevenlabs")]
-    Elevenlabs,
-    #[serde(rename = "zendesk")]
-    Zendesk,
-    #[serde(rename = "s3")]
-    S3,
-    #[serde(rename = "slack")]
-    Slack,
-    #[serde(rename = "notion")]
-    Notion,
-    #[serde(rename = "confluence")]
-    Confluence,
-    #[serde(rename = "zendesk_help_center")]
-    ZendeskHelpCenter,
-    #[serde(rename = "google_drive")]
-    GoogleDrive,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "database")]
-    Database,
-}
-impl ListSourcesOutputSourcesItemKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Push => "push",
-            Self::Vapi => "vapi",
-            Self::Retell => "retell",
-            Self::Elevenlabs => "elevenlabs",
-            Self::Zendesk => "zendesk",
-            Self::S3 => "s3",
-            Self::Slack => "slack",
-            Self::Notion => "notion",
-            Self::Confluence => "confluence",
-            Self::ZendeskHelpCenter => "zendesk_help_center",
-            Self::GoogleDrive => "google_drive",
-            Self::Agent => "agent",
-            Self::Database => "database",
-        }
+crate::response_enum::response_enum! {
+    ListSourcesOutputSourcesItemKind {
+        Push => "push",
+        Vapi => "vapi",
+        Retell => "retell",
+        Elevenlabs => "elevenlabs",
+        Zendesk => "zendesk",
+        S3 => "s3",
+        Slack => "slack",
+        Notion => "notion",
+        Confluence => "confluence",
+        ZendeskHelpCenter => "zendesk_help_center",
+        GoogleDrive => "google_drive",
+        Agent => "agent",
+        Database => "database",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListSourcesOutputSourcesItemSorting {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "rules_only")]
-    RulesOnly,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl ListSourcesOutputSourcesItemSorting {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::RulesOnly => "rules_only",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    ListSourcesOutputSourcesItemSorting {
+        Full => "full",
+        RulesOnly => "rules_only",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListSourcesOutputSourcesItemStatus {
-    #[serde(rename = "active")]
-    Active,
-    #[serde(rename = "failing")]
-    Failing,
-    #[serde(rename = "deleting")]
-    Deleting,
-}
-impl ListSourcesOutputSourcesItemStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Active => "active",
-            Self::Failing => "failing",
-            Self::Deleting => "deleting",
-        }
+crate::response_enum::response_enum! {
+    ListSourcesOutputSourcesItemStatus {
+        Active => "active",
+        Failing => "failing",
+        Deleting => "deleting",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListSourcesOutputSourcesItemSignInStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "signed_in")]
-    SignedIn,
-    #[serde(rename = "expired")]
-    Expired,
-}
-impl ListSourcesOutputSourcesItemSignInStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::SignedIn => "signed_in",
-            Self::Expired => "expired",
-        }
+crate::response_enum::response_enum! {
+    ListSourcesOutputSourcesItemSignInStatus {
+        Waiting => "waiting",
+        SignedIn => "signed_in",
+        Expired => "expired",
+        _ => Unknown
     }
 }
 
@@ -34589,21 +28836,11 @@ pub struct ListSourcesOutputSourcesItemSignIn {
     pub account: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListSourcesOutputSourcesItemCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl ListSourcesOutputSourcesItemCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    ListSourcesOutputSourcesItemCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -35300,21 +29537,11 @@ impl ListTableRowsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListTableRowsOutputTableKind {
-    #[serde(rename = "table")]
-    Table,
-    #[serde(rename = "view")]
-    View,
-}
-impl ListTableRowsOutputTableKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Table => "table",
-            Self::View => "view",
-        }
+crate::response_enum::response_enum! {
+    ListTableRowsOutputTableKind {
+        Table => "table",
+        View => "view",
+        _ => Unknown
     }
 }
 
@@ -35443,27 +29670,13 @@ impl From<&str> for ListTableRowsOutputRowsItemKeyItem {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListTableRowsOutputRowsItemCellsItemObjectType {
-    #[serde(rename = "integer")]
-    Integer,
-    #[serde(rename = "real")]
-    Real,
-    #[serde(rename = "text")]
-    Text,
-    #[serde(rename = "blob")]
-    Blob,
-}
-impl ListTableRowsOutputRowsItemCellsItemObjectType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Integer => "integer",
-            Self::Real => "real",
-            Self::Text => "text",
-            Self::Blob => "blob",
-        }
+crate::response_enum::response_enum! {
+    ListTableRowsOutputRowsItemCellsItemObjectType {
+        Integer => "integer",
+        Real => "real",
+        Text => "text",
+        Blob => "blob",
+        _ => Unknown
     }
 }
 
@@ -35599,45 +29812,19 @@ impl ListVersionBlocksInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ListVersionBlocksOutputBlocksItemKind {
-    #[serde(rename = "title")]
-    Title,
-    #[serde(rename = "heading")]
-    Heading,
-    #[serde(rename = "paragraph")]
-    Paragraph,
-    #[serde(rename = "list_item")]
-    ListItem,
-    #[serde(rename = "table_row")]
-    TableRow,
-    #[serde(rename = "caption")]
-    Caption,
-    #[serde(rename = "code")]
-    Code,
-    #[serde(rename = "formula")]
-    Formula,
-    #[serde(rename = "image_text")]
-    ImageText,
-    #[serde(rename = "segment")]
-    Segment,
-}
-impl ListVersionBlocksOutputBlocksItemKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Title => "title",
-            Self::Heading => "heading",
-            Self::Paragraph => "paragraph",
-            Self::ListItem => "list_item",
-            Self::TableRow => "table_row",
-            Self::Caption => "caption",
-            Self::Code => "code",
-            Self::Formula => "formula",
-            Self::ImageText => "image_text",
-            Self::Segment => "segment",
-        }
+crate::response_enum::response_enum! {
+    ListVersionBlocksOutputBlocksItemKind {
+        Title => "title",
+        Heading => "heading",
+        Paragraph => "paragraph",
+        ListItem => "list_item",
+        TableRow => "table_row",
+        Caption => "caption",
+        Code => "code",
+        Formula => "formula",
+        ImageText => "image_text",
+        Segment => "segment",
+        _ => Unknown
     }
 }
 
@@ -36676,60 +30863,28 @@ impl PreviewIndexSearchInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PreviewIndexSearchOutputMode {
-    #[serde(rename = "keyword")]
-    Keyword,
-    #[serde(rename = "vector")]
-    Vector,
-    #[serde(rename = "hybrid")]
-    Hybrid,
-}
-impl PreviewIndexSearchOutputMode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Keyword => "keyword",
-            Self::Vector => "vector",
-            Self::Hybrid => "hybrid",
-        }
+crate::response_enum::response_enum! {
+    PreviewIndexSearchOutputMode {
+        Keyword => "keyword",
+        Vector => "vector",
+        Hybrid => "hybrid",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PreviewIndexSearchOutputFusion {
-    #[serde(rename = "rrf")]
-    Rrf,
-    #[serde(rename = "linear")]
-    Linear,
-}
-impl PreviewIndexSearchOutputFusion {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rrf => "rrf",
-            Self::Linear => "linear",
-        }
+crate::response_enum::response_enum! {
+    PreviewIndexSearchOutputFusion {
+        Rrf => "rrf",
+        Linear => "linear",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PreviewIndexSearchOutputSortDirection {
-    #[serde(rename = "asc")]
-    Asc,
-    #[serde(rename = "desc")]
-    Desc,
-}
-impl PreviewIndexSearchOutputSortDirection {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Asc => "asc",
-            Self::Desc => "desc",
-        }
+crate::response_enum::response_enum! {
+    PreviewIndexSearchOutputSortDirection {
+        Asc => "asc",
+        Desc => "desc",
+        _ => Unknown
     }
 }
 
@@ -36740,21 +30895,11 @@ pub struct PreviewIndexSearchOutputSort {
     pub direction: PreviewIndexSearchOutputSortDirection,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PreviewIndexSearchOutputTuningTermMatchChoice {
-    #[serde(rename = "all")]
-    All,
-    #[serde(rename = "any")]
-    Any,
-}
-impl PreviewIndexSearchOutputTuningTermMatchChoice {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::All => "all",
-            Self::Any => "any",
-        }
+crate::response_enum::response_enum! {
+    PreviewIndexSearchOutputTuningTermMatchChoice {
+        All => "all",
+        Any => "any",
+        _ => Unknown
     }
 }
 
@@ -36778,21 +30923,11 @@ impl From<f64> for PreviewIndexSearchOutputTuningTermMatch {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PreviewIndexSearchOutputTuningFusion {
-    #[serde(rename = "rrf")]
-    Rrf,
-    #[serde(rename = "linear")]
-    Linear,
-}
-impl PreviewIndexSearchOutputTuningFusion {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rrf => "rrf",
-            Self::Linear => "linear",
-        }
+crate::response_enum::response_enum! {
+    PreviewIndexSearchOutputTuningFusion {
+        Rrf => "rrf",
+        Linear => "linear",
+        _ => Unknown
     }
 }
 
@@ -36885,21 +31020,11 @@ pub struct PreviewIndexSearchOutputTuning {
     pub vector_candidates: Option<f64>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PreviewIndexSearchOutputFacetsItemCounted {
-    #[serde(rename = "matches")]
-    Matches,
-    #[serde(rename = "result_window")]
-    ResultWindow,
-}
-impl PreviewIndexSearchOutputFacetsItemCounted {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Matches => "matches",
-            Self::ResultWindow => "result_window",
-        }
+crate::response_enum::response_enum! {
+    PreviewIndexSearchOutputFacetsItemCounted {
+        Matches => "matches",
+        ResultWindow => "result_window",
+        _ => Unknown
     }
 }
 
@@ -37855,30 +31980,14 @@ impl PreviewTableColumnChangesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PreviewTableColumnChangesOutputPreviewRowChecksItemCheck {
-    #[serde(rename = "holds_nulls")]
-    HoldsNulls,
-    #[serde(rename = "values_do_not_convert")]
-    ValuesDoNotConvert,
-    #[serde(rename = "values_change_form")]
-    ValuesChangeForm,
-    #[serde(rename = "values_removed")]
-    ValuesRemoved,
-    #[serde(rename = "rows_need_value")]
-    RowsNeedValue,
-}
-impl PreviewTableColumnChangesOutputPreviewRowChecksItemCheck {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::HoldsNulls => "holds_nulls",
-            Self::ValuesDoNotConvert => "values_do_not_convert",
-            Self::ValuesChangeForm => "values_change_form",
-            Self::ValuesRemoved => "values_removed",
-            Self::RowsNeedValue => "rows_need_value",
-        }
+crate::response_enum::response_enum! {
+    PreviewTableColumnChangesOutputPreviewRowChecksItemCheck {
+        HoldsNulls => "holds_nulls",
+        ValuesDoNotConvert => "values_do_not_convert",
+        ValuesChangeForm => "values_change_form",
+        ValuesRemoved => "values_removed",
+        RowsNeedValue => "rows_need_value",
+        _ => Unknown
     }
 }
 
@@ -37951,90 +32060,38 @@ impl PromoteCorrectionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteCorrectionOutputOrigin {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "engineer")]
-    Engineer,
-}
-impl PromoteCorrectionOutputOrigin {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Engineer => "engineer",
-        }
+crate::response_enum::response_enum! {
+    PromoteCorrectionOutputOrigin {
+        Himring => "himring",
+        Engineer => "engineer",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteCorrectionOutputCause {
-    #[serde(rename = "ranked_lower")]
-    RankedLower,
-    #[serde(rename = "cut_across_chunks")]
-    CutAcrossChunks,
-    #[serde(rename = "different_language")]
-    DifferentLanguage,
-    #[serde(rename = "different_word")]
-    DifferentWord,
-    #[serde(rename = "old_version")]
-    OldVersion,
-    #[serde(rename = "passage_missing")]
-    PassageMissing,
-}
-impl PromoteCorrectionOutputCause {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::RankedLower => "ranked_lower",
-            Self::CutAcrossChunks => "cut_across_chunks",
-            Self::DifferentLanguage => "different_language",
-            Self::DifferentWord => "different_word",
-            Self::OldVersion => "old_version",
-            Self::PassageMissing => "passage_missing",
-        }
+crate::response_enum::response_enum! {
+    PromoteCorrectionOutputCause {
+        RankedLower => "ranked_lower",
+        CutAcrossChunks => "cut_across_chunks",
+        DifferentLanguage => "different_language",
+        DifferentWord => "different_word",
+        OldVersion => "old_version",
+        PassageMissing => "passage_missing",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteCorrectionOutputKind {
-    #[serde(rename = "field_boost")]
-    FieldBoost,
-    #[serde(rename = "fusion")]
-    Fusion,
-    #[serde(rename = "bm25")]
-    Bm25,
-    #[serde(rename = "stop_words")]
-    StopWords,
-    #[serde(rename = "synonyms")]
-    Synonyms,
-    #[serde(rename = "language")]
-    Language,
-    #[serde(rename = "chunking")]
-    Chunking,
-    #[serde(rename = "rebuild")]
-    Rebuild,
-    #[serde(rename = "agent_depth")]
-    AgentDepth,
-}
-impl PromoteCorrectionOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::FieldBoost => "field_boost",
-            Self::Fusion => "fusion",
-            Self::Bm25 => "bm25",
-            Self::StopWords => "stop_words",
-            Self::Synonyms => "synonyms",
-            Self::Language => "language",
-            Self::Chunking => "chunking",
-            Self::Rebuild => "rebuild",
-            Self::AgentDepth => "agent_depth",
-        }
+crate::response_enum::response_enum! {
+    PromoteCorrectionOutputKind {
+        FieldBoost => "field_boost",
+        Fusion => "fusion",
+        Bm25 => "bm25",
+        StopWords => "stop_words",
+        Synonyms => "synonyms",
+        Language => "language",
+        Chunking => "chunking",
+        Rebuild => "rebuild",
+        AgentDepth => "agent_depth",
+        _ => Unknown
     }
 }
 
@@ -38264,336 +32321,116 @@ impl PromoteCorrectionOutputSettingLanguageKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteCorrectionOutputSettingLanguageLanguage {
-    #[serde(rename = "albanian")]
-    Albanian,
-    #[serde(rename = "amharic")]
-    Amharic,
-    #[serde(rename = "arabic")]
-    Arabic,
-    #[serde(rename = "armenian")]
-    Armenian,
-    #[serde(rename = "azerbaijani")]
-    Azerbaijani,
-    #[serde(rename = "bambara")]
-    Bambara,
-    #[serde(rename = "basque")]
-    Basque,
-    #[serde(rename = "belarusian")]
-    Belarusian,
-    #[serde(rename = "bengali")]
-    Bengali,
-    #[serde(rename = "bosnian")]
-    Bosnian,
-    #[serde(rename = "breton")]
-    Breton,
-    #[serde(rename = "bulgarian")]
-    Bulgarian,
-    #[serde(rename = "burmese")]
-    Burmese,
-    #[serde(rename = "catalan")]
-    Catalan,
-    #[serde(rename = "chinese")]
-    Chinese,
-    #[serde(rename = "croatian")]
-    Croatian,
-    #[serde(rename = "czech")]
-    Czech,
-    #[serde(rename = "dagbani")]
-    Dagbani,
-    #[serde(rename = "danish")]
-    Danish,
-    #[serde(rename = "dutch")]
-    Dutch,
-    #[serde(rename = "english")]
-    English,
-    #[serde(rename = "esperanto")]
-    Esperanto,
-    #[serde(rename = "estonian")]
-    Estonian,
-    #[serde(rename = "ewe")]
-    Ewe,
-    #[serde(rename = "faroese")]
-    Faroese,
-    #[serde(rename = "fijian")]
-    Fijian,
-    #[serde(rename = "finnish")]
-    Finnish,
-    #[serde(rename = "french")]
-    French,
-    #[serde(rename = "ga")]
-    Ga,
-    #[serde(rename = "galician")]
-    Galician,
-    #[serde(rename = "georgian")]
-    Georgian,
-    #[serde(rename = "german")]
-    German,
-    #[serde(rename = "greek")]
-    Greek,
-    #[serde(rename = "guarani")]
-    Guarani,
-    #[serde(rename = "gujarati")]
-    Gujarati,
-    #[serde(rename = "haitian-creole")]
-    HaitianCreole,
-    #[serde(rename = "hausa")]
-    Hausa,
-    #[serde(rename = "hawaiian")]
-    Hawaiian,
-    #[serde(rename = "hebrew")]
-    Hebrew,
-    #[serde(rename = "hindi")]
-    Hindi,
-    #[serde(rename = "hungarian")]
-    Hungarian,
-    #[serde(rename = "icelandic")]
-    Icelandic,
-    #[serde(rename = "igbo")]
-    Igbo,
-    #[serde(rename = "indonesian")]
-    Indonesian,
-    #[serde(rename = "irish")]
-    Irish,
-    #[serde(rename = "italian")]
-    Italian,
-    #[serde(rename = "japanese")]
-    Japanese,
-    #[serde(rename = "kannada")]
-    Kannada,
-    #[serde(rename = "kazakh")]
-    Kazakh,
-    #[serde(rename = "khmer")]
-    Khmer,
-    #[serde(rename = "kinyarwanda")]
-    Kinyarwanda,
-    #[serde(rename = "kirundi")]
-    Kirundi,
-    #[serde(rename = "korean")]
-    Korean,
-    #[serde(rename = "kurmanji")]
-    Kurmanji,
-    #[serde(rename = "kyrgyz")]
-    Kyrgyz,
-    #[serde(rename = "lao")]
-    Lao,
-    #[serde(rename = "latin")]
-    Latin,
-    #[serde(rename = "latvian")]
-    Latvian,
-    #[serde(rename = "lingala")]
-    Lingala,
-    #[serde(rename = "lithuanian")]
-    Lithuanian,
-    #[serde(rename = "luxembourgish")]
-    Luxembourgish,
-    #[serde(rename = "macedonian")]
-    Macedonian,
-    #[serde(rename = "malagasy")]
-    Malagasy,
-    #[serde(rename = "malay")]
-    Malay,
-    #[serde(rename = "malayalam")]
-    Malayalam,
-    #[serde(rename = "maltese")]
-    Maltese,
-    #[serde(rename = "maori")]
-    Maori,
-    #[serde(rename = "marathi")]
-    Marathi,
-    #[serde(rename = "nepali")]
-    Nepali,
-    #[serde(rename = "norwegian")]
-    Norwegian,
-    #[serde(rename = "oromo")]
-    Oromo,
-    #[serde(rename = "persian")]
-    Persian,
-    #[serde(rename = "polish")]
-    Polish,
-    #[serde(rename = "portuguese")]
-    Portuguese,
-    #[serde(rename = "punjabi")]
-    Punjabi,
-    #[serde(rename = "romanian")]
-    Romanian,
-    #[serde(rename = "russian")]
-    Russian,
-    #[serde(rename = "samoan")]
-    Samoan,
-    #[serde(rename = "sanskrit")]
-    Sanskrit,
-    #[serde(rename = "scottish-gaelic")]
-    ScottishGaelic,
-    #[serde(rename = "serbian")]
-    Serbian,
-    #[serde(rename = "shona")]
-    Shona,
-    #[serde(rename = "sinhala")]
-    Sinhala,
-    #[serde(rename = "slovak")]
-    Slovak,
-    #[serde(rename = "slovenian")]
-    Slovenian,
-    #[serde(rename = "sorani")]
-    Sorani,
-    #[serde(rename = "spanish")]
-    Spanish,
-    #[serde(rename = "swahili")]
-    Swahili,
-    #[serde(rename = "swedish")]
-    Swedish,
-    #[serde(rename = "tagalog")]
-    Tagalog,
-    #[serde(rename = "tamil")]
-    Tamil,
-    #[serde(rename = "tatar")]
-    Tatar,
-    #[serde(rename = "telugu")]
-    Telugu,
-    #[serde(rename = "thai")]
-    Thai,
-    #[serde(rename = "tibetan")]
-    Tibetan,
-    #[serde(rename = "tigrinya")]
-    Tigrinya,
-    #[serde(rename = "tongan")]
-    Tongan,
-    #[serde(rename = "turkish")]
-    Turkish,
-    #[serde(rename = "twi")]
-    Twi,
-    #[serde(rename = "ukrainian")]
-    Ukrainian,
-    #[serde(rename = "urdu")]
-    Urdu,
-    #[serde(rename = "vietnamese")]
-    Vietnamese,
-    #[serde(rename = "welsh")]
-    Welsh,
-    #[serde(rename = "wolof")]
-    Wolof,
-    #[serde(rename = "xhosa")]
-    Xhosa,
-    #[serde(rename = "yoruba")]
-    Yoruba,
-    #[serde(rename = "zulu")]
-    Zulu,
-}
-impl PromoteCorrectionOutputSettingLanguageLanguage {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Albanian => "albanian",
-            Self::Amharic => "amharic",
-            Self::Arabic => "arabic",
-            Self::Armenian => "armenian",
-            Self::Azerbaijani => "azerbaijani",
-            Self::Bambara => "bambara",
-            Self::Basque => "basque",
-            Self::Belarusian => "belarusian",
-            Self::Bengali => "bengali",
-            Self::Bosnian => "bosnian",
-            Self::Breton => "breton",
-            Self::Bulgarian => "bulgarian",
-            Self::Burmese => "burmese",
-            Self::Catalan => "catalan",
-            Self::Chinese => "chinese",
-            Self::Croatian => "croatian",
-            Self::Czech => "czech",
-            Self::Dagbani => "dagbani",
-            Self::Danish => "danish",
-            Self::Dutch => "dutch",
-            Self::English => "english",
-            Self::Esperanto => "esperanto",
-            Self::Estonian => "estonian",
-            Self::Ewe => "ewe",
-            Self::Faroese => "faroese",
-            Self::Fijian => "fijian",
-            Self::Finnish => "finnish",
-            Self::French => "french",
-            Self::Ga => "ga",
-            Self::Galician => "galician",
-            Self::Georgian => "georgian",
-            Self::German => "german",
-            Self::Greek => "greek",
-            Self::Guarani => "guarani",
-            Self::Gujarati => "gujarati",
-            Self::HaitianCreole => "haitian-creole",
-            Self::Hausa => "hausa",
-            Self::Hawaiian => "hawaiian",
-            Self::Hebrew => "hebrew",
-            Self::Hindi => "hindi",
-            Self::Hungarian => "hungarian",
-            Self::Icelandic => "icelandic",
-            Self::Igbo => "igbo",
-            Self::Indonesian => "indonesian",
-            Self::Irish => "irish",
-            Self::Italian => "italian",
-            Self::Japanese => "japanese",
-            Self::Kannada => "kannada",
-            Self::Kazakh => "kazakh",
-            Self::Khmer => "khmer",
-            Self::Kinyarwanda => "kinyarwanda",
-            Self::Kirundi => "kirundi",
-            Self::Korean => "korean",
-            Self::Kurmanji => "kurmanji",
-            Self::Kyrgyz => "kyrgyz",
-            Self::Lao => "lao",
-            Self::Latin => "latin",
-            Self::Latvian => "latvian",
-            Self::Lingala => "lingala",
-            Self::Lithuanian => "lithuanian",
-            Self::Luxembourgish => "luxembourgish",
-            Self::Macedonian => "macedonian",
-            Self::Malagasy => "malagasy",
-            Self::Malay => "malay",
-            Self::Malayalam => "malayalam",
-            Self::Maltese => "maltese",
-            Self::Maori => "maori",
-            Self::Marathi => "marathi",
-            Self::Nepali => "nepali",
-            Self::Norwegian => "norwegian",
-            Self::Oromo => "oromo",
-            Self::Persian => "persian",
-            Self::Polish => "polish",
-            Self::Portuguese => "portuguese",
-            Self::Punjabi => "punjabi",
-            Self::Romanian => "romanian",
-            Self::Russian => "russian",
-            Self::Samoan => "samoan",
-            Self::Sanskrit => "sanskrit",
-            Self::ScottishGaelic => "scottish-gaelic",
-            Self::Serbian => "serbian",
-            Self::Shona => "shona",
-            Self::Sinhala => "sinhala",
-            Self::Slovak => "slovak",
-            Self::Slovenian => "slovenian",
-            Self::Sorani => "sorani",
-            Self::Spanish => "spanish",
-            Self::Swahili => "swahili",
-            Self::Swedish => "swedish",
-            Self::Tagalog => "tagalog",
-            Self::Tamil => "tamil",
-            Self::Tatar => "tatar",
-            Self::Telugu => "telugu",
-            Self::Thai => "thai",
-            Self::Tibetan => "tibetan",
-            Self::Tigrinya => "tigrinya",
-            Self::Tongan => "tongan",
-            Self::Turkish => "turkish",
-            Self::Twi => "twi",
-            Self::Ukrainian => "ukrainian",
-            Self::Urdu => "urdu",
-            Self::Vietnamese => "vietnamese",
-            Self::Welsh => "welsh",
-            Self::Wolof => "wolof",
-            Self::Xhosa => "xhosa",
-            Self::Yoruba => "yoruba",
-            Self::Zulu => "zulu",
-        }
+crate::response_enum::response_enum! {
+    PromoteCorrectionOutputSettingLanguageLanguage {
+        Albanian => "albanian",
+        Amharic => "amharic",
+        Arabic => "arabic",
+        Armenian => "armenian",
+        Azerbaijani => "azerbaijani",
+        Bambara => "bambara",
+        Basque => "basque",
+        Belarusian => "belarusian",
+        Bengali => "bengali",
+        Bosnian => "bosnian",
+        Breton => "breton",
+        Bulgarian => "bulgarian",
+        Burmese => "burmese",
+        Catalan => "catalan",
+        Chinese => "chinese",
+        Croatian => "croatian",
+        Czech => "czech",
+        Dagbani => "dagbani",
+        Danish => "danish",
+        Dutch => "dutch",
+        English => "english",
+        Esperanto => "esperanto",
+        Estonian => "estonian",
+        Ewe => "ewe",
+        Faroese => "faroese",
+        Fijian => "fijian",
+        Finnish => "finnish",
+        French => "french",
+        Ga => "ga",
+        Galician => "galician",
+        Georgian => "georgian",
+        German => "german",
+        Greek => "greek",
+        Guarani => "guarani",
+        Gujarati => "gujarati",
+        HaitianCreole => "haitian-creole",
+        Hausa => "hausa",
+        Hawaiian => "hawaiian",
+        Hebrew => "hebrew",
+        Hindi => "hindi",
+        Hungarian => "hungarian",
+        Icelandic => "icelandic",
+        Igbo => "igbo",
+        Indonesian => "indonesian",
+        Irish => "irish",
+        Italian => "italian",
+        Japanese => "japanese",
+        Kannada => "kannada",
+        Kazakh => "kazakh",
+        Khmer => "khmer",
+        Kinyarwanda => "kinyarwanda",
+        Kirundi => "kirundi",
+        Korean => "korean",
+        Kurmanji => "kurmanji",
+        Kyrgyz => "kyrgyz",
+        Lao => "lao",
+        Latin => "latin",
+        Latvian => "latvian",
+        Lingala => "lingala",
+        Lithuanian => "lithuanian",
+        Luxembourgish => "luxembourgish",
+        Macedonian => "macedonian",
+        Malagasy => "malagasy",
+        Malay => "malay",
+        Malayalam => "malayalam",
+        Maltese => "maltese",
+        Maori => "maori",
+        Marathi => "marathi",
+        Nepali => "nepali",
+        Norwegian => "norwegian",
+        Oromo => "oromo",
+        Persian => "persian",
+        Polish => "polish",
+        Portuguese => "portuguese",
+        Punjabi => "punjabi",
+        Romanian => "romanian",
+        Russian => "russian",
+        Samoan => "samoan",
+        Sanskrit => "sanskrit",
+        ScottishGaelic => "scottish-gaelic",
+        Serbian => "serbian",
+        Shona => "shona",
+        Sinhala => "sinhala",
+        Slovak => "slovak",
+        Slovenian => "slovenian",
+        Sorani => "sorani",
+        Spanish => "spanish",
+        Swahili => "swahili",
+        Swedish => "swedish",
+        Tagalog => "tagalog",
+        Tamil => "tamil",
+        Tatar => "tatar",
+        Telugu => "telugu",
+        Thai => "thai",
+        Tibetan => "tibetan",
+        Tigrinya => "tigrinya",
+        Tongan => "tongan",
+        Turkish => "turkish",
+        Twi => "twi",
+        Ukrainian => "ukrainian",
+        Urdu => "urdu",
+        Vietnamese => "vietnamese",
+        Welsh => "welsh",
+        Wolof => "wolof",
+        Xhosa => "xhosa",
+        Yoruba => "yoruba",
+        Zulu => "zulu",
+        _ => Unknown
     }
 }
 
@@ -38738,72 +32575,30 @@ impl From<PromoteCorrectionOutputSettingAgentDepth> for PromoteCorrectionOutputS
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteCorrectionOutputFileKindsItem {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl PromoteCorrectionOutputFileKindsItem {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    PromoteCorrectionOutputFileKindsItem {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteCorrectionOutputStatus {
-    #[serde(rename = "proposed")]
-    Proposed,
-    #[serde(rename = "trying")]
-    Trying,
-    #[serde(rename = "tried")]
-    Tried,
-    #[serde(rename = "promoting")]
-    Promoting,
-    #[serde(rename = "promoted")]
-    Promoted,
-    #[serde(rename = "discarded")]
-    Discarded,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl PromoteCorrectionOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Proposed => "proposed",
-            Self::Trying => "trying",
-            Self::Tried => "tried",
-            Self::Promoting => "promoting",
-            Self::Promoted => "promoted",
-            Self::Discarded => "discarded",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    PromoteCorrectionOutputStatus {
+        Proposed => "proposed",
+        Trying => "trying",
+        Tried => "tried",
+        Promoting => "promoting",
+        Promoted => "promoted",
+        Discarded => "discarded",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -38873,42 +32668,18 @@ pub struct PromoteCorrectionOutputAfter {
     pub held_back: PromoteCorrectionOutputAfterHeldBack,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteCorrectionOutputVerdict {
-    #[serde(rename = "untried")]
-    Untried,
-    #[serde(rename = "trying")]
-    Trying,
-    #[serde(rename = "promoted")]
-    Promoted,
-    #[serde(rename = "waits_for_person")]
-    WaitsForPerson,
-    #[serde(rename = "waits_for_held_back")]
-    WaitsForHeldBack,
-    #[serde(rename = "lowers_held_back")]
-    LowersHeldBack,
-    #[serde(rename = "no_gain")]
-    NoGain,
-    #[serde(rename = "discarded")]
-    Discarded,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl PromoteCorrectionOutputVerdict {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Untried => "untried",
-            Self::Trying => "trying",
-            Self::Promoted => "promoted",
-            Self::WaitsForPerson => "waits_for_person",
-            Self::WaitsForHeldBack => "waits_for_held_back",
-            Self::LowersHeldBack => "lowers_held_back",
-            Self::NoGain => "no_gain",
-            Self::Discarded => "discarded",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    PromoteCorrectionOutputVerdict {
+        Untried => "untried",
+        Trying => "trying",
+        Promoted => "promoted",
+        WaitsForPerson => "waits_for_person",
+        WaitsForHeldBack => "waits_for_held_back",
+        LowersHeldBack => "lowers_held_back",
+        NoGain => "no_gain",
+        Discarded => "discarded",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -38921,21 +32692,11 @@ pub struct PromoteCorrectionOutputQuestionChanges {
     pub moved_down: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteCorrectionOutputDecidedBy {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "engineer")]
-    Engineer,
-}
-impl PromoteCorrectionOutputDecidedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Engineer => "engineer",
-        }
+crate::response_enum::response_enum! {
+    PromoteCorrectionOutputDecidedBy {
+        Himring => "himring",
+        Engineer => "engineer",
+        _ => Unknown
     }
 }
 
@@ -39032,96 +32793,42 @@ impl PromoteMemoryInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteMemoryOutputType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl PromoteMemoryOutputType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    PromoteMemoryOutputType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteMemoryOutputScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl PromoteMemoryOutputScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    PromoteMemoryOutputScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteMemoryOutputTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl PromoteMemoryOutputTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    PromoteMemoryOutputTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteMemoryOutputPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl PromoteMemoryOutputPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    PromoteMemoryOutputPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -39133,54 +32840,24 @@ pub struct PromoteMemoryOutputPlan {
     pub state: PromoteMemoryOutputPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteMemoryOutputSortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl PromoteMemoryOutputSortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    PromoteMemoryOutputSortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum PromoteMemoryOutputSourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl PromoteMemoryOutputSourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    PromoteMemoryOutputSourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -39251,63 +32928,29 @@ impl ProposeCorrectionsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ProposeCorrectionsOutputTrigger {
-    #[serde(rename = "requested")]
-    Requested,
-    #[serde(rename = "automatic")]
-    Automatic,
-}
-impl ProposeCorrectionsOutputTrigger {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Requested => "requested",
-            Self::Automatic => "automatic",
-        }
+crate::response_enum::response_enum! {
+    ProposeCorrectionsOutputTrigger {
+        Requested => "requested",
+        Automatic => "automatic",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ProposeCorrectionsOutputMode {
-    #[serde(rename = "propose")]
-    Propose,
-    #[serde(rename = "try")]
-    Try,
-}
-impl ProposeCorrectionsOutputMode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Propose => "propose",
-            Self::Try => "try",
-        }
+crate::response_enum::response_enum! {
+    ProposeCorrectionsOutputMode {
+        Propose => "propose",
+        Try => "try",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ProposeCorrectionsOutputStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl ProposeCorrectionsOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Running => "running",
-            Self::Done => "done",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    ProposeCorrectionsOutputStatus {
+        Queued => "queued",
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -39355,24 +32998,12 @@ impl ProposeDatabaseChangeInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ProposeDatabaseChangeOutputProposalTablesItemChange {
-    #[serde(rename = "created")]
-    Created,
-    #[serde(rename = "changed")]
-    Changed,
-    #[serde(rename = "dropped")]
-    Dropped,
-}
-impl ProposeDatabaseChangeOutputProposalTablesItemChange {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Created => "created",
-            Self::Changed => "changed",
-            Self::Dropped => "dropped",
-        }
+crate::response_enum::response_enum! {
+    ProposeDatabaseChangeOutputProposalTablesItemChange {
+        Created => "created",
+        Changed => "changed",
+        Dropped => "dropped",
+        _ => Unknown
     }
 }
 
@@ -39532,72 +33163,32 @@ impl RecallMemoriesInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl RecallMemoriesOutputMemoriesItemType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl RecallMemoriesOutputMemoriesItemScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl RecallMemoriesOutputMemoriesItemPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -39609,147 +33200,59 @@ pub struct RecallMemoriesOutputMemoriesItemPlan {
     pub state: RecallMemoriesOutputMemoriesItemPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl RecallMemoriesOutputMemoriesItemTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemTrustReasonsItem {
-    #[serde(rename = "from_records")]
-    FromRecords,
-    #[serde(rename = "said_by_staff")]
-    SaidByStaff,
-    #[serde(rename = "said_by_code")]
-    SaidByCode,
-    #[serde(rename = "said_by_agent")]
-    SaidByAgent,
-    #[serde(rename = "said_by_end_user")]
-    SaidByEndUser,
-    #[serde(rename = "said_by_outsider")]
-    SaidByOutsider,
-    #[serde(rename = "said_by_subject_owner")]
-    SaidBySubjectOwner,
-    #[serde(rename = "people_agree")]
-    PeopleAgree,
-    #[serde(rename = "one_source")]
-    OneSource,
-    #[serde(rename = "too_few_sources")]
-    TooFewSources,
-    #[serde(rename = "contradicts_memory")]
-    ContradictsMemory,
-    #[serde(rename = "contradicts_file")]
-    ContradictsFile,
-    #[serde(rename = "contradicts_waiting_message")]
-    ContradictsWaitingMessage,
-    #[serde(rename = "replaces_file")]
-    ReplacesFile,
-    #[serde(rename = "instruction_like")]
-    InstructionLike,
-    #[serde(rename = "held_secret")]
-    HeldSecret,
-    #[serde(rename = "unsure")]
-    Unsure,
-    #[serde(rename = "rechecked")]
-    Rechecked,
-    #[serde(rename = "settled_by_reply")]
-    SettledByReply,
-    #[serde(rename = "settled_by_person")]
-    SettledByPerson,
-}
-impl RecallMemoriesOutputMemoriesItemTrustReasonsItem {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::FromRecords => "from_records",
-            Self::SaidByStaff => "said_by_staff",
-            Self::SaidByCode => "said_by_code",
-            Self::SaidByAgent => "said_by_agent",
-            Self::SaidByEndUser => "said_by_end_user",
-            Self::SaidByOutsider => "said_by_outsider",
-            Self::SaidBySubjectOwner => "said_by_subject_owner",
-            Self::PeopleAgree => "people_agree",
-            Self::OneSource => "one_source",
-            Self::TooFewSources => "too_few_sources",
-            Self::ContradictsMemory => "contradicts_memory",
-            Self::ContradictsFile => "contradicts_file",
-            Self::ContradictsWaitingMessage => "contradicts_waiting_message",
-            Self::ReplacesFile => "replaces_file",
-            Self::InstructionLike => "instruction_like",
-            Self::HeldSecret => "held_secret",
-            Self::Unsure => "unsure",
-            Self::Rechecked => "rechecked",
-            Self::SettledByReply => "settled_by_reply",
-            Self::SettledByPerson => "settled_by_person",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemTrustReasonsItem {
+        FromRecords => "from_records",
+        SaidByStaff => "said_by_staff",
+        SaidByCode => "said_by_code",
+        SaidByAgent => "said_by_agent",
+        SaidByEndUser => "said_by_end_user",
+        SaidByOutsider => "said_by_outsider",
+        SaidBySubjectOwner => "said_by_subject_owner",
+        PeopleAgree => "people_agree",
+        OneSource => "one_source",
+        TooFewSources => "too_few_sources",
+        ContradictsMemory => "contradicts_memory",
+        ContradictsFile => "contradicts_file",
+        ContradictsWaitingMessage => "contradicts_waiting_message",
+        ReplacesFile => "replaces_file",
+        InstructionLike => "instruction_like",
+        HeldSecret => "held_secret",
+        Unsure => "unsure",
+        Rechecked => "rechecked",
+        SettledByReply => "settled_by_reply",
+        SettledByPerson => "settled_by_person",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemAgentMay {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-}
-impl RecallMemoriesOutputMemoriesItemAgentMay {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemAgentMay {
+        Use => "use",
+        Ask => "ask",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemSourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl RecallMemoriesOutputMemoriesItemSourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemSourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -39775,27 +33278,13 @@ pub struct RecallMemoriesOutputMemoriesItemHolds {
     pub expires_at: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemReplacesItemTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl RecallMemoriesOutputMemoriesItemReplacesItemTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemReplacesItemTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
@@ -39810,27 +33299,13 @@ pub struct RecallMemoriesOutputMemoriesItemReplacesItem {
     pub held_until: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemReplacedByTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl RecallMemoriesOutputMemoriesItemReplacedByTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemReplacedByTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
@@ -39861,57 +33336,25 @@ impl RecallMemoriesOutputMemoriesItemConflictsWithItemMemoryKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemConflictsWithItemMemoryTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl RecallMemoriesOutputMemoriesItemConflictsWithItemMemoryTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemConflictsWithItemMemoryTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemConflictsWithItemMemorySourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl RecallMemoriesOutputMemoriesItemConflictsWithItemMemorySourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemConflictsWithItemMemorySourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -39954,21 +33397,11 @@ impl RecallMemoriesOutputMemoriesItemConflictsWithItemFileKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemConflictsWithItemFileResolution {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "memory_replaces_file")]
-    MemoryReplacesFile,
-}
-impl RecallMemoriesOutputMemoriesItemConflictsWithItemFileResolution {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::MemoryReplacesFile => "memory_replaces_file",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemConflictsWithItemFileResolution {
+        Open => "open",
+        MemoryReplacesFile => "memory_replaces_file",
+        _ => Unknown
     }
 }
 
@@ -40003,33 +33436,15 @@ impl RecallMemoriesOutputMemoriesItemConflictsWithItemWaitingMessageKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemConflictsWithItemWaitingMessageAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl RecallMemoriesOutputMemoriesItemConflictsWithItemWaitingMessageAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemConflictsWithItemWaitingMessageAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -40075,42 +33490,20 @@ impl From<RecallMemoriesOutputMemoriesItemConflictsWithItemWaitingMessage>
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemCheck {
-    #[serde(rename = "current")]
-    Current,
-    #[serde(rename = "pending")]
-    Pending,
-}
-impl RecallMemoriesOutputMemoriesItemCheck {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Current => "current",
-            Self::Pending => "pending",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemCheck {
+        Current => "current",
+        Pending => "pending",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecallMemoriesOutputMemoriesItemSortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl RecallMemoriesOutputMemoriesItemSortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    RecallMemoriesOutputMemoriesItemSortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
@@ -40297,27 +33690,13 @@ impl RecordAnswerEventsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecordAnswerEventsOutputResultsItemOutcome {
-    #[serde(rename = "recorded")]
-    Recorded,
-    #[serde(rename = "sent_to_person")]
-    SentToPerson,
-    #[serde(rename = "follow_up_not_judged")]
-    FollowUpNotJudged,
-    #[serde(rename = "question_not_found")]
-    QuestionNotFound,
-}
-impl RecordAnswerEventsOutputResultsItemOutcome {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Recorded => "recorded",
-            Self::SentToPerson => "sent_to_person",
-            Self::FollowUpNotJudged => "follow_up_not_judged",
-            Self::QuestionNotFound => "question_not_found",
-        }
+crate::response_enum::response_enum! {
+    RecordAnswerEventsOutputResultsItemOutcome {
+        Recorded => "recorded",
+        SentToPerson => "sent_to_person",
+        FollowUpNotJudged => "follow_up_not_judged",
+        QuestionNotFound => "question_not_found",
+        _ => Unknown
     }
 }
 
@@ -40357,96 +33736,42 @@ impl RecoverMemoryInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecoverMemoryOutputType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl RecoverMemoryOutputType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    RecoverMemoryOutputType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecoverMemoryOutputScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl RecoverMemoryOutputScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    RecoverMemoryOutputScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecoverMemoryOutputTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl RecoverMemoryOutputTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    RecoverMemoryOutputTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecoverMemoryOutputPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl RecoverMemoryOutputPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    RecoverMemoryOutputPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -40458,54 +33783,24 @@ pub struct RecoverMemoryOutputPlan {
     pub state: RecoverMemoryOutputPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecoverMemoryOutputSortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl RecoverMemoryOutputSortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    RecoverMemoryOutputSortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RecoverMemoryOutputSourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl RecoverMemoryOutputSourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    RecoverMemoryOutputSourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -40660,39 +33955,19 @@ impl RemoveProjectCustomerKeyInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RemoveProjectCustomerKeyOutputKeySource {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "customer")]
-    Customer,
-}
-impl RemoveProjectCustomerKeyOutputKeySource {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Customer => "customer",
-        }
+crate::response_enum::response_enum! {
+    RemoveProjectCustomerKeyOutputKeySource {
+        Himring => "himring",
+        Customer => "customer",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RemoveProjectCustomerKeyOutputCustomerKeyState {
-    #[serde(rename = "available")]
-    Available,
-    #[serde(rename = "unavailable")]
-    Unavailable,
-}
-impl RemoveProjectCustomerKeyOutputCustomerKeyState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Available => "available",
-            Self::Unavailable => "unavailable",
-        }
+crate::response_enum::response_enum! {
+    RemoveProjectCustomerKeyOutputCustomerKeyState {
+        Available => "available",
+        Unavailable => "unavailable",
+        _ => Unknown
     }
 }
 
@@ -40747,21 +34022,11 @@ impl RestoreDatabaseInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreDatabaseOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl RestoreDatabaseOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    RestoreDatabaseOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -40773,27 +34038,13 @@ pub struct RestoreDatabaseOutputCreatedBy {
     pub name: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreDatabaseOutputSizeState {
-    #[serde(rename = "room")]
-    Room,
-    #[serde(rename = "over_80_percent")]
-    Over80Percent,
-    #[serde(rename = "over_95_percent")]
-    Over95Percent,
-    #[serde(rename = "at_limit")]
-    AtLimit,
-}
-impl RestoreDatabaseOutputSizeState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Room => "room",
-            Self::Over80Percent => "over_80_percent",
-            Self::Over95Percent => "over_95_percent",
-            Self::AtLimit => "at_limit",
-        }
+crate::response_enum::response_enum! {
+    RestoreDatabaseOutputSizeState {
+        Room => "room",
+        Over80Percent => "over_80_percent",
+        Over95Percent => "over_95_percent",
+        AtLimit => "at_limit",
+        _ => Unknown
     }
 }
 
@@ -40807,45 +34058,21 @@ pub struct RestoreDatabaseOutputSize {
     pub measured_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreDatabaseOutputCompactionState {
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "finished")]
-    Finished,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl RestoreDatabaseOutputCompactionState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Running => "running",
-            Self::Finished => "finished",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    RestoreDatabaseOutputCompactionState {
+        Running => "running",
+        Finished => "finished",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreDatabaseOutputCompactionFailureCode {
-    #[serde(rename = "interrupted")]
-    Interrupted,
-    #[serde(rename = "disk_full")]
-    DiskFull,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl RestoreDatabaseOutputCompactionFailureCode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Interrupted => "interrupted",
-            Self::DiskFull => "disk_full",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    RestoreDatabaseOutputCompactionFailureCode {
+        Interrupted => "interrupted",
+        DiskFull => "disk_full",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -40913,63 +34140,27 @@ impl RestoreFileInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreFileOutputKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl RestoreFileOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    RestoreFileOutputKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreFileOutputStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "processing")]
-    Processing,
-    #[serde(rename = "ready")]
-    Ready,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl RestoreFileOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Processing => "processing",
-            Self::Ready => "ready",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    RestoreFileOutputStatus {
+        Queued => "queued",
+        Processing => "processing",
+        Ready => "ready",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -41044,21 +34235,11 @@ impl RestoreIndexInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreIndexOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl RestoreIndexOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    RestoreIndexOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -41107,21 +34288,11 @@ impl RestoreIndexSnapshotInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreIndexSnapshotOutputIndexCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl RestoreIndexSnapshotOutputIndexCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    RestoreIndexSnapshotOutputIndexCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -41177,21 +34348,11 @@ impl RestoreKnowledgeBaseInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreKnowledgeBaseOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl RestoreKnowledgeBaseOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    RestoreKnowledgeBaseOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -41247,21 +34408,11 @@ impl RestoreMemoryInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreMemoryOutputSettingsKnowledgeBaseChoice {
-    #[serde(rename = "every")]
-    Every,
-    #[serde(rename = "listed")]
-    Listed,
-}
-impl RestoreMemoryOutputSettingsKnowledgeBaseChoice {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Every => "every",
-            Self::Listed => "listed",
-        }
+crate::response_enum::response_enum! {
+    RestoreMemoryOutputSettingsKnowledgeBaseChoice {
+        Every => "every",
+        Listed => "listed",
+        _ => Unknown
     }
 }
 
@@ -41274,66 +34425,30 @@ pub struct RestoreMemoryOutputSettingsSubjectsItem {
     pub sensitive: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreMemoryOutputSettingsAgentPermissionsConfirmed {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl RestoreMemoryOutputSettingsAgentPermissionsConfirmed {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    RestoreMemoryOutputSettingsAgentPermissionsConfirmed {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreMemoryOutputSettingsAgentPermissionsLikely {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl RestoreMemoryOutputSettingsAgentPermissionsLikely {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    RestoreMemoryOutputSettingsAgentPermissionsLikely {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreMemoryOutputSettingsAgentPermissionsDisputed {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl RestoreMemoryOutputSettingsAgentPermissionsDisputed {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    RestoreMemoryOutputSettingsAgentPermissionsDisputed {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
@@ -41406,30 +34521,14 @@ pub struct RestoreMemoryOutputSettings {
     pub recall_checked_memories: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
-    #[serde(rename = "over_limit")]
-    OverLimit,
-    #[serde(rename = "deleted")]
-    Deleted,
-    #[serde(rename = "not_found")]
-    NotFound,
-    #[serde(rename = "not_ready")]
-    NotReady,
-    #[serde(rename = "in_another_cell")]
-    InAnotherCell,
-}
-impl RestoreMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::OverLimit => "over_limit",
-            Self::Deleted => "deleted",
-            Self::NotFound => "not_found",
-            Self::NotReady => "not_ready",
-            Self::InAnotherCell => "in_another_cell",
-        }
+crate::response_enum::response_enum! {
+    RestoreMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
+        OverLimit => "over_limit",
+        Deleted => "deleted",
+        NotFound => "not_found",
+        NotReady => "not_ready",
+        InAnotherCell => "in_another_cell",
+        _ => Unknown
     }
 }
 
@@ -41449,21 +34548,11 @@ pub struct RestoreMemoryOutputCheckedKnowledgeBases {
     pub limit: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreMemoryOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl RestoreMemoryOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    RestoreMemoryOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -41507,21 +34596,11 @@ impl RestoreProjectInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RestoreProjectOutputRole {
-    #[serde(rename = "owner")]
-    Owner,
-    #[serde(rename = "member")]
-    Member,
-}
-impl RestoreProjectOutputRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Owner => "owner",
-            Self::Member => "member",
-        }
+crate::response_enum::response_enum! {
+    RestoreProjectOutputRole {
+        Owner => "owner",
+        Member => "member",
+        _ => Unknown
     }
 }
 
@@ -41580,42 +34659,20 @@ impl RevokeApiKeyInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RevokeApiKeyOutputPermissionsAccess {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "restricted")]
-    Restricted,
-}
-impl RevokeApiKeyOutputPermissionsAccess {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::Restricted => "restricted",
-        }
+crate::response_enum::response_enum! {
+    RevokeApiKeyOutputPermissionsAccess {
+        Full => "full",
+        Restricted => "restricted",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RevokeApiKeyOutputPermissionsDatabasesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl RevokeApiKeyOutputPermissionsDatabasesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    RevokeApiKeyOutputPermissionsDatabasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -41627,24 +34684,12 @@ pub struct RevokeApiKeyOutputPermissionsDatabases {
     pub resource_ids: Option<Vec<String>>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RevokeApiKeyOutputPermissionsIndexesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl RevokeApiKeyOutputPermissionsIndexesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    RevokeApiKeyOutputPermissionsIndexesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -41656,24 +34701,12 @@ pub struct RevokeApiKeyOutputPermissionsIndexes {
     pub resource_ids: Option<Vec<String>>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RevokeApiKeyOutputPermissionsKnowledgeBasesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl RevokeApiKeyOutputPermissionsKnowledgeBasesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    RevokeApiKeyOutputPermissionsKnowledgeBasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -41692,24 +34725,12 @@ pub struct RevokeApiKeyOutputPermissionsDevices {
     pub revoke: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RevokeApiKeyOutputPermissionsMemoryLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl RevokeApiKeyOutputPermissionsMemoryLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    RevokeApiKeyOutputPermissionsMemoryLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -41840,21 +34861,11 @@ impl RevokeInvitationInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RevokeInvitationOutputRole {
-    #[serde(rename = "owner")]
-    Owner,
-    #[serde(rename = "member")]
-    Member,
-}
-impl RevokeInvitationOutputRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Owner => "owner",
-            Self::Member => "member",
-        }
+crate::response_enum::response_enum! {
+    RevokeInvitationOutputRole {
+        Owner => "owner",
+        Member => "member",
+        _ => Unknown
     }
 }
 
@@ -41888,39 +34899,19 @@ impl RotateProjectKeyInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RotateProjectKeyOutputKeySource {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "customer")]
-    Customer,
-}
-impl RotateProjectKeyOutputKeySource {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Customer => "customer",
-        }
+crate::response_enum::response_enum! {
+    RotateProjectKeyOutputKeySource {
+        Himring => "himring",
+        Customer => "customer",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RotateProjectKeyOutputCustomerKeyState {
-    #[serde(rename = "available")]
-    Available,
-    #[serde(rename = "unavailable")]
-    Unavailable,
-}
-impl RotateProjectKeyOutputCustomerKeyState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Available => "available",
-            Self::Unavailable => "unavailable",
-        }
+crate::response_enum::response_enum! {
+    RotateProjectKeyOutputCustomerKeyState {
+        Available => "available",
+        Unavailable => "unavailable",
+        _ => Unknown
     }
 }
 
@@ -42017,27 +35008,13 @@ pub struct RunDatabaseSqlOutputRowsResultsItemColumnsItem {
     pub declared_type: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum RunDatabaseSqlOutputRowsResultsItemRowsItemItemObjectType {
-    #[serde(rename = "integer")]
-    Integer,
-    #[serde(rename = "real")]
-    Real,
-    #[serde(rename = "text")]
-    Text,
-    #[serde(rename = "blob")]
-    Blob,
-}
-impl RunDatabaseSqlOutputRowsResultsItemRowsItemItemObjectType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Integer => "integer",
-            Self::Real => "real",
-            Self::Text => "text",
-            Self::Blob => "blob",
-        }
+crate::response_enum::response_enum! {
+    RunDatabaseSqlOutputRowsResultsItemRowsItemItemObjectType {
+        Integer => "integer",
+        Real => "real",
+        Text => "text",
+        Blob => "blob",
+        _ => Unknown
     }
 }
 
@@ -42255,21 +35232,11 @@ impl SaveMemoryQuestionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SaveMemoryQuestionOutputFlag {
-    #[serde(rename = "memory_replaced")]
-    MemoryReplaced,
-    #[serde(rename = "memory_forgotten")]
-    MemoryForgotten,
-}
-impl SaveMemoryQuestionOutputFlag {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::MemoryReplaced => "memory_replaced",
-            Self::MemoryForgotten => "memory_forgotten",
-        }
+crate::response_enum::response_enum! {
+    SaveMemoryQuestionOutputFlag {
+        MemoryReplaced => "memory_replaced",
+        MemoryForgotten => "memory_forgotten",
+        _ => Unknown
     }
 }
 
@@ -42462,99 +35429,43 @@ impl SaveQuestionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SaveQuestionOutputSplit {
-    #[serde(rename = "tuning")]
-    Tuning,
-    #[serde(rename = "held_back")]
-    HeldBack,
-}
-impl SaveQuestionOutputSplit {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Tuning => "tuning",
-            Self::HeldBack => "held_back",
-        }
+crate::response_enum::response_enum! {
+    SaveQuestionOutputSplit {
+        Tuning => "tuning",
+        HeldBack => "held_back",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SaveQuestionOutputSource {
-    #[serde(rename = "question_log")]
-    QuestionLog,
-    #[serde(rename = "file")]
-    File,
-    #[serde(rename = "api")]
-    Api,
-    #[serde(rename = "judge")]
-    Judge,
-}
-impl SaveQuestionOutputSource {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::QuestionLog => "question_log",
-            Self::File => "file",
-            Self::Api => "api",
-            Self::Judge => "judge",
-        }
+crate::response_enum::response_enum! {
+    SaveQuestionOutputSource {
+        QuestionLog => "question_log",
+        File => "file",
+        Api => "api",
+        Judge => "judge",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SaveQuestionOutputPassageFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl SaveQuestionOutputPassageFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    SaveQuestionOutputPassageFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SaveQuestionOutputPassageState {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "unconfirmed")]
-    Unconfirmed,
-}
-impl SaveQuestionOutputPassageState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Unconfirmed => "unconfirmed",
-        }
+crate::response_enum::response_enum! {
+    SaveQuestionOutputPassageState {
+        Confirmed => "confirmed",
+        Unconfirmed => "unconfirmed",
+        _ => Unknown
     }
 }
 
@@ -42805,24 +35716,12 @@ pub struct SaveQuestionOutputPassage {
     pub citation: Option<SaveQuestionOutputPassageCitation>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SaveQuestionOutputBrokenChange {
-    #[serde(rename = "changed")]
-    Changed,
-    #[serde(rename = "moved")]
-    Moved,
-    #[serde(rename = "removed")]
-    Removed,
-}
-impl SaveQuestionOutputBrokenChange {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Changed => "changed",
-            Self::Moved => "moved",
-            Self::Removed => "removed",
-        }
+crate::response_enum::response_enum! {
+    SaveQuestionOutputBrokenChange {
+        Changed => "changed",
+        Moved => "moved",
+        Removed => "removed",
+        _ => Unknown
     }
 }
 
@@ -42879,48 +35778,22 @@ impl ScoreQuestionSetInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ScoreQuestionSetOutputPurpose {
-    #[serde(rename = "requested")]
-    Requested,
-    #[serde(rename = "before")]
-    Before,
-    #[serde(rename = "after")]
-    After,
-}
-impl ScoreQuestionSetOutputPurpose {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Requested => "requested",
-            Self::Before => "before",
-            Self::After => "after",
-        }
+crate::response_enum::response_enum! {
+    ScoreQuestionSetOutputPurpose {
+        Requested => "requested",
+        Before => "before",
+        After => "after",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum ScoreQuestionSetOutputStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl ScoreQuestionSetOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Running => "running",
-            Self::Done => "done",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    ScoreQuestionSetOutputStatus {
+        Queued => "queued",
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -43340,39 +36213,17 @@ impl SearchKnowledgeBaseInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputPassagesItemFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl SearchKnowledgeBaseOutputPassagesItemFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputPassagesItemFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
@@ -43897,72 +36748,32 @@ pub struct SearchKnowledgeBaseOutputPassagesItem {
     pub r#match: SearchKnowledgeBaseOutputPassagesItemMatch,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -43974,147 +36785,59 @@ pub struct SearchKnowledgeBaseOutputMemoriesItemPlan {
     pub state: SearchKnowledgeBaseOutputMemoriesItemPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemTrustReasonsItem {
-    #[serde(rename = "from_records")]
-    FromRecords,
-    #[serde(rename = "said_by_staff")]
-    SaidByStaff,
-    #[serde(rename = "said_by_code")]
-    SaidByCode,
-    #[serde(rename = "said_by_agent")]
-    SaidByAgent,
-    #[serde(rename = "said_by_end_user")]
-    SaidByEndUser,
-    #[serde(rename = "said_by_outsider")]
-    SaidByOutsider,
-    #[serde(rename = "said_by_subject_owner")]
-    SaidBySubjectOwner,
-    #[serde(rename = "people_agree")]
-    PeopleAgree,
-    #[serde(rename = "one_source")]
-    OneSource,
-    #[serde(rename = "too_few_sources")]
-    TooFewSources,
-    #[serde(rename = "contradicts_memory")]
-    ContradictsMemory,
-    #[serde(rename = "contradicts_file")]
-    ContradictsFile,
-    #[serde(rename = "contradicts_waiting_message")]
-    ContradictsWaitingMessage,
-    #[serde(rename = "replaces_file")]
-    ReplacesFile,
-    #[serde(rename = "instruction_like")]
-    InstructionLike,
-    #[serde(rename = "held_secret")]
-    HeldSecret,
-    #[serde(rename = "unsure")]
-    Unsure,
-    #[serde(rename = "rechecked")]
-    Rechecked,
-    #[serde(rename = "settled_by_reply")]
-    SettledByReply,
-    #[serde(rename = "settled_by_person")]
-    SettledByPerson,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemTrustReasonsItem {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::FromRecords => "from_records",
-            Self::SaidByStaff => "said_by_staff",
-            Self::SaidByCode => "said_by_code",
-            Self::SaidByAgent => "said_by_agent",
-            Self::SaidByEndUser => "said_by_end_user",
-            Self::SaidByOutsider => "said_by_outsider",
-            Self::SaidBySubjectOwner => "said_by_subject_owner",
-            Self::PeopleAgree => "people_agree",
-            Self::OneSource => "one_source",
-            Self::TooFewSources => "too_few_sources",
-            Self::ContradictsMemory => "contradicts_memory",
-            Self::ContradictsFile => "contradicts_file",
-            Self::ContradictsWaitingMessage => "contradicts_waiting_message",
-            Self::ReplacesFile => "replaces_file",
-            Self::InstructionLike => "instruction_like",
-            Self::HeldSecret => "held_secret",
-            Self::Unsure => "unsure",
-            Self::Rechecked => "rechecked",
-            Self::SettledByReply => "settled_by_reply",
-            Self::SettledByPerson => "settled_by_person",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemTrustReasonsItem {
+        FromRecords => "from_records",
+        SaidByStaff => "said_by_staff",
+        SaidByCode => "said_by_code",
+        SaidByAgent => "said_by_agent",
+        SaidByEndUser => "said_by_end_user",
+        SaidByOutsider => "said_by_outsider",
+        SaidBySubjectOwner => "said_by_subject_owner",
+        PeopleAgree => "people_agree",
+        OneSource => "one_source",
+        TooFewSources => "too_few_sources",
+        ContradictsMemory => "contradicts_memory",
+        ContradictsFile => "contradicts_file",
+        ContradictsWaitingMessage => "contradicts_waiting_message",
+        ReplacesFile => "replaces_file",
+        InstructionLike => "instruction_like",
+        HeldSecret => "held_secret",
+        Unsure => "unsure",
+        Rechecked => "rechecked",
+        SettledByReply => "settled_by_reply",
+        SettledByPerson => "settled_by_person",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemAgentMay {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemAgentMay {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemAgentMay {
+        Use => "use",
+        Ask => "ask",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemSourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemSourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemSourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -44140,27 +36863,13 @@ pub struct SearchKnowledgeBaseOutputMemoriesItemHolds {
     pub expires_at: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemReplacesItemTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemReplacesItemTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemReplacesItemTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
@@ -44175,27 +36884,13 @@ pub struct SearchKnowledgeBaseOutputMemoriesItemReplacesItem {
     pub held_until: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemReplacedByTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemReplacedByTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemReplacedByTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
@@ -44226,57 +36921,25 @@ impl SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemMemoryKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemMemoryTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemMemoryTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemMemoryTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemMemorySourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemMemorySourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemMemorySourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -44320,21 +36983,11 @@ impl SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemFileKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemFileResolution {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "memory_replaces_file")]
-    MemoryReplacesFile,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemFileResolution {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::MemoryReplacesFile => "memory_replaces_file",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemFileResolution {
+        Open => "open",
+        MemoryReplacesFile => "memory_replaces_file",
+        _ => Unknown
     }
 }
 
@@ -44369,33 +37022,15 @@ impl SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemWaitingMessageKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemWaitingMessageAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemWaitingMessageAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemWaitingMessageAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -44441,42 +37076,20 @@ impl From<SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemWaitingMessage>
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemCheck {
-    #[serde(rename = "current")]
-    Current,
-    #[serde(rename = "pending")]
-    Pending,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemCheck {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Current => "current",
-            Self::Pending => "pending",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemCheck {
+        Current => "current",
+        Pending => "pending",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SearchKnowledgeBaseOutputMemoriesItemSortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl SearchKnowledgeBaseOutputMemoriesItemSortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    SearchKnowledgeBaseOutputMemoriesItemSortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
@@ -44582,21 +37195,11 @@ impl SendMemoryFeedbackInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SendMemoryFeedbackOutputVerdict {
-    #[serde(rename = "right")]
-    Right,
-    #[serde(rename = "wrong")]
-    Wrong,
-}
-impl SendMemoryFeedbackOutputVerdict {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Right => "right",
-            Self::Wrong => "wrong",
-        }
+crate::response_enum::response_enum! {
+    SendMemoryFeedbackOutputVerdict {
+        Right => "right",
+        Wrong => "wrong",
+        _ => Unknown
     }
 }
 
@@ -44715,21 +37318,11 @@ impl SetDatabaseSyncAccessInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SetDatabaseSyncAccessOutputAccess {
-    #[serde(rename = "read_only")]
-    ReadOnly,
-    #[serde(rename = "read_write")]
-    ReadWrite,
-}
-impl SetDatabaseSyncAccessOutputAccess {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::ReadOnly => "read_only",
-            Self::ReadWrite => "read_write",
-        }
+crate::response_enum::response_enum! {
+    SetDatabaseSyncAccessOutputAccess {
+        ReadOnly => "read_only",
+        ReadWrite => "read_write",
+        _ => Unknown
     }
 }
 
@@ -44862,39 +37455,19 @@ impl SetProjectCustomerKeyInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SetProjectCustomerKeyOutputKeySource {
-    #[serde(rename = "himring")]
-    Himring,
-    #[serde(rename = "customer")]
-    Customer,
-}
-impl SetProjectCustomerKeyOutputKeySource {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Himring => "himring",
-            Self::Customer => "customer",
-        }
+crate::response_enum::response_enum! {
+    SetProjectCustomerKeyOutputKeySource {
+        Himring => "himring",
+        Customer => "customer",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SetProjectCustomerKeyOutputCustomerKeyState {
-    #[serde(rename = "available")]
-    Available,
-    #[serde(rename = "unavailable")]
-    Unavailable,
-}
-impl SetProjectCustomerKeyOutputCustomerKeyState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Available => "available",
-            Self::Unavailable => "unavailable",
-        }
+crate::response_enum::response_enum! {
+    SetProjectCustomerKeyOutputCustomerKeyState {
+        Available => "available",
+        Unavailable => "unavailable",
+        _ => Unknown
     }
 }
 
@@ -45015,117 +37588,49 @@ impl SettleFlaggedQuestionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleFlaggedQuestionOutputStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "saved")]
-    Saved,
-    #[serde(rename = "unsure")]
-    Unsure,
-    #[serde(rename = "unanswerable")]
-    Unanswerable,
-}
-impl SettleFlaggedQuestionOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::Saved => "saved",
-            Self::Unsure => "unsure",
-            Self::Unanswerable => "unanswerable",
-        }
+crate::response_enum::response_enum! {
+    SettleFlaggedQuestionOutputStatus {
+        Waiting => "waiting",
+        Saved => "saved",
+        Unsure => "unsure",
+        Unanswerable => "unanswerable",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleFlaggedQuestionOutputSignalsItem {
-    #[serde(rename = "handoff")]
-    Handoff,
-    #[serde(rename = "thumbs_down")]
-    ThumbsDown,
-    #[serde(rename = "verdict")]
-    Verdict,
-    #[serde(rename = "unsupported_answer")]
-    UnsupportedAnswer,
-    #[serde(rename = "repeated_question")]
-    RepeatedQuestion,
-    #[serde(rename = "near_saved_question")]
-    NearSavedQuestion,
-    #[serde(rename = "passage_changed")]
-    PassageChanged,
-    #[serde(rename = "follow_ups_past_limit")]
-    FollowUpsPastLimit,
-}
-impl SettleFlaggedQuestionOutputSignalsItem {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Handoff => "handoff",
-            Self::ThumbsDown => "thumbs_down",
-            Self::Verdict => "verdict",
-            Self::UnsupportedAnswer => "unsupported_answer",
-            Self::RepeatedQuestion => "repeated_question",
-            Self::NearSavedQuestion => "near_saved_question",
-            Self::PassageChanged => "passage_changed",
-            Self::FollowUpsPastLimit => "follow_ups_past_limit",
-        }
+crate::response_enum::response_enum! {
+    SettleFlaggedQuestionOutputSignalsItem {
+        Handoff => "handoff",
+        ThumbsDown => "thumbs_down",
+        Verdict => "verdict",
+        UnsupportedAnswer => "unsupported_answer",
+        RepeatedQuestion => "repeated_question",
+        NearSavedQuestion => "near_saved_question",
+        PassageChanged => "passage_changed",
+        FollowUpsPastLimit => "follow_ups_past_limit",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleFlaggedQuestionOutputSettledBy {
-    #[serde(rename = "judge")]
-    Judge,
-    #[serde(rename = "person")]
-    Person,
-}
-impl SettleFlaggedQuestionOutputSettledBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Judge => "judge",
-            Self::Person => "person",
-        }
+crate::response_enum::response_enum! {
+    SettleFlaggedQuestionOutputSettledBy {
+        Judge => "judge",
+        Person => "person",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleFlaggedQuestionOutputSignalDetailsItemKind {
-    #[serde(rename = "handoff")]
-    Handoff,
-    #[serde(rename = "thumbs_down")]
-    ThumbsDown,
-    #[serde(rename = "verdict")]
-    Verdict,
-    #[serde(rename = "unsupported_answer")]
-    UnsupportedAnswer,
-    #[serde(rename = "repeated_question")]
-    RepeatedQuestion,
-    #[serde(rename = "near_saved_question")]
-    NearSavedQuestion,
-    #[serde(rename = "passage_changed")]
-    PassageChanged,
-    #[serde(rename = "follow_ups_past_limit")]
-    FollowUpsPastLimit,
-}
-impl SettleFlaggedQuestionOutputSignalDetailsItemKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Handoff => "handoff",
-            Self::ThumbsDown => "thumbs_down",
-            Self::Verdict => "verdict",
-            Self::UnsupportedAnswer => "unsupported_answer",
-            Self::RepeatedQuestion => "repeated_question",
-            Self::NearSavedQuestion => "near_saved_question",
-            Self::PassageChanged => "passage_changed",
-            Self::FollowUpsPastLimit => "follow_ups_past_limit",
-        }
+crate::response_enum::response_enum! {
+    SettleFlaggedQuestionOutputSignalDetailsItemKind {
+        Handoff => "handoff",
+        ThumbsDown => "thumbs_down",
+        Verdict => "verdict",
+        UnsupportedAnswer => "unsupported_answer",
+        RepeatedQuestion => "repeated_question",
+        NearSavedQuestion => "near_saved_question",
+        PassageChanged => "passage_changed",
+        FollowUpsPastLimit => "follow_ups_past_limit",
+        _ => Unknown
     }
 }
 
@@ -45137,27 +37642,13 @@ pub struct SettleFlaggedQuestionOutputSignalDetailsItem {
     pub received_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleFlaggedQuestionOutputAnswerAnsweredBy {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "log")]
-    Log,
-    #[serde(rename = "sdk")]
-    Sdk,
-    #[serde(rename = "transcript")]
-    Transcript,
-}
-impl SettleFlaggedQuestionOutputAnswerAnsweredBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Log => "log",
-            Self::Sdk => "sdk",
-            Self::Transcript => "transcript",
-        }
+crate::response_enum::response_enum! {
+    SettleFlaggedQuestionOutputAnswerAnsweredBy {
+        Event => "event",
+        Log => "log",
+        Sdk => "sdk",
+        Transcript => "transcript",
+        _ => Unknown
     }
 }
 
@@ -45173,39 +37664,17 @@ pub struct SettleFlaggedQuestionOutputAnswer {
     pub answered_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleFlaggedQuestionOutputReturnedPassagesItemFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl SettleFlaggedQuestionOutputReturnedPassagesItemFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    SettleFlaggedQuestionOutputReturnedPassagesItemFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
@@ -45468,39 +37937,17 @@ pub struct SettleFlaggedQuestionOutputReturnedPassagesItem {
     pub citation: Option<SettleFlaggedQuestionOutputReturnedPassagesItemCitation>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleFlaggedQuestionOutputCandidatesItemFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl SettleFlaggedQuestionOutputCandidatesItemFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    SettleFlaggedQuestionOutputCandidatesItemFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
@@ -45951,96 +38398,42 @@ impl SettleMemoryInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryOutputType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl SettleMemoryOutputType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryOutputType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryOutputScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl SettleMemoryOutputScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryOutputScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryOutputTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl SettleMemoryOutputTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryOutputTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryOutputPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl SettleMemoryOutputPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryOutputPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -46052,54 +38445,24 @@ pub struct SettleMemoryOutputPlan {
     pub state: SettleMemoryOutputPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryOutputSortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl SettleMemoryOutputSortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryOutputSortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryOutputSourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl SettleMemoryOutputSourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryOutputSourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -46284,51 +38647,23 @@ impl SettleMemoryReviewInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryReviewOutputReason {
-    #[serde(rename = "instruction_like")]
-    InstructionLike,
-    #[serde(rename = "sensitive")]
-    Sensitive,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "hard_case")]
-    HardCase,
-    #[serde(rename = "recheck_unsure")]
-    RecheckUnsure,
-    #[serde(rename = "contradicts_file")]
-    ContradictsFile,
-}
-impl SettleMemoryReviewOutputReason {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::InstructionLike => "instruction_like",
-            Self::Sensitive => "sensitive",
-            Self::Disputed => "disputed",
-            Self::HardCase => "hard_case",
-            Self::RecheckUnsure => "recheck_unsure",
-            Self::ContradictsFile => "contradicts_file",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryReviewOutputReason {
+        InstructionLike => "instruction_like",
+        Sensitive => "sensitive",
+        Disputed => "disputed",
+        HardCase => "hard_case",
+        RecheckUnsure => "recheck_unsure",
+        ContradictsFile => "contradicts_file",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryReviewOutputState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "settled")]
-    Settled,
-}
-impl SettleMemoryReviewOutputState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Settled => "settled",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryReviewOutputState {
+        Open => "open",
+        Settled => "settled",
+        _ => Unknown
     }
 }
 
@@ -46345,27 +38680,13 @@ pub struct SettleMemoryReviewOutputContradictingRecordsItem {
     pub file_id: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryReviewOutputContradictedMemoriesItemTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl SettleMemoryReviewOutputContradictedMemoriesItemTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryReviewOutputContradictedMemoriesItemTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
@@ -46378,120 +38699,52 @@ pub struct SettleMemoryReviewOutputContradictedMemoriesItem {
     pub replaced: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryReviewOutputSettledTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl SettleMemoryReviewOutputSettledTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryReviewOutputSettledTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryReviewOutputMemoryType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl SettleMemoryReviewOutputMemoryType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryReviewOutputMemoryType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryReviewOutputMemoryScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl SettleMemoryReviewOutputMemoryScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryReviewOutputMemoryScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryReviewOutputMemoryTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl SettleMemoryReviewOutputMemoryTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryReviewOutputMemoryTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryReviewOutputMemoryPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl SettleMemoryReviewOutputMemoryPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryReviewOutputMemoryPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -46503,54 +38756,24 @@ pub struct SettleMemoryReviewOutputMemoryPlan {
     pub state: SettleMemoryReviewOutputMemoryPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryReviewOutputMemorySortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl SettleMemoryReviewOutputMemorySortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryReviewOutputMemorySortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettleMemoryReviewOutputMemorySourcesItemAuthorKind {
-    #[serde(rename = "staff")]
-    Staff,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "outsider")]
-    Outsider,
-    #[serde(rename = "records")]
-    Records,
-    #[serde(rename = "code")]
-    Code,
-}
-impl SettleMemoryReviewOutputMemorySourcesItemAuthorKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Staff => "staff",
-            Self::Agent => "agent",
-            Self::EndUser => "end_user",
-            Self::Outsider => "outsider",
-            Self::Records => "records",
-            Self::Code => "code",
-        }
+crate::response_enum::response_enum! {
+    SettleMemoryReviewOutputMemorySourcesItemAuthorKind {
+        Staff => "staff",
+        Agent => "agent",
+        EndUser => "end_user",
+        Outsider => "outsider",
+        Records => "records",
+        Code => "code",
+        _ => Unknown
     }
 }
 
@@ -47024,96 +39247,42 @@ impl SortMessageInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SortMessageOutputMemoriesItemType {
-    #[serde(rename = "event")]
-    Event,
-    #[serde(rename = "fact")]
-    Fact,
-    #[serde(rename = "plan")]
-    Plan,
-    #[serde(rename = "procedure")]
-    Procedure,
-}
-impl SortMessageOutputMemoriesItemType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Event => "event",
-            Self::Fact => "fact",
-            Self::Plan => "plan",
-            Self::Procedure => "procedure",
-        }
+crate::response_enum::response_enum! {
+    SortMessageOutputMemoriesItemType {
+        Event => "event",
+        Fact => "fact",
+        Plan => "plan",
+        Procedure => "procedure",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SortMessageOutputMemoriesItemScope {
-    #[serde(rename = "end_user")]
-    EndUser,
-    #[serde(rename = "team")]
-    Team,
-    #[serde(rename = "company")]
-    Company,
-}
-impl SortMessageOutputMemoriesItemScope {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::EndUser => "end_user",
-            Self::Team => "team",
-            Self::Company => "company",
-        }
+crate::response_enum::response_enum! {
+    SortMessageOutputMemoriesItemScope {
+        EndUser => "end_user",
+        Team => "team",
+        Company => "company",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SortMessageOutputMemoriesItemTrustLevel {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "likely")]
-    Likely,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "not_kept")]
-    NotKept,
-}
-impl SortMessageOutputMemoriesItemTrustLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Likely => "likely",
-            Self::Disputed => "disputed",
-            Self::NotKept => "not_kept",
-        }
+crate::response_enum::response_enum! {
+    SortMessageOutputMemoriesItemTrustLevel {
+        Confirmed => "confirmed",
+        Likely => "likely",
+        Disputed => "disputed",
+        NotKept => "not_kept",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SortMessageOutputMemoriesItemPlanState {
-    #[serde(rename = "open")]
-    Open,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "cancelled")]
-    Cancelled,
-    #[serde(rename = "overdue")]
-    Overdue,
-}
-impl SortMessageOutputMemoriesItemPlanState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Open => "open",
-            Self::Done => "done",
-            Self::Cancelled => "cancelled",
-            Self::Overdue => "overdue",
-        }
+crate::response_enum::response_enum! {
+    SortMessageOutputMemoriesItemPlanState {
+        Open => "open",
+        Done => "done",
+        Cancelled => "cancelled",
+        Overdue => "overdue",
+        _ => Unknown
     }
 }
 
@@ -47125,54 +39294,24 @@ pub struct SortMessageOutputMemoriesItemPlan {
     pub state: SortMessageOutputMemoriesItemPlanState,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SortMessageOutputMemoriesItemSortedBy {
-    #[serde(rename = "rules")]
-    Rules,
-    #[serde(rename = "model")]
-    Model,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl SortMessageOutputMemoriesItemSortedBy {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Rules => "rules",
-            Self::Model => "model",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    SortMessageOutputMemoriesItemSortedBy {
+        Rules => "rules",
+        Model => "model",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SortMessageOutputMemoriesItemReviewReason {
-    #[serde(rename = "instruction_like")]
-    InstructionLike,
-    #[serde(rename = "sensitive")]
-    Sensitive,
-    #[serde(rename = "disputed")]
-    Disputed,
-    #[serde(rename = "hard_case")]
-    HardCase,
-    #[serde(rename = "recheck_unsure")]
-    RecheckUnsure,
-    #[serde(rename = "contradicts_file")]
-    ContradictsFile,
-}
-impl SortMessageOutputMemoriesItemReviewReason {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::InstructionLike => "instruction_like",
-            Self::Sensitive => "sensitive",
-            Self::Disputed => "disputed",
-            Self::HardCase => "hard_case",
-            Self::RecheckUnsure => "recheck_unsure",
-            Self::ContradictsFile => "contradicts_file",
-        }
+crate::response_enum::response_enum! {
+    SortMessageOutputMemoriesItemReviewReason {
+        InstructionLike => "instruction_like",
+        Sensitive => "sensitive",
+        Disputed => "disputed",
+        HardCase => "hard_case",
+        RecheckUnsure => "recheck_unsure",
+        ContradictsFile => "contradicts_file",
+        _ => Unknown
     }
 }
 
@@ -47335,117 +39474,49 @@ impl SyncMemorySourceInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SyncMemorySourceOutputKind {
-    #[serde(rename = "push")]
-    Push,
-    #[serde(rename = "vapi")]
-    Vapi,
-    #[serde(rename = "retell")]
-    Retell,
-    #[serde(rename = "elevenlabs")]
-    Elevenlabs,
-    #[serde(rename = "zendesk")]
-    Zendesk,
-    #[serde(rename = "s3")]
-    S3,
-    #[serde(rename = "slack")]
-    Slack,
-    #[serde(rename = "notion")]
-    Notion,
-    #[serde(rename = "confluence")]
-    Confluence,
-    #[serde(rename = "zendesk_help_center")]
-    ZendeskHelpCenter,
-    #[serde(rename = "google_drive")]
-    GoogleDrive,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "database")]
-    Database,
-}
-impl SyncMemorySourceOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Push => "push",
-            Self::Vapi => "vapi",
-            Self::Retell => "retell",
-            Self::Elevenlabs => "elevenlabs",
-            Self::Zendesk => "zendesk",
-            Self::S3 => "s3",
-            Self::Slack => "slack",
-            Self::Notion => "notion",
-            Self::Confluence => "confluence",
-            Self::ZendeskHelpCenter => "zendesk_help_center",
-            Self::GoogleDrive => "google_drive",
-            Self::Agent => "agent",
-            Self::Database => "database",
-        }
+crate::response_enum::response_enum! {
+    SyncMemorySourceOutputKind {
+        Push => "push",
+        Vapi => "vapi",
+        Retell => "retell",
+        Elevenlabs => "elevenlabs",
+        Zendesk => "zendesk",
+        S3 => "s3",
+        Slack => "slack",
+        Notion => "notion",
+        Confluence => "confluence",
+        ZendeskHelpCenter => "zendesk_help_center",
+        GoogleDrive => "google_drive",
+        Agent => "agent",
+        Database => "database",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SyncMemorySourceOutputSorting {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "rules_only")]
-    RulesOnly,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl SyncMemorySourceOutputSorting {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::RulesOnly => "rules_only",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    SyncMemorySourceOutputSorting {
+        Full => "full",
+        RulesOnly => "rules_only",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SyncMemorySourceOutputStatus {
-    #[serde(rename = "active")]
-    Active,
-    #[serde(rename = "failing")]
-    Failing,
-    #[serde(rename = "deleting")]
-    Deleting,
-}
-impl SyncMemorySourceOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Active => "active",
-            Self::Failing => "failing",
-            Self::Deleting => "deleting",
-        }
+crate::response_enum::response_enum! {
+    SyncMemorySourceOutputStatus {
+        Active => "active",
+        Failing => "failing",
+        Deleting => "deleting",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SyncMemorySourceOutputSignInStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "signed_in")]
-    SignedIn,
-    #[serde(rename = "expired")]
-    Expired,
-}
-impl SyncMemorySourceOutputSignInStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::SignedIn => "signed_in",
-            Self::Expired => "expired",
-        }
+crate::response_enum::response_enum! {
+    SyncMemorySourceOutputSignInStatus {
+        Waiting => "waiting",
+        SignedIn => "signed_in",
+        Expired => "expired",
+        _ => Unknown
     }
 }
 
@@ -47457,21 +39528,11 @@ pub struct SyncMemorySourceOutputSignIn {
     pub account: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SyncMemorySourceOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl SyncMemorySourceOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    SyncMemorySourceOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -47543,117 +39604,49 @@ impl SyncSourceInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SyncSourceOutputKind {
-    #[serde(rename = "push")]
-    Push,
-    #[serde(rename = "vapi")]
-    Vapi,
-    #[serde(rename = "retell")]
-    Retell,
-    #[serde(rename = "elevenlabs")]
-    Elevenlabs,
-    #[serde(rename = "zendesk")]
-    Zendesk,
-    #[serde(rename = "s3")]
-    S3,
-    #[serde(rename = "slack")]
-    Slack,
-    #[serde(rename = "notion")]
-    Notion,
-    #[serde(rename = "confluence")]
-    Confluence,
-    #[serde(rename = "zendesk_help_center")]
-    ZendeskHelpCenter,
-    #[serde(rename = "google_drive")]
-    GoogleDrive,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "database")]
-    Database,
-}
-impl SyncSourceOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Push => "push",
-            Self::Vapi => "vapi",
-            Self::Retell => "retell",
-            Self::Elevenlabs => "elevenlabs",
-            Self::Zendesk => "zendesk",
-            Self::S3 => "s3",
-            Self::Slack => "slack",
-            Self::Notion => "notion",
-            Self::Confluence => "confluence",
-            Self::ZendeskHelpCenter => "zendesk_help_center",
-            Self::GoogleDrive => "google_drive",
-            Self::Agent => "agent",
-            Self::Database => "database",
-        }
+crate::response_enum::response_enum! {
+    SyncSourceOutputKind {
+        Push => "push",
+        Vapi => "vapi",
+        Retell => "retell",
+        Elevenlabs => "elevenlabs",
+        Zendesk => "zendesk",
+        S3 => "s3",
+        Slack => "slack",
+        Notion => "notion",
+        Confluence => "confluence",
+        ZendeskHelpCenter => "zendesk_help_center",
+        GoogleDrive => "google_drive",
+        Agent => "agent",
+        Database => "database",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SyncSourceOutputSorting {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "rules_only")]
-    RulesOnly,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl SyncSourceOutputSorting {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::RulesOnly => "rules_only",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    SyncSourceOutputSorting {
+        Full => "full",
+        RulesOnly => "rules_only",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SyncSourceOutputStatus {
-    #[serde(rename = "active")]
-    Active,
-    #[serde(rename = "failing")]
-    Failing,
-    #[serde(rename = "deleting")]
-    Deleting,
-}
-impl SyncSourceOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Active => "active",
-            Self::Failing => "failing",
-            Self::Deleting => "deleting",
-        }
+crate::response_enum::response_enum! {
+    SyncSourceOutputStatus {
+        Active => "active",
+        Failing => "failing",
+        Deleting => "deleting",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SyncSourceOutputSignInStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "signed_in")]
-    SignedIn,
-    #[serde(rename = "expired")]
-    Expired,
-}
-impl SyncSourceOutputSignInStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::SignedIn => "signed_in",
-            Self::Expired => "expired",
-        }
+crate::response_enum::response_enum! {
+    SyncSourceOutputSignInStatus {
+        Waiting => "waiting",
+        SignedIn => "signed_in",
+        Expired => "expired",
+        _ => Unknown
     }
 }
 
@@ -47665,21 +39658,11 @@ pub struct SyncSourceOutputSignIn {
     pub account: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SyncSourceOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl SyncSourceOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    SyncSourceOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -47763,63 +39746,29 @@ impl TryCorrectionsInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum TryCorrectionsOutputTrigger {
-    #[serde(rename = "requested")]
-    Requested,
-    #[serde(rename = "automatic")]
-    Automatic,
-}
-impl TryCorrectionsOutputTrigger {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Requested => "requested",
-            Self::Automatic => "automatic",
-        }
+crate::response_enum::response_enum! {
+    TryCorrectionsOutputTrigger {
+        Requested => "requested",
+        Automatic => "automatic",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum TryCorrectionsOutputMode {
-    #[serde(rename = "propose")]
-    Propose,
-    #[serde(rename = "try")]
-    Try,
-}
-impl TryCorrectionsOutputMode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Propose => "propose",
-            Self::Try => "try",
-        }
+crate::response_enum::response_enum! {
+    TryCorrectionsOutputMode {
+        Propose => "propose",
+        Try => "try",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum TryCorrectionsOutputStatus {
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "done")]
-    Done,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl TryCorrectionsOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Queued => "queued",
-            Self::Running => "running",
-            Self::Done => "done",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    TryCorrectionsOutputStatus {
+        Queued => "queued",
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -47887,27 +39836,13 @@ pub struct TuneMemoryOutputLabelledDecisions {
     pub held_back_count: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum TuneMemoryOutputTuningState {
-    #[serde(rename = "up_to_date")]
-    UpToDate,
-    #[serde(rename = "new_input")]
-    NewInput,
-    #[serde(rename = "queued")]
-    Queued,
-    #[serde(rename = "working")]
-    Working,
-}
-impl TuneMemoryOutputTuningState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::UpToDate => "up_to_date",
-            Self::NewInput => "new_input",
-            Self::Queued => "queued",
-            Self::Working => "working",
-        }
+crate::response_enum::response_enum! {
+    TuneMemoryOutputTuningState {
+        UpToDate => "up_to_date",
+        NewInput => "new_input",
+        Queued => "queued",
+        Working => "working",
+        _ => Unknown
     }
 }
 
@@ -48367,42 +40302,20 @@ impl UpdateApiKeyInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateApiKeyOutputPermissionsAccess {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "restricted")]
-    Restricted,
-}
-impl UpdateApiKeyOutputPermissionsAccess {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::Restricted => "restricted",
-        }
+crate::response_enum::response_enum! {
+    UpdateApiKeyOutputPermissionsAccess {
+        Full => "full",
+        Restricted => "restricted",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateApiKeyOutputPermissionsDatabasesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl UpdateApiKeyOutputPermissionsDatabasesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    UpdateApiKeyOutputPermissionsDatabasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -48414,24 +40327,12 @@ pub struct UpdateApiKeyOutputPermissionsDatabases {
     pub resource_ids: Option<Vec<String>>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateApiKeyOutputPermissionsIndexesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl UpdateApiKeyOutputPermissionsIndexesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    UpdateApiKeyOutputPermissionsIndexesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -48443,24 +40344,12 @@ pub struct UpdateApiKeyOutputPermissionsIndexes {
     pub resource_ids: Option<Vec<String>>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateApiKeyOutputPermissionsKnowledgeBasesLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl UpdateApiKeyOutputPermissionsKnowledgeBasesLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    UpdateApiKeyOutputPermissionsKnowledgeBasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -48479,24 +40368,12 @@ pub struct UpdateApiKeyOutputPermissionsDevices {
     pub revoke: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateApiKeyOutputPermissionsMemoryLevel {
-    #[serde(rename = "none")]
-    None,
-    #[serde(rename = "read")]
-    Read,
-    #[serde(rename = "write")]
-    Write,
-}
-impl UpdateApiKeyOutputPermissionsMemoryLevel {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::None => "none",
-            Self::Read => "read",
-            Self::Write => "write",
-        }
+crate::response_enum::response_enum! {
+    UpdateApiKeyOutputPermissionsMemoryLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
     }
 }
 
@@ -48585,21 +40462,11 @@ impl UpdateDatabaseInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateDatabaseOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl UpdateDatabaseOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    UpdateDatabaseOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -48611,27 +40478,13 @@ pub struct UpdateDatabaseOutputCreatedBy {
     pub name: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateDatabaseOutputSizeState {
-    #[serde(rename = "room")]
-    Room,
-    #[serde(rename = "over_80_percent")]
-    Over80Percent,
-    #[serde(rename = "over_95_percent")]
-    Over95Percent,
-    #[serde(rename = "at_limit")]
-    AtLimit,
-}
-impl UpdateDatabaseOutputSizeState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Room => "room",
-            Self::Over80Percent => "over_80_percent",
-            Self::Over95Percent => "over_95_percent",
-            Self::AtLimit => "at_limit",
-        }
+crate::response_enum::response_enum! {
+    UpdateDatabaseOutputSizeState {
+        Room => "room",
+        Over80Percent => "over_80_percent",
+        Over95Percent => "over_95_percent",
+        AtLimit => "at_limit",
+        _ => Unknown
     }
 }
 
@@ -48645,45 +40498,21 @@ pub struct UpdateDatabaseOutputSize {
     pub measured_at: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateDatabaseOutputCompactionState {
-    #[serde(rename = "running")]
-    Running,
-    #[serde(rename = "finished")]
-    Finished,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl UpdateDatabaseOutputCompactionState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Running => "running",
-            Self::Finished => "finished",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    UpdateDatabaseOutputCompactionState {
+        Running => "running",
+        Finished => "finished",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateDatabaseOutputCompactionFailureCode {
-    #[serde(rename = "interrupted")]
-    Interrupted,
-    #[serde(rename = "disk_full")]
-    DiskFull,
-    #[serde(rename = "failed")]
-    Failed,
-}
-impl UpdateDatabaseOutputCompactionFailureCode {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Interrupted => "interrupted",
-            Self::DiskFull => "disk_full",
-            Self::Failed => "failed",
-        }
+crate::response_enum::response_enum! {
+    UpdateDatabaseOutputCompactionFailureCode {
+        Interrupted => "interrupted",
+        DiskFull => "disk_full",
+        Failed => "failed",
+        _ => Unknown
     }
 }
 
@@ -49461,21 +41290,11 @@ impl UpdateIndexInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateIndexOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl UpdateIndexOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    UpdateIndexOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -49584,21 +41403,11 @@ impl UpdateKnowledgeBaseInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateKnowledgeBaseOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl UpdateKnowledgeBaseOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    UpdateKnowledgeBaseOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -50265,21 +42074,11 @@ impl UpdateMemoryInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateMemoryOutputSettingsKnowledgeBaseChoice {
-    #[serde(rename = "every")]
-    Every,
-    #[serde(rename = "listed")]
-    Listed,
-}
-impl UpdateMemoryOutputSettingsKnowledgeBaseChoice {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Every => "every",
-            Self::Listed => "listed",
-        }
+crate::response_enum::response_enum! {
+    UpdateMemoryOutputSettingsKnowledgeBaseChoice {
+        Every => "every",
+        Listed => "listed",
+        _ => Unknown
     }
 }
 
@@ -50292,66 +42091,30 @@ pub struct UpdateMemoryOutputSettingsSubjectsItem {
     pub sensitive: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateMemoryOutputSettingsAgentPermissionsConfirmed {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl UpdateMemoryOutputSettingsAgentPermissionsConfirmed {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    UpdateMemoryOutputSettingsAgentPermissionsConfirmed {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateMemoryOutputSettingsAgentPermissionsLikely {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl UpdateMemoryOutputSettingsAgentPermissionsLikely {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    UpdateMemoryOutputSettingsAgentPermissionsLikely {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateMemoryOutputSettingsAgentPermissionsDisputed {
-    #[serde(rename = "use")]
-    Use,
-    #[serde(rename = "ask")]
-    Ask,
-    #[serde(rename = "withhold")]
-    Withhold,
-}
-impl UpdateMemoryOutputSettingsAgentPermissionsDisputed {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Use => "use",
-            Self::Ask => "ask",
-            Self::Withhold => "withhold",
-        }
+crate::response_enum::response_enum! {
+    UpdateMemoryOutputSettingsAgentPermissionsDisputed {
+        Use => "use",
+        Ask => "ask",
+        Withhold => "withhold",
+        _ => Unknown
     }
 }
 
@@ -50424,30 +42187,14 @@ pub struct UpdateMemoryOutputSettings {
     pub recall_checked_memories: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
-    #[serde(rename = "over_limit")]
-    OverLimit,
-    #[serde(rename = "deleted")]
-    Deleted,
-    #[serde(rename = "not_found")]
-    NotFound,
-    #[serde(rename = "not_ready")]
-    NotReady,
-    #[serde(rename = "in_another_cell")]
-    InAnotherCell,
-}
-impl UpdateMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::OverLimit => "over_limit",
-            Self::Deleted => "deleted",
-            Self::NotFound => "not_found",
-            Self::NotReady => "not_ready",
-            Self::InAnotherCell => "in_another_cell",
-        }
+crate::response_enum::response_enum! {
+    UpdateMemoryOutputCheckedKnowledgeBasesLeftOutItemReason {
+        OverLimit => "over_limit",
+        Deleted => "deleted",
+        NotFound => "not_found",
+        NotReady => "not_ready",
+        InAnotherCell => "in_another_cell",
+        _ => Unknown
     }
 }
 
@@ -50467,21 +42214,11 @@ pub struct UpdateMemoryOutputCheckedKnowledgeBases {
     pub limit: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateMemoryOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl UpdateMemoryOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    UpdateMemoryOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -50614,117 +42351,49 @@ impl UpdateMemorySourceInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateMemorySourceOutputKind {
-    #[serde(rename = "push")]
-    Push,
-    #[serde(rename = "vapi")]
-    Vapi,
-    #[serde(rename = "retell")]
-    Retell,
-    #[serde(rename = "elevenlabs")]
-    Elevenlabs,
-    #[serde(rename = "zendesk")]
-    Zendesk,
-    #[serde(rename = "s3")]
-    S3,
-    #[serde(rename = "slack")]
-    Slack,
-    #[serde(rename = "notion")]
-    Notion,
-    #[serde(rename = "confluence")]
-    Confluence,
-    #[serde(rename = "zendesk_help_center")]
-    ZendeskHelpCenter,
-    #[serde(rename = "google_drive")]
-    GoogleDrive,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "database")]
-    Database,
-}
-impl UpdateMemorySourceOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Push => "push",
-            Self::Vapi => "vapi",
-            Self::Retell => "retell",
-            Self::Elevenlabs => "elevenlabs",
-            Self::Zendesk => "zendesk",
-            Self::S3 => "s3",
-            Self::Slack => "slack",
-            Self::Notion => "notion",
-            Self::Confluence => "confluence",
-            Self::ZendeskHelpCenter => "zendesk_help_center",
-            Self::GoogleDrive => "google_drive",
-            Self::Agent => "agent",
-            Self::Database => "database",
-        }
+crate::response_enum::response_enum! {
+    UpdateMemorySourceOutputKind {
+        Push => "push",
+        Vapi => "vapi",
+        Retell => "retell",
+        Elevenlabs => "elevenlabs",
+        Zendesk => "zendesk",
+        S3 => "s3",
+        Slack => "slack",
+        Notion => "notion",
+        Confluence => "confluence",
+        ZendeskHelpCenter => "zendesk_help_center",
+        GoogleDrive => "google_drive",
+        Agent => "agent",
+        Database => "database",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateMemorySourceOutputSorting {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "rules_only")]
-    RulesOnly,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl UpdateMemorySourceOutputSorting {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::RulesOnly => "rules_only",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    UpdateMemorySourceOutputSorting {
+        Full => "full",
+        RulesOnly => "rules_only",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateMemorySourceOutputStatus {
-    #[serde(rename = "active")]
-    Active,
-    #[serde(rename = "failing")]
-    Failing,
-    #[serde(rename = "deleting")]
-    Deleting,
-}
-impl UpdateMemorySourceOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Active => "active",
-            Self::Failing => "failing",
-            Self::Deleting => "deleting",
-        }
+crate::response_enum::response_enum! {
+    UpdateMemorySourceOutputStatus {
+        Active => "active",
+        Failing => "failing",
+        Deleting => "deleting",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateMemorySourceOutputSignInStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "signed_in")]
-    SignedIn,
-    #[serde(rename = "expired")]
-    Expired,
-}
-impl UpdateMemorySourceOutputSignInStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::SignedIn => "signed_in",
-            Self::Expired => "expired",
-        }
+crate::response_enum::response_enum! {
+    UpdateMemorySourceOutputSignInStatus {
+        Waiting => "waiting",
+        SignedIn => "signed_in",
+        Expired => "expired",
+        _ => Unknown
     }
 }
 
@@ -50736,21 +42405,11 @@ pub struct UpdateMemorySourceOutputSignIn {
     pub account: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateMemorySourceOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl UpdateMemorySourceOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    UpdateMemorySourceOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -50896,99 +42555,43 @@ impl UpdateSavedQuestionInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateSavedQuestionOutputSplit {
-    #[serde(rename = "tuning")]
-    Tuning,
-    #[serde(rename = "held_back")]
-    HeldBack,
-}
-impl UpdateSavedQuestionOutputSplit {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Tuning => "tuning",
-            Self::HeldBack => "held_back",
-        }
+crate::response_enum::response_enum! {
+    UpdateSavedQuestionOutputSplit {
+        Tuning => "tuning",
+        HeldBack => "held_back",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateSavedQuestionOutputSource {
-    #[serde(rename = "question_log")]
-    QuestionLog,
-    #[serde(rename = "file")]
-    File,
-    #[serde(rename = "api")]
-    Api,
-    #[serde(rename = "judge")]
-    Judge,
-}
-impl UpdateSavedQuestionOutputSource {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::QuestionLog => "question_log",
-            Self::File => "file",
-            Self::Api => "api",
-            Self::Judge => "judge",
-        }
+crate::response_enum::response_enum! {
+    UpdateSavedQuestionOutputSource {
+        QuestionLog => "question_log",
+        File => "file",
+        Api => "api",
+        Judge => "judge",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateSavedQuestionOutputPassageFileKind {
-    #[serde(rename = "pdf")]
-    Pdf,
-    #[serde(rename = "word")]
-    Word,
-    #[serde(rename = "slides")]
-    Slides,
-    #[serde(rename = "spreadsheet")]
-    Spreadsheet,
-    #[serde(rename = "web_page")]
-    WebPage,
-    #[serde(rename = "image")]
-    Image,
-    #[serde(rename = "audio")]
-    Audio,
-    #[serde(rename = "video")]
-    Video,
-}
-impl UpdateSavedQuestionOutputPassageFileKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pdf => "pdf",
-            Self::Word => "word",
-            Self::Slides => "slides",
-            Self::Spreadsheet => "spreadsheet",
-            Self::WebPage => "web_page",
-            Self::Image => "image",
-            Self::Audio => "audio",
-            Self::Video => "video",
-        }
+crate::response_enum::response_enum! {
+    UpdateSavedQuestionOutputPassageFileKind {
+        Pdf => "pdf",
+        Word => "word",
+        Slides => "slides",
+        Spreadsheet => "spreadsheet",
+        WebPage => "web_page",
+        Image => "image",
+        Audio => "audio",
+        Video => "video",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateSavedQuestionOutputPassageState {
-    #[serde(rename = "confirmed")]
-    Confirmed,
-    #[serde(rename = "unconfirmed")]
-    Unconfirmed,
-}
-impl UpdateSavedQuestionOutputPassageState {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Confirmed => "confirmed",
-            Self::Unconfirmed => "unconfirmed",
-        }
+crate::response_enum::response_enum! {
+    UpdateSavedQuestionOutputPassageState {
+        Confirmed => "confirmed",
+        Unconfirmed => "unconfirmed",
+        _ => Unknown
     }
 }
 
@@ -51251,24 +42854,12 @@ pub struct UpdateSavedQuestionOutputPassage {
     pub citation: Option<UpdateSavedQuestionOutputPassageCitation>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateSavedQuestionOutputBrokenChange {
-    #[serde(rename = "changed")]
-    Changed,
-    #[serde(rename = "moved")]
-    Moved,
-    #[serde(rename = "removed")]
-    Removed,
-}
-impl UpdateSavedQuestionOutputBrokenChange {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Changed => "changed",
-            Self::Moved => "moved",
-            Self::Removed => "removed",
-        }
+crate::response_enum::response_enum! {
+    UpdateSavedQuestionOutputBrokenChange {
+        Changed => "changed",
+        Moved => "moved",
+        Removed => "removed",
+        _ => Unknown
     }
 }
 
@@ -51379,117 +42970,49 @@ impl UpdateSourceInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateSourceOutputKind {
-    #[serde(rename = "push")]
-    Push,
-    #[serde(rename = "vapi")]
-    Vapi,
-    #[serde(rename = "retell")]
-    Retell,
-    #[serde(rename = "elevenlabs")]
-    Elevenlabs,
-    #[serde(rename = "zendesk")]
-    Zendesk,
-    #[serde(rename = "s3")]
-    S3,
-    #[serde(rename = "slack")]
-    Slack,
-    #[serde(rename = "notion")]
-    Notion,
-    #[serde(rename = "confluence")]
-    Confluence,
-    #[serde(rename = "zendesk_help_center")]
-    ZendeskHelpCenter,
-    #[serde(rename = "google_drive")]
-    GoogleDrive,
-    #[serde(rename = "agent")]
-    Agent,
-    #[serde(rename = "database")]
-    Database,
-}
-impl UpdateSourceOutputKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Push => "push",
-            Self::Vapi => "vapi",
-            Self::Retell => "retell",
-            Self::Elevenlabs => "elevenlabs",
-            Self::Zendesk => "zendesk",
-            Self::S3 => "s3",
-            Self::Slack => "slack",
-            Self::Notion => "notion",
-            Self::Confluence => "confluence",
-            Self::ZendeskHelpCenter => "zendesk_help_center",
-            Self::GoogleDrive => "google_drive",
-            Self::Agent => "agent",
-            Self::Database => "database",
-        }
+crate::response_enum::response_enum! {
+    UpdateSourceOutputKind {
+        Push => "push",
+        Vapi => "vapi",
+        Retell => "retell",
+        Elevenlabs => "elevenlabs",
+        Zendesk => "zendesk",
+        S3 => "s3",
+        Slack => "slack",
+        Notion => "notion",
+        Confluence => "confluence",
+        ZendeskHelpCenter => "zendesk_help_center",
+        GoogleDrive => "google_drive",
+        Agent => "agent",
+        Database => "database",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateSourceOutputSorting {
-    #[serde(rename = "full")]
-    Full,
-    #[serde(rename = "rules_only")]
-    RulesOnly,
-    #[serde(rename = "as_given")]
-    AsGiven,
-}
-impl UpdateSourceOutputSorting {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Full => "full",
-            Self::RulesOnly => "rules_only",
-            Self::AsGiven => "as_given",
-        }
+crate::response_enum::response_enum! {
+    UpdateSourceOutputSorting {
+        Full => "full",
+        RulesOnly => "rules_only",
+        AsGiven => "as_given",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateSourceOutputStatus {
-    #[serde(rename = "active")]
-    Active,
-    #[serde(rename = "failing")]
-    Failing,
-    #[serde(rename = "deleting")]
-    Deleting,
-}
-impl UpdateSourceOutputStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Active => "active",
-            Self::Failing => "failing",
-            Self::Deleting => "deleting",
-        }
+crate::response_enum::response_enum! {
+    UpdateSourceOutputStatus {
+        Active => "active",
+        Failing => "failing",
+        Deleting => "deleting",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateSourceOutputSignInStatus {
-    #[serde(rename = "waiting")]
-    Waiting,
-    #[serde(rename = "signed_in")]
-    SignedIn,
-    #[serde(rename = "expired")]
-    Expired,
-}
-impl UpdateSourceOutputSignInStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Waiting => "waiting",
-            Self::SignedIn => "signed_in",
-            Self::Expired => "expired",
-        }
+crate::response_enum::response_enum! {
+    UpdateSourceOutputSignInStatus {
+        Waiting => "waiting",
+        SignedIn => "signed_in",
+        Expired => "expired",
+        _ => Unknown
     }
 }
 
@@ -51501,21 +43024,11 @@ pub struct UpdateSourceOutputSignIn {
     pub account: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateSourceOutputCreatedByKind {
-    #[serde(rename = "account")]
-    Account,
-    #[serde(rename = "key")]
-    Key,
-}
-impl UpdateSourceOutputCreatedByKind {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Account => "account",
-            Self::Key => "key",
-        }
+crate::response_enum::response_enum! {
+    UpdateSourceOutputCreatedByKind {
+        Account => "account",
+        Key => "key",
+        _ => Unknown
     }
 }
 
@@ -51979,27 +43492,13 @@ impl From<&str> for UpdateTableRowOutputRowKeyItem {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UpdateTableRowOutputRowCellsItemObjectType {
-    #[serde(rename = "integer")]
-    Integer,
-    #[serde(rename = "real")]
-    Real,
-    #[serde(rename = "text")]
-    Text,
-    #[serde(rename = "blob")]
-    Blob,
-}
-impl UpdateTableRowOutputRowCellsItemObjectType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Integer => "integer",
-            Self::Real => "real",
-            Self::Text => "text",
-            Self::Blob => "blob",
-        }
+crate::response_enum::response_enum! {
+    UpdateTableRowOutputRowCellsItemObjectType {
+        Integer => "integer",
+        Real => "real",
+        Text => "text",
+        Blob => "blob",
+        _ => Unknown
     }
 }
 
@@ -52161,60 +43660,26 @@ impl UploadTableImportInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UploadTableImportOutputTableImportFormat {
-    #[serde(rename = "csv")]
-    Csv,
-    #[serde(rename = "xlsx")]
-    Xlsx,
-}
-impl UploadTableImportOutputTableImportFormat {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Csv => "csv",
-            Self::Xlsx => "xlsx",
-        }
+crate::response_enum::response_enum! {
+    UploadTableImportOutputTableImportFormat {
+        Csv => "csv",
+        Xlsx => "xlsx",
+        _ => Unknown
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum UploadTableImportOutputTableImportColumnsItemInferredType {
-    #[serde(rename = "text")]
-    Text,
-    #[serde(rename = "integer")]
-    Integer,
-    #[serde(rename = "real")]
-    Real,
-    #[serde(rename = "numeric")]
-    Numeric,
-    #[serde(rename = "blob")]
-    Blob,
-    #[serde(rename = "boolean")]
-    Boolean,
-    #[serde(rename = "date")]
-    Date,
-    #[serde(rename = "datetime")]
-    Datetime,
-    #[serde(rename = "time")]
-    Time,
-}
-impl UploadTableImportOutputTableImportColumnsItemInferredType {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Text => "text",
-            Self::Integer => "integer",
-            Self::Real => "real",
-            Self::Numeric => "numeric",
-            Self::Blob => "blob",
-            Self::Boolean => "boolean",
-            Self::Date => "date",
-            Self::Datetime => "datetime",
-            Self::Time => "time",
-        }
+crate::response_enum::response_enum! {
+    UploadTableImportOutputTableImportColumnsItemInferredType {
+        Text => "text",
+        Integer => "integer",
+        Real => "real",
+        Numeric => "numeric",
+        Blob => "blob",
+        Boolean => "boolean",
+        Date => "date",
+        Datetime => "datetime",
+        Time => "time",
+        _ => Unknown
     }
 }
 
@@ -52304,24 +43769,12 @@ impl VerifySecondFactorInput {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum VerifySecondFactorOutputSessionAccountStatus {
-    #[serde(rename = "pending")]
-    Pending,
-    #[serde(rename = "approved")]
-    Approved,
-    #[serde(rename = "rejected")]
-    Rejected,
-}
-impl VerifySecondFactorOutputSessionAccountStatus {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Pending => "pending",
-            Self::Approved => "approved",
-            Self::Rejected => "rejected",
-        }
+crate::response_enum::response_enum! {
+    VerifySecondFactorOutputSessionAccountStatus {
+        Pending => "pending",
+        Approved => "approved",
+        Rejected => "rejected",
+        _ => Unknown
     }
 }
 

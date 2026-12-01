@@ -97,6 +97,7 @@ pub struct StructModel {
 pub struct LiteralEnumModel {
     pub name: String,
     pub values: Vec<(String, String)>,
+    pub extensible: bool,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -127,6 +128,7 @@ pub struct TypeUnion {
     pub members: Vec<RustType>,
     pub literals: Vec<String>,
     pub nullable: bool,
+    pub extensible: bool,
 }
 
 impl TypeUnion {
@@ -150,6 +152,7 @@ impl TypeUnion {
             merged.members.extend(union.members);
             merged.literals.extend(union.literals);
             merged.nullable |= union.nullable;
+            merged.extensible |= union.extensible;
         }
         merged
     }

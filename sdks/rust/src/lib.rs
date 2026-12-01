@@ -27,6 +27,7 @@ mod idle_clock;
 mod operation_call;
 mod operation_description;
 mod request_parts;
+mod response_enum;
 mod responses;
 mod serde_fields;
 mod settings;

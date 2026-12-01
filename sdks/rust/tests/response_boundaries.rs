@@ -4,14 +4,49 @@ mod support;
 use std::time::Duration;
 
 use himring::answers::{AnswerRecorder, AnswerRecorderOptions};
-use himring::types::DeleteSavedQueryInput;
+use himring::types::{DeleteSavedQueryInput, GetFileInput, GetFileOutputStatus};
 use himring::types::{ListDatabasesInput, SearchKnowledgeBaseInput};
 use himring::{Himring, HimringApiErrorKind};
 use serde_json::json;
+use support::records::{FILE_ID, FILE_PATH, file_record};
 use support::uploads::{add_file, script_single};
 use support::{
     ContractApi, KNOWLEDGE_BASE_ID, PROJECT_ID, RawReply, StandInServer, client_for, refusal,
 };
+
+#[tokio::test]
+async fn reads_a_file_while_its_status_is_unknown_to_the_client() {
+    let contract = ContractApi::start().await;
+    let mut file = file_record(b"refunds");
+    file["status"] = json!("awaiting_review");
+    file["versions"] = json!([]);
+    file["version_count"] = json!(0);
+    let mut malformed = file.clone();
+    malformed["status"] = json!({ "awaiting_review": null });
+    contract
+        .script(
+            "get_file",
+            vec![
+                json!({ "status": 200, "body": file }),
+                json!({ "status": 200, "body": malformed }),
+            ],
+        )
+        .await;
+
+    let client = client_for(&contract.base_url);
+    let input = GetFileInput::new(PROJECT_ID, KNOWLEDGE_BASE_ID, FILE_ID);
+    let result = client
+        .get_file(input.clone())
+        .await
+        .expect("the client can read the file");
+
+    assert_eq!(result.status, GetFileOutputStatus::Unknown);
+    assert_eq!(result.path, FILE_PATH);
+    assert_eq!(
+        refusal(client.get_file(input).await).kind(),
+        HimringApiErrorKind::InvalidResponse
+    );
+}
 
 #[tokio::test]
 async fn rejects_a_delete_receipt_that_denies_the_documented_success() {
