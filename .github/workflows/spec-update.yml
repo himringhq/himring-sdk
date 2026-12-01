@@ -20,6 +20,7 @@ concurrency:
 env:
   NX_NO_CLOUD: true
   NX_DAEMON: false
+  CARGO_INCREMENTAL: '0'
   SPEC_PACKAGE: '@himring/openapi'
 
 jobs:
