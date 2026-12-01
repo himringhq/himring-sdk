@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { link, lstat, rm } from 'node:fs/promises'
 import { join } from 'node:path'
-import { type Download, HimringApiError, safeDownloadName } from '@himring/sdk'
+import { HimringApiError, safeDownloadName } from '@himring/sdk'
 import { isDownload, type SavedDownload, saveDownload } from '@himring/sdk/folders'
 import { ToolRefusedError } from './tool-results.js'
 import type { JsonSchema } from './tool-schema.js'
@@ -18,22 +18,22 @@ export interface DownloadGuard {
   signal: AbortSignal | undefined
 }
 
-export function downloadFileNameSchema(extension: string): JsonSchema {
-  const example = extension === '' ? 'handbook.pdf' : `articles${extension}`
-  const ending = extension === '' ? '' : ` that ends in ${extension}`
+export function downloadFileNameSchema(extensions: readonly string[] = []): JsonSchema {
+  const restricted = extensions.length > 0 && !extensions.includes('')
+  const example = restricted ? `articles${extensions[0]}` : 'handbook.pdf'
+  const ending = restricted ? ` that ends in ${extensions.join(' or ')}` : ''
   const sentence = `Use a plain file name${ending}, with letters, digits, dots, hyphens, and underscores, such as ${example}.`
+  const suffixes = extensions.map(extension =>
+    extension
+      .replace(PATTERN_SPECIAL_CHARACTERS, '\\$&')
+      .replace(/[a-z]/gi, letter => `[${letter.toLowerCase()}${letter.toUpperCase()}]`),
+  )
   return {
     type: 'string',
-    pattern: `^${FILE_NAME_STEM_PATTERN}${extension.replace(PATTERN_SPECIAL_CHARACTERS, '\\$&')}$`,
+    pattern: `^${FILE_NAME_STEM_PATTERN}${restricted ? `(?:${suffixes.join('|')})` : ''}$`,
     description: `The name of the file to write. ${sentence}`,
     'x-himring-rules': [{ kind: 'regex', message: sentence }],
   }
-}
-
-function nameFromApi(fileName: string, extension: string): string {
-  const safe = safeDownloadName(fileName, FALLBACK_FILE_NAME)
-  if (extension === '' || safe.toLowerCase().endsWith(extension.toLowerCase())) return safe
-  return `${safe}${extension}`
 }
 
 function isFileExists(error: unknown): boolean {
@@ -119,16 +119,22 @@ function guardedBody(body: ReadableStream<Uint8Array>, guard: DownloadGuard): Re
 }
 
 export async function writeDownload(
-  result: unknown,
+  download: unknown,
   directory: string,
   requestedName: string | undefined,
-  extension: string,
   guard: DownloadGuard,
 ): Promise<SavedDownload> {
-  if (!isDownload(result))
+  if (!isDownload(download))
     throw new HimringApiError('invalid_response', 'The API answered the download without a file.')
-  const download: Download = result
-  const target = join(directory, requestedName ?? nameFromApi(download.file_name, extension))
+  const extension = download.file_extension ?? ''
+  if (requestedName !== undefined && !requestedName.toLowerCase().endsWith(extension.toLowerCase())) {
+    await download.body.cancel().catch(() => undefined)
+    throw new ToolRefusedError(
+      DOWNLOAD_REFUSED,
+      `This response uses ${download.content_type}. Use a file_name ending in ${extension}.`,
+    )
+  }
+  const target = join(directory, requestedName ?? safeDownloadName(download.file_name, FALLBACK_FILE_NAME, extension))
   if (await holdsEntry(target)) {
     await download.body.cancel().catch(() => undefined)
     throw existsRefusal(target)

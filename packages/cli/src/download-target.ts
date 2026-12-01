@@ -96,7 +96,7 @@ async function placeWithoutReplacing(temporary: string, target: string): Promise
 export async function saveDownloadTo(result: unknown, target: DownloadTarget): Promise<SavedDownload> {
   if (!isDownload(result))
     throw new HimringApiError('invalid_response', 'The API answered the download without a file.')
-  const path = resolve(target.out ?? safeDownloadName(result.file_name, FALLBACK_FILE_NAME))
+  const path = resolve(target.out ?? safeDownloadName(result.file_name, FALLBACK_FILE_NAME, result.file_extension))
   if (!target.force && (await exists(path))) {
     await result.body.cancel().catch(() => undefined)
     throw alreadyExists(path)

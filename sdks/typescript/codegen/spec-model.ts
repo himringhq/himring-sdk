@@ -27,7 +27,13 @@ export type BodyModel = { kind: 'none' } | { kind: 'json'; schema: JsonSchema } 
 
 export type ResponseModel =
   | { kind: 'json'; status: number; schema: JsonSchema }
-  | { kind: 'download'; status: number; contentTypes: string[]; fileExtension: string }
+  | {
+      kind: 'download'
+      status: number
+      contentTypes: string[]
+      fileExtension: string
+      fileExtensionsByMediaType: Record<string, string>
+    }
 
 export interface OperationModel extends ClientInterfaces {
   id: string
@@ -71,6 +77,8 @@ const LEGACY_DOCUMENT_DIGESTS = {
 
 const JSON_MEDIA_TYPE = 'application/json'
 const FILE_MEDIA_TYPE = 'application/octet-stream'
+const FILE_EXTENSION_KEYWORD = 'x-himring-file-extension'
+const DOWNLOAD_EXTENSION_PATTERN = /^(?:\.[a-z0-9]+)*$/
 const OPERATION_ID_PATTERN = /^[a-z][a-z0-9]*(_[a-z0-9]+)*$/
 const LISTED_EXTENSION_PATTERN = /^\.[a-z0-9]+$/
 const FILE_KIND_PATTERN = /^[a-z][a-z0-9]*(_[a-z0-9]+)*$/
@@ -144,10 +152,27 @@ function responseOf(operation: Record<string, unknown>, place: string): Response
   const response = recordAt(raw, `${place} ${statusText} response`)
   const content = recordAt(response.content, `${place} ${statusText} content`)
   const status = Number(statusText)
-  const extension = response['x-himring-file-extension']
+  const extension = response[FILE_EXTENSION_KEYWORD]
   if (extension !== undefined) {
-    if (typeof extension !== 'string') throw new SpecModelError(`${place} has a file extension that is not text.`)
-    return { kind: 'download', status, contentTypes: Object.keys(content), fileExtension: extension }
+    if (typeof extension !== 'string' || !DOWNLOAD_EXTENSION_PATTERN.test(extension)) {
+      throw new SpecModelError(`${place} has an invalid default file extension.`)
+    }
+    const fileExtensionsByMediaType: Record<string, string> = {}
+    for (const [mediaType, media] of Object.entries(content)) {
+      const suffix = recordAt(media, `${place} ${mediaType}`)[FILE_EXTENSION_KEYWORD]
+      if (suffix === undefined) continue
+      if (typeof suffix !== 'string' || !DOWNLOAD_EXTENSION_PATTERN.test(suffix)) {
+        throw new SpecModelError(`${place} has an invalid file extension for ${mediaType}.`)
+      }
+      fileExtensionsByMediaType[mediaType.toLowerCase()] = suffix
+    }
+    return {
+      kind: 'download',
+      status,
+      contentTypes: Object.keys(content),
+      fileExtension: extension,
+      fileExtensionsByMediaType,
+    }
   }
   const json = recordAt(content[JSON_MEDIA_TYPE], `${place} JSON response`)
   return { kind: 'json', status, schema: recordAt(json.schema, `${place} response schema`) }

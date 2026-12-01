@@ -47,6 +47,17 @@ export function specMaximumBodyBytes(operationId: string): number {
   return maximum
 }
 
+export function specDownloadFormats(operationId: string): { mediaType: string; extension: string }[] {
+  const responses = specOperation(operationId).operation.responses
+  const success = isObject(responses) ? responses['200'] : undefined
+  if (!isObject(success) || !isObject(success.content)) throw new Error(`${operationId} has no download response.`)
+  return Object.entries(success.content).map(([mediaType, media]) => {
+    const extension = (isObject(media) && media['x-himring-file-extension']) ?? success['x-himring-file-extension']
+    if (typeof extension !== 'string') throw new Error(`${mediaType} has no documented file extension.`)
+    return { mediaType, extension }
+  })
+}
+
 export function specParameterSchema(operationId: string, name: string): JsonObject {
   const parameters = specOperation(operationId).operation.parameters
   const found = Array.isArray(parameters)

@@ -2,6 +2,7 @@ export interface Download {
   status: number
   body: ReadableStream<Uint8Array>
   file_name: string
+  file_extension?: string
   content_type: string
   content_length: number | undefined
   content_range: string | undefined

@@ -44,6 +44,7 @@ export function isDownload(value: unknown): value is Download {
     value.body instanceof ReadableStream &&
     'file_name' in value &&
     typeof value.file_name === 'string' &&
+    (!('file_extension' in value) || typeof value.file_extension === 'string') &&
     'content_type' in value &&
     typeof value.content_type === 'string'
   )
