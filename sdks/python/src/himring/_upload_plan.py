@@ -7,7 +7,7 @@ import threading
 import time
 from collections.abc import Iterator
 from datetime import datetime
-from typing import BinaryIO, Literal, Protocol, TypeAlias, TypedDict, cast, runtime_checkable
+from typing import BinaryIO, Protocol, TypeAlias, TypedDict, cast, runtime_checkable
 
 import httpx
 
@@ -41,7 +41,7 @@ HTTP_SUCCESS_LIMIT = 300
 
 UploadRecord: TypeAlias = GetUploadOutput
 SignedPart: TypeAlias = SignUploadPartsOutputPartsItem
-FileOutcome = Literal["added", "new_version", "unchanged"]
+FileOutcome: TypeAlias = str
 
 
 class AddedFile(TypedDict):
@@ -179,7 +179,7 @@ def checked_layout(upload: UploadRecord, size_bytes: int) -> tuple[int, int]:
     if count is not None and part_bytes is not None:
         if upload["method"] == "single":
             fits = count == 1 and part_bytes == size_bytes
-        else:
+        elif upload["method"] == "multipart":
             fits = (
                 part_bytes >= 1
                 and count == math.ceil(size_bytes / part_bytes)

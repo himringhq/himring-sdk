@@ -2078,7 +2078,23 @@ export interface components {
                 [name: string]: unknown;
             };
             content: {
-                "application/json": components["schemas"]["error_envelope"];
+                "application/json": {
+                    error: {
+                        code: ("device_not_found" | "device_not_eligible" | "validation_failed" | "invalid_json" | "invalid_path_parameter" | "payload_too_large" | "unsupported_media_type" | "not_found" | "method_not_allowed" | "rate_limited" | "handler_timeout" | "internal_error" | "credential_required" | "credential_invalid" | "api_key_expired" | "session_required" | "second_factor_setup_required" | "account_pending_approval" | "account_rejected" | "not_an_operator" | "sign_in_failed" | "account_email_failed" | "account_change_invalid" | "email_unavailable" | "photo_invalid" | "password_wrong" | "account_locked" | "challenge_invalid" | "second_factor_invalid" | "second_factor_already_enabled" | "second_factor_setup_not_started" | "account_not_found" | "account_already_decided" | "project_not_found" | "project_deleted" | "not_a_project_owner" | "no_cell_accepts_projects" | "last_owner" | "member_not_found" | "already_a_member" | "invitation_not_found" | "invitation_already_open" | "invitation_closed" | "invitation_expired" | "invitation_email_failed" | "invitation_for_another_email" | "api_key_not_found" | "api_key_permission_missing" | "device_sync_revocation_pending" | "device_sync_reset_required" | "database_not_found" | "database_name_taken" | "database_deleted" | "database_migration_refused" | "database_migration_failed" | "database_migration_conflict" | "database_migration_pending" | "customer_key_refused" | "customer_key_unavailable" | "database_key_unavailable" | "customer_key_not_set" | "customer_key_changed" | "project_key_changed" | "project_key_rotating" | "index_not_found" | "index_name_taken" | "index_deleted" | "index_config_invalid" | "knowledge_base_not_found" | "knowledge_base_name_taken" | "knowledge_base_deleted" | "knowledge_base_not_ready" | "file_not_found" | "file_deleted" | "file_path_taken" | "file_too_large" | "file_empty" | "file_version_not_found" | "file_rendition_missing" | "storage_unavailable" | "embedding_unavailable" | "usage_log_unavailable" | "search_timed_out" | "search_filters_rebuilding" | "saved_question_not_found" | "question_already_saved" | "question_set_full" | "question_set_empty" | "passage_not_found" | "passage_choice_invalid" | "question_file_invalid" | "scorecard_not_found" | "correction_not_found" | "correction_pass_not_found" | "correction_decided" | "correction_not_tried" | "correction_lowers_held_back" | "no_held_back_questions" | "correction_kinds_clash" | "correction_pass_running" | "correction_passes_exhausted" | "correction_settings_moved" | "flagged_question_not_found" | "flagged_question_saved" | "answer_log_invalid" | "passage_already_confirmed" | "api_key_already_revoked" | "account_identity_fixed" | "record_fixed" | "migration_fixed" | "cell_mismatch" | "purge_not_due" | "erasure_unfinished" | "cell_unavailable" | "control_database_unavailable" | "index_record_not_found" | "index_record_invalid" | "index_filters_invalid" | "index_cursor_invalid" | "index_records_file_invalid" | "index_settings_invalid" | "index_synonym_stop_word" | "index_settings_changed" | "index_embedding_model_unknown" | "index_settings_pending" | "index_restore_running" | "index_snapshot_invalid" | "index_snapshot_schema_mismatch" | "index_snapshot_model_mismatch" | "source_not_found" | "source_limit_reached" | "source_settings_invalid" | "source_credentials_refused" | "source_credentials_unreadable" | "source_unreachable" | "source_endpoint_refused" | "source_not_pushable" | "source_not_syncable" | "source_has_no_webhook_secret" | "source_changed" | "source_deleting" | "source_sign_in_not_used" | "source_platform_not_configured" | "source_sign_in_invalid" | "source_sign_in_refused" | "source_workspace_in_another_project" | "file_path_reserved" | "webhook_signature_invalid" | "webhook_timestamp_invalid" | "webhook_too_large" | "webhook_not_understood" | "webhook_not_expected" | "memory_not_found" | "memory_not_enabled" | "memory_already_enabled" | "memory_deleted" | "memory_not_ready" | "stored_memory_not_found" | "memory_message_not_found" | "memory_review_not_found" | "memory_review_settled" | "memory_replaced" | "memory_not_personal" | "memory_forgotten" | "memory_not_forgotten" | "memory_decision_not_found" | "memory_webhook_not_set" | "memory_webhook_url_refused" | "learned_change_not_found" | "learned_change_undone" | "memory_tuning_has_no_new_input" | "memory_saved_question_not_found" | "memory_saved_questions_over_limit" | "recall_reader_missing" | "recall_date_in_future" | "memory_scope_invalid" | "memory_owner_scope_missing" | "memory_export_record_too_large" | "source_kind_memory_only" | "source_kind_knowledge_base_only" | "checked_knowledge_bases_over_limit" | "knowledge_base_in_another_cell" | "sorting_not_offered" | "source_table_unreadable" | "sorting_unavailable" | "database_access_denied" | "table_not_found" | "column_not_found" | "table_read_only" | "table_row_not_found" | "table_row_changed" | "table_row_invalid" | "database_sql_refused" | "database_sql_failed" | "database_schema_change_needs_migration" | "database_query_timed_out" | "database_result_too_large" | "database_change_too_large" | "database_write_timed_out" | "database_confirmation_invalid" | "database_workspace_busy" | "database_writes_busy" | "saved_query_not_found" | "saved_queries_full" | "database_changed_since_proposal" | "database_assistant_unavailable" | "database_assistant_declined" | "table_columns_fixed" | "column_change_invalid" | "column_name_taken" | "column_change_refused" | "table_too_large_to_rebuild" | "column_change_rows_fail" | "database_schema_changed" | "table_definition_invalid" | "table_name_taken" | "table_name_reserved" | "table_export_value_too_large" | "table_import_file_invalid" | "table_import_too_large" | "table_import_database_full" | "table_import_not_found" | "table_import_pending" | "table_import_not_checked" | "table_import_changed" | "table_import_check_failed" | "table_import_too_many_failures" | "database_size_limit_reached" | "database_compaction_too_soon" | "database_compaction_disk_short" | "database_server_disk_full" | "upload_not_found" | "upload_closed" | "upload_expired" | "upload_incomplete" | "upload_part_out_of_range" | "upload_part_mismatch" | "upload_size_mismatch" | "upload_checksum_mismatch" | "upload_cancelled" | "uploads_busy" | "storage_events_not_expected" | "storage_event_signature_invalid" | "storage_event_timestamp_invalid" | "storage_event_too_large" | "storage_event_not_understood" | (string & {})) | string;
+                        details?: string;
+                        issues?: {
+                            message: string;
+                            path: (string | number)[];
+                        }[];
+                        message: string;
+                        missing_permission?: {
+                            level: string;
+                            resource_id: string | null;
+                            resource_kind: string;
+                        };
+                        request_id?: string;
+                    };
+                };
             };
         };
     };
@@ -2127,7 +2143,7 @@ export interface operations {
                                 id: string;
                                 is_operator: boolean;
                                 name: string;
-                                status: "pending" | "approved" | "rejected";
+                                status: "pending" | "approved" | "rejected" | (string & {});
                             };
                             expires_at: string;
                             photo_version?: string | null;
@@ -2230,16 +2246,16 @@ export interface operations {
                     "application/json": {
                         operations: {
                             access: string;
-                            device_permission?: "list" | "revoke";
+                            device_permission?: "list" | "revoke" | (string & {});
                             id: string;
                             key_permissions: {
-                                level: "read" | "write";
+                                level: "read" | "write" | (string & {});
                                 only_with_field: string | null;
-                                resource_id_field: ("database_id" | "index_id" | "knowledge_base_id") | null;
-                                resource_kind: "databases" | "indexes" | "knowledge_bases" | "memory";
-                                target: "resource" | "every" | "any";
+                                resource_id_field: ("database_id" | "index_id" | "knowledge_base_id" | (string & {})) | null;
+                                resource_kind: "databases" | "indexes" | "knowledge_bases" | "memory" | (string & {});
+                                target: "resource" | "every" | "any" | (string & {});
                             }[] | null;
-                            method: "GET" | "POST" | "DELETE";
+                            method: "GET" | "POST" | "DELETE" | (string & {});
                             path: string;
                             summary: string;
                         }[];
@@ -2275,7 +2291,7 @@ export interface operations {
                         narsil_url: string;
                         purge_after: string | null;
                         region: string;
-                        role: ("owner" | "member") | null;
+                        role: ("owner" | "member" | (string & {})) | null;
                         sirannon_url: string;
                     };
                 };
@@ -2314,17 +2330,17 @@ export interface operations {
                     "application/json": {
                         databases: {
                             compaction: {
-                                failure_code: ("interrupted" | "disk_full" | "failed") | null;
+                                failure_code: ("interrupted" | "disk_full" | "failed" | (string & {})) | null;
                                 file_bytes_after: number | null;
                                 file_bytes_before: number;
                                 finished_at: string | null;
                                 started_at: string;
-                                state: "running" | "finished" | "failed";
+                                state: "running" | "finished" | "failed" | (string & {});
                             } | null;
                             created_at: string;
                             created_by: {
                                 id: string;
-                                kind: "account" | "key";
+                                kind: "account" | "key" | (string & {});
                                 name: string;
                             };
                             deleted_at: string | null;
@@ -2340,7 +2356,7 @@ export interface operations {
                                 file_bytes: number;
                                 limit_bytes: number;
                                 measured_at: string;
-                                state: "room" | "over_80_percent" | "over_95_percent" | "at_limit";
+                                state: "room" | "over_80_percent" | "over_95_percent" | "at_limit" | (string & {});
                                 used_bytes: number;
                             } | null;
                             sql_changed_rows_limit: number | null;
@@ -2391,17 +2407,17 @@ export interface operations {
                 content: {
                     "application/json": {
                         compaction: {
-                            failure_code: ("interrupted" | "disk_full" | "failed") | null;
+                            failure_code: ("interrupted" | "disk_full" | "failed" | (string & {})) | null;
                             file_bytes_after: number | null;
                             file_bytes_before: number;
                             finished_at: string | null;
                             started_at: string;
-                            state: "running" | "finished" | "failed";
+                            state: "running" | "finished" | "failed" | (string & {});
                         } | null;
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -2417,7 +2433,7 @@ export interface operations {
                             file_bytes: number;
                             limit_bytes: number;
                             measured_at: string;
-                            state: "room" | "over_80_percent" | "over_95_percent" | "at_limit";
+                            state: "room" | "over_80_percent" | "over_95_percent" | "at_limit" | (string & {});
                             used_bytes: number;
                         } | null;
                         sql_changed_rows_limit: number | null;
@@ -2450,17 +2466,17 @@ export interface operations {
                 content: {
                     "application/json": {
                         compaction: {
-                            failure_code: ("interrupted" | "disk_full" | "failed") | null;
+                            failure_code: ("interrupted" | "disk_full" | "failed" | (string & {})) | null;
                             file_bytes_after: number | null;
                             file_bytes_before: number;
                             finished_at: string | null;
                             started_at: string;
-                            state: "running" | "finished" | "failed";
+                            state: "running" | "finished" | "failed" | (string & {});
                         } | null;
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -2476,7 +2492,7 @@ export interface operations {
                             file_bytes: number;
                             limit_bytes: number;
                             measured_at: string;
-                            state: "room" | "over_80_percent" | "over_95_percent" | "at_limit";
+                            state: "room" | "over_80_percent" | "over_95_percent" | "at_limit" | (string & {});
                             used_bytes: number;
                         } | null;
                         sql_changed_rows_limit: number | null;
@@ -2516,17 +2532,17 @@ export interface operations {
                 content: {
                     "application/json": {
                         compaction: {
-                            failure_code: ("interrupted" | "disk_full" | "failed") | null;
+                            failure_code: ("interrupted" | "disk_full" | "failed" | (string & {})) | null;
                             file_bytes_after: number | null;
                             file_bytes_before: number;
                             finished_at: string | null;
                             started_at: string;
-                            state: "running" | "finished" | "failed";
+                            state: "running" | "finished" | "failed" | (string & {});
                         } | null;
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -2542,7 +2558,7 @@ export interface operations {
                             file_bytes: number;
                             limit_bytes: number;
                             measured_at: string;
-                            state: "room" | "over_80_percent" | "over_95_percent" | "at_limit";
+                            state: "room" | "over_80_percent" | "over_95_percent" | "at_limit" | (string & {});
                             used_bytes: number;
                         } | null;
                         sql_changed_rows_limit: number | null;
@@ -2575,17 +2591,17 @@ export interface operations {
                 content: {
                     "application/json": {
                         compaction: {
-                            failure_code: ("interrupted" | "disk_full" | "failed") | null;
+                            failure_code: ("interrupted" | "disk_full" | "failed" | (string & {})) | null;
                             file_bytes_after: number | null;
                             file_bytes_before: number;
                             finished_at: string | null;
                             started_at: string;
-                            state: "running" | "finished" | "failed";
+                            state: "running" | "finished" | "failed" | (string & {});
                         } | null;
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -2601,7 +2617,7 @@ export interface operations {
                             file_bytes: number;
                             limit_bytes: number;
                             measured_at: string;
-                            state: "room" | "over_80_percent" | "over_95_percent" | "at_limit";
+                            state: "room" | "over_80_percent" | "over_95_percent" | "at_limit" | (string & {});
                             used_bytes: number;
                         } | null;
                         sql_changed_rows_limit: number | null;
@@ -2646,7 +2662,7 @@ export interface operations {
                             sql: string;
                             summary: string;
                             tables: {
-                                change: "created" | "changed" | "dropped";
+                                change: "created" | "changed" | "dropped" | (string & {});
                                 columns_after: string[];
                                 columns_before: string[];
                                 name: string;
@@ -2680,17 +2696,17 @@ export interface operations {
                 content: {
                     "application/json": {
                         compaction: {
-                            failure_code: ("interrupted" | "disk_full" | "failed") | null;
+                            failure_code: ("interrupted" | "disk_full" | "failed" | (string & {})) | null;
                             file_bytes_after: number | null;
                             file_bytes_before: number;
                             finished_at: string | null;
                             started_at: string;
-                            state: "running" | "finished" | "failed";
+                            state: "running" | "finished" | "failed" | (string & {});
                         } | null;
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -2706,7 +2722,7 @@ export interface operations {
                             file_bytes: number;
                             limit_bytes: number;
                             measured_at: string;
-                            state: "room" | "over_80_percent" | "over_95_percent" | "at_limit";
+                            state: "room" | "over_80_percent" | "over_95_percent" | "at_limit" | (string & {});
                             used_bytes: number;
                         } | null;
                         sql_changed_rows_limit: number | null;
@@ -2747,13 +2763,13 @@ export interface operations {
                         table_import: {
                             columns: {
                                 header: string;
-                                inferred_type: "text" | "integer" | "real" | "numeric" | "blob" | "boolean" | "date" | "datetime" | "time";
+                                inferred_type: "text" | "integer" | "real" | "numeric" | "blob" | "boolean" | "date" | "datetime" | "time" | (string & {});
                                 name: string;
                                 source_index: number;
                             }[];
                             expires_at: string;
                             file_bytes: number;
-                            format: "csv" | "xlsx";
+                            format: "csv" | "xlsx" | (string & {});
                             id: string;
                             preview_rows: (null | number | string)[][];
                             row_count: number;
@@ -3030,17 +3046,17 @@ export interface operations {
                 content: {
                     "application/json": {
                         compaction: {
-                            failure_code: ("interrupted" | "disk_full" | "failed") | null;
+                            failure_code: ("interrupted" | "disk_full" | "failed" | (string & {})) | null;
                             file_bytes_after: number | null;
                             file_bytes_before: number;
                             finished_at: string | null;
                             started_at: string;
-                            state: "running" | "finished" | "failed";
+                            state: "running" | "finished" | "failed" | (string & {});
                         } | null;
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -3056,7 +3072,7 @@ export interface operations {
                             file_bytes: number;
                             limit_bytes: number;
                             measured_at: string;
-                            state: "room" | "over_80_percent" | "over_95_percent" | "at_limit";
+                            state: "room" | "over_80_percent" | "over_95_percent" | "at_limit" | (string & {});
                             used_bytes: number;
                         } | null;
                         sql_changed_rows_limit: number | null;
@@ -3219,7 +3235,7 @@ export interface operations {
                                 size: number;
                                 text: string;
                                 truncated: boolean;
-                                type: "integer" | "real" | "text" | "blob";
+                                type: "integer" | "real" | "text" | "blob" | (string & {});
                             })[][];
                             truncated: boolean;
                             writes: boolean;
@@ -3297,7 +3313,7 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
-                        access: "read_only" | "read_write";
+                        access: "read_only" | "read_write" | (string & {});
                     };
                 };
             };
@@ -3331,7 +3347,7 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
-                        access: "read_only" | "read_write";
+                        access: "read_only" | "read_write" | (string & {});
                     };
                 };
             };
@@ -3412,7 +3428,7 @@ export interface operations {
                                 name: string;
                                 unique: boolean;
                             }[];
-                            kind: "table" | "view";
+                            kind: "table" | "view" | (string & {});
                             name: string;
                             row_key: string[] | null;
                             sql: string | null;
@@ -3583,7 +3599,7 @@ export interface operations {
                             rebuilds_table: boolean;
                             row_checks: {
                                 blocks_change: boolean;
-                                check: "holds_nulls" | "values_do_not_convert" | "values_change_form" | "values_removed" | "rows_need_value";
+                                check: "holds_nulls" | "values_do_not_convert" | "values_change_form" | "values_removed" | "rows_need_value" | (string & {});
                                 column: string;
                                 rows: number;
                                 rows_capped: boolean;
@@ -3685,7 +3701,7 @@ export interface operations {
                             rebuilds_table: boolean;
                             row_checks: {
                                 blocks_change: boolean;
-                                check: "holds_nulls" | "values_do_not_convert" | "values_change_form" | "values_removed" | "rows_need_value";
+                                check: "holds_nulls" | "values_do_not_convert" | "values_change_form" | "values_removed" | "rows_need_value" | (string & {});
                                 column: string;
                                 rows: number;
                                 rows_capped: boolean;
@@ -3749,7 +3765,7 @@ export interface operations {
                                 size: number;
                                 text: string;
                                 truncated: boolean;
-                                type: "integer" | "real" | "text" | "blob";
+                                type: "integer" | "real" | "text" | "blob" | (string & {});
                             })[];
                             key: (null | number | string | {
                                 text: string;
@@ -3899,7 +3915,7 @@ export interface operations {
                                 size: number;
                                 text: string;
                                 truncated: boolean;
-                                type: "integer" | "real" | "text" | "blob";
+                                type: "integer" | "real" | "text" | "blob" | (string & {});
                             })[];
                             key: (null | number | string | {
                                 text: string;
@@ -3990,7 +4006,7 @@ export interface operations {
                                 size: number;
                                 text: string;
                                 truncated: boolean;
-                                type: "integer" | "real" | "text" | "blob";
+                                type: "integer" | "real" | "text" | "blob" | (string & {});
                             })[];
                             key: (null | number | string | {
                                 text: string;
@@ -4021,7 +4037,7 @@ export interface operations {
                                 name: string;
                                 unique: boolean;
                             }[];
-                            kind: "table" | "view";
+                            kind: "table" | "view" | (string & {});
                             name: string;
                             row_key: string[] | null;
                             sql: string | null;
@@ -4095,7 +4111,7 @@ export interface operations {
                                 size: number;
                                 text: string;
                                 truncated: boolean;
-                                type: "integer" | "real" | "text" | "blob";
+                                type: "integer" | "real" | "text" | "blob" | (string & {});
                             })[];
                             key: (null | number | string | {
                                 text: string;
@@ -4347,7 +4363,7 @@ export interface operations {
                             created_at: string;
                             created_by: {
                                 id: string;
-                                kind: "account" | "key";
+                                kind: "account" | "key" | (string & {});
                                 name: string;
                             };
                             deleted_at: string | null;
@@ -4436,7 +4452,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -4480,7 +4496,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -4559,7 +4575,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -4603,7 +4619,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -4882,7 +4898,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -4958,7 +4974,7 @@ export interface operations {
                             preview: {
                                 duration_ms: number;
                                 facets: {
-                                    counted: "matches" | "result_window";
+                                    counted: "matches" | "result_window" | (string & {});
                                     error_bound: number;
                                     field: string;
                                     values: {
@@ -4968,7 +4984,7 @@ export interface operations {
                                         value: string;
                                     }[];
                                 }[];
-                                fusion: ("rrf" | "linear") | null;
+                                fusion: ("rrf" | "linear" | (string & {})) | null;
                                 fusion_constant: number | null;
                                 group_count: number | null;
                                 groups: {
@@ -4977,7 +4993,7 @@ export interface operations {
                                         [key: string]: unknown;
                                     };
                                 }[] | null;
-                                mode: "keyword" | "vector" | "hybrid";
+                                mode: "keyword" | "vector" | "hybrid" | (string & {});
                                 next_offset: number | null;
                                 offset: number;
                                 results: {
@@ -5019,7 +5035,7 @@ export interface operations {
                                     } | null;
                                 }[];
                                 sort: {
-                                    direction: "asc" | "desc";
+                                    direction: "asc" | "desc" | (string & {});
                                     field: string;
                                 } | null;
                                 total_count: number;
@@ -5030,14 +5046,14 @@ export interface operations {
                                     };
                                     exact?: boolean;
                                     fields?: string[];
-                                    fusion?: "rrf" | "linear";
+                                    fusion?: "rrf" | "linear" | (string & {});
                                     fusion_constant?: number;
                                     minimum_score?: number;
                                     minimum_similarity?: number;
                                     partial_words?: boolean;
                                     prefix?: boolean;
                                     prefix_length?: number;
-                                    term_match?: ("all" | "any") | (number);
+                                    term_match?: ("all" | "any" | (string & {})) | (number);
                                     tolerance?: number;
                                     vector_candidates?: number;
                                     vector_weight?: number;
@@ -5054,7 +5070,7 @@ export interface operations {
                             preview: {
                                 duration_ms: number;
                                 facets: {
-                                    counted: "matches" | "result_window";
+                                    counted: "matches" | "result_window" | (string & {});
                                     error_bound: number;
                                     field: string;
                                     values: {
@@ -5064,7 +5080,7 @@ export interface operations {
                                         value: string;
                                     }[];
                                 }[];
-                                fusion: ("rrf" | "linear") | null;
+                                fusion: ("rrf" | "linear" | (string & {})) | null;
                                 fusion_constant: number | null;
                                 group_count: number | null;
                                 groups: {
@@ -5073,7 +5089,7 @@ export interface operations {
                                         [key: string]: unknown;
                                     };
                                 }[] | null;
-                                mode: "keyword" | "vector" | "hybrid";
+                                mode: "keyword" | "vector" | "hybrid" | (string & {});
                                 next_offset: number | null;
                                 offset: number;
                                 results: {
@@ -5115,7 +5131,7 @@ export interface operations {
                                     } | null;
                                 }[];
                                 sort: {
-                                    direction: "asc" | "desc";
+                                    direction: "asc" | "desc" | (string & {});
                                     field: string;
                                 } | null;
                                 total_count: number;
@@ -5126,14 +5142,14 @@ export interface operations {
                                     };
                                     exact?: boolean;
                                     fields?: string[];
-                                    fusion?: "rrf" | "linear";
+                                    fusion?: "rrf" | "linear" | (string & {});
                                     fusion_constant?: number;
                                     minimum_score?: number;
                                     minimum_similarity?: number;
                                     partial_words?: boolean;
                                     prefix?: boolean;
                                     prefix_length?: number;
-                                    term_match?: ("all" | "any") | (number);
+                                    term_match?: ("all" | "any" | (string & {})) | (number);
                                     tolerance?: number;
                                     vector_candidates?: number;
                                     vector_weight?: number;
@@ -5214,7 +5230,7 @@ export interface operations {
                     "application/json": {
                         duration_ms: number;
                         facets: {
-                            counted: "matches" | "result_window";
+                            counted: "matches" | "result_window" | (string & {});
                             error_bound: number;
                             field: string;
                             values: {
@@ -5224,7 +5240,7 @@ export interface operations {
                                 value: string;
                             }[];
                         }[];
-                        fusion: ("rrf" | "linear") | null;
+                        fusion: ("rrf" | "linear" | (string & {})) | null;
                         fusion_constant: number | null;
                         group_count: number | null;
                         groups: {
@@ -5233,7 +5249,7 @@ export interface operations {
                                 [key: string]: unknown;
                             };
                         }[] | null;
-                        mode: "keyword" | "vector" | "hybrid";
+                        mode: "keyword" | "vector" | "hybrid" | (string & {});
                         next_offset: number | null;
                         offset: number;
                         results: {
@@ -5275,7 +5291,7 @@ export interface operations {
                             } | null;
                         }[];
                         sort: {
-                            direction: "asc" | "desc";
+                            direction: "asc" | "desc" | (string & {});
                             field: string;
                         } | null;
                         total_count: number;
@@ -5286,14 +5302,14 @@ export interface operations {
                             };
                             exact?: boolean;
                             fields?: string[];
-                            fusion?: "rrf" | "linear";
+                            fusion?: "rrf" | "linear" | (string & {});
                             fusion_constant?: number;
                             minimum_score?: number;
                             minimum_similarity?: number;
                             partial_words?: boolean;
                             prefix?: boolean;
                             prefix_length?: number;
-                            term_match?: ("all" | "any") | (number);
+                            term_match?: ("all" | "any" | (string & {})) | (number);
                             tolerance?: number;
                             vector_candidates?: number;
                             vector_weight?: number;
@@ -5454,7 +5470,7 @@ export interface operations {
                             created_at: string;
                             created_by: {
                                 id: string;
-                                kind: "account" | "key";
+                                kind: "account" | "key" | (string & {});
                                 name: string;
                             };
                             database_id: string;
@@ -5517,7 +5533,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         database_id: string;
@@ -5564,7 +5580,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         database_id: string;
@@ -5629,7 +5645,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         database_id: string;
@@ -5676,7 +5692,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         database_id: string;
@@ -5738,7 +5754,7 @@ export interface operations {
                                 passages: number[];
                                 text: string;
                             }[];
-                            status: "answered" | "not_in_passages" | "no_passages" | "unavailable";
+                            status: "answered" | "not_in_passages" | "no_passages" | "unavailable" | (string & {});
                         };
                         duration_ms: number;
                         passages: {
@@ -5792,7 +5808,7 @@ export interface operations {
                                 start_second: number;
                             };
                             file_id: string;
-                            file_kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video";
+                            file_kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {});
                             file_path: string;
                             heading: string | null;
                             match: {
@@ -5902,7 +5918,7 @@ export interface operations {
                     "application/json": {
                         recorded_count: number;
                         results: {
-                            outcome: "recorded" | "sent_to_person" | "follow_up_not_judged" | "question_not_found";
+                            outcome: "recorded" | "sent_to_person" | "follow_up_not_judged" | "question_not_found" | (string & {});
                             question_id: string;
                         }[];
                     };
@@ -5981,11 +5997,11 @@ export interface operations {
                             failure_message: string | null;
                             finished_at: string | null;
                             id: string;
-                            mode: "propose" | "try";
+                            mode: "propose" | "try" | (string & {});
                             requested_at: string;
                             started_at: string | null;
-                            status: "queued" | "running" | "done" | "failed";
-                            trigger: "requested" | "automatic";
+                            status: "queued" | "running" | "done" | "failed" | (string & {});
+                            trigger: "requested" | "automatic" | (string & {});
                         }[];
                         total_count: number;
                     };
@@ -6022,11 +6038,11 @@ export interface operations {
                         failure_message: string | null;
                         finished_at: string | null;
                         id: string;
-                        mode: "propose" | "try";
+                        mode: "propose" | "try" | (string & {});
                         requested_at: string;
                         started_at: string | null;
-                        status: "queued" | "running" | "done" | "failed";
-                        trigger: "requested" | "automatic";
+                        status: "queued" | "running" | "done" | "failed" | (string & {});
+                        trigger: "requested" | "automatic" | (string & {});
                     };
                 };
             };
@@ -6087,10 +6103,10 @@ export interface operations {
                                     passed: number;
                                 };
                             } | null;
-                            cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing") | null;
+                            cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing" | (string & {})) | null;
                             created_at: string;
                             decided_at: string | null;
-                            decided_by: ("himring" | "engineer") | null;
+                            decided_by: ("himring" | "engineer" | (string & {})) | null;
                             decision_note: string | null;
                             estimate: {
                                 chunks_to_index: number;
@@ -6101,10 +6117,10 @@ export interface operations {
                                 seconds: number;
                             };
                             failure_message: string | null;
-                            file_kinds: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video")[];
+                            file_kinds: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {}))[];
                             id: string;
-                            kind: "field_boost" | "fusion" | "bm25" | "stop_words" | "synonyms" | "language" | "chunking" | "rebuild" | "agent_depth";
-                            origin: "himring" | "engineer";
+                            kind: "field_boost" | "fusion" | "bm25" | "stop_words" | "synonyms" | "language" | "chunking" | "rebuild" | "agent_depth" | (string & {});
+                            origin: "himring" | "engineer" | (string & {});
                             pass_id: string | null;
                             question_changes: {
                                 moved_down: number;
@@ -6142,7 +6158,7 @@ export interface operations {
                                 })[];
                             } | {
                                 kind: "language";
-                                language: "albanian" | "amharic" | "arabic" | "armenian" | "azerbaijani" | "bambara" | "basque" | "belarusian" | "bengali" | "bosnian" | "breton" | "bulgarian" | "burmese" | "catalan" | "chinese" | "croatian" | "czech" | "dagbani" | "danish" | "dutch" | "english" | "esperanto" | "estonian" | "ewe" | "faroese" | "fijian" | "finnish" | "french" | "ga" | "galician" | "georgian" | "german" | "greek" | "guarani" | "gujarati" | "haitian-creole" | "hausa" | "hawaiian" | "hebrew" | "hindi" | "hungarian" | "icelandic" | "igbo" | "indonesian" | "irish" | "italian" | "japanese" | "kannada" | "kazakh" | "khmer" | "kinyarwanda" | "kirundi" | "korean" | "kurmanji" | "kyrgyz" | "lao" | "latin" | "latvian" | "lingala" | "lithuanian" | "luxembourgish" | "macedonian" | "malagasy" | "malay" | "malayalam" | "maltese" | "maori" | "marathi" | "nepali" | "norwegian" | "oromo" | "persian" | "polish" | "portuguese" | "punjabi" | "romanian" | "russian" | "samoan" | "sanskrit" | "scottish-gaelic" | "serbian" | "shona" | "sinhala" | "slovak" | "slovenian" | "sorani" | "spanish" | "swahili" | "swedish" | "tagalog" | "tamil" | "tatar" | "telugu" | "thai" | "tibetan" | "tigrinya" | "tongan" | "turkish" | "twi" | "ukrainian" | "urdu" | "vietnamese" | "welsh" | "wolof" | "xhosa" | "yoruba" | "zulu";
+                                language: "albanian" | "amharic" | "arabic" | "armenian" | "azerbaijani" | "bambara" | "basque" | "belarusian" | "bengali" | "bosnian" | "breton" | "bulgarian" | "burmese" | "catalan" | "chinese" | "croatian" | "czech" | "dagbani" | "danish" | "dutch" | "english" | "esperanto" | "estonian" | "ewe" | "faroese" | "fijian" | "finnish" | "french" | "ga" | "galician" | "georgian" | "german" | "greek" | "guarani" | "gujarati" | "haitian-creole" | "hausa" | "hawaiian" | "hebrew" | "hindi" | "hungarian" | "icelandic" | "igbo" | "indonesian" | "irish" | "italian" | "japanese" | "kannada" | "kazakh" | "khmer" | "kinyarwanda" | "kirundi" | "korean" | "kurmanji" | "kyrgyz" | "lao" | "latin" | "latvian" | "lingala" | "lithuanian" | "luxembourgish" | "macedonian" | "malagasy" | "malay" | "malayalam" | "maltese" | "maori" | "marathi" | "nepali" | "norwegian" | "oromo" | "persian" | "polish" | "portuguese" | "punjabi" | "romanian" | "russian" | "samoan" | "sanskrit" | "scottish-gaelic" | "serbian" | "shona" | "sinhala" | "slovak" | "slovenian" | "sorani" | "spanish" | "swahili" | "swedish" | "tagalog" | "tamil" | "tatar" | "telugu" | "thai" | "tibetan" | "tigrinya" | "tongan" | "turkish" | "twi" | "ukrainian" | "urdu" | "vietnamese" | "welsh" | "wolof" | "xhosa" | "yoruba" | "zulu" | (string & {});
                             } | {
                                 chunk_tokens: number;
                                 kind: "chunking";
@@ -6152,10 +6168,10 @@ export interface operations {
                                 depth: number;
                                 kind: "agent_depth";
                             };
-                            status: "proposed" | "trying" | "tried" | "promoting" | "promoted" | "discarded" | "failed";
+                            status: "proposed" | "trying" | "tried" | "promoting" | "promoted" | "discarded" | "failed" | (string & {});
                             target_ids: string[];
                             tried_at: string | null;
-                            verdict: "untried" | "trying" | "promoted" | "waits_for_person" | "waits_for_held_back" | "lowers_held_back" | "no_gain" | "discarded" | "failed";
+                            verdict: "untried" | "trying" | "promoted" | "waits_for_person" | "waits_for_held_back" | "lowers_held_back" | "no_gain" | "discarded" | "failed" | (string & {});
                             wait_reason: string | null;
                             waits_for_click: boolean;
                         }[];
@@ -6260,10 +6276,10 @@ export interface operations {
                                 passed: number;
                             };
                         } | null;
-                        cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing") | null;
+                        cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing" | (string & {})) | null;
                         created_at: string;
                         decided_at: string | null;
-                        decided_by: ("himring" | "engineer") | null;
+                        decided_by: ("himring" | "engineer" | (string & {})) | null;
                         decision_note: string | null;
                         estimate: {
                             chunks_to_index: number;
@@ -6274,10 +6290,10 @@ export interface operations {
                             seconds: number;
                         };
                         failure_message: string | null;
-                        file_kinds: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video")[];
+                        file_kinds: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {}))[];
                         id: string;
-                        kind: "field_boost" | "fusion" | "bm25" | "stop_words" | "synonyms" | "language" | "chunking" | "rebuild" | "agent_depth";
-                        origin: "himring" | "engineer";
+                        kind: "field_boost" | "fusion" | "bm25" | "stop_words" | "synonyms" | "language" | "chunking" | "rebuild" | "agent_depth" | (string & {});
+                        origin: "himring" | "engineer" | (string & {});
                         pass_id: string | null;
                         question_changes: {
                             moved_down: number;
@@ -6315,7 +6331,7 @@ export interface operations {
                             })[];
                         } | {
                             kind: "language";
-                            language: "albanian" | "amharic" | "arabic" | "armenian" | "azerbaijani" | "bambara" | "basque" | "belarusian" | "bengali" | "bosnian" | "breton" | "bulgarian" | "burmese" | "catalan" | "chinese" | "croatian" | "czech" | "dagbani" | "danish" | "dutch" | "english" | "esperanto" | "estonian" | "ewe" | "faroese" | "fijian" | "finnish" | "french" | "ga" | "galician" | "georgian" | "german" | "greek" | "guarani" | "gujarati" | "haitian-creole" | "hausa" | "hawaiian" | "hebrew" | "hindi" | "hungarian" | "icelandic" | "igbo" | "indonesian" | "irish" | "italian" | "japanese" | "kannada" | "kazakh" | "khmer" | "kinyarwanda" | "kirundi" | "korean" | "kurmanji" | "kyrgyz" | "lao" | "latin" | "latvian" | "lingala" | "lithuanian" | "luxembourgish" | "macedonian" | "malagasy" | "malay" | "malayalam" | "maltese" | "maori" | "marathi" | "nepali" | "norwegian" | "oromo" | "persian" | "polish" | "portuguese" | "punjabi" | "romanian" | "russian" | "samoan" | "sanskrit" | "scottish-gaelic" | "serbian" | "shona" | "sinhala" | "slovak" | "slovenian" | "sorani" | "spanish" | "swahili" | "swedish" | "tagalog" | "tamil" | "tatar" | "telugu" | "thai" | "tibetan" | "tigrinya" | "tongan" | "turkish" | "twi" | "ukrainian" | "urdu" | "vietnamese" | "welsh" | "wolof" | "xhosa" | "yoruba" | "zulu";
+                            language: "albanian" | "amharic" | "arabic" | "armenian" | "azerbaijani" | "bambara" | "basque" | "belarusian" | "bengali" | "bosnian" | "breton" | "bulgarian" | "burmese" | "catalan" | "chinese" | "croatian" | "czech" | "dagbani" | "danish" | "dutch" | "english" | "esperanto" | "estonian" | "ewe" | "faroese" | "fijian" | "finnish" | "french" | "ga" | "galician" | "georgian" | "german" | "greek" | "guarani" | "gujarati" | "haitian-creole" | "hausa" | "hawaiian" | "hebrew" | "hindi" | "hungarian" | "icelandic" | "igbo" | "indonesian" | "irish" | "italian" | "japanese" | "kannada" | "kazakh" | "khmer" | "kinyarwanda" | "kirundi" | "korean" | "kurmanji" | "kyrgyz" | "lao" | "latin" | "latvian" | "lingala" | "lithuanian" | "luxembourgish" | "macedonian" | "malagasy" | "malay" | "malayalam" | "maltese" | "maori" | "marathi" | "nepali" | "norwegian" | "oromo" | "persian" | "polish" | "portuguese" | "punjabi" | "romanian" | "russian" | "samoan" | "sanskrit" | "scottish-gaelic" | "serbian" | "shona" | "sinhala" | "slovak" | "slovenian" | "sorani" | "spanish" | "swahili" | "swedish" | "tagalog" | "tamil" | "tatar" | "telugu" | "thai" | "tibetan" | "tigrinya" | "tongan" | "turkish" | "twi" | "ukrainian" | "urdu" | "vietnamese" | "welsh" | "wolof" | "xhosa" | "yoruba" | "zulu" | (string & {});
                         } | {
                             chunk_tokens: number;
                             kind: "chunking";
@@ -6325,10 +6341,10 @@ export interface operations {
                             depth: number;
                             kind: "agent_depth";
                         };
-                        status: "proposed" | "trying" | "tried" | "promoting" | "promoted" | "discarded" | "failed";
+                        status: "proposed" | "trying" | "tried" | "promoting" | "promoted" | "discarded" | "failed" | (string & {});
                         target_ids: string[];
                         tried_at: string | null;
-                        verdict: "untried" | "trying" | "promoted" | "waits_for_person" | "waits_for_held_back" | "lowers_held_back" | "no_gain" | "discarded" | "failed";
+                        verdict: "untried" | "trying" | "promoted" | "waits_for_person" | "waits_for_held_back" | "lowers_held_back" | "no_gain" | "discarded" | "failed" | (string & {});
                         wait_reason: string | null;
                         waits_for_click: boolean;
                     };
@@ -6384,10 +6400,10 @@ export interface operations {
                                 passed: number;
                             };
                         } | null;
-                        cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing") | null;
+                        cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing" | (string & {})) | null;
                         created_at: string;
                         decided_at: string | null;
-                        decided_by: ("himring" | "engineer") | null;
+                        decided_by: ("himring" | "engineer" | (string & {})) | null;
                         decision_note: string | null;
                         estimate: {
                             chunks_to_index: number;
@@ -6398,10 +6414,10 @@ export interface operations {
                             seconds: number;
                         };
                         failure_message: string | null;
-                        file_kinds: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video")[];
+                        file_kinds: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {}))[];
                         id: string;
-                        kind: "field_boost" | "fusion" | "bm25" | "stop_words" | "synonyms" | "language" | "chunking" | "rebuild" | "agent_depth";
-                        origin: "himring" | "engineer";
+                        kind: "field_boost" | "fusion" | "bm25" | "stop_words" | "synonyms" | "language" | "chunking" | "rebuild" | "agent_depth" | (string & {});
+                        origin: "himring" | "engineer" | (string & {});
                         pass_id: string | null;
                         question_changes: {
                             moved_down: number;
@@ -6439,7 +6455,7 @@ export interface operations {
                             })[];
                         } | {
                             kind: "language";
-                            language: "albanian" | "amharic" | "arabic" | "armenian" | "azerbaijani" | "bambara" | "basque" | "belarusian" | "bengali" | "bosnian" | "breton" | "bulgarian" | "burmese" | "catalan" | "chinese" | "croatian" | "czech" | "dagbani" | "danish" | "dutch" | "english" | "esperanto" | "estonian" | "ewe" | "faroese" | "fijian" | "finnish" | "french" | "ga" | "galician" | "georgian" | "german" | "greek" | "guarani" | "gujarati" | "haitian-creole" | "hausa" | "hawaiian" | "hebrew" | "hindi" | "hungarian" | "icelandic" | "igbo" | "indonesian" | "irish" | "italian" | "japanese" | "kannada" | "kazakh" | "khmer" | "kinyarwanda" | "kirundi" | "korean" | "kurmanji" | "kyrgyz" | "lao" | "latin" | "latvian" | "lingala" | "lithuanian" | "luxembourgish" | "macedonian" | "malagasy" | "malay" | "malayalam" | "maltese" | "maori" | "marathi" | "nepali" | "norwegian" | "oromo" | "persian" | "polish" | "portuguese" | "punjabi" | "romanian" | "russian" | "samoan" | "sanskrit" | "scottish-gaelic" | "serbian" | "shona" | "sinhala" | "slovak" | "slovenian" | "sorani" | "spanish" | "swahili" | "swedish" | "tagalog" | "tamil" | "tatar" | "telugu" | "thai" | "tibetan" | "tigrinya" | "tongan" | "turkish" | "twi" | "ukrainian" | "urdu" | "vietnamese" | "welsh" | "wolof" | "xhosa" | "yoruba" | "zulu";
+                            language: "albanian" | "amharic" | "arabic" | "armenian" | "azerbaijani" | "bambara" | "basque" | "belarusian" | "bengali" | "bosnian" | "breton" | "bulgarian" | "burmese" | "catalan" | "chinese" | "croatian" | "czech" | "dagbani" | "danish" | "dutch" | "english" | "esperanto" | "estonian" | "ewe" | "faroese" | "fijian" | "finnish" | "french" | "ga" | "galician" | "georgian" | "german" | "greek" | "guarani" | "gujarati" | "haitian-creole" | "hausa" | "hawaiian" | "hebrew" | "hindi" | "hungarian" | "icelandic" | "igbo" | "indonesian" | "irish" | "italian" | "japanese" | "kannada" | "kazakh" | "khmer" | "kinyarwanda" | "kirundi" | "korean" | "kurmanji" | "kyrgyz" | "lao" | "latin" | "latvian" | "lingala" | "lithuanian" | "luxembourgish" | "macedonian" | "malagasy" | "malay" | "malayalam" | "maltese" | "maori" | "marathi" | "nepali" | "norwegian" | "oromo" | "persian" | "polish" | "portuguese" | "punjabi" | "romanian" | "russian" | "samoan" | "sanskrit" | "scottish-gaelic" | "serbian" | "shona" | "sinhala" | "slovak" | "slovenian" | "sorani" | "spanish" | "swahili" | "swedish" | "tagalog" | "tamil" | "tatar" | "telugu" | "thai" | "tibetan" | "tigrinya" | "tongan" | "turkish" | "twi" | "ukrainian" | "urdu" | "vietnamese" | "welsh" | "wolof" | "xhosa" | "yoruba" | "zulu" | (string & {});
                         } | {
                             chunk_tokens: number;
                             kind: "chunking";
@@ -6449,10 +6465,10 @@ export interface operations {
                             depth: number;
                             kind: "agent_depth";
                         };
-                        status: "proposed" | "trying" | "tried" | "promoting" | "promoted" | "discarded" | "failed";
+                        status: "proposed" | "trying" | "tried" | "promoting" | "promoted" | "discarded" | "failed" | (string & {});
                         target_ids: string[];
                         tried_at: string | null;
-                        verdict: "untried" | "trying" | "promoted" | "waits_for_person" | "waits_for_held_back" | "lowers_held_back" | "no_gain" | "discarded" | "failed";
+                        verdict: "untried" | "trying" | "promoted" | "waits_for_person" | "waits_for_held_back" | "lowers_held_back" | "no_gain" | "discarded" | "failed" | (string & {});
                         wait_reason: string | null;
                         waits_for_click: boolean;
                     };
@@ -6514,10 +6530,10 @@ export interface operations {
                                 passed: number;
                             };
                         } | null;
-                        cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing") | null;
+                        cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing" | (string & {})) | null;
                         created_at: string;
                         decided_at: string | null;
-                        decided_by: ("himring" | "engineer") | null;
+                        decided_by: ("himring" | "engineer" | (string & {})) | null;
                         decision_note: string | null;
                         estimate: {
                             chunks_to_index: number;
@@ -6528,10 +6544,10 @@ export interface operations {
                             seconds: number;
                         };
                         failure_message: string | null;
-                        file_kinds: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video")[];
+                        file_kinds: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {}))[];
                         id: string;
-                        kind: "field_boost" | "fusion" | "bm25" | "stop_words" | "synonyms" | "language" | "chunking" | "rebuild" | "agent_depth";
-                        origin: "himring" | "engineer";
+                        kind: "field_boost" | "fusion" | "bm25" | "stop_words" | "synonyms" | "language" | "chunking" | "rebuild" | "agent_depth" | (string & {});
+                        origin: "himring" | "engineer" | (string & {});
                         pass_id: string | null;
                         question_changes: {
                             moved_down: number;
@@ -6569,7 +6585,7 @@ export interface operations {
                             })[];
                         } | {
                             kind: "language";
-                            language: "albanian" | "amharic" | "arabic" | "armenian" | "azerbaijani" | "bambara" | "basque" | "belarusian" | "bengali" | "bosnian" | "breton" | "bulgarian" | "burmese" | "catalan" | "chinese" | "croatian" | "czech" | "dagbani" | "danish" | "dutch" | "english" | "esperanto" | "estonian" | "ewe" | "faroese" | "fijian" | "finnish" | "french" | "ga" | "galician" | "georgian" | "german" | "greek" | "guarani" | "gujarati" | "haitian-creole" | "hausa" | "hawaiian" | "hebrew" | "hindi" | "hungarian" | "icelandic" | "igbo" | "indonesian" | "irish" | "italian" | "japanese" | "kannada" | "kazakh" | "khmer" | "kinyarwanda" | "kirundi" | "korean" | "kurmanji" | "kyrgyz" | "lao" | "latin" | "latvian" | "lingala" | "lithuanian" | "luxembourgish" | "macedonian" | "malagasy" | "malay" | "malayalam" | "maltese" | "maori" | "marathi" | "nepali" | "norwegian" | "oromo" | "persian" | "polish" | "portuguese" | "punjabi" | "romanian" | "russian" | "samoan" | "sanskrit" | "scottish-gaelic" | "serbian" | "shona" | "sinhala" | "slovak" | "slovenian" | "sorani" | "spanish" | "swahili" | "swedish" | "tagalog" | "tamil" | "tatar" | "telugu" | "thai" | "tibetan" | "tigrinya" | "tongan" | "turkish" | "twi" | "ukrainian" | "urdu" | "vietnamese" | "welsh" | "wolof" | "xhosa" | "yoruba" | "zulu";
+                            language: "albanian" | "amharic" | "arabic" | "armenian" | "azerbaijani" | "bambara" | "basque" | "belarusian" | "bengali" | "bosnian" | "breton" | "bulgarian" | "burmese" | "catalan" | "chinese" | "croatian" | "czech" | "dagbani" | "danish" | "dutch" | "english" | "esperanto" | "estonian" | "ewe" | "faroese" | "fijian" | "finnish" | "french" | "ga" | "galician" | "georgian" | "german" | "greek" | "guarani" | "gujarati" | "haitian-creole" | "hausa" | "hawaiian" | "hebrew" | "hindi" | "hungarian" | "icelandic" | "igbo" | "indonesian" | "irish" | "italian" | "japanese" | "kannada" | "kazakh" | "khmer" | "kinyarwanda" | "kirundi" | "korean" | "kurmanji" | "kyrgyz" | "lao" | "latin" | "latvian" | "lingala" | "lithuanian" | "luxembourgish" | "macedonian" | "malagasy" | "malay" | "malayalam" | "maltese" | "maori" | "marathi" | "nepali" | "norwegian" | "oromo" | "persian" | "polish" | "portuguese" | "punjabi" | "romanian" | "russian" | "samoan" | "sanskrit" | "scottish-gaelic" | "serbian" | "shona" | "sinhala" | "slovak" | "slovenian" | "sorani" | "spanish" | "swahili" | "swedish" | "tagalog" | "tamil" | "tatar" | "telugu" | "thai" | "tibetan" | "tigrinya" | "tongan" | "turkish" | "twi" | "ukrainian" | "urdu" | "vietnamese" | "welsh" | "wolof" | "xhosa" | "yoruba" | "zulu" | (string & {});
                         } | {
                             chunk_tokens: number;
                             kind: "chunking";
@@ -6579,10 +6595,10 @@ export interface operations {
                             depth: number;
                             kind: "agent_depth";
                         };
-                        status: "proposed" | "trying" | "tried" | "promoting" | "promoted" | "discarded" | "failed";
+                        status: "proposed" | "trying" | "tried" | "promoting" | "promoted" | "discarded" | "failed" | (string & {});
                         target_ids: string[];
                         tried_at: string | null;
-                        verdict: "untried" | "trying" | "promoted" | "waits_for_person" | "waits_for_held_back" | "lowers_held_back" | "no_gain" | "discarded" | "failed";
+                        verdict: "untried" | "trying" | "promoted" | "waits_for_person" | "waits_for_held_back" | "lowers_held_back" | "no_gain" | "discarded" | "failed" | (string & {});
                         wait_reason: string | null;
                         waits_for_click: boolean;
                     };
@@ -6644,10 +6660,10 @@ export interface operations {
                                 passed: number;
                             };
                         } | null;
-                        cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing") | null;
+                        cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing" | (string & {})) | null;
                         created_at: string;
                         decided_at: string | null;
-                        decided_by: ("himring" | "engineer") | null;
+                        decided_by: ("himring" | "engineer" | (string & {})) | null;
                         decision_note: string | null;
                         estimate: {
                             chunks_to_index: number;
@@ -6658,10 +6674,10 @@ export interface operations {
                             seconds: number;
                         };
                         failure_message: string | null;
-                        file_kinds: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video")[];
+                        file_kinds: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {}))[];
                         id: string;
-                        kind: "field_boost" | "fusion" | "bm25" | "stop_words" | "synonyms" | "language" | "chunking" | "rebuild" | "agent_depth";
-                        origin: "himring" | "engineer";
+                        kind: "field_boost" | "fusion" | "bm25" | "stop_words" | "synonyms" | "language" | "chunking" | "rebuild" | "agent_depth" | (string & {});
+                        origin: "himring" | "engineer" | (string & {});
                         pass_id: string | null;
                         question_changes: {
                             moved_down: number;
@@ -6699,7 +6715,7 @@ export interface operations {
                             })[];
                         } | {
                             kind: "language";
-                            language: "albanian" | "amharic" | "arabic" | "armenian" | "azerbaijani" | "bambara" | "basque" | "belarusian" | "bengali" | "bosnian" | "breton" | "bulgarian" | "burmese" | "catalan" | "chinese" | "croatian" | "czech" | "dagbani" | "danish" | "dutch" | "english" | "esperanto" | "estonian" | "ewe" | "faroese" | "fijian" | "finnish" | "french" | "ga" | "galician" | "georgian" | "german" | "greek" | "guarani" | "gujarati" | "haitian-creole" | "hausa" | "hawaiian" | "hebrew" | "hindi" | "hungarian" | "icelandic" | "igbo" | "indonesian" | "irish" | "italian" | "japanese" | "kannada" | "kazakh" | "khmer" | "kinyarwanda" | "kirundi" | "korean" | "kurmanji" | "kyrgyz" | "lao" | "latin" | "latvian" | "lingala" | "lithuanian" | "luxembourgish" | "macedonian" | "malagasy" | "malay" | "malayalam" | "maltese" | "maori" | "marathi" | "nepali" | "norwegian" | "oromo" | "persian" | "polish" | "portuguese" | "punjabi" | "romanian" | "russian" | "samoan" | "sanskrit" | "scottish-gaelic" | "serbian" | "shona" | "sinhala" | "slovak" | "slovenian" | "sorani" | "spanish" | "swahili" | "swedish" | "tagalog" | "tamil" | "tatar" | "telugu" | "thai" | "tibetan" | "tigrinya" | "tongan" | "turkish" | "twi" | "ukrainian" | "urdu" | "vietnamese" | "welsh" | "wolof" | "xhosa" | "yoruba" | "zulu";
+                            language: "albanian" | "amharic" | "arabic" | "armenian" | "azerbaijani" | "bambara" | "basque" | "belarusian" | "bengali" | "bosnian" | "breton" | "bulgarian" | "burmese" | "catalan" | "chinese" | "croatian" | "czech" | "dagbani" | "danish" | "dutch" | "english" | "esperanto" | "estonian" | "ewe" | "faroese" | "fijian" | "finnish" | "french" | "ga" | "galician" | "georgian" | "german" | "greek" | "guarani" | "gujarati" | "haitian-creole" | "hausa" | "hawaiian" | "hebrew" | "hindi" | "hungarian" | "icelandic" | "igbo" | "indonesian" | "irish" | "italian" | "japanese" | "kannada" | "kazakh" | "khmer" | "kinyarwanda" | "kirundi" | "korean" | "kurmanji" | "kyrgyz" | "lao" | "latin" | "latvian" | "lingala" | "lithuanian" | "luxembourgish" | "macedonian" | "malagasy" | "malay" | "malayalam" | "maltese" | "maori" | "marathi" | "nepali" | "norwegian" | "oromo" | "persian" | "polish" | "portuguese" | "punjabi" | "romanian" | "russian" | "samoan" | "sanskrit" | "scottish-gaelic" | "serbian" | "shona" | "sinhala" | "slovak" | "slovenian" | "sorani" | "spanish" | "swahili" | "swedish" | "tagalog" | "tamil" | "tatar" | "telugu" | "thai" | "tibetan" | "tigrinya" | "tongan" | "turkish" | "twi" | "ukrainian" | "urdu" | "vietnamese" | "welsh" | "wolof" | "xhosa" | "yoruba" | "zulu" | (string & {});
                         } | {
                             chunk_tokens: number;
                             kind: "chunking";
@@ -6709,10 +6725,10 @@ export interface operations {
                             depth: number;
                             kind: "agent_depth";
                         };
-                        status: "proposed" | "trying" | "tried" | "promoting" | "promoted" | "discarded" | "failed";
+                        status: "proposed" | "trying" | "tried" | "promoting" | "promoted" | "discarded" | "failed" | (string & {});
                         target_ids: string[];
                         tried_at: string | null;
-                        verdict: "untried" | "trying" | "promoted" | "waits_for_person" | "waits_for_held_back" | "lowers_held_back" | "no_gain" | "discarded" | "failed";
+                        verdict: "untried" | "trying" | "promoted" | "waits_for_person" | "waits_for_held_back" | "lowers_held_back" | "no_gain" | "discarded" | "failed" | (string & {});
                         wait_reason: string | null;
                         waits_for_click: boolean;
                     };
@@ -6748,11 +6764,11 @@ export interface operations {
                         failure_message: string | null;
                         finished_at: string | null;
                         id: string;
-                        mode: "propose" | "try";
+                        mode: "propose" | "try" | (string & {});
                         requested_at: string;
                         started_at: string | null;
-                        status: "queued" | "running" | "done" | "failed";
-                        trigger: "requested" | "automatic";
+                        status: "queued" | "running" | "done" | "failed" | (string & {});
+                        trigger: "requested" | "automatic" | (string & {});
                     };
                 };
             };
@@ -6793,11 +6809,11 @@ export interface operations {
                         failure_message: string | null;
                         finished_at: string | null;
                         id: string;
-                        mode: "propose" | "try";
+                        mode: "propose" | "try" | (string & {});
                         requested_at: string;
                         started_at: string | null;
-                        status: "queued" | "running" | "done" | "failed";
-                        trigger: "requested" | "automatic";
+                        status: "queued" | "running" | "done" | "failed" | (string & {});
+                        trigger: "requested" | "automatic" | (string & {});
                     };
                 };
             };
@@ -6844,7 +6860,7 @@ export interface operations {
                                 message: string;
                             } | null;
                             id: string;
-                            kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video";
+                            kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {});
                             knowledge_base_id: string;
                             latest_version: number;
                             metadata: {
@@ -6853,7 +6869,7 @@ export interface operations {
                             path: string;
                             purge_after: string | null;
                             size_bytes: number;
-                            status: "queued" | "processing" | "ready" | "failed";
+                            status: "queued" | "processing" | "ready" | "failed" | (string & {});
                             unread_parts: {
                                 end_second: number | null;
                                 failure: {
@@ -6906,7 +6922,7 @@ export interface operations {
                             message: string;
                         } | null;
                         id: string;
-                        kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video";
+                        kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {});
                         knowledge_base_id: string;
                         latest_version: number;
                         metadata: {
@@ -6915,7 +6931,7 @@ export interface operations {
                         path: string;
                         purge_after: string | null;
                         size_bytes: number;
-                        status: "queued" | "processing" | "ready" | "failed";
+                        status: "queued" | "processing" | "ready" | "failed" | (string & {});
                         unread_parts: {
                             end_second: number | null;
                             failure: {
@@ -6943,7 +6959,7 @@ export interface operations {
                             processed_at: string | null;
                             received_at: string;
                             size_bytes: number;
-                            status: "queued" | "processing" | "ready" | "failed" | "superseded";
+                            status: "queued" | "processing" | "ready" | "failed" | "superseded" | (string & {});
                             unread_parts: {
                                 end_second: number | null;
                                 failure: {
@@ -6993,7 +7009,7 @@ export interface operations {
                             message: string;
                         } | null;
                         id: string;
-                        kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video";
+                        kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {});
                         knowledge_base_id: string;
                         latest_version: number;
                         metadata: {
@@ -7002,7 +7018,7 @@ export interface operations {
                         path: string;
                         purge_after: string | null;
                         size_bytes: number;
-                        status: "queued" | "processing" | "ready" | "failed";
+                        status: "queued" | "processing" | "ready" | "failed" | (string & {});
                         unread_parts: {
                             end_second: number | null;
                             failure: {
@@ -7117,7 +7133,7 @@ export interface operations {
                             message: string;
                         } | null;
                         id: string;
-                        kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video";
+                        kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {});
                         knowledge_base_id: string;
                         latest_version: number;
                         metadata: {
@@ -7126,7 +7142,7 @@ export interface operations {
                         path: string;
                         purge_after: string | null;
                         size_bytes: number;
-                        status: "queued" | "processing" | "ready" | "failed";
+                        status: "queued" | "processing" | "ready" | "failed" | (string & {});
                         unread_parts: {
                             end_second: number | null;
                             failure: {
@@ -7187,7 +7203,7 @@ export interface operations {
                             processed_at: string | null;
                             received_at: string;
                             size_bytes: number;
-                            status: "queued" | "processing" | "ready" | "failed" | "superseded";
+                            status: "queued" | "processing" | "ready" | "failed" | "superseded" | (string & {});
                             unread_parts: {
                                 end_second: number | null;
                                 failure: {
@@ -7235,7 +7251,7 @@ export interface operations {
                     "application/json": {
                         blocks: {
                             heading_level: number | null;
-                            kind: "title" | "heading" | "paragraph" | "list_item" | "table_row" | "caption" | "code" | "formula" | "image_text" | "segment";
+                            kind: "title" | "heading" | "paragraph" | "list_item" | "table_row" | "caption" | "code" | "formula" | "image_text" | "segment" | (string & {});
                             place: {
                                 end_second: number | null;
                                 page: number | null;
@@ -7283,7 +7299,7 @@ export interface operations {
                 content: {
                     "application/json": {
                         content_type: string;
-                        disposition: "inline" | "attachment";
+                        disposition: "inline" | "attachment" | (string & {});
                         entity_tag: string;
                         expires_at: string;
                         file_name: string;
@@ -7329,9 +7345,9 @@ export interface operations {
                             question: string;
                             question_id: string;
                             saved_question_id: string | null;
-                            settled_by: ("judge" | "person") | null;
-                            signals: ("handoff" | "thumbs_down" | "verdict" | "unsupported_answer" | "repeated_question" | "near_saved_question" | "passage_changed" | "follow_ups_past_limit")[];
-                            status: "waiting" | "saved" | "unsure" | "unanswerable";
+                            settled_by: ("judge" | "person" | (string & {})) | null;
+                            signals: ("handoff" | "thumbs_down" | "verdict" | "unsupported_answer" | "repeated_question" | "near_saved_question" | "passage_changed" | "follow_ups_past_limit" | (string & {}))[];
+                            status: "waiting" | "saved" | "unsure" | "unanswerable" | (string & {});
                         }[];
                         limit: number;
                         offset: number;
@@ -7366,7 +7382,7 @@ export interface operations {
                         answer: {
                             answer: string | null;
                             answered_at: string;
-                            answered_by: "event" | "log" | "sdk" | "transcript";
+                            answered_by: "event" | "log" | "sdk" | "transcript" | (string & {});
                             cited_chunk_ids: string[];
                             follow_up: string | null;
                         } | null;
@@ -7422,7 +7438,7 @@ export interface operations {
                                 start_second: number;
                             }) | null;
                             file_id: string;
-                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video") | null;
+                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {})) | null;
                             file_path: string | null;
                             first_position: number;
                             heading: string | null;
@@ -7491,23 +7507,23 @@ export interface operations {
                                 start_second: number;
                             }) | null;
                             file_id: string;
-                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video") | null;
+                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {})) | null;
                             file_path: string | null;
                             heading: string | null;
                             rank: number;
                             version: number;
                         }[];
                         saved_question_id: string | null;
-                        settled_by: ("judge" | "person") | null;
+                        settled_by: ("judge" | "person" | (string & {})) | null;
                         signal_details: {
                             detail: {
                                 [key: string]: unknown;
                             };
-                            kind: "handoff" | "thumbs_down" | "verdict" | "unsupported_answer" | "repeated_question" | "near_saved_question" | "passage_changed" | "follow_ups_past_limit";
+                            kind: "handoff" | "thumbs_down" | "verdict" | "unsupported_answer" | "repeated_question" | "near_saved_question" | "passage_changed" | "follow_ups_past_limit" | (string & {});
                             received_at: string;
                         }[];
-                        signals: ("handoff" | "thumbs_down" | "verdict" | "unsupported_answer" | "repeated_question" | "near_saved_question" | "passage_changed" | "follow_ups_past_limit")[];
-                        status: "waiting" | "saved" | "unsure" | "unanswerable";
+                        signals: ("handoff" | "thumbs_down" | "verdict" | "unsupported_answer" | "repeated_question" | "near_saved_question" | "passage_changed" | "follow_ups_past_limit" | (string & {}))[];
+                        status: "waiting" | "saved" | "unsure" | "unanswerable" | (string & {});
                     };
                 };
             };
@@ -7548,7 +7564,7 @@ export interface operations {
                         answer: {
                             answer: string | null;
                             answered_at: string;
-                            answered_by: "event" | "log" | "sdk" | "transcript";
+                            answered_by: "event" | "log" | "sdk" | "transcript" | (string & {});
                             cited_chunk_ids: string[];
                             follow_up: string | null;
                         } | null;
@@ -7604,7 +7620,7 @@ export interface operations {
                                 start_second: number;
                             }) | null;
                             file_id: string;
-                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video") | null;
+                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {})) | null;
                             file_path: string | null;
                             first_position: number;
                             heading: string | null;
@@ -7673,23 +7689,23 @@ export interface operations {
                                 start_second: number;
                             }) | null;
                             file_id: string;
-                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video") | null;
+                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {})) | null;
                             file_path: string | null;
                             heading: string | null;
                             rank: number;
                             version: number;
                         }[];
                         saved_question_id: string | null;
-                        settled_by: ("judge" | "person") | null;
+                        settled_by: ("judge" | "person" | (string & {})) | null;
                         signal_details: {
                             detail: {
                                 [key: string]: unknown;
                             };
-                            kind: "handoff" | "thumbs_down" | "verdict" | "unsupported_answer" | "repeated_question" | "near_saved_question" | "passage_changed" | "follow_ups_past_limit";
+                            kind: "handoff" | "thumbs_down" | "verdict" | "unsupported_answer" | "repeated_question" | "near_saved_question" | "passage_changed" | "follow_ups_past_limit" | (string & {});
                             received_at: string;
                         }[];
-                        signals: ("handoff" | "thumbs_down" | "verdict" | "unsupported_answer" | "repeated_question" | "near_saved_question" | "passage_changed" | "follow_ups_past_limit")[];
-                        status: "waiting" | "saved" | "unsure" | "unanswerable";
+                        signals: ("handoff" | "thumbs_down" | "verdict" | "unsupported_answer" | "repeated_question" | "near_saved_question" | "passage_changed" | "follow_ups_past_limit" | (string & {}))[];
+                        status: "waiting" | "saved" | "unsure" | "unanswerable" | (string & {});
                     };
                 };
             };
@@ -7725,9 +7741,9 @@ export interface operations {
                         question: string;
                         question_id: string;
                         saved_question_id: string | null;
-                        settled_by: ("judge" | "person") | null;
-                        signals: ("handoff" | "thumbs_down" | "verdict" | "unsupported_answer" | "repeated_question" | "near_saved_question" | "passage_changed" | "follow_ups_past_limit")[];
-                        status: "waiting" | "saved" | "unsure" | "unanswerable";
+                        settled_by: ("judge" | "person" | (string & {})) | null;
+                        signals: ("handoff" | "thumbs_down" | "verdict" | "unsupported_answer" | "repeated_question" | "near_saved_question" | "passage_changed" | "follow_ups_past_limit" | (string & {}))[];
+                        status: "waiting" | "saved" | "unsure" | "unanswerable" | (string & {});
                     };
                 };
             };
@@ -7810,7 +7826,7 @@ export interface operations {
                                     message: string;
                                 } | null;
                                 id: string;
-                                kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video";
+                                kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {});
                                 knowledge_base_id: string;
                                 latest_version: number;
                                 metadata: {
@@ -7819,7 +7835,7 @@ export interface operations {
                                 path: string;
                                 purge_after: string | null;
                                 size_bytes: number;
-                                status: "queued" | "processing" | "ready" | "failed";
+                                status: "queued" | "processing" | "ready" | "failed" | (string & {});
                                 unread_parts: {
                                     end_second: number | null;
                                     failure: {
@@ -8003,11 +8019,11 @@ export interface operations {
                             failure_message: string | null;
                             finished_at: string | null;
                             id: string;
-                            mode: "propose" | "try";
+                            mode: "propose" | "try" | (string & {});
                             requested_at: string;
                             started_at: string | null;
-                            status: "queued" | "running" | "done" | "failed";
-                            trigger: "requested" | "automatic";
+                            status: "queued" | "running" | "done" | "failed" | (string & {});
+                            trigger: "requested" | "automatic" | (string & {});
                         } | null;
                         latest_scorecard: {
                             configuration: {
@@ -8057,12 +8073,12 @@ export interface operations {
                             mean_reciprocal_rank: number | null;
                             pass_id: string | null;
                             passed_count: number | null;
-                            purpose: "requested" | "before" | "after";
+                            purpose: "requested" | "before" | "after" | (string & {});
                             question_count: number | null;
                             requested_at: string;
                             score: number | null;
                             started_at: string | null;
-                            status: "queued" | "running" | "done" | "failed";
+                            status: "queued" | "running" | "done" | "failed" | (string & {});
                             tuning: {
                                 count: number;
                                 first: number | null;
@@ -8080,11 +8096,11 @@ export interface operations {
                             failure_message: string | null;
                             finished_at: string | null;
                             id: string;
-                            mode: "propose" | "try";
+                            mode: "propose" | "try" | (string & {});
                             requested_at: string;
                             started_at: string | null;
-                            status: "queued" | "running" | "done" | "failed";
-                            trigger: "requested" | "automatic";
+                            status: "queued" | "running" | "done" | "failed" | (string & {});
+                            trigger: "requested" | "automatic" | (string & {});
                         } | null;
                         saved_questions: number;
                         settings: {
@@ -8211,7 +8227,7 @@ export interface operations {
                                     start_second: number;
                                 }) | null;
                                 file_id: string;
-                                file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video") | null;
+                                file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {})) | null;
                                 file_path: string;
                                 heading: string | null;
                                 match_citation: ({
@@ -8317,12 +8333,12 @@ export interface operations {
                                         start_second: number;
                                     }) | null;
                                     file_id: string;
-                                    file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video") | null;
+                                    file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {})) | null;
                                     file_path: string | null;
                                     first_position: number;
                                     heading: string | null;
                                     last_position: number;
-                                    state: "confirmed" | "unconfirmed";
+                                    state: "confirmed" | "unconfirmed" | (string & {});
                                     version: number;
                                 };
                                 passage_index: number | null;
@@ -8360,7 +8376,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         database_id: string;
@@ -8415,7 +8431,7 @@ export interface operations {
                         offset: number;
                         saved_questions: {
                             broken: {
-                                change: "changed" | "moved" | "removed";
+                                change: "changed" | "moved" | "removed" | (string & {});
                                 detected_at: string;
                                 previous: {
                                     first_position: number;
@@ -8477,18 +8493,18 @@ export interface operations {
                                     start_second: number;
                                 }) | null;
                                 file_id: string;
-                                file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video") | null;
+                                file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {})) | null;
                                 file_path: string | null;
                                 first_position: number;
                                 heading: string | null;
                                 last_position: number;
-                                state: "confirmed" | "unconfirmed";
+                                state: "confirmed" | "unconfirmed" | (string & {});
                                 version: number;
                             };
                             question: string;
                             question_log_id: string | null;
-                            source: "question_log" | "file" | "api" | "judge";
-                            split: "tuning" | "held_back";
+                            source: "question_log" | "file" | "api" | "judge" | (string & {});
+                            split: "tuning" | "held_back" | (string & {});
                             updated_at: string;
                         }[];
                         total_count: number;
@@ -8532,7 +8548,7 @@ export interface operations {
                 content: {
                     "application/json": {
                         broken: {
-                            change: "changed" | "moved" | "removed";
+                            change: "changed" | "moved" | "removed" | (string & {});
                             detected_at: string;
                             previous: {
                                 first_position: number;
@@ -8594,18 +8610,18 @@ export interface operations {
                                 start_second: number;
                             }) | null;
                             file_id: string;
-                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video") | null;
+                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {})) | null;
                             file_path: string | null;
                             first_position: number;
                             heading: string | null;
                             last_position: number;
-                            state: "confirmed" | "unconfirmed";
+                            state: "confirmed" | "unconfirmed" | (string & {});
                             version: number;
                         };
                         question: string;
                         question_log_id: string | null;
-                        source: "question_log" | "file" | "api" | "judge";
-                        split: "tuning" | "held_back";
+                        source: "question_log" | "file" | "api" | "judge" | (string & {});
+                        split: "tuning" | "held_back" | (string & {});
                         updated_at: string;
                     };
                 };
@@ -8635,7 +8651,7 @@ export interface operations {
                 content: {
                     "application/json": {
                         broken: {
-                            change: "changed" | "moved" | "removed";
+                            change: "changed" | "moved" | "removed" | (string & {});
                             detected_at: string;
                             previous: {
                                 first_position: number;
@@ -8697,18 +8713,18 @@ export interface operations {
                                 start_second: number;
                             }) | null;
                             file_id: string;
-                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video") | null;
+                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {})) | null;
                             file_path: string | null;
                             first_position: number;
                             heading: string | null;
                             last_position: number;
-                            state: "confirmed" | "unconfirmed";
+                            state: "confirmed" | "unconfirmed" | (string & {});
                             version: number;
                         };
                         question: string;
                         question_log_id: string | null;
-                        source: "question_log" | "file" | "api" | "judge";
-                        split: "tuning" | "held_back";
+                        source: "question_log" | "file" | "api" | "judge" | (string & {});
+                        split: "tuning" | "held_back" | (string & {});
                         updated_at: string;
                     };
                 };
@@ -8749,7 +8765,7 @@ export interface operations {
                 content: {
                     "application/json": {
                         broken: {
-                            change: "changed" | "moved" | "removed";
+                            change: "changed" | "moved" | "removed" | (string & {});
                             detected_at: string;
                             previous: {
                                 first_position: number;
@@ -8811,18 +8827,18 @@ export interface operations {
                                 start_second: number;
                             }) | null;
                             file_id: string;
-                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video") | null;
+                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {})) | null;
                             file_path: string | null;
                             first_position: number;
                             heading: string | null;
                             last_position: number;
-                            state: "confirmed" | "unconfirmed";
+                            state: "confirmed" | "unconfirmed" | (string & {});
                             version: number;
                         };
                         question: string;
                         question_log_id: string | null;
-                        source: "question_log" | "file" | "api" | "judge";
-                        split: "tuning" | "held_back";
+                        source: "question_log" | "file" | "api" | "judge" | (string & {});
+                        split: "tuning" | "held_back" | (string & {});
                         updated_at: string;
                     };
                 };
@@ -8852,7 +8868,7 @@ export interface operations {
                 content: {
                     "application/json": {
                         broken: {
-                            change: "changed" | "moved" | "removed";
+                            change: "changed" | "moved" | "removed" | (string & {});
                             detected_at: string;
                             previous: {
                                 first_position: number;
@@ -8914,18 +8930,18 @@ export interface operations {
                                 start_second: number;
                             }) | null;
                             file_id: string;
-                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video") | null;
+                            file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {})) | null;
                             file_path: string | null;
                             first_position: number;
                             heading: string | null;
                             last_position: number;
-                            state: "confirmed" | "unconfirmed";
+                            state: "confirmed" | "unconfirmed" | (string & {});
                             version: number;
                         };
                         question: string;
                         question_log_id: string | null;
-                        source: "question_log" | "file" | "api" | "judge";
-                        split: "tuning" | "held_back";
+                        source: "question_log" | "file" | "api" | "judge" | (string & {});
+                        split: "tuning" | "held_back" | (string & {});
                         updated_at: string;
                     };
                 };
@@ -8967,7 +8983,7 @@ export interface operations {
                         refused_count: number;
                         saved_questions: {
                             broken: {
-                                change: "changed" | "moved" | "removed";
+                                change: "changed" | "moved" | "removed" | (string & {});
                                 detected_at: string;
                                 previous: {
                                     first_position: number;
@@ -9029,18 +9045,18 @@ export interface operations {
                                     start_second: number;
                                 }) | null;
                                 file_id: string;
-                                file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video") | null;
+                                file_kind: ("pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {})) | null;
                                 file_path: string | null;
                                 first_position: number;
                                 heading: string | null;
                                 last_position: number;
-                                state: "confirmed" | "unconfirmed";
+                                state: "confirmed" | "unconfirmed" | (string & {});
                                 version: number;
                             };
                             question: string;
                             question_log_id: string | null;
-                            source: "question_log" | "file" | "api" | "judge";
-                            split: "tuning" | "held_back";
+                            source: "question_log" | "file" | "api" | "judge" | (string & {});
+                            split: "tuning" | "held_back" | (string & {});
                             updated_at: string;
                         }[];
                     };
@@ -9123,12 +9139,12 @@ export interface operations {
                             mean_reciprocal_rank: number | null;
                             pass_id: string | null;
                             passed_count: number | null;
-                            purpose: "requested" | "before" | "after";
+                            purpose: "requested" | "before" | "after" | (string & {});
                             question_count: number | null;
                             requested_at: string;
                             score: number | null;
                             started_at: string | null;
-                            status: "queued" | "running" | "done" | "failed";
+                            status: "queued" | "running" | "done" | "failed" | (string & {});
                             tuning: {
                                 count: number;
                                 first: number | null;
@@ -9212,12 +9228,12 @@ export interface operations {
                         mean_reciprocal_rank: number | null;
                         pass_id: string | null;
                         passed_count: number | null;
-                        purpose: "requested" | "before" | "after";
+                        purpose: "requested" | "before" | "after" | (string & {});
                         question_count: number | null;
                         requested_at: string;
                         score: number | null;
                         started_at: string | null;
-                        status: "queued" | "running" | "done" | "failed";
+                        status: "queued" | "running" | "done" | "failed" | (string & {});
                         tuning: {
                             count: number;
                             first: number | null;
@@ -9300,12 +9316,12 @@ export interface operations {
                         mean_reciprocal_rank: number | null;
                         pass_id: string | null;
                         passed_count: number | null;
-                        purpose: "requested" | "before" | "after";
+                        purpose: "requested" | "before" | "after" | (string & {});
                         question_count: number | null;
                         requested_at: string;
                         score: number | null;
                         started_at: string | null;
-                        status: "queued" | "running" | "done" | "failed";
+                        status: "queued" | "running" | "done" | "failed" | (string & {});
                         tuning: {
                             count: number;
                             first: number | null;
@@ -9352,7 +9368,7 @@ export interface operations {
                         limit: number;
                         offset: number;
                         results: {
-                            cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing") | null;
+                            cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing" | (string & {})) | null;
                             cause_detail: {
                                 chunks_in_passage: number | null;
                                 deep_rank: number | null;
@@ -9364,7 +9380,7 @@ export interface operations {
                                 vector_rank: number | null;
                             } | null;
                             compared: {
-                                cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing") | null;
+                                cause: ("ranked_lower" | "cut_across_chunks" | "different_language" | "different_word" | "old_version" | "passage_missing" | (string & {})) | null;
                                 passed: boolean;
                                 rank: number | null;
                             } | null;
@@ -9374,7 +9390,7 @@ export interface operations {
                                 heading: string | null;
                                 version: number;
                             };
-                            passage_state: "confirmed" | "unconfirmed";
+                            passage_state: "confirmed" | "unconfirmed" | (string & {});
                             passed: boolean;
                             question: string;
                             rank: number | null;
@@ -9387,7 +9403,7 @@ export interface operations {
                                 version: number;
                             }[];
                             saved_question_id: string;
-                            split: "tuning" | "held_back";
+                            split: "tuning" | "held_back" | (string & {});
                         }[];
                         total_count: number;
                     };
@@ -9434,15 +9450,15 @@ export interface operations {
                     "application/json": {
                         duration_ms: number;
                         memories: {
-                            agent_may: "use" | "ask";
-                            check: "current" | "pending";
+                            agent_may: "use" | "ask" | (string & {});
+                            check: "current" | "pending" | (string & {});
                             conflicts_with: ({
                                 held_from: string;
                                 id: string;
                                 kind: "memory";
                                 sources: {
                                     author: string;
-                                    author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                    author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                     conversation_id: string;
                                     external_id: string;
                                     sent_at: string;
@@ -9450,18 +9466,18 @@ export interface operations {
                                     version: number;
                                 }[];
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                             } | {
                                 file_id: string | null;
                                 file_path: string | null;
                                 kind: "file";
                                 knowledge_base_id: string | null;
                                 recorded_at: string;
-                                resolution: "open" | "memory_replaces_file";
+                                resolution: "open" | "memory_replaces_file" | (string & {});
                                 text: string;
                             } | {
                                 author: string;
-                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                 external_id: string;
                                 kind: "waiting_message";
                                 sent_at: string;
@@ -9481,7 +9497,7 @@ export interface operations {
                             personal: boolean;
                             plan: {
                                 due_at: string | null;
-                                state: "open" | "done" | "cancelled" | "overdue";
+                                state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                             } | null;
                             recall_strength: number;
                             replaced_by: {
@@ -9489,21 +9505,21 @@ export interface operations {
                                 held_until: string | null;
                                 id: string;
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                             } | null;
                             replaces: {
                                 held_from: string;
                                 held_until: string | null;
                                 id: string;
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                             }[];
-                            scope: "end_user" | "team" | "company";
-                            sorted_by: "rules" | "model" | "as_given";
+                            scope: "end_user" | "team" | "company" | (string & {});
+                            sorted_by: "rules" | "model" | "as_given" | (string & {});
                             sorting_probability: number | null;
                             sources: {
                                 author: string;
-                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                 conversation_id: string;
                                 external_id: string;
                                 sent_at: string;
@@ -9513,9 +9529,9 @@ export interface operations {
                             subject: string;
                             subject_owner_id: string | null;
                             text: string;
-                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                            trust_reasons: ("from_records" | "said_by_staff" | "said_by_code" | "said_by_agent" | "said_by_end_user" | "said_by_outsider" | "said_by_subject_owner" | "people_agree" | "one_source" | "too_few_sources" | "contradicts_memory" | "contradicts_file" | "contradicts_waiting_message" | "replaces_file" | "instruction_like" | "held_secret" | "unsure" | "rechecked" | "settled_by_reply" | "settled_by_person")[];
-                            type: "event" | "fact" | "plan" | "procedure";
+                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                            trust_reasons: ("from_records" | "said_by_staff" | "said_by_code" | "said_by_agent" | "said_by_end_user" | "said_by_outsider" | "said_by_subject_owner" | "people_agree" | "one_source" | "too_few_sources" | "contradicts_memory" | "contradicts_file" | "contradicts_waiting_message" | "replaces_file" | "instruction_like" | "held_secret" | "unsure" | "rechecked" | "settled_by_reply" | "settled_by_person" | (string & {}))[];
+                            type: "event" | "fact" | "plan" | "procedure" | (string & {});
                             values: {
                                 [key: string]: string | number | boolean | null;
                             };
@@ -9571,7 +9587,7 @@ export interface operations {
                                 start_second: number;
                             };
                             file_id: string;
-                            file_kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video";
+                            file_kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {});
                             file_path: string;
                             heading: string | null;
                             match: {
@@ -9675,12 +9691,12 @@ export interface operations {
                             created_at: string;
                             created_by: {
                                 id: string;
-                                kind: "account" | "key";
+                                kind: "account" | "key" | (string & {});
                                 name: string;
                             };
                             credential_names: string[];
                             id: string;
-                            kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database";
+                            kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database" | (string & {});
                             knowledge_base_id: string | null;
                             last_error: {
                                 at: string;
@@ -9697,10 +9713,10 @@ export interface operations {
                             };
                             sign_in: {
                                 account: string | null;
-                                status: "waiting" | "signed_in" | "expired";
+                                status: "waiting" | "signed_in" | "expired" | (string & {});
                             } | null;
-                            sorting: ("full" | "rules_only" | "as_given") | null;
-                            status: "active" | "failing" | "deleting";
+                            sorting: ("full" | "rules_only" | "as_given" | (string & {})) | null;
+                            status: "active" | "failing" | "deleting" | (string & {});
                             webhook_url: string | null;
                         }[];
                         total_count: number;
@@ -9746,12 +9762,12 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         credential_names: string[];
                         id: string;
-                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database";
+                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database" | (string & {});
                         knowledge_base_id: string | null;
                         last_error: {
                             at: string;
@@ -9768,10 +9784,10 @@ export interface operations {
                         };
                         sign_in: {
                             account: string | null;
-                            status: "waiting" | "signed_in" | "expired";
+                            status: "waiting" | "signed_in" | "expired" | (string & {});
                         } | null;
-                        sorting: ("full" | "rules_only" | "as_given") | null;
-                        status: "active" | "failing" | "deleting";
+                        sorting: ("full" | "rules_only" | "as_given" | (string & {})) | null;
+                        status: "active" | "failing" | "deleting" | (string & {});
                         webhook_secret: string | null;
                         webhook_url: string | null;
                     };
@@ -9804,12 +9820,12 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         credential_names: string[];
                         id: string;
-                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database";
+                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database" | (string & {});
                         knowledge_base_id: string | null;
                         last_error: {
                             at: string;
@@ -9826,10 +9842,10 @@ export interface operations {
                         };
                         sign_in: {
                             account: string | null;
-                            status: "waiting" | "signed_in" | "expired";
+                            status: "waiting" | "signed_in" | "expired" | (string & {});
                         } | null;
-                        sorting: ("full" | "rules_only" | "as_given") | null;
-                        status: "active" | "failing" | "deleting";
+                        sorting: ("full" | "rules_only" | "as_given" | (string & {})) | null;
+                        status: "active" | "failing" | "deleting" | (string & {});
                         webhook_url: string | null;
                     };
                 };
@@ -9874,12 +9890,12 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         credential_names: string[];
                         id: string;
-                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database";
+                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database" | (string & {});
                         knowledge_base_id: string | null;
                         last_error: {
                             at: string;
@@ -9896,10 +9912,10 @@ export interface operations {
                         };
                         sign_in: {
                             account: string | null;
-                            status: "waiting" | "signed_in" | "expired";
+                            status: "waiting" | "signed_in" | "expired" | (string & {});
                         } | null;
-                        sorting: ("full" | "rules_only" | "as_given") | null;
-                        status: "active" | "failing" | "deleting";
+                        sorting: ("full" | "rules_only" | "as_given" | (string & {})) | null;
+                        status: "active" | "failing" | "deleting" | (string & {});
                         webhook_secret: string | null;
                         webhook_url: string | null;
                     };
@@ -9932,12 +9948,12 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         credential_names: string[];
                         id: string;
-                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database";
+                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database" | (string & {});
                         knowledge_base_id: string | null;
                         last_error: {
                             at: string;
@@ -9954,10 +9970,10 @@ export interface operations {
                         };
                         sign_in: {
                             account: string | null;
-                            status: "waiting" | "signed_in" | "expired";
+                            status: "waiting" | "signed_in" | "expired" | (string & {});
                         } | null;
-                        sorting: ("full" | "rules_only" | "as_given") | null;
-                        status: "active" | "failing" | "deleting";
+                        sorting: ("full" | "rules_only" | "as_given" | (string & {})) | null;
+                        status: "active" | "failing" | "deleting" | (string & {});
                         webhook_url: string | null;
                     };
                 };
@@ -9995,9 +10011,9 @@ export interface operations {
                             document_id: string;
                             external_id: string;
                             file_id: string | null;
-                            kind: "conversation" | "message" | "record" | "deletion";
+                            kind: "conversation" | "message" | "record" | "deletion" | (string & {});
                             received_at: string;
-                            state: "waiting" | "written" | "superseded";
+                            state: "waiting" | "written" | "superseded" | (string & {});
                             version: number;
                         }[];
                         limit: number;
@@ -10086,7 +10102,7 @@ export interface operations {
                     "application/json": {
                         results: {
                             external_id: string;
-                            outcome: "stored" | "duplicate" | "stale" | "conflict";
+                            outcome: "stored" | "duplicate" | "stale" | "conflict" | (string & {});
                             version: number;
                         }[];
                     };
@@ -10148,12 +10164,12 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         credential_names: string[];
                         id: string;
-                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database";
+                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database" | (string & {});
                         knowledge_base_id: string | null;
                         last_error: {
                             at: string;
@@ -10170,10 +10186,10 @@ export interface operations {
                         };
                         sign_in: {
                             account: string | null;
-                            status: "waiting" | "signed_in" | "expired";
+                            status: "waiting" | "signed_in" | "expired" | (string & {});
                         } | null;
-                        sorting: ("full" | "rules_only" | "as_given") | null;
-                        status: "active" | "failing" | "deleting";
+                        sorting: ("full" | "rules_only" | "as_given" | (string & {})) | null;
+                        status: "active" | "failing" | "deleting" | (string & {});
                         webhook_url: string | null;
                     };
                 };
@@ -10218,7 +10234,7 @@ export interface operations {
                             finished_at: string | null;
                             id: string;
                             started_at: string;
-                            status: "syncing" | "finished" | "failed";
+                            status: "syncing" | "finished" | "failed" | (string & {});
                         }[];
                         total_count: number;
                     };
@@ -10289,7 +10305,7 @@ export interface operations {
                                     message: string;
                                 } | null;
                                 id: string;
-                                kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video";
+                                kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {});
                                 knowledge_base_id: string;
                                 latest_version: number;
                                 metadata: {
@@ -10298,7 +10314,7 @@ export interface operations {
                                 path: string;
                                 purge_after: string | null;
                                 size_bytes: number;
-                                status: "queued" | "processing" | "ready" | "failed";
+                                status: "queued" | "processing" | "ready" | "failed" | (string & {});
                                 unread_parts: {
                                     end_second: number | null;
                                     failure: {
@@ -10313,13 +10329,13 @@ export interface operations {
                             } | null;
                             id: string;
                             knowledge_base_id: string;
-                            method: "single" | "multipart";
-                            outcome: ("added" | "new_version" | "unchanged") | null;
+                            method: "single" | "multipart" | (string & {});
+                            outcome: ("added" | "new_version" | "unchanged" | (string & {})) | null;
                             part_bytes: number;
                             part_count: number;
                             path: string;
                             size_bytes: number;
-                            state: "open" | "checking" | "completed" | "failed";
+                            state: "open" | "checking" | "completed" | "failed" | (string & {});
                         };
                     };
                 };
@@ -10367,7 +10383,7 @@ export interface operations {
                                 message: string;
                             } | null;
                             id: string;
-                            kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video";
+                            kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {});
                             knowledge_base_id: string;
                             latest_version: number;
                             metadata: {
@@ -10376,7 +10392,7 @@ export interface operations {
                             path: string;
                             purge_after: string | null;
                             size_bytes: number;
-                            status: "queued" | "processing" | "ready" | "failed";
+                            status: "queued" | "processing" | "ready" | "failed" | (string & {});
                             unread_parts: {
                                 end_second: number | null;
                                 failure: {
@@ -10391,13 +10407,13 @@ export interface operations {
                         } | null;
                         id: string;
                         knowledge_base_id: string;
-                        method: "single" | "multipart";
-                        outcome: ("added" | "new_version" | "unchanged") | null;
+                        method: "single" | "multipart" | (string & {});
+                        outcome: ("added" | "new_version" | "unchanged" | (string & {})) | null;
                         part_bytes: number;
                         part_count: number;
                         path: string;
                         size_bytes: number;
-                        state: "open" | "checking" | "completed" | "failed";
+                        state: "open" | "checking" | "completed" | "failed" | (string & {});
                     };
                 };
             };
@@ -10444,7 +10460,7 @@ export interface operations {
                                 message: string;
                             } | null;
                             id: string;
-                            kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video";
+                            kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {});
                             knowledge_base_id: string;
                             latest_version: number;
                             metadata: {
@@ -10453,7 +10469,7 @@ export interface operations {
                             path: string;
                             purge_after: string | null;
                             size_bytes: number;
-                            status: "queued" | "processing" | "ready" | "failed";
+                            status: "queued" | "processing" | "ready" | "failed" | (string & {});
                             unread_parts: {
                                 end_second: number | null;
                                 failure: {
@@ -10468,13 +10484,13 @@ export interface operations {
                         } | null;
                         id: string;
                         knowledge_base_id: string;
-                        method: "single" | "multipart";
-                        outcome: ("added" | "new_version" | "unchanged") | null;
+                        method: "single" | "multipart" | (string & {});
+                        outcome: ("added" | "new_version" | "unchanged" | (string & {})) | null;
                         part_bytes: number;
                         part_count: number;
                         path: string;
                         size_bytes: number;
-                        state: "open" | "checking" | "completed" | "failed";
+                        state: "open" | "checking" | "completed" | "failed" | (string & {});
                     };
                 };
             };
@@ -10521,7 +10537,7 @@ export interface operations {
                                 message: string;
                             } | null;
                             id: string;
-                            kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video";
+                            kind: "pdf" | "word" | "slides" | "spreadsheet" | "web_page" | "image" | "audio" | "video" | (string & {});
                             knowledge_base_id: string;
                             latest_version: number;
                             metadata: {
@@ -10530,7 +10546,7 @@ export interface operations {
                             path: string;
                             purge_after: string | null;
                             size_bytes: number;
-                            status: "queued" | "processing" | "ready" | "failed";
+                            status: "queued" | "processing" | "ready" | "failed" | (string & {});
                             unread_parts: {
                                 end_second: number | null;
                                 failure: {
@@ -10545,13 +10561,13 @@ export interface operations {
                         } | null;
                         id: string;
                         knowledge_base_id: string;
-                        method: "single" | "multipart";
-                        outcome: ("added" | "new_version" | "unchanged") | null;
+                        method: "single" | "multipart" | (string & {});
+                        outcome: ("added" | "new_version" | "unchanged" | (string & {})) | null;
                         part_bytes: number;
                         part_count: number;
                         path: string;
                         size_bytes: number;
-                        state: "open" | "checking" | "completed" | "failed";
+                        state: "open" | "checking" | "completed" | "failed" | (string & {});
                     };
                 };
             };
@@ -10629,7 +10645,7 @@ export interface operations {
                             knowledge_base_ids: string[];
                             left_out: {
                                 knowledge_base_id: string;
-                                reason: "over_limit" | "deleted" | "not_found" | "not_ready" | "in_another_cell";
+                                reason: "over_limit" | "deleted" | "not_found" | "not_ready" | "in_another_cell" | (string & {});
                             }[];
                             left_out_count: number;
                             limit: number;
@@ -10637,7 +10653,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -10654,9 +10670,9 @@ export interface operations {
                         purge_after: string | null;
                         settings: {
                             agent_permissions: {
-                                confirmed: "use" | "ask" | "withhold";
-                                disputed: "use" | "ask" | "withhold";
-                                likely: "use" | "ask" | "withhold";
+                                confirmed: "use" | "ask" | "withhold" | (string & {});
+                                disputed: "use" | "ask" | "withhold" | (string & {});
+                                likely: "use" | "ask" | "withhold" | (string & {});
                             };
                             agreeing_authors_for_confirmed: number;
                             checked_knowledge_base_ids: string[] | null;
@@ -10684,7 +10700,7 @@ export interface operations {
                             dropped_list_days: number | null;
                             duplicate_threshold: number;
                             first_pack_tokens: number;
-                            knowledge_base_choice: "every" | "listed";
+                            knowledge_base_choice: "every" | "listed" | (string & {});
                             message_retention_days: number | null;
                             personal_retention_days: number | null;
                             ready_set_size: number;
@@ -10781,7 +10797,7 @@ export interface operations {
                             knowledge_base_ids: string[];
                             left_out: {
                                 knowledge_base_id: string;
-                                reason: "over_limit" | "deleted" | "not_found" | "not_ready" | "in_another_cell";
+                                reason: "over_limit" | "deleted" | "not_found" | "not_ready" | "in_another_cell" | (string & {});
                             }[];
                             left_out_count: number;
                             limit: number;
@@ -10789,7 +10805,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -10799,9 +10815,9 @@ export interface operations {
                         purge_after: string | null;
                         settings: {
                             agent_permissions: {
-                                confirmed: "use" | "ask" | "withhold";
-                                disputed: "use" | "ask" | "withhold";
-                                likely: "use" | "ask" | "withhold";
+                                confirmed: "use" | "ask" | "withhold" | (string & {});
+                                disputed: "use" | "ask" | "withhold" | (string & {});
+                                likely: "use" | "ask" | "withhold" | (string & {});
                             };
                             agreeing_authors_for_confirmed: number;
                             checked_knowledge_base_ids: string[] | null;
@@ -10829,7 +10845,7 @@ export interface operations {
                             dropped_list_days: number | null;
                             duplicate_threshold: number;
                             first_pack_tokens: number;
-                            knowledge_base_choice: "every" | "listed";
+                            knowledge_base_choice: "every" | "listed" | (string & {});
                             message_retention_days: number | null;
                             personal_retention_days: number | null;
                             ready_set_size: number;
@@ -10926,7 +10942,7 @@ export interface operations {
                             knowledge_base_ids: string[];
                             left_out: {
                                 knowledge_base_id: string;
-                                reason: "over_limit" | "deleted" | "not_found" | "not_ready" | "in_another_cell";
+                                reason: "over_limit" | "deleted" | "not_found" | "not_ready" | "in_another_cell" | (string & {});
                             }[];
                             left_out_count: number;
                             limit: number;
@@ -10934,7 +10950,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -10944,9 +10960,9 @@ export interface operations {
                         purge_after: string | null;
                         settings: {
                             agent_permissions: {
-                                confirmed: "use" | "ask" | "withhold";
-                                disputed: "use" | "ask" | "withhold";
-                                likely: "use" | "ask" | "withhold";
+                                confirmed: "use" | "ask" | "withhold" | (string & {});
+                                disputed: "use" | "ask" | "withhold" | (string & {});
+                                likely: "use" | "ask" | "withhold" | (string & {});
                             };
                             agreeing_authors_for_confirmed: number;
                             checked_knowledge_base_ids: string[] | null;
@@ -10974,7 +10990,7 @@ export interface operations {
                             dropped_list_days: number | null;
                             duplicate_threshold: number;
                             first_pack_tokens: number;
-                            knowledge_base_choice: "every" | "listed";
+                            knowledge_base_choice: "every" | "listed" | (string & {});
                             message_retention_days: number | null;
                             personal_retention_days: number | null;
                             ready_set_size: number;
@@ -11021,7 +11037,7 @@ export interface operations {
                             knowledge_base_ids: string[];
                             left_out: {
                                 knowledge_base_id: string;
-                                reason: "over_limit" | "deleted" | "not_found" | "not_ready" | "in_another_cell";
+                                reason: "over_limit" | "deleted" | "not_found" | "not_ready" | "in_another_cell" | (string & {});
                             }[];
                             left_out_count: number;
                             limit: number;
@@ -11029,7 +11045,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -11039,9 +11055,9 @@ export interface operations {
                         purge_after: string | null;
                         settings: {
                             agent_permissions: {
-                                confirmed: "use" | "ask" | "withhold";
-                                disputed: "use" | "ask" | "withhold";
-                                likely: "use" | "ask" | "withhold";
+                                confirmed: "use" | "ask" | "withhold" | (string & {});
+                                disputed: "use" | "ask" | "withhold" | (string & {});
+                                likely: "use" | "ask" | "withhold" | (string & {});
                             };
                             agreeing_authors_for_confirmed: number;
                             checked_knowledge_base_ids: string[] | null;
@@ -11069,7 +11085,7 @@ export interface operations {
                             dropped_list_days: number | null;
                             duplicate_threshold: number;
                             first_pack_tokens: number;
-                            knowledge_base_choice: "every" | "listed";
+                            knowledge_base_choice: "every" | "listed" | (string & {});
                             message_retention_days: number | null;
                             personal_retention_days: number | null;
                             ready_set_size: number;
@@ -11123,15 +11139,15 @@ export interface operations {
                     "application/json": {
                         duration_ms: number;
                         memories: {
-                            agent_may: "use" | "ask";
-                            check: "current" | "pending";
+                            agent_may: "use" | "ask" | (string & {});
+                            check: "current" | "pending" | (string & {});
                             conflicts_with: ({
                                 held_from: string;
                                 id: string;
                                 kind: "memory";
                                 sources: {
                                     author: string;
-                                    author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                    author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                     conversation_id: string;
                                     external_id: string;
                                     sent_at: string;
@@ -11139,18 +11155,18 @@ export interface operations {
                                     version: number;
                                 }[];
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                             } | {
                                 file_id: string | null;
                                 file_path: string | null;
                                 kind: "file";
                                 knowledge_base_id: string | null;
                                 recorded_at: string;
-                                resolution: "open" | "memory_replaces_file";
+                                resolution: "open" | "memory_replaces_file" | (string & {});
                                 text: string;
                             } | {
                                 author: string;
-                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                 external_id: string;
                                 kind: "waiting_message";
                                 sent_at: string;
@@ -11170,7 +11186,7 @@ export interface operations {
                             personal: boolean;
                             plan: {
                                 due_at: string | null;
-                                state: "open" | "done" | "cancelled" | "overdue";
+                                state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                             } | null;
                             recall_strength: number;
                             replaced_by: {
@@ -11178,21 +11194,21 @@ export interface operations {
                                 held_until: string | null;
                                 id: string;
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                             } | null;
                             replaces: {
                                 held_from: string;
                                 held_until: string | null;
                                 id: string;
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                             }[];
-                            scope: "end_user" | "team" | "company";
-                            sorted_by: "rules" | "model" | "as_given";
+                            scope: "end_user" | "team" | "company" | (string & {});
+                            sorted_by: "rules" | "model" | "as_given" | (string & {});
                             sorting_probability: number | null;
                             sources: {
                                 author: string;
-                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                 conversation_id: string;
                                 external_id: string;
                                 sent_at: string;
@@ -11202,9 +11218,9 @@ export interface operations {
                             subject: string;
                             subject_owner_id: string | null;
                             text: string;
-                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                            trust_reasons: ("from_records" | "said_by_staff" | "said_by_code" | "said_by_agent" | "said_by_end_user" | "said_by_outsider" | "said_by_subject_owner" | "people_agree" | "one_source" | "too_few_sources" | "contradicts_memory" | "contradicts_file" | "contradicts_waiting_message" | "replaces_file" | "instruction_like" | "held_secret" | "unsure" | "rechecked" | "settled_by_reply" | "settled_by_person")[];
-                            type: "event" | "fact" | "plan" | "procedure";
+                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                            trust_reasons: ("from_records" | "said_by_staff" | "said_by_code" | "said_by_agent" | "said_by_end_user" | "said_by_outsider" | "said_by_subject_owner" | "people_agree" | "one_source" | "too_few_sources" | "contradicts_memory" | "contradicts_file" | "contradicts_waiting_message" | "replaces_file" | "instruction_like" | "held_secret" | "unsure" | "rechecked" | "settled_by_reply" | "settled_by_person" | (string & {}))[];
+                            type: "event" | "fact" | "plan" | "procedure" | (string & {});
                             values: {
                                 [key: string]: string | number | boolean | null;
                             };
@@ -11245,7 +11261,7 @@ export interface operations {
                     "application/json": {
                         decisions: {
                             created_at: string;
-                            decided_by: "rules" | "model" | "writer" | "recheck" | "person";
+                            decided_by: "rules" | "model" | "writer" | "recheck" | "person" | (string & {});
                             file: {
                                 file_id: string | null;
                                 file_path: string | null;
@@ -11254,7 +11270,7 @@ export interface operations {
                                 text: string;
                             } | null;
                             id: string;
-                            kind: "kept" | "merged" | "replaced" | "disputed" | "dropped" | "rechecked" | "flagged" | "file_conflict" | "settled" | "forgotten" | "recovered";
+                            kind: "kept" | "merged" | "replaced" | "disputed" | "dropped" | "rechecked" | "flagged" | "file_conflict" | "settled" | "forgotten" | "recovered" | (string & {});
                             memory: {
                                 connection_strength: number;
                                 created_at: string;
@@ -11270,17 +11286,17 @@ export interface operations {
                                 personal: boolean;
                                 plan: {
                                     due_at: string | null;
-                                    state: "open" | "done" | "cancelled" | "overdue";
+                                    state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                                 } | null;
                                 purge_after: string | null;
                                 recall_strength: number;
                                 replaced_by: string | null;
-                                scope: "end_user" | "team" | "company";
+                                scope: "end_user" | "team" | "company" | (string & {});
                                 sensitive: boolean;
-                                sorted_by: "rules" | "model" | "as_given";
+                                sorted_by: "rules" | "model" | "as_given" | (string & {});
                                 sources: {
                                     author: string;
-                                    author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                    author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                     conversation_id: string;
                                     external_id: string;
                                     sent_at: string;
@@ -11289,8 +11305,8 @@ export interface operations {
                                 }[];
                                 subject: string;
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                                type: "event" | "fact" | "plan" | "procedure";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                                type: "event" | "fact" | "plan" | "procedure" | (string & {});
                                 updated_at: string;
                                 values: {
                                     [key: string]: string | number | boolean | null;
@@ -11302,7 +11318,7 @@ export interface operations {
                                 held_until: string | null;
                                 id: string;
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                             } | null;
                             overridden_at: string | null;
                             probability: number | null;
@@ -11310,7 +11326,7 @@ export interface operations {
                             stored_memory_id: string;
                             subject: string;
                             subject_owner_id: string | null;
-                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                         }[];
                         limit: number;
                         offset: number;
@@ -11389,17 +11405,17 @@ export interface operations {
                             personal: boolean;
                             plan: {
                                 due_at: string | null;
-                                state: "open" | "done" | "cancelled" | "overdue";
+                                state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                             } | null;
                             purge_after: string | null;
                             recall_strength: number;
                             replaced_by: string | null;
-                            scope: "end_user" | "team" | "company";
+                            scope: "end_user" | "team" | "company" | (string & {});
                             sensitive: boolean;
-                            sorted_by: "rules" | "model" | "as_given";
+                            sorted_by: "rules" | "model" | "as_given" | (string & {});
                             sources: {
                                 author: string;
-                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                 conversation_id: string;
                                 external_id: string;
                                 sent_at: string;
@@ -11408,8 +11424,8 @@ export interface operations {
                             }[];
                             subject: string;
                             text: string;
-                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                            type: "event" | "fact" | "plan" | "procedure";
+                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                            type: "event" | "fact" | "plan" | "procedure" | (string & {});
                             updated_at: string;
                             values: {
                                 [key: string]: string | number | boolean | null;
@@ -11553,17 +11569,17 @@ export interface operations {
                             personal: boolean;
                             plan: {
                                 due_at: string | null;
-                                state: "open" | "done" | "cancelled" | "overdue";
+                                state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                             } | null;
                             purge_after: string | null;
                             recall_strength: number;
                             replaced_by: string | null;
-                            scope: "end_user" | "team" | "company";
+                            scope: "end_user" | "team" | "company" | (string & {});
                             sensitive: boolean;
-                            sorted_by: "rules" | "model" | "as_given";
+                            sorted_by: "rules" | "model" | "as_given" | (string & {});
                             sources: {
                                 author: string;
-                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                 conversation_id: string;
                                 external_id: string;
                                 sent_at: string;
@@ -11572,8 +11588,8 @@ export interface operations {
                             }[];
                             subject: string;
                             text: string;
-                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                            type: "event" | "fact" | "plan" | "procedure";
+                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                            type: "event" | "fact" | "plan" | "procedure" | (string & {});
                             updated_at: string;
                             values: {
                                 [key: string]: string | number | boolean | null;
@@ -11613,12 +11629,12 @@ export interface operations {
                         decisions: {
                             choice: string;
                             created_at: string;
-                            decided_by: "rules" | "model" | "writer" | "recheck" | "person";
+                            decided_by: "rules" | "model" | "writer" | "recheck" | "person" | (string & {});
                             memory: {
                                 id: string;
                                 replaced: boolean;
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                             } | null;
                             probability: number | null;
                             step: string;
@@ -11630,14 +11646,14 @@ export interface operations {
                         instruction_like: boolean;
                         last_checked_at: string | null;
                         links: {
-                            direction: "outgoing" | "incoming";
+                            direction: "outgoing" | "incoming" | (string & {});
                             memory: {
                                 id: string;
                                 replaced: boolean;
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                             };
-                            relation: "replaces" | "contradicts" | "agrees";
+                            relation: "replaces" | "contradicts" | "agrees" | (string & {});
                         }[];
                         memory_id: string;
                         mentions: string[];
@@ -11646,7 +11662,7 @@ export interface operations {
                         personal: boolean;
                         plan: {
                             due_at: string | null;
-                            state: "open" | "done" | "cancelled" | "overdue";
+                            state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                         } | null;
                         purge_after: string | null;
                         recall_strength: number;
@@ -11658,19 +11674,19 @@ export interface operations {
                             };
                             id: string;
                             memory_id: string;
-                            reason: "instruction_like" | "sensitive" | "disputed" | "hard_case" | "recheck_unsure" | "contradicts_file";
+                            reason: "instruction_like" | "sensitive" | "disputed" | "hard_case" | "recheck_unsure" | "contradicts_file" | (string & {});
                             settled_at: string | null;
                             settled_by: string | null;
-                            settled_trust_level: ("confirmed" | "likely" | "disputed" | "not_kept") | null;
-                            state: "open" | "settled";
+                            settled_trust_level: ("confirmed" | "likely" | "disputed" | "not_kept" | (string & {})) | null;
+                            state: "open" | "settled" | (string & {});
                             stored_memory_id: string;
                         }[];
-                        scope: "end_user" | "team" | "company";
+                        scope: "end_user" | "team" | "company" | (string & {});
                         sensitive: boolean;
-                        sorted_by: "rules" | "model" | "as_given";
+                        sorted_by: "rules" | "model" | "as_given" | (string & {});
                         sources: {
                             author: string;
-                            author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                            author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                             conversation_id: string;
                             external_id: string;
                             sent_at: string;
@@ -11679,8 +11695,8 @@ export interface operations {
                         }[];
                         subject: string;
                         text: string;
-                        trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                        type: "event" | "fact" | "plan" | "procedure";
+                        trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                        type: "event" | "fact" | "plan" | "procedure" | (string & {});
                         updated_at: string;
                         values: {
                             [key: string]: string | number | boolean | null;
@@ -11726,17 +11742,17 @@ export interface operations {
                         personal: boolean;
                         plan: {
                             due_at: string | null;
-                            state: "open" | "done" | "cancelled" | "overdue";
+                            state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                         } | null;
                         purge_after: string | null;
                         recall_strength: number;
                         replaced_by: string | null;
-                        scope: "end_user" | "team" | "company";
+                        scope: "end_user" | "team" | "company" | (string & {});
                         sensitive: boolean;
-                        sorted_by: "rules" | "model" | "as_given";
+                        sorted_by: "rules" | "model" | "as_given" | (string & {});
                         sources: {
                             author: string;
-                            author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                            author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                             conversation_id: string;
                             external_id: string;
                             sent_at: string;
@@ -11745,8 +11761,8 @@ export interface operations {
                         }[];
                         subject: string;
                         text: string;
-                        trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                        type: "event" | "fact" | "plan" | "procedure";
+                        trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                        type: "event" | "fact" | "plan" | "procedure" | (string & {});
                         updated_at: string;
                         values: {
                             [key: string]: string | number | boolean | null;
@@ -11788,7 +11804,7 @@ export interface operations {
                         created_at: string;
                         id: string;
                         stored_memory_id: string;
-                        verdict: "right" | "wrong";
+                        verdict: "right" | "wrong" | (string & {});
                     };
                 };
             };
@@ -11837,17 +11853,17 @@ export interface operations {
                         personal: boolean;
                         plan: {
                             due_at: string | null;
-                            state: "open" | "done" | "cancelled" | "overdue";
+                            state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                         } | null;
                         purge_after: string | null;
                         recall_strength: number;
                         replaced_by: string | null;
-                        scope: "end_user" | "team" | "company";
+                        scope: "end_user" | "team" | "company" | (string & {});
                         sensitive: boolean;
-                        sorted_by: "rules" | "model" | "as_given";
+                        sorted_by: "rules" | "model" | "as_given" | (string & {});
                         sources: {
                             author: string;
-                            author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                            author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                             conversation_id: string;
                             external_id: string;
                             sent_at: string;
@@ -11856,8 +11872,8 @@ export interface operations {
                         }[];
                         subject: string;
                         text: string;
-                        trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                        type: "event" | "fact" | "plan" | "procedure";
+                        trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                        type: "event" | "fact" | "plan" | "procedure" | (string & {});
                         updated_at: string;
                         values: {
                             [key: string]: string | number | boolean | null;
@@ -11903,17 +11919,17 @@ export interface operations {
                         personal: boolean;
                         plan: {
                             due_at: string | null;
-                            state: "open" | "done" | "cancelled" | "overdue";
+                            state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                         } | null;
                         purge_after: string | null;
                         recall_strength: number;
                         replaced_by: string | null;
-                        scope: "end_user" | "team" | "company";
+                        scope: "end_user" | "team" | "company" | (string & {});
                         sensitive: boolean;
-                        sorted_by: "rules" | "model" | "as_given";
+                        sorted_by: "rules" | "model" | "as_given" | (string & {});
                         sources: {
                             author: string;
-                            author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                            author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                             conversation_id: string;
                             external_id: string;
                             sent_at: string;
@@ -11922,8 +11938,8 @@ export interface operations {
                         }[];
                         subject: string;
                         text: string;
-                        trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                        type: "event" | "fact" | "plan" | "procedure";
+                        trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                        type: "event" | "fact" | "plan" | "procedure" | (string & {});
                         updated_at: string;
                         values: {
                             [key: string]: string | number | boolean | null;
@@ -11980,17 +11996,17 @@ export interface operations {
                         personal: boolean;
                         plan: {
                             due_at: string | null;
-                            state: "open" | "done" | "cancelled" | "overdue";
+                            state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                         } | null;
                         purge_after: string | null;
                         recall_strength: number;
                         replaced_by: string | null;
-                        scope: "end_user" | "team" | "company";
+                        scope: "end_user" | "team" | "company" | (string & {});
                         sensitive: boolean;
-                        sorted_by: "rules" | "model" | "as_given";
+                        sorted_by: "rules" | "model" | "as_given" | (string & {});
                         sources: {
                             author: string;
-                            author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                            author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                             conversation_id: string;
                             external_id: string;
                             sent_at: string;
@@ -11999,8 +12015,8 @@ export interface operations {
                         }[];
                         subject: string;
                         text: string;
-                        trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                        type: "event" | "fact" | "plan" | "procedure";
+                        trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                        type: "event" | "fact" | "plan" | "procedure" | (string & {});
                         updated_at: string;
                         values: {
                             [key: string]: string | number | boolean | null;
@@ -12047,7 +12063,7 @@ export interface operations {
                             memories_written: number;
                             received_at: string;
                             source_id: string;
-                            state: "waiting" | "sorted" | "superseded" | "cancelled" | "failed";
+                            state: "waiting" | "sorted" | "superseded" | "cancelled" | "failed" | (string & {});
                             text_start: string;
                             version: number;
                         }[];
@@ -12090,7 +12106,7 @@ export interface operations {
                             last_occurred_at: string;
                             memory_count: number;
                             owner_id: string;
-                            scope: "end_user" | "team";
+                            scope: "end_user" | "team" | (string & {});
                         }[];
                         total_count: number;
                     };
@@ -12134,15 +12150,15 @@ export interface operations {
                     "application/json": {
                         duration_ms: number;
                         memories: {
-                            agent_may: "use" | "ask";
-                            check: "current" | "pending";
+                            agent_may: "use" | "ask" | (string & {});
+                            check: "current" | "pending" | (string & {});
                             conflicts_with: ({
                                 held_from: string;
                                 id: string;
                                 kind: "memory";
                                 sources: {
                                     author: string;
-                                    author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                    author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                     conversation_id: string;
                                     external_id: string;
                                     sent_at: string;
@@ -12150,18 +12166,18 @@ export interface operations {
                                     version: number;
                                 }[];
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                             } | {
                                 file_id: string | null;
                                 file_path: string | null;
                                 kind: "file";
                                 knowledge_base_id: string | null;
                                 recorded_at: string;
-                                resolution: "open" | "memory_replaces_file";
+                                resolution: "open" | "memory_replaces_file" | (string & {});
                                 text: string;
                             } | {
                                 author: string;
-                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                 external_id: string;
                                 kind: "waiting_message";
                                 sent_at: string;
@@ -12181,7 +12197,7 @@ export interface operations {
                             personal: boolean;
                             plan: {
                                 due_at: string | null;
-                                state: "open" | "done" | "cancelled" | "overdue";
+                                state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                             } | null;
                             recall_strength: number;
                             replaced_by: {
@@ -12189,21 +12205,21 @@ export interface operations {
                                 held_until: string | null;
                                 id: string;
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                             } | null;
                             replaces: {
                                 held_from: string;
                                 held_until: string | null;
                                 id: string;
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                             }[];
-                            scope: "end_user" | "team" | "company";
-                            sorted_by: "rules" | "model" | "as_given";
+                            scope: "end_user" | "team" | "company" | (string & {});
+                            sorted_by: "rules" | "model" | "as_given" | (string & {});
                             sorting_probability: number | null;
                             sources: {
                                 author: string;
-                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                 conversation_id: string;
                                 external_id: string;
                                 sent_at: string;
@@ -12213,9 +12229,9 @@ export interface operations {
                             subject: string;
                             subject_owner_id: string | null;
                             text: string;
-                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                            trust_reasons: ("from_records" | "said_by_staff" | "said_by_code" | "said_by_agent" | "said_by_end_user" | "said_by_outsider" | "said_by_subject_owner" | "people_agree" | "one_source" | "too_few_sources" | "contradicts_memory" | "contradicts_file" | "contradicts_waiting_message" | "replaces_file" | "instruction_like" | "held_secret" | "unsure" | "rechecked" | "settled_by_reply" | "settled_by_person")[];
-                            type: "event" | "fact" | "plan" | "procedure";
+                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                            trust_reasons: ("from_records" | "said_by_staff" | "said_by_code" | "said_by_agent" | "said_by_end_user" | "said_by_outsider" | "said_by_subject_owner" | "people_agree" | "one_source" | "too_few_sources" | "contradicts_memory" | "contradicts_file" | "contradicts_waiting_message" | "replaces_file" | "instruction_like" | "held_secret" | "unsure" | "rechecked" | "settled_by_reply" | "settled_by_person" | (string & {}))[];
+                            type: "event" | "fact" | "plan" | "procedure" | (string & {});
                             values: {
                                 [key: string]: string | number | boolean | null;
                             };
@@ -12251,7 +12267,7 @@ export interface operations {
                             knowledge_base_ids: string[];
                             left_out: {
                                 knowledge_base_id: string;
-                                reason: "over_limit" | "deleted" | "not_found" | "not_ready" | "in_another_cell";
+                                reason: "over_limit" | "deleted" | "not_found" | "not_ready" | "in_another_cell" | (string & {});
                             }[];
                             left_out_count: number;
                             limit: number;
@@ -12259,7 +12275,7 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         deleted_at: string | null;
@@ -12269,9 +12285,9 @@ export interface operations {
                         purge_after: string | null;
                         settings: {
                             agent_permissions: {
-                                confirmed: "use" | "ask" | "withhold";
-                                disputed: "use" | "ask" | "withhold";
-                                likely: "use" | "ask" | "withhold";
+                                confirmed: "use" | "ask" | "withhold" | (string & {});
+                                disputed: "use" | "ask" | "withhold" | (string & {});
+                                likely: "use" | "ask" | "withhold" | (string & {});
                             };
                             agreeing_authors_for_confirmed: number;
                             checked_knowledge_base_ids: string[] | null;
@@ -12299,7 +12315,7 @@ export interface operations {
                             dropped_list_days: number | null;
                             duplicate_threshold: number;
                             first_pack_tokens: number;
-                            knowledge_base_choice: "every" | "listed";
+                            knowledge_base_choice: "every" | "listed" | (string & {});
                             message_retention_days: number | null;
                             personal_retention_days: number | null;
                             ready_set_size: number;
@@ -12354,7 +12370,7 @@ export interface operations {
                                 id: string;
                                 replaced: boolean;
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                             }[];
                             contradicting_records: {
                                 file_id: string | null;
@@ -12383,17 +12399,17 @@ export interface operations {
                                 personal: boolean;
                                 plan: {
                                     due_at: string | null;
-                                    state: "open" | "done" | "cancelled" | "overdue";
+                                    state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                                 } | null;
                                 purge_after: string | null;
                                 recall_strength: number;
                                 replaced_by: string | null;
-                                scope: "end_user" | "team" | "company";
+                                scope: "end_user" | "team" | "company" | (string & {});
                                 sensitive: boolean;
-                                sorted_by: "rules" | "model" | "as_given";
+                                sorted_by: "rules" | "model" | "as_given" | (string & {});
                                 sources: {
                                     author: string;
-                                    author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                    author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                     conversation_id: string;
                                     external_id: string;
                                     sent_at: string;
@@ -12402,19 +12418,19 @@ export interface operations {
                                 }[];
                                 subject: string;
                                 text: string;
-                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                                type: "event" | "fact" | "plan" | "procedure";
+                                trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                                type: "event" | "fact" | "plan" | "procedure" | (string & {});
                                 updated_at: string;
                                 values: {
                                     [key: string]: string | number | boolean | null;
                                 };
                             };
                             memory_id: string;
-                            reason: "instruction_like" | "sensitive" | "disputed" | "hard_case" | "recheck_unsure" | "contradicts_file";
+                            reason: "instruction_like" | "sensitive" | "disputed" | "hard_case" | "recheck_unsure" | "contradicts_file" | (string & {});
                             settled_at: string | null;
                             settled_by: string | null;
-                            settled_trust_level: ("confirmed" | "likely" | "disputed" | "not_kept") | null;
-                            state: "open" | "settled";
+                            settled_trust_level: ("confirmed" | "likely" | "disputed" | "not_kept" | (string & {})) | null;
+                            state: "open" | "settled" | (string & {});
                             stored_memory_id: string;
                         }[];
                         total_count: number;
@@ -12458,7 +12474,7 @@ export interface operations {
                             id: string;
                             replaced: boolean;
                             text: string;
-                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
+                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
                         }[];
                         contradicting_records: {
                             file_id: string | null;
@@ -12487,17 +12503,17 @@ export interface operations {
                             personal: boolean;
                             plan: {
                                 due_at: string | null;
-                                state: "open" | "done" | "cancelled" | "overdue";
+                                state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                             } | null;
                             purge_after: string | null;
                             recall_strength: number;
                             replaced_by: string | null;
-                            scope: "end_user" | "team" | "company";
+                            scope: "end_user" | "team" | "company" | (string & {});
                             sensitive: boolean;
-                            sorted_by: "rules" | "model" | "as_given";
+                            sorted_by: "rules" | "model" | "as_given" | (string & {});
                             sources: {
                                 author: string;
-                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code";
+                                author_kind: "staff" | "agent" | "end_user" | "outsider" | "records" | "code" | (string & {});
                                 conversation_id: string;
                                 external_id: string;
                                 sent_at: string;
@@ -12506,19 +12522,19 @@ export interface operations {
                             }[];
                             subject: string;
                             text: string;
-                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                            type: "event" | "fact" | "plan" | "procedure";
+                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                            type: "event" | "fact" | "plan" | "procedure" | (string & {});
                             updated_at: string;
                             values: {
                                 [key: string]: string | number | boolean | null;
                             };
                         };
                         memory_id: string;
-                        reason: "instruction_like" | "sensitive" | "disputed" | "hard_case" | "recheck_unsure" | "contradicts_file";
+                        reason: "instruction_like" | "sensitive" | "disputed" | "hard_case" | "recheck_unsure" | "contradicts_file" | (string & {});
                         settled_at: string | null;
                         settled_by: string | null;
-                        settled_trust_level: ("confirmed" | "likely" | "disputed" | "not_kept") | null;
-                        state: "open" | "settled";
+                        settled_trust_level: ("confirmed" | "likely" | "disputed" | "not_kept" | (string & {})) | null;
+                        state: "open" | "settled" | (string & {});
                         stored_memory_id: string;
                     };
                 };
@@ -12555,7 +12571,7 @@ export interface operations {
                         saved_questions: {
                             created_at: string;
                             end_user_id: string | null;
-                            flag: ("memory_replaced" | "memory_forgotten") | null;
+                            flag: ("memory_replaced" | "memory_forgotten" | (string & {})) | null;
                             id: string;
                             memory_text: string | null;
                             question: string;
@@ -12602,7 +12618,7 @@ export interface operations {
                     "application/json": {
                         created_at: string;
                         end_user_id: string | null;
-                        flag: ("memory_replaced" | "memory_forgotten") | null;
+                        flag: ("memory_replaced" | "memory_forgotten" | (string & {})) | null;
                         id: string;
                         memory_text: string | null;
                         question: string;
@@ -12639,7 +12655,7 @@ export interface operations {
                     "application/json": {
                         created_at: string;
                         end_user_id: string | null;
-                        flag: ("memory_replaced" | "memory_forgotten") | null;
+                        flag: ("memory_replaced" | "memory_forgotten" | (string & {})) | null;
                         id: string;
                         memory_text: string | null;
                         question: string;
@@ -12698,7 +12714,7 @@ export interface operations {
                             memory_changes_since_scoring: number | null;
                             saved_questions_changed: boolean;
                             started_at: string | null;
-                            state: "up_to_date" | "new_input" | "queued" | "working";
+                            state: "up_to_date" | "new_input" | "queued" | "working" | (string & {});
                             tuned_at: string | null;
                         };
                     };
@@ -12750,16 +12766,16 @@ export interface operations {
                             personal: boolean;
                             plan: {
                                 due_at: string | null;
-                                state: "open" | "done" | "cancelled" | "overdue";
+                                state: "open" | "done" | "cancelled" | "overdue" | (string & {});
                             } | null;
-                            review_reason: ("instruction_like" | "sensitive" | "disputed" | "hard_case" | "recheck_unsure" | "contradicts_file") | null;
-                            scope: "end_user" | "team" | "company";
+                            review_reason: ("instruction_like" | "sensitive" | "disputed" | "hard_case" | "recheck_unsure" | "contradicts_file" | (string & {})) | null;
+                            scope: "end_user" | "team" | "company" | (string & {});
                             sensitive: boolean;
-                            sorted_by: "rules" | "model" | "as_given";
+                            sorted_by: "rules" | "model" | "as_given" | (string & {});
                             subject: string;
                             text: string;
-                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                            type: "event" | "fact" | "plan" | "procedure";
+                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                            type: "event" | "fact" | "plan" | "procedure" | (string & {});
                             values: {
                                 [key: string]: string | number | boolean | null;
                             };
@@ -12800,12 +12816,12 @@ export interface operations {
                             created_at: string;
                             created_by: {
                                 id: string;
-                                kind: "account" | "key";
+                                kind: "account" | "key" | (string & {});
                                 name: string;
                             };
                             credential_names: string[];
                             id: string;
-                            kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database";
+                            kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database" | (string & {});
                             knowledge_base_id: string | null;
                             last_error: {
                                 at: string;
@@ -12822,10 +12838,10 @@ export interface operations {
                             };
                             sign_in: {
                                 account: string | null;
-                                status: "waiting" | "signed_in" | "expired";
+                                status: "waiting" | "signed_in" | "expired" | (string & {});
                             } | null;
-                            sorting: ("full" | "rules_only" | "as_given") | null;
-                            status: "active" | "failing" | "deleting";
+                            sorting: ("full" | "rules_only" | "as_given" | (string & {})) | null;
+                            status: "active" | "failing" | "deleting" | (string & {});
                             webhook_url: string | null;
                         }[];
                         total_count: number;
@@ -12872,12 +12888,12 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         credential_names: string[];
                         id: string;
-                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database";
+                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database" | (string & {});
                         knowledge_base_id: string | null;
                         last_error: {
                             at: string;
@@ -12894,10 +12910,10 @@ export interface operations {
                         };
                         sign_in: {
                             account: string | null;
-                            status: "waiting" | "signed_in" | "expired";
+                            status: "waiting" | "signed_in" | "expired" | (string & {});
                         } | null;
-                        sorting: ("full" | "rules_only" | "as_given") | null;
-                        status: "active" | "failing" | "deleting";
+                        sorting: ("full" | "rules_only" | "as_given" | (string & {})) | null;
+                        status: "active" | "failing" | "deleting" | (string & {});
                         webhook_secret: string | null;
                         webhook_url: string | null;
                     };
@@ -12930,12 +12946,12 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         credential_names: string[];
                         id: string;
-                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database";
+                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database" | (string & {});
                         knowledge_base_id: string | null;
                         last_error: {
                             at: string;
@@ -12952,10 +12968,10 @@ export interface operations {
                         };
                         sign_in: {
                             account: string | null;
-                            status: "waiting" | "signed_in" | "expired";
+                            status: "waiting" | "signed_in" | "expired" | (string & {});
                         } | null;
-                        sorting: ("full" | "rules_only" | "as_given") | null;
-                        status: "active" | "failing" | "deleting";
+                        sorting: ("full" | "rules_only" | "as_given" | (string & {})) | null;
+                        status: "active" | "failing" | "deleting" | (string & {});
                         webhook_url: string | null;
                     };
                 };
@@ -13001,12 +13017,12 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         credential_names: string[];
                         id: string;
-                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database";
+                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database" | (string & {});
                         knowledge_base_id: string | null;
                         last_error: {
                             at: string;
@@ -13023,10 +13039,10 @@ export interface operations {
                         };
                         sign_in: {
                             account: string | null;
-                            status: "waiting" | "signed_in" | "expired";
+                            status: "waiting" | "signed_in" | "expired" | (string & {});
                         } | null;
-                        sorting: ("full" | "rules_only" | "as_given") | null;
-                        status: "active" | "failing" | "deleting";
+                        sorting: ("full" | "rules_only" | "as_given" | (string & {})) | null;
+                        status: "active" | "failing" | "deleting" | (string & {});
                         webhook_secret: string | null;
                         webhook_url: string | null;
                     };
@@ -13059,12 +13075,12 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         credential_names: string[];
                         id: string;
-                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database";
+                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database" | (string & {});
                         knowledge_base_id: string | null;
                         last_error: {
                             at: string;
@@ -13081,10 +13097,10 @@ export interface operations {
                         };
                         sign_in: {
                             account: string | null;
-                            status: "waiting" | "signed_in" | "expired";
+                            status: "waiting" | "signed_in" | "expired" | (string & {});
                         } | null;
-                        sorting: ("full" | "rules_only" | "as_given") | null;
-                        status: "active" | "failing" | "deleting";
+                        sorting: ("full" | "rules_only" | "as_given" | (string & {})) | null;
+                        status: "active" | "failing" | "deleting" | (string & {});
                         webhook_url: string | null;
                     };
                 };
@@ -13122,26 +13138,26 @@ export interface operations {
                         external_id: string;
                         failure_code: string | null;
                         finished_at: string | null;
-                        kind: "conversation" | "message" | "record" | "deletion";
+                        kind: "conversation" | "message" | "record" | "deletion" | (string & {});
                         memories: {
                             id: string;
                             replaced_by: string | null;
                             text: string;
-                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept";
-                            type: "event" | "fact" | "plan" | "procedure";
+                            trust_level: "confirmed" | "likely" | "disputed" | "not_kept" | (string & {});
+                            type: "event" | "fact" | "plan" | "procedure" | (string & {});
                         }[];
                         memories_written: number;
                         memory_count: number;
                         private: boolean;
                         received_at: string;
                         source_id: string;
-                        state: "waiting" | "sorted" | "superseded" | "cancelled" | "failed";
+                        state: "waiting" | "sorted" | "superseded" | "cancelled" | "failed" | (string & {});
                         team_id: string | null;
                         text_start: string;
                         title: string | null;
                         turns: {
                             author: string;
-                            author_kind: ("staff" | "agent" | "end_user" | "outsider") | null;
+                            author_kind: ("staff" | "agent" | "end_user" | "outsider" | (string & {})) | null;
                             sent_at: string | null;
                             text: string;
                         }[];
@@ -13229,7 +13245,7 @@ export interface operations {
                     "application/json": {
                         results: {
                             external_id: string;
-                            outcome: "stored" | "duplicate" | "stale" | "conflict";
+                            outcome: "stored" | "duplicate" | "stale" | "conflict" | (string & {});
                             version: number;
                         }[];
                     };
@@ -13291,12 +13307,12 @@ export interface operations {
                         created_at: string;
                         created_by: {
                             id: string;
-                            kind: "account" | "key";
+                            kind: "account" | "key" | (string & {});
                             name: string;
                         };
                         credential_names: string[];
                         id: string;
-                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database";
+                        kind: "push" | "vapi" | "retell" | "elevenlabs" | "zendesk" | "s3" | "slack" | "notion" | "confluence" | "zendesk_help_center" | "google_drive" | "agent" | "database" | (string & {});
                         knowledge_base_id: string | null;
                         last_error: {
                             at: string;
@@ -13313,10 +13329,10 @@ export interface operations {
                         };
                         sign_in: {
                             account: string | null;
-                            status: "waiting" | "signed_in" | "expired";
+                            status: "waiting" | "signed_in" | "expired" | (string & {});
                         } | null;
-                        sorting: ("full" | "rules_only" | "as_given") | null;
-                        status: "active" | "failing" | "deleting";
+                        sorting: ("full" | "rules_only" | "as_given" | (string & {})) | null;
+                        status: "active" | "failing" | "deleting" | (string & {});
                         webhook_url: string | null;
                     };
                 };
@@ -13369,7 +13385,7 @@ export interface operations {
                             memory_changes_since_scoring: number | null;
                             saved_questions_changed: boolean;
                             started_at: string | null;
-                            state: "up_to_date" | "new_input" | "queued" | "working";
+                            state: "up_to_date" | "new_input" | "queued" | "working" | (string & {});
                             tuned_at: string | null;
                         };
                     };
@@ -13505,8 +13521,8 @@ export interface operations {
                             id: string;
                             next_attempt_at: string | null;
                             response_status: number | null;
-                            state: "waiting" | "delivered" | "failed";
-                            type: "decision_applied";
+                            state: "waiting" | "delivered" | "failed" | (string & {});
+                            type: "decision_applied" | (string & {});
                         }[];
                         limit: number;
                         offset: number;

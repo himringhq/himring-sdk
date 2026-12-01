@@ -15,8 +15,8 @@ const MCP_SERVER_VERSION = v.parse(packageManifestSchema, createRequire(import.m
 const READINESS_REPORT_SCHEMA: JsonSchema = {
   type: 'object',
   properties: {
-    status: { type: 'string', enum: ['ready', 'not_ready'] },
-    dependencies: { type: 'object', additionalProperties: { type: 'string', enum: ['up', 'down'] } },
+    status: { type: 'string', 'x-extensible-enum': ['ready', 'not_ready'] },
+    dependencies: { type: 'object', additionalProperties: { type: 'string', 'x-extensible-enum': ['up', 'down'] } },
   },
   required: ['status', 'dependencies'],
 }

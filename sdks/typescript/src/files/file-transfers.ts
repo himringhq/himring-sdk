@@ -158,7 +158,10 @@ function checkedPartLayout(upload: UploadRecord, sizeBytes: number): void {
   const fits =
     upload.method === 'single'
       ? count === 1 && partBytes === sizeBytes
-      : Number.isSafeInteger(partBytes) && partBytes >= 1 && count === Math.ceil(sizeBytes / partBytes)
+      : upload.method === 'multipart' &&
+        Number.isSafeInteger(partBytes) &&
+        partBytes >= 1 &&
+        count === Math.ceil(sizeBytes / partBytes)
   if (upload.size_bytes !== sizeBytes || !fits) {
     throw new HimringApiError(
       'invalid_response',

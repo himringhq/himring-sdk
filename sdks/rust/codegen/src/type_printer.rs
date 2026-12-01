@@ -84,6 +84,16 @@ impl TypeCollector {
         if let Some(constant) = schema.get("const") {
             return literal_union(std::slice::from_ref(constant), &context.place);
         }
+        if context.direction == TypeDirection::Output
+            && schema.get("type").and_then(Value::as_str) == Some("string")
+            && let Some(values) = schema
+                .get("x-extensible-enum")
+                .or_else(|| schema.get("enum"))
+        {
+            let mut union = literal_union(list_at(Some(values)), &context.place)?;
+            union.extensible = true;
+            return Ok(union);
+        }
         if let Some(values) = schema.get("enum") {
             return literal_union(list_at(Some(values)), &context.place);
         }
@@ -161,9 +171,12 @@ impl TypeCollector {
             } else {
                 format!("{}Choice", context.name)
             };
-            members.push(RustType::Named(
-                self.literal_enum(name, &literals, context)?,
-            ));
+            members.push(RustType::Named(self.literal_enum(
+                name,
+                &literals,
+                union.extensible,
+                context,
+            )?));
         }
         let base = match members.len() {
             0 if union.nullable => return Ok(RustType::Json),
@@ -182,6 +195,7 @@ impl TypeCollector {
         &mut self,
         name: String,
         literals: &[String],
+        extensible: bool,
         context: &PrintContext,
     ) -> SpecResult<String> {
         let mut values = Vec::new();
@@ -199,7 +213,11 @@ impl TypeCollector {
             values.push((variant, literal.clone()));
         }
         self.register(
-            Definition::Literals(LiteralEnumModel { name, values }),
+            Definition::Literals(LiteralEnumModel {
+                name,
+                values,
+                extensible,
+            }),
             &context.place,
         )
     }

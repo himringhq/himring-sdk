@@ -89,7 +89,7 @@ pub(crate) fn checked_layout(
         (Some(count), Some(part_bytes), GetUploadOutputMethod::Single) => {
             count == 1 && part_bytes == size_bytes
         }
-        (Some(count), Some(part_bytes), _) => {
+        (Some(count), Some(part_bytes), GetUploadOutputMethod::Multipart) => {
             part_bytes >= 1
                 && count == size_bytes.div_ceil(part_bytes)
                 && count <= SIGNABLE_PART_NUMBER_MAXIMUM

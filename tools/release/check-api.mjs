@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 
+import { openDocumentResponses } from '../../sdks/typescript/codegen/response-schema.ts'
 import { loadSpecModel } from '../../sdks/typescript/codegen/spec-model.ts'
 
 const [baseline, candidate] = process.argv.slice(2)
@@ -25,6 +26,7 @@ function comparableDocument(directory, file) {
     delete code.anyOf
     code.type = 'string'
   }
+  openDocumentResponses(source, 'validation')
   return source
 }
 

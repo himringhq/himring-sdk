@@ -1381,7 +1381,7 @@ class AcceptInvitationOutput(TypedDict):
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | None
+    role: Literal["owner", "member"] | str | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -1494,7 +1494,7 @@ class AddMessagesInput(TypedDict):
 class AddMessagesOutputResultsItem(TypedDict):
     external_id: str
     version: float
-    outcome: Literal["stored", "duplicate", "stale", "conflict"]
+    outcome: Literal["stored", "duplicate", "stale", "conflict"] | str
 
 
 class AddMessagesOutput(TypedDict):
@@ -1676,9 +1676,9 @@ class AnswerQuestionOutputPassagesItem(TypedDict):
     chunk_id: str
     file_id: str
     file_path: str
-    file_kind: Literal[
-        "pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"
-    ]
+    file_kind: (
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
+    )
     version: float
     heading: str | None
     text: str
@@ -1701,7 +1701,7 @@ class AnswerQuestionOutputAnswerStatementsItem(TypedDict):
 
 
 class AnswerQuestionOutputAnswer(TypedDict):
-    status: Literal["answered", "not_in_passages", "no_passages", "unavailable"]
+    status: Literal["answered", "not_in_passages", "no_passages", "unavailable"] | str
     statements: list[AnswerQuestionOutputAnswerStatementsItem]
     passages_read: float
 
@@ -1858,9 +1858,11 @@ class CancelUploadOutputFile(TypedDict):
     id: str
     knowledge_base_id: str
     path: str
-    kind: Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+    kind: (
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
+    )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"]
+    status: Literal["queued", "processing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -1886,11 +1888,11 @@ class CancelUploadOutput(TypedDict):
     address: str | None
     size_bytes: float
     content_sha256: str
-    method: Literal["single", "multipart"]
+    method: Literal["single", "multipart"] | str
     part_bytes: float
     part_count: float
-    state: Literal["open", "checking", "completed", "failed"]
-    outcome: Literal["added", "new_version", "unchanged"] | None
+    state: Literal["open", "checking", "completed", "failed"] | str
+    outcome: Literal["added", "new_version", "unchanged"] | str | None
     file: CancelUploadOutputFile | None
     failure: CancelUploadOutputFailure | None
     created_at: str
@@ -2036,13 +2038,16 @@ class ChangeTableColumnsOutputMigration(TypedDict):
 
 class ChangeTableColumnsOutputPreviewRowChecksItem(TypedDict):
     column: str
-    check: Literal[
-        "holds_nulls",
-        "values_do_not_convert",
-        "values_change_form",
-        "values_removed",
-        "rows_need_value",
-    ]
+    check: (
+        Literal[
+            "holds_nulls",
+            "values_do_not_convert",
+            "values_change_form",
+            "values_removed",
+            "rows_need_value",
+        ]
+        | str
+    )
     rows: float
     rows_capped: bool
     blocks_change: bool
@@ -2166,7 +2171,7 @@ class CompactDatabaseInput(TypedDict):
 
 
 class CompactDatabaseOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -2175,17 +2180,17 @@ class CompactDatabaseOutputSize(TypedDict):
     used_bytes: int
     file_bytes: int
     limit_bytes: int
-    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"]
+    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"] | str
     measured_at: str
 
 
 class CompactDatabaseOutputCompaction(TypedDict):
-    state: Literal["running", "finished", "failed"]
+    state: Literal["running", "finished", "failed"] | str
     started_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
-    failure_code: Literal["interrupted", "disk_full", "failed"] | None
+    failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
 class CompactDatabaseOutput(TypedDict):
@@ -2247,20 +2252,20 @@ class CompareIndexSearchOutputSavedBm25(TypedDict):
 
 class CompareIndexSearchOutputSavedPreviewSort(TypedDict):
     field: str
-    direction: Literal["asc", "desc"]
+    direction: Literal["asc", "desc"] | str
 
 
 class CompareIndexSearchOutputSavedPreviewTuning(TypedDict, total=False):
     fields: list[str]
     boosts: dict[str, float]
-    term_match: float | Literal["all", "any"]
+    term_match: float | Literal["all", "any"] | str
     tolerance: float
     prefix_length: float
     exact: bool
     prefix: bool
     partial_words: bool
     minimum_score: float
-    fusion: Literal["rrf", "linear"]
+    fusion: Literal["rrf", "linear"] | str
     fusion_constant: float
     vector_weight: float
     minimum_similarity: float
@@ -2286,7 +2291,7 @@ class CompareIndexSearchOutputSavedPreviewFacetsItemValuesItem(
 
 class CompareIndexSearchOutputSavedPreviewFacetsItem(TypedDict):
     field: str
-    counted: Literal["matches", "result_window"]
+    counted: Literal["matches", "result_window"] | str
     values: list[CompareIndexSearchOutputSavedPreviewFacetsItemValuesItem]
     error_bound: float
 
@@ -2348,9 +2353,9 @@ class CompareIndexSearchOutputSavedPreviewResultsItem(TypedDict):
 
 
 class CompareIndexSearchOutputSavedPreview(TypedDict):
-    mode: Literal["keyword", "vector", "hybrid"]
+    mode: Literal["keyword", "vector", "hybrid"] | str
     vector_field: str | None
-    fusion: Literal["rrf", "linear"] | None
+    fusion: Literal["rrf", "linear"] | str | None
     fusion_constant: float | None
     vector_weight: float | None
     sort: CompareIndexSearchOutputSavedPreviewSort | None
@@ -2378,20 +2383,20 @@ class CompareIndexSearchOutputTunedBm25(TypedDict):
 
 class CompareIndexSearchOutputTunedPreviewSort(TypedDict):
     field: str
-    direction: Literal["asc", "desc"]
+    direction: Literal["asc", "desc"] | str
 
 
 class CompareIndexSearchOutputTunedPreviewTuning(TypedDict, total=False):
     fields: list[str]
     boosts: dict[str, float]
-    term_match: float | Literal["all", "any"]
+    term_match: float | Literal["all", "any"] | str
     tolerance: float
     prefix_length: float
     exact: bool
     prefix: bool
     partial_words: bool
     minimum_score: float
-    fusion: Literal["rrf", "linear"]
+    fusion: Literal["rrf", "linear"] | str
     fusion_constant: float
     vector_weight: float
     minimum_similarity: float
@@ -2417,7 +2422,7 @@ class CompareIndexSearchOutputTunedPreviewFacetsItemValuesItem(
 
 class CompareIndexSearchOutputTunedPreviewFacetsItem(TypedDict):
     field: str
-    counted: Literal["matches", "result_window"]
+    counted: Literal["matches", "result_window"] | str
     values: list[CompareIndexSearchOutputTunedPreviewFacetsItemValuesItem]
     error_bound: float
 
@@ -2479,9 +2484,9 @@ class CompareIndexSearchOutputTunedPreviewResultsItem(TypedDict):
 
 
 class CompareIndexSearchOutputTunedPreview(TypedDict):
-    mode: Literal["keyword", "vector", "hybrid"]
+    mode: Literal["keyword", "vector", "hybrid"] | str
     vector_field: str | None
-    fusion: Literal["rrf", "linear"] | None
+    fusion: Literal["rrf", "linear"] | str | None
     fusion_constant: float | None
     vector_weight: float | None
     sort: CompareIndexSearchOutputTunedPreviewSort | None
@@ -2535,9 +2540,11 @@ class CompleteUploadOutputFile(TypedDict):
     id: str
     knowledge_base_id: str
     path: str
-    kind: Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+    kind: (
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
+    )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"]
+    status: Literal["queued", "processing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -2563,11 +2570,11 @@ class CompleteUploadOutput(TypedDict):
     address: str | None
     size_bytes: float
     content_sha256: str
-    method: Literal["single", "multipart"]
+    method: Literal["single", "multipart"] | str
     part_bytes: float
     part_count: float
-    state: Literal["open", "checking", "completed", "failed"]
-    outcome: Literal["added", "new_version", "unchanged"] | None
+    state: Literal["open", "checking", "completed", "failed"] | str
+    outcome: Literal["added", "new_version", "unchanged"] | str | None
     file: CompleteUploadOutputFile | None
     failure: CompleteUploadOutputFailure | None
     created_at: str
@@ -2605,7 +2612,7 @@ class ConfirmSecondFactorSetupOutputSessionAccount(TypedDict):
     id: str
     email: str
     name: str
-    status: Literal["pending", "approved", "rejected"]
+    status: Literal["pending", "approved", "rejected"] | str
     created_at: str
     decided_at: str | None
     is_operator: bool
@@ -2696,17 +2703,17 @@ class CreateApiKeyInput(_CreateApiKeyInputRequired, total=False):
 
 
 class CreateApiKeyOutputApiKeyPermissionsDatabases(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
 class CreateApiKeyOutputApiKeyPermissionsIndexes(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
 class CreateApiKeyOutputApiKeyPermissionsKnowledgeBases(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
@@ -2716,11 +2723,11 @@ class CreateApiKeyOutputApiKeyPermissionsDevices(TypedDict):
 
 
 class CreateApiKeyOutputApiKeyPermissionsMemory(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
 
 
 class _CreateApiKeyOutputApiKeyPermissionsRequired(TypedDict):
-    access: Literal["full", "restricted"]
+    access: Literal["full", "restricted"] | str
     databases: CreateApiKeyOutputApiKeyPermissionsDatabases
     indexes: CreateApiKeyOutputApiKeyPermissionsIndexes
     knowledge_bases: CreateApiKeyOutputApiKeyPermissionsKnowledgeBases
@@ -2998,115 +3005,118 @@ class CreateCorrectionOutputSettingSynonyms(TypedDict):
 
 class CreateCorrectionOutputSettingLanguage(TypedDict):
     kind: Literal["language"]
-    language: Literal[
-        "albanian",
-        "amharic",
-        "arabic",
-        "armenian",
-        "azerbaijani",
-        "bambara",
-        "basque",
-        "belarusian",
-        "bengali",
-        "bosnian",
-        "breton",
-        "bulgarian",
-        "burmese",
-        "catalan",
-        "chinese",
-        "croatian",
-        "czech",
-        "dagbani",
-        "danish",
-        "dutch",
-        "english",
-        "esperanto",
-        "estonian",
-        "ewe",
-        "faroese",
-        "fijian",
-        "finnish",
-        "french",
-        "ga",
-        "galician",
-        "georgian",
-        "german",
-        "greek",
-        "guarani",
-        "gujarati",
-        "haitian-creole",
-        "hausa",
-        "hawaiian",
-        "hebrew",
-        "hindi",
-        "hungarian",
-        "icelandic",
-        "igbo",
-        "indonesian",
-        "irish",
-        "italian",
-        "japanese",
-        "kannada",
-        "kazakh",
-        "khmer",
-        "kinyarwanda",
-        "kirundi",
-        "korean",
-        "kurmanji",
-        "kyrgyz",
-        "lao",
-        "latin",
-        "latvian",
-        "lingala",
-        "lithuanian",
-        "luxembourgish",
-        "macedonian",
-        "malagasy",
-        "malay",
-        "malayalam",
-        "maltese",
-        "maori",
-        "marathi",
-        "nepali",
-        "norwegian",
-        "oromo",
-        "persian",
-        "polish",
-        "portuguese",
-        "punjabi",
-        "romanian",
-        "russian",
-        "samoan",
-        "sanskrit",
-        "scottish-gaelic",
-        "serbian",
-        "shona",
-        "sinhala",
-        "slovak",
-        "slovenian",
-        "sorani",
-        "spanish",
-        "swahili",
-        "swedish",
-        "tagalog",
-        "tamil",
-        "tatar",
-        "telugu",
-        "thai",
-        "tibetan",
-        "tigrinya",
-        "tongan",
-        "turkish",
-        "twi",
-        "ukrainian",
-        "urdu",
-        "vietnamese",
-        "welsh",
-        "wolof",
-        "xhosa",
-        "yoruba",
-        "zulu",
-    ]
+    language: (
+        Literal[
+            "albanian",
+            "amharic",
+            "arabic",
+            "armenian",
+            "azerbaijani",
+            "bambara",
+            "basque",
+            "belarusian",
+            "bengali",
+            "bosnian",
+            "breton",
+            "bulgarian",
+            "burmese",
+            "catalan",
+            "chinese",
+            "croatian",
+            "czech",
+            "dagbani",
+            "danish",
+            "dutch",
+            "english",
+            "esperanto",
+            "estonian",
+            "ewe",
+            "faroese",
+            "fijian",
+            "finnish",
+            "french",
+            "ga",
+            "galician",
+            "georgian",
+            "german",
+            "greek",
+            "guarani",
+            "gujarati",
+            "haitian-creole",
+            "hausa",
+            "hawaiian",
+            "hebrew",
+            "hindi",
+            "hungarian",
+            "icelandic",
+            "igbo",
+            "indonesian",
+            "irish",
+            "italian",
+            "japanese",
+            "kannada",
+            "kazakh",
+            "khmer",
+            "kinyarwanda",
+            "kirundi",
+            "korean",
+            "kurmanji",
+            "kyrgyz",
+            "lao",
+            "latin",
+            "latvian",
+            "lingala",
+            "lithuanian",
+            "luxembourgish",
+            "macedonian",
+            "malagasy",
+            "malay",
+            "malayalam",
+            "maltese",
+            "maori",
+            "marathi",
+            "nepali",
+            "norwegian",
+            "oromo",
+            "persian",
+            "polish",
+            "portuguese",
+            "punjabi",
+            "romanian",
+            "russian",
+            "samoan",
+            "sanskrit",
+            "scottish-gaelic",
+            "serbian",
+            "shona",
+            "sinhala",
+            "slovak",
+            "slovenian",
+            "sorani",
+            "spanish",
+            "swahili",
+            "swedish",
+            "tagalog",
+            "tamil",
+            "tatar",
+            "telugu",
+            "thai",
+            "tibetan",
+            "tigrinya",
+            "tongan",
+            "turkish",
+            "twi",
+            "ukrainian",
+            "urdu",
+            "vietnamese",
+            "welsh",
+            "wolof",
+            "xhosa",
+            "yoruba",
+            "zulu",
+        ]
+        | str
+    )
 
 
 class CreateCorrectionOutputSettingChunking(TypedDict):
@@ -3177,7 +3187,7 @@ class CreateCorrectionOutputQuestionChanges(TypedDict):
 
 class CreateCorrectionOutput(TypedDict):
     id: str
-    origin: Literal["himring", "engineer"]
+    origin: Literal["himring", "engineer"] | str
     cause: (
         Literal[
             "ranked_lower",
@@ -3187,19 +3197,23 @@ class CreateCorrectionOutput(TypedDict):
             "old_version",
             "passage_missing",
         ]
+        | str
         | None
     )
-    kind: Literal[
-        "field_boost",
-        "fusion",
-        "bm25",
-        "stop_words",
-        "synonyms",
-        "language",
-        "chunking",
-        "rebuild",
-        "agent_depth",
-    ]
+    kind: (
+        Literal[
+            "field_boost",
+            "fusion",
+            "bm25",
+            "stop_words",
+            "synonyms",
+            "language",
+            "chunking",
+            "rebuild",
+            "agent_depth",
+        ]
+        | str
+    )
     setting: (
         CreateCorrectionOutputSettingFieldBoost
         | CreateCorrectionOutputSettingOption1
@@ -3214,28 +3228,33 @@ class CreateCorrectionOutput(TypedDict):
     )
     target_ids: list[str]
     file_kinds: list[
-        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     ]
-    status: Literal["proposed", "trying", "tried", "promoting", "promoted", "discarded", "failed"]
+    status: (
+        Literal["proposed", "trying", "tried", "promoting", "promoted", "discarded", "failed"] | str
+    )
     pass_id: str | None
     estimate: CreateCorrectionOutputEstimate
     before: CreateCorrectionOutputBefore | None
     after: CreateCorrectionOutputAfter | None
-    verdict: Literal[
-        "untried",
-        "trying",
-        "promoted",
-        "waits_for_person",
-        "waits_for_held_back",
-        "lowers_held_back",
-        "no_gain",
-        "discarded",
-        "failed",
-    ]
+    verdict: (
+        Literal[
+            "untried",
+            "trying",
+            "promoted",
+            "waits_for_person",
+            "waits_for_held_back",
+            "lowers_held_back",
+            "no_gain",
+            "discarded",
+            "failed",
+        ]
+        | str
+    )
     question_changes: CreateCorrectionOutputQuestionChanges | None
     waits_for_click: bool
     wait_reason: str | None
-    decided_by: Literal["himring", "engineer"] | None
+    decided_by: Literal["himring", "engineer"] | str | None
     decision_note: str | None
     failure_message: str | None
     created_at: str
@@ -3263,7 +3282,7 @@ class CreateDatabaseInput(_CreateDatabaseInputRequired, total=False):
 
 
 class CreateDatabaseOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -3272,17 +3291,17 @@ class CreateDatabaseOutputSize(TypedDict):
     used_bytes: int
     file_bytes: int
     limit_bytes: int
-    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"]
+    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"] | str
     measured_at: str
 
 
 class CreateDatabaseOutputCompaction(TypedDict):
-    state: Literal["running", "finished", "failed"]
+    state: Literal["running", "finished", "failed"] | str
     started_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
-    failure_code: Literal["interrupted", "disk_full", "failed"] | None
+    failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
 class CreateDatabaseOutput(TypedDict):
@@ -3465,7 +3484,7 @@ class CreateIndexInput(_CreateIndexInputRequired, total=False):
 
 
 class CreateIndexOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -3609,7 +3628,7 @@ class CreateKnowledgeBaseInput(_CreateKnowledgeBaseInputRequired, total=False):
 
 
 class CreateKnowledgeBaseOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -3662,12 +3681,12 @@ class CreateMemorySourceInput(_CreateMemorySourceInputRequired, total=False):
 
 
 class CreateMemorySourceOutputSignIn(TypedDict):
-    status: Literal["waiting", "signed_in", "expired"]
+    status: Literal["waiting", "signed_in", "expired"] | str
     account: str | None
 
 
 class CreateMemorySourceOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -3684,23 +3703,26 @@ class CreateMemorySourceOutput(TypedDict):
     knowledge_base_id: str | None
     memory_id: str | None
     name: str
-    kind: Literal[
-        "push",
-        "vapi",
-        "retell",
-        "elevenlabs",
-        "zendesk",
-        "s3",
-        "slack",
-        "notion",
-        "confluence",
-        "zendesk_help_center",
-        "google_drive",
-        "agent",
-        "database",
-    ]
-    sorting: Literal["full", "rules_only", "as_given"] | None
-    status: Literal["active", "failing", "deleting"]
+    kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "agent",
+            "database",
+        ]
+        | str
+    )
+    sorting: Literal["full", "rules_only", "as_given"] | str | None
+    status: Literal["active", "failing", "deleting"] | str
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
@@ -3721,7 +3743,7 @@ class CreateProjectOutput(TypedDict):
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | None
+    role: Literal["owner", "member"] | str | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -3756,12 +3778,12 @@ class CreateSourceInput(_CreateSourceInputRequired, total=False):
 
 
 class CreateSourceOutputSignIn(TypedDict):
-    status: Literal["waiting", "signed_in", "expired"]
+    status: Literal["waiting", "signed_in", "expired"] | str
     account: str | None
 
 
 class CreateSourceOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -3778,23 +3800,26 @@ class CreateSourceOutput(TypedDict):
     knowledge_base_id: str | None
     memory_id: str | None
     name: str
-    kind: Literal[
-        "push",
-        "vapi",
-        "retell",
-        "elevenlabs",
-        "zendesk",
-        "s3",
-        "slack",
-        "notion",
-        "confluence",
-        "zendesk_help_center",
-        "google_drive",
-        "agent",
-        "database",
-    ]
-    sorting: Literal["full", "rules_only", "as_given"] | None
-    status: Literal["active", "failing", "deleting"]
+    kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "agent",
+            "database",
+        ]
+        | str
+    )
+    sorting: Literal["full", "rules_only", "as_given"] | str | None
+    status: Literal["active", "failing", "deleting"] | str
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
@@ -3919,9 +3944,11 @@ class CreateUploadOutputUploadFile(TypedDict):
     id: str
     knowledge_base_id: str
     path: str
-    kind: Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+    kind: (
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
+    )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"]
+    status: Literal["queued", "processing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -3947,11 +3974,11 @@ class CreateUploadOutputUpload(TypedDict):
     address: str | None
     size_bytes: float
     content_sha256: str
-    method: Literal["single", "multipart"]
+    method: Literal["single", "multipart"] | str
     part_bytes: float
     part_count: float
-    state: Literal["open", "checking", "completed", "failed"]
-    outcome: Literal["added", "new_version", "unchanged"] | None
+    state: Literal["open", "checking", "completed", "failed"] | str
+    outcome: Literal["added", "new_version", "unchanged"] | str | None
     file: CreateUploadOutputUploadFile | None
     failure: CreateUploadOutputUploadFailure | None
     created_at: str
@@ -3978,7 +4005,7 @@ class DeleteDatabaseInput(TypedDict):
 
 
 class DeleteDatabaseOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -3987,17 +4014,17 @@ class DeleteDatabaseOutputSize(TypedDict):
     used_bytes: int
     file_bytes: int
     limit_bytes: int
-    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"]
+    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"] | str
     measured_at: str
 
 
 class DeleteDatabaseOutputCompaction(TypedDict):
-    state: Literal["running", "finished", "failed"]
+    state: Literal["running", "finished", "failed"] | str
     started_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
-    failure_code: Literal["interrupted", "disk_full", "failed"] | None
+    failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
 class DeleteDatabaseOutput(TypedDict):
@@ -4047,9 +4074,11 @@ class DeleteFileOutput(TypedDict):
     id: str
     knowledge_base_id: str
     path: str
-    kind: Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+    kind: (
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
+    )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"]
+    status: Literal["queued", "processing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -4069,7 +4098,7 @@ class DeleteIndexInput(TypedDict):
 
 
 class DeleteIndexOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -4105,7 +4134,7 @@ class DeleteKnowledgeBaseInput(TypedDict):
 
 
 class DeleteKnowledgeBaseOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -4142,9 +4171,9 @@ class DeleteMemoryOutputSettingsSubjectsItem(TypedDict):
 
 
 class DeleteMemoryOutputSettingsAgentPermissions(TypedDict):
-    confirmed: Literal["use", "ask", "withhold"]
-    likely: Literal["use", "ask", "withhold"]
-    disputed: Literal["use", "ask", "withhold"]
+    confirmed: Literal["use", "ask", "withhold"] | str
+    likely: Literal["use", "ask", "withhold"] | str
+    disputed: Literal["use", "ask", "withhold"] | str
 
 
 class DeleteMemoryOutputSettingsCueWeightsStatementKind(TypedDict):
@@ -4178,7 +4207,7 @@ class DeleteMemoryOutputSettings(TypedDict):
     agreeing_authors_for_confirmed: float
     first_pack_tokens: float
     recall_fade_days: float
-    knowledge_base_choice: Literal["every", "listed"]
+    knowledge_base_choice: Literal["every", "listed"] | str
     checked_knowledge_base_ids: list[str] | None
     subjects: list[DeleteMemoryOutputSettingsSubjectsItem]
     sources_for_likely: float
@@ -4196,7 +4225,7 @@ class DeleteMemoryOutputSettings(TypedDict):
 
 class DeleteMemoryOutputCheckedKnowledgeBasesLeftOutItem(TypedDict):
     knowledge_base_id: str
-    reason: Literal["over_limit", "deleted", "not_found", "not_ready", "in_another_cell"]
+    reason: Literal["over_limit", "deleted", "not_found", "not_ready", "in_another_cell"] | str
 
 
 class DeleteMemoryOutputCheckedKnowledgeBases(TypedDict):
@@ -4207,7 +4236,7 @@ class DeleteMemoryOutputCheckedKnowledgeBases(TypedDict):
 
 
 class DeleteMemoryOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -4239,7 +4268,7 @@ class DeleteMemorySavedQuestionOutput(TypedDict):
     end_user_id: str | None
     team_id: str | None
     rank: float | None
-    flag: Literal["memory_replaced", "memory_forgotten"] | None
+    flag: Literal["memory_replaced", "memory_forgotten"] | str | None
     replaced_by: str | None
     created_at: str
 
@@ -4251,12 +4280,12 @@ class DeleteMemorySourceInput(TypedDict):
 
 
 class DeleteMemorySourceOutputSignIn(TypedDict):
-    status: Literal["waiting", "signed_in", "expired"]
+    status: Literal["waiting", "signed_in", "expired"] | str
     account: str | None
 
 
 class DeleteMemorySourceOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -4273,23 +4302,26 @@ class DeleteMemorySourceOutput(TypedDict):
     knowledge_base_id: str | None
     memory_id: str | None
     name: str
-    kind: Literal[
-        "push",
-        "vapi",
-        "retell",
-        "elevenlabs",
-        "zendesk",
-        "s3",
-        "slack",
-        "notion",
-        "confluence",
-        "zendesk_help_center",
-        "google_drive",
-        "agent",
-        "database",
-    ]
-    sorting: Literal["full", "rules_only", "as_given"] | None
-    status: Literal["active", "failing", "deleting"]
+    kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "agent",
+            "database",
+        ]
+        | str
+    )
+    sorting: Literal["full", "rules_only", "as_given"] | str | None
+    status: Literal["active", "failing", "deleting"] | str
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
@@ -4309,7 +4341,7 @@ class DeleteProjectOutput(TypedDict):
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | None
+    role: Literal["owner", "member"] | str | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -4405,13 +4437,14 @@ class DeleteSavedQuestionOutputPassage(TypedDict):
     file_path: str | None
     file_kind: (
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        | str
         | None
     )
     version: float
     first_position: float
     last_position: float
     heading: str | None
-    state: Literal["confirmed", "unconfirmed"]
+    state: Literal["confirmed", "unconfirmed"] | str
     citation: (
         DeleteSavedQuestionOutputPassageCitationDocument
         | DeleteSavedQuestionOutputPassageCitationSpreadsheet
@@ -4430,7 +4463,7 @@ class DeleteSavedQuestionOutputBrokenPrevious(TypedDict):
 
 
 class DeleteSavedQuestionOutputBroken(TypedDict):
-    change: Literal["changed", "moved", "removed"]
+    change: Literal["changed", "moved", "removed"] | str
     version: float | None
     detected_at: str
     previous: DeleteSavedQuestionOutputBrokenPrevious | None
@@ -4439,8 +4472,8 @@ class DeleteSavedQuestionOutputBroken(TypedDict):
 class DeleteSavedQuestionOutput(TypedDict):
     id: str
     question: str
-    split: Literal["tuning", "held_back"]
-    source: Literal["question_log", "file", "api", "judge"]
+    split: Literal["tuning", "held_back"] | str
+    source: Literal["question_log", "file", "api", "judge"] | str
     question_log_id: str | None
     end_user_id: str | None
     passage: DeleteSavedQuestionOutputPassage
@@ -4456,12 +4489,12 @@ class DeleteSourceInput(TypedDict):
 
 
 class DeleteSourceOutputSignIn(TypedDict):
-    status: Literal["waiting", "signed_in", "expired"]
+    status: Literal["waiting", "signed_in", "expired"] | str
     account: str | None
 
 
 class DeleteSourceOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -4478,23 +4511,26 @@ class DeleteSourceOutput(TypedDict):
     knowledge_base_id: str | None
     memory_id: str | None
     name: str
-    kind: Literal[
-        "push",
-        "vapi",
-        "retell",
-        "elevenlabs",
-        "zendesk",
-        "s3",
-        "slack",
-        "notion",
-        "confluence",
-        "zendesk_help_center",
-        "google_drive",
-        "agent",
-        "database",
-    ]
-    sorting: Literal["full", "rules_only", "as_given"] | None
-    status: Literal["active", "failing", "deleting"]
+    kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "agent",
+            "database",
+        ]
+        | str
+    )
+    sorting: Literal["full", "rules_only", "as_given"] | str | None
+    status: Literal["active", "failing", "deleting"] | str
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
@@ -4594,115 +4630,118 @@ class DiscardCorrectionOutputSettingSynonyms(TypedDict):
 
 class DiscardCorrectionOutputSettingLanguage(TypedDict):
     kind: Literal["language"]
-    language: Literal[
-        "albanian",
-        "amharic",
-        "arabic",
-        "armenian",
-        "azerbaijani",
-        "bambara",
-        "basque",
-        "belarusian",
-        "bengali",
-        "bosnian",
-        "breton",
-        "bulgarian",
-        "burmese",
-        "catalan",
-        "chinese",
-        "croatian",
-        "czech",
-        "dagbani",
-        "danish",
-        "dutch",
-        "english",
-        "esperanto",
-        "estonian",
-        "ewe",
-        "faroese",
-        "fijian",
-        "finnish",
-        "french",
-        "ga",
-        "galician",
-        "georgian",
-        "german",
-        "greek",
-        "guarani",
-        "gujarati",
-        "haitian-creole",
-        "hausa",
-        "hawaiian",
-        "hebrew",
-        "hindi",
-        "hungarian",
-        "icelandic",
-        "igbo",
-        "indonesian",
-        "irish",
-        "italian",
-        "japanese",
-        "kannada",
-        "kazakh",
-        "khmer",
-        "kinyarwanda",
-        "kirundi",
-        "korean",
-        "kurmanji",
-        "kyrgyz",
-        "lao",
-        "latin",
-        "latvian",
-        "lingala",
-        "lithuanian",
-        "luxembourgish",
-        "macedonian",
-        "malagasy",
-        "malay",
-        "malayalam",
-        "maltese",
-        "maori",
-        "marathi",
-        "nepali",
-        "norwegian",
-        "oromo",
-        "persian",
-        "polish",
-        "portuguese",
-        "punjabi",
-        "romanian",
-        "russian",
-        "samoan",
-        "sanskrit",
-        "scottish-gaelic",
-        "serbian",
-        "shona",
-        "sinhala",
-        "slovak",
-        "slovenian",
-        "sorani",
-        "spanish",
-        "swahili",
-        "swedish",
-        "tagalog",
-        "tamil",
-        "tatar",
-        "telugu",
-        "thai",
-        "tibetan",
-        "tigrinya",
-        "tongan",
-        "turkish",
-        "twi",
-        "ukrainian",
-        "urdu",
-        "vietnamese",
-        "welsh",
-        "wolof",
-        "xhosa",
-        "yoruba",
-        "zulu",
-    ]
+    language: (
+        Literal[
+            "albanian",
+            "amharic",
+            "arabic",
+            "armenian",
+            "azerbaijani",
+            "bambara",
+            "basque",
+            "belarusian",
+            "bengali",
+            "bosnian",
+            "breton",
+            "bulgarian",
+            "burmese",
+            "catalan",
+            "chinese",
+            "croatian",
+            "czech",
+            "dagbani",
+            "danish",
+            "dutch",
+            "english",
+            "esperanto",
+            "estonian",
+            "ewe",
+            "faroese",
+            "fijian",
+            "finnish",
+            "french",
+            "ga",
+            "galician",
+            "georgian",
+            "german",
+            "greek",
+            "guarani",
+            "gujarati",
+            "haitian-creole",
+            "hausa",
+            "hawaiian",
+            "hebrew",
+            "hindi",
+            "hungarian",
+            "icelandic",
+            "igbo",
+            "indonesian",
+            "irish",
+            "italian",
+            "japanese",
+            "kannada",
+            "kazakh",
+            "khmer",
+            "kinyarwanda",
+            "kirundi",
+            "korean",
+            "kurmanji",
+            "kyrgyz",
+            "lao",
+            "latin",
+            "latvian",
+            "lingala",
+            "lithuanian",
+            "luxembourgish",
+            "macedonian",
+            "malagasy",
+            "malay",
+            "malayalam",
+            "maltese",
+            "maori",
+            "marathi",
+            "nepali",
+            "norwegian",
+            "oromo",
+            "persian",
+            "polish",
+            "portuguese",
+            "punjabi",
+            "romanian",
+            "russian",
+            "samoan",
+            "sanskrit",
+            "scottish-gaelic",
+            "serbian",
+            "shona",
+            "sinhala",
+            "slovak",
+            "slovenian",
+            "sorani",
+            "spanish",
+            "swahili",
+            "swedish",
+            "tagalog",
+            "tamil",
+            "tatar",
+            "telugu",
+            "thai",
+            "tibetan",
+            "tigrinya",
+            "tongan",
+            "turkish",
+            "twi",
+            "ukrainian",
+            "urdu",
+            "vietnamese",
+            "welsh",
+            "wolof",
+            "xhosa",
+            "yoruba",
+            "zulu",
+        ]
+        | str
+    )
 
 
 class DiscardCorrectionOutputSettingChunking(TypedDict):
@@ -4773,7 +4812,7 @@ class DiscardCorrectionOutputQuestionChanges(TypedDict):
 
 class DiscardCorrectionOutput(TypedDict):
     id: str
-    origin: Literal["himring", "engineer"]
+    origin: Literal["himring", "engineer"] | str
     cause: (
         Literal[
             "ranked_lower",
@@ -4783,19 +4822,23 @@ class DiscardCorrectionOutput(TypedDict):
             "old_version",
             "passage_missing",
         ]
+        | str
         | None
     )
-    kind: Literal[
-        "field_boost",
-        "fusion",
-        "bm25",
-        "stop_words",
-        "synonyms",
-        "language",
-        "chunking",
-        "rebuild",
-        "agent_depth",
-    ]
+    kind: (
+        Literal[
+            "field_boost",
+            "fusion",
+            "bm25",
+            "stop_words",
+            "synonyms",
+            "language",
+            "chunking",
+            "rebuild",
+            "agent_depth",
+        ]
+        | str
+    )
     setting: (
         DiscardCorrectionOutputSettingFieldBoost
         | DiscardCorrectionOutputSettingOption1
@@ -4810,28 +4853,33 @@ class DiscardCorrectionOutput(TypedDict):
     )
     target_ids: list[str]
     file_kinds: list[
-        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     ]
-    status: Literal["proposed", "trying", "tried", "promoting", "promoted", "discarded", "failed"]
+    status: (
+        Literal["proposed", "trying", "tried", "promoting", "promoted", "discarded", "failed"] | str
+    )
     pass_id: str | None
     estimate: DiscardCorrectionOutputEstimate
     before: DiscardCorrectionOutputBefore | None
     after: DiscardCorrectionOutputAfter | None
-    verdict: Literal[
-        "untried",
-        "trying",
-        "promoted",
-        "waits_for_person",
-        "waits_for_held_back",
-        "lowers_held_back",
-        "no_gain",
-        "discarded",
-        "failed",
-    ]
+    verdict: (
+        Literal[
+            "untried",
+            "trying",
+            "promoted",
+            "waits_for_person",
+            "waits_for_held_back",
+            "lowers_held_back",
+            "no_gain",
+            "discarded",
+            "failed",
+        ]
+        | str
+    )
     question_changes: DiscardCorrectionOutputQuestionChanges | None
     waits_for_click: bool
     wait_reason: str | None
-    decided_by: Literal["himring", "engineer"] | None
+    decided_by: Literal["himring", "engineer"] | str | None
     decision_note: str | None
     failure_message: str | None
     created_at: str
@@ -4859,7 +4907,7 @@ class DismissFlaggedQuestionOutput(TypedDict):
     question_id: str
     question: str
     end_user_id: str | None
-    status: Literal["waiting", "saved", "unsure", "unanswerable"]
+    status: Literal["waiting", "saved", "unsure", "unanswerable"] | str
     signals: list[
         Literal[
             "handoff",
@@ -4871,13 +4919,14 @@ class DismissFlaggedQuestionOutput(TypedDict):
             "passage_changed",
             "follow_ups_past_limit",
         ]
+        | str
     ]
     flagged_at: str
     judged_at: str | None
     probability: float | None
     chosen_rank: float | None
     saved_question_id: str | None
-    settled_by: Literal["judge", "person"] | None
+    settled_by: Literal["judge", "person"] | str | None
 
 
 class DownloadIndexInput(TypedDict):
@@ -5066,9 +5115,9 @@ class EnableMemoryOutputSettingsSubjectsItem(TypedDict):
 
 
 class EnableMemoryOutputSettingsAgentPermissions(TypedDict):
-    confirmed: Literal["use", "ask", "withhold"]
-    likely: Literal["use", "ask", "withhold"]
-    disputed: Literal["use", "ask", "withhold"]
+    confirmed: Literal["use", "ask", "withhold"] | str
+    likely: Literal["use", "ask", "withhold"] | str
+    disputed: Literal["use", "ask", "withhold"] | str
 
 
 class EnableMemoryOutputSettingsCueWeightsStatementKind(TypedDict):
@@ -5102,7 +5151,7 @@ class EnableMemoryOutputSettings(TypedDict):
     agreeing_authors_for_confirmed: float
     first_pack_tokens: float
     recall_fade_days: float
-    knowledge_base_choice: Literal["every", "listed"]
+    knowledge_base_choice: Literal["every", "listed"] | str
     checked_knowledge_base_ids: list[str] | None
     subjects: list[EnableMemoryOutputSettingsSubjectsItem]
     sources_for_likely: float
@@ -5120,7 +5169,7 @@ class EnableMemoryOutputSettings(TypedDict):
 
 class EnableMemoryOutputCheckedKnowledgeBasesLeftOutItem(TypedDict):
     knowledge_base_id: str
-    reason: Literal["over_limit", "deleted", "not_found", "not_ready", "in_another_cell"]
+    reason: Literal["over_limit", "deleted", "not_found", "not_ready", "in_another_cell"] | str
 
 
 class EnableMemoryOutputCheckedKnowledgeBases(TypedDict):
@@ -5131,7 +5180,7 @@ class EnableMemoryOutputCheckedKnowledgeBases(TypedDict):
 
 
 class EnableMemoryOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -5247,12 +5296,12 @@ class FinishSourceSignInInput(TypedDict):
 
 
 class FinishSourceSignInOutputSignIn(TypedDict):
-    status: Literal["waiting", "signed_in", "expired"]
+    status: Literal["waiting", "signed_in", "expired"] | str
     account: str | None
 
 
 class FinishSourceSignInOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -5269,23 +5318,26 @@ class FinishSourceSignInOutput(TypedDict):
     knowledge_base_id: str | None
     memory_id: str | None
     name: str
-    kind: Literal[
-        "push",
-        "vapi",
-        "retell",
-        "elevenlabs",
-        "zendesk",
-        "s3",
-        "slack",
-        "notion",
-        "confluence",
-        "zendesk_help_center",
-        "google_drive",
-        "agent",
-        "database",
-    ]
-    sorting: Literal["full", "rules_only", "as_given"] | None
-    status: Literal["active", "failing", "deleting"]
+    kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "agent",
+            "database",
+        ]
+        | str
+    )
+    sorting: Literal["full", "rules_only", "as_given"] | str | None
+    status: Literal["active", "failing", "deleting"] | str
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
@@ -5305,7 +5357,7 @@ class ForgetMemoryInput(TypedDict):
 
 class ForgetMemoryOutputPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class ForgetMemoryOutputSourcesItem(TypedDict):
@@ -5314,25 +5366,25 @@ class ForgetMemoryOutputSourcesItem(TypedDict):
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
 class ForgetMemoryOutput(TypedDict):
     id: str
     memory_id: str
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     subject: str
     values: dict[str, str | float | bool | None]
     plan: ForgetMemoryOutputPlan | None
     sensitive: bool
     instruction_like: bool
-    sorted_by: Literal["rules", "model", "as_given"]
+    sorted_by: Literal["rules", "model", "as_given"] | str
     connection_strength: float
     recall_strength: float
     sources: list[ForgetMemoryOutputSourcesItem]
@@ -5410,115 +5462,118 @@ class GetCorrectionOutputSettingSynonyms(TypedDict):
 
 class GetCorrectionOutputSettingLanguage(TypedDict):
     kind: Literal["language"]
-    language: Literal[
-        "albanian",
-        "amharic",
-        "arabic",
-        "armenian",
-        "azerbaijani",
-        "bambara",
-        "basque",
-        "belarusian",
-        "bengali",
-        "bosnian",
-        "breton",
-        "bulgarian",
-        "burmese",
-        "catalan",
-        "chinese",
-        "croatian",
-        "czech",
-        "dagbani",
-        "danish",
-        "dutch",
-        "english",
-        "esperanto",
-        "estonian",
-        "ewe",
-        "faroese",
-        "fijian",
-        "finnish",
-        "french",
-        "ga",
-        "galician",
-        "georgian",
-        "german",
-        "greek",
-        "guarani",
-        "gujarati",
-        "haitian-creole",
-        "hausa",
-        "hawaiian",
-        "hebrew",
-        "hindi",
-        "hungarian",
-        "icelandic",
-        "igbo",
-        "indonesian",
-        "irish",
-        "italian",
-        "japanese",
-        "kannada",
-        "kazakh",
-        "khmer",
-        "kinyarwanda",
-        "kirundi",
-        "korean",
-        "kurmanji",
-        "kyrgyz",
-        "lao",
-        "latin",
-        "latvian",
-        "lingala",
-        "lithuanian",
-        "luxembourgish",
-        "macedonian",
-        "malagasy",
-        "malay",
-        "malayalam",
-        "maltese",
-        "maori",
-        "marathi",
-        "nepali",
-        "norwegian",
-        "oromo",
-        "persian",
-        "polish",
-        "portuguese",
-        "punjabi",
-        "romanian",
-        "russian",
-        "samoan",
-        "sanskrit",
-        "scottish-gaelic",
-        "serbian",
-        "shona",
-        "sinhala",
-        "slovak",
-        "slovenian",
-        "sorani",
-        "spanish",
-        "swahili",
-        "swedish",
-        "tagalog",
-        "tamil",
-        "tatar",
-        "telugu",
-        "thai",
-        "tibetan",
-        "tigrinya",
-        "tongan",
-        "turkish",
-        "twi",
-        "ukrainian",
-        "urdu",
-        "vietnamese",
-        "welsh",
-        "wolof",
-        "xhosa",
-        "yoruba",
-        "zulu",
-    ]
+    language: (
+        Literal[
+            "albanian",
+            "amharic",
+            "arabic",
+            "armenian",
+            "azerbaijani",
+            "bambara",
+            "basque",
+            "belarusian",
+            "bengali",
+            "bosnian",
+            "breton",
+            "bulgarian",
+            "burmese",
+            "catalan",
+            "chinese",
+            "croatian",
+            "czech",
+            "dagbani",
+            "danish",
+            "dutch",
+            "english",
+            "esperanto",
+            "estonian",
+            "ewe",
+            "faroese",
+            "fijian",
+            "finnish",
+            "french",
+            "ga",
+            "galician",
+            "georgian",
+            "german",
+            "greek",
+            "guarani",
+            "gujarati",
+            "haitian-creole",
+            "hausa",
+            "hawaiian",
+            "hebrew",
+            "hindi",
+            "hungarian",
+            "icelandic",
+            "igbo",
+            "indonesian",
+            "irish",
+            "italian",
+            "japanese",
+            "kannada",
+            "kazakh",
+            "khmer",
+            "kinyarwanda",
+            "kirundi",
+            "korean",
+            "kurmanji",
+            "kyrgyz",
+            "lao",
+            "latin",
+            "latvian",
+            "lingala",
+            "lithuanian",
+            "luxembourgish",
+            "macedonian",
+            "malagasy",
+            "malay",
+            "malayalam",
+            "maltese",
+            "maori",
+            "marathi",
+            "nepali",
+            "norwegian",
+            "oromo",
+            "persian",
+            "polish",
+            "portuguese",
+            "punjabi",
+            "romanian",
+            "russian",
+            "samoan",
+            "sanskrit",
+            "scottish-gaelic",
+            "serbian",
+            "shona",
+            "sinhala",
+            "slovak",
+            "slovenian",
+            "sorani",
+            "spanish",
+            "swahili",
+            "swedish",
+            "tagalog",
+            "tamil",
+            "tatar",
+            "telugu",
+            "thai",
+            "tibetan",
+            "tigrinya",
+            "tongan",
+            "turkish",
+            "twi",
+            "ukrainian",
+            "urdu",
+            "vietnamese",
+            "welsh",
+            "wolof",
+            "xhosa",
+            "yoruba",
+            "zulu",
+        ]
+        | str
+    )
 
 
 class GetCorrectionOutputSettingChunking(TypedDict):
@@ -5589,7 +5644,7 @@ class GetCorrectionOutputQuestionChanges(TypedDict):
 
 class GetCorrectionOutput(TypedDict):
     id: str
-    origin: Literal["himring", "engineer"]
+    origin: Literal["himring", "engineer"] | str
     cause: (
         Literal[
             "ranked_lower",
@@ -5599,19 +5654,23 @@ class GetCorrectionOutput(TypedDict):
             "old_version",
             "passage_missing",
         ]
+        | str
         | None
     )
-    kind: Literal[
-        "field_boost",
-        "fusion",
-        "bm25",
-        "stop_words",
-        "synonyms",
-        "language",
-        "chunking",
-        "rebuild",
-        "agent_depth",
-    ]
+    kind: (
+        Literal[
+            "field_boost",
+            "fusion",
+            "bm25",
+            "stop_words",
+            "synonyms",
+            "language",
+            "chunking",
+            "rebuild",
+            "agent_depth",
+        ]
+        | str
+    )
     setting: (
         GetCorrectionOutputSettingFieldBoost
         | GetCorrectionOutputSettingOption1
@@ -5626,28 +5685,33 @@ class GetCorrectionOutput(TypedDict):
     )
     target_ids: list[str]
     file_kinds: list[
-        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     ]
-    status: Literal["proposed", "trying", "tried", "promoting", "promoted", "discarded", "failed"]
+    status: (
+        Literal["proposed", "trying", "tried", "promoting", "promoted", "discarded", "failed"] | str
+    )
     pass_id: str | None
     estimate: GetCorrectionOutputEstimate
     before: GetCorrectionOutputBefore | None
     after: GetCorrectionOutputAfter | None
-    verdict: Literal[
-        "untried",
-        "trying",
-        "promoted",
-        "waits_for_person",
-        "waits_for_held_back",
-        "lowers_held_back",
-        "no_gain",
-        "discarded",
-        "failed",
-    ]
+    verdict: (
+        Literal[
+            "untried",
+            "trying",
+            "promoted",
+            "waits_for_person",
+            "waits_for_held_back",
+            "lowers_held_back",
+            "no_gain",
+            "discarded",
+            "failed",
+        ]
+        | str
+    )
     question_changes: GetCorrectionOutputQuestionChanges | None
     waits_for_click: bool
     wait_reason: str | None
-    decided_by: Literal["himring", "engineer"] | None
+    decided_by: Literal["himring", "engineer"] | str | None
     decision_note: str | None
     failure_message: str | None
     created_at: str
@@ -5663,9 +5727,9 @@ class GetCorrectionPassInput(TypedDict):
 
 class GetCorrectionPassOutput(TypedDict):
     id: str
-    trigger: Literal["requested", "automatic"]
-    mode: Literal["propose", "try"]
-    status: Literal["queued", "running", "done", "failed"]
+    trigger: Literal["requested", "automatic"] | str
+    mode: Literal["propose", "try"] | str
+    status: Literal["queued", "running", "done", "failed"] | str
     complete_index: bool
     before_scorecard_id: str | None
     after_scorecard_id: str | None
@@ -5682,7 +5746,7 @@ class GetDatabaseInput(TypedDict):
 
 
 class GetDatabaseOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -5691,17 +5755,17 @@ class GetDatabaseOutputSize(TypedDict):
     used_bytes: int
     file_bytes: int
     limit_bytes: int
-    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"]
+    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"] | str
     measured_at: str
 
 
 class GetDatabaseOutputCompaction(TypedDict):
-    state: Literal["running", "finished", "failed"]
+    state: Literal["running", "finished", "failed"] | str
     started_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
-    failure_code: Literal["interrupted", "disk_full", "failed"] | None
+    failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
 class GetDatabaseOutput(TypedDict):
@@ -5730,7 +5794,7 @@ class GetDatabaseSyncAccessInput(TypedDict):
 
 
 class GetDatabaseSyncAccessOutput(TypedDict):
-    access: Literal["read_only", "read_write"]
+    access: Literal["read_only", "read_write"] | str
 
 
 class _GetDownloadLinkInputRequired(TypedDict):
@@ -5751,7 +5815,7 @@ class GetDownloadLinkOutput(TypedDict):
     expires_at: str
     file_name: str
     content_type: str
-    disposition: Literal["inline", "attachment"]
+    disposition: Literal["inline", "attachment"] | str
     size_bytes: float
     entity_tag: str
 
@@ -5802,7 +5866,7 @@ class GetFileOutputVersionsItem(TypedDict):
     version: float
     content_sha256: str
     size_bytes: float
-    status: Literal["queued", "processing", "ready", "failed", "superseded"]
+    status: Literal["queued", "processing", "ready", "failed", "superseded"] | str
     failure: GetFileOutputVersionsItemFailure | None
     received_at: str
     processed_at: str | None
@@ -5819,9 +5883,11 @@ class GetFileOutput(TypedDict):
     id: str
     knowledge_base_id: str
     path: str
-    kind: Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+    kind: (
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
+    )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"]
+    status: Literal["queued", "processing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -5844,16 +5910,19 @@ class GetFlaggedQuestionInput(TypedDict):
 
 
 class GetFlaggedQuestionOutputSignalDetailsItem(TypedDict):
-    kind: Literal[
-        "handoff",
-        "thumbs_down",
-        "verdict",
-        "unsupported_answer",
-        "repeated_question",
-        "near_saved_question",
-        "passage_changed",
-        "follow_ups_past_limit",
-    ]
+    kind: (
+        Literal[
+            "handoff",
+            "thumbs_down",
+            "verdict",
+            "unsupported_answer",
+            "repeated_question",
+            "near_saved_question",
+            "passage_changed",
+            "follow_ups_past_limit",
+        ]
+        | str
+    )
     detail: dict[str, object]
     received_at: str
 
@@ -5862,7 +5931,7 @@ class GetFlaggedQuestionOutputAnswer(TypedDict):
     answer: str | None
     follow_up: str | None
     cited_chunk_ids: list[str]
-    answered_by: Literal["event", "log", "sdk", "transcript"]
+    answered_by: Literal["event", "log", "sdk", "transcript"] | str
     answered_at: str
 
 
@@ -5940,6 +6009,7 @@ class GetFlaggedQuestionOutputReturnedPassagesItem(TypedDict):
     file_path: str | None
     file_kind: (
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        | str
         | None
     )
     version: float
@@ -6034,6 +6104,7 @@ class GetFlaggedQuestionOutputCandidatesItem(TypedDict):
     file_path: str | None
     file_kind: (
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        | str
         | None
     )
     latest_version: float | None
@@ -6052,7 +6123,7 @@ class GetFlaggedQuestionOutput(TypedDict):
     question_id: str
     question: str
     end_user_id: str | None
-    status: Literal["waiting", "saved", "unsure", "unanswerable"]
+    status: Literal["waiting", "saved", "unsure", "unanswerable"] | str
     signals: list[
         Literal[
             "handoff",
@@ -6064,13 +6135,14 @@ class GetFlaggedQuestionOutput(TypedDict):
             "passage_changed",
             "follow_ups_past_limit",
         ]
+        | str
     ]
     flagged_at: str
     judged_at: str | None
     probability: float | None
     chosen_rank: float | None
     saved_question_id: str | None
-    settled_by: Literal["judge", "person"] | None
+    settled_by: Literal["judge", "person"] | str | None
     signal_details: list[GetFlaggedQuestionOutputSignalDetailsItem]
     answer: GetFlaggedQuestionOutputAnswer | None
     returned_passages: list[GetFlaggedQuestionOutputReturnedPassagesItem]
@@ -6085,7 +6157,7 @@ class GetIndexInput(TypedDict):
 
 
 class GetIndexOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -6149,7 +6221,7 @@ class GetKnowledgeBaseInput(TypedDict):
 
 
 class GetKnowledgeBaseOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -6199,9 +6271,9 @@ class GetMemoryOutputSettingsSubjectsItem(TypedDict):
 
 
 class GetMemoryOutputSettingsAgentPermissions(TypedDict):
-    confirmed: Literal["use", "ask", "withhold"]
-    likely: Literal["use", "ask", "withhold"]
-    disputed: Literal["use", "ask", "withhold"]
+    confirmed: Literal["use", "ask", "withhold"] | str
+    likely: Literal["use", "ask", "withhold"] | str
+    disputed: Literal["use", "ask", "withhold"] | str
 
 
 class GetMemoryOutputSettingsCueWeightsStatementKind(TypedDict):
@@ -6235,7 +6307,7 @@ class GetMemoryOutputSettings(TypedDict):
     agreeing_authors_for_confirmed: float
     first_pack_tokens: float
     recall_fade_days: float
-    knowledge_base_choice: Literal["every", "listed"]
+    knowledge_base_choice: Literal["every", "listed"] | str
     checked_knowledge_base_ids: list[str] | None
     subjects: list[GetMemoryOutputSettingsSubjectsItem]
     sources_for_likely: float
@@ -6253,7 +6325,7 @@ class GetMemoryOutputSettings(TypedDict):
 
 class GetMemoryOutputCheckedKnowledgeBasesLeftOutItem(TypedDict):
     knowledge_base_id: str
-    reason: Literal["over_limit", "deleted", "not_found", "not_ready", "in_another_cell"]
+    reason: Literal["over_limit", "deleted", "not_found", "not_ready", "in_another_cell"] | str
 
 
 class GetMemoryOutputCheckedKnowledgeBases(TypedDict):
@@ -6264,7 +6336,7 @@ class GetMemoryOutputCheckedKnowledgeBases(TypedDict):
 
 
 class GetMemoryOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -6305,7 +6377,7 @@ class GetMemoryContextInput(_GetMemoryContextInputRequired, total=False):
 
 class GetMemoryContextOutputMemoriesItemPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class GetMemoryContextOutputMemoriesItemSourcesItem(TypedDict):
@@ -6314,7 +6386,7 @@ class GetMemoryContextOutputMemoriesItemSourcesItem(TypedDict):
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
@@ -6338,7 +6410,7 @@ class GetMemoryContextOutputMemoriesItemHolds(
 class GetMemoryContextOutputMemoriesItemReplacesItem(TypedDict):
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     held_from: str
     held_until: str | None
 
@@ -6346,7 +6418,7 @@ class GetMemoryContextOutputMemoriesItemReplacesItem(TypedDict):
 class GetMemoryContextOutputMemoriesItemReplacedBy(TypedDict):
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     held_from: str
     held_until: str | None
 
@@ -6357,7 +6429,7 @@ class GetMemoryContextOutputMemoriesItemConflictsWithItemMemorySourcesItem(Typed
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
@@ -6365,7 +6437,7 @@ class GetMemoryContextOutputMemoriesItemConflictsWithItemMemory(TypedDict):
     kind: Literal["memory"]
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     held_from: str
     sources: list[GetMemoryContextOutputMemoriesItemConflictsWithItemMemorySourcesItem]
 
@@ -6377,7 +6449,7 @@ class GetMemoryContextOutputMemoriesItemConflictsWithItemFile(TypedDict):
     knowledge_base_id: str | None
     file_id: str | None
     file_path: str | None
-    resolution: Literal["open", "memory_replaces_file"]
+    resolution: Literal["open", "memory_replaces_file"] | str
 
 
 class GetMemoryContextOutputMemoriesItemConflictsWithItemWaitingMessage(TypedDict):
@@ -6387,14 +6459,14 @@ class GetMemoryContextOutputMemoriesItemConflictsWithItemWaitingMessage(TypedDic
     source_id: str
     external_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
 
 
 class GetMemoryContextOutputMemoriesItem(TypedDict):
     id: str
     memory_id: str
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
     subject: str
@@ -6402,7 +6474,7 @@ class GetMemoryContextOutputMemoriesItem(TypedDict):
     text: str
     values: dict[str, str | float | bool | None]
     plan: GetMemoryContextOutputMemoriesItemPlan | None
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     trust_reasons: list[
         Literal[
             "from_records",
@@ -6426,8 +6498,9 @@ class GetMemoryContextOutputMemoriesItem(TypedDict):
             "settled_by_reply",
             "settled_by_person",
         ]
+        | str
     ]
-    agent_may: Literal["use", "ask"]
+    agent_may: Literal["use", "ask"] | str
     sources: list[GetMemoryContextOutputMemoriesItemSourcesItem]
     holds: GetMemoryContextOutputMemoriesItemHolds
     replaces: list[GetMemoryContextOutputMemoriesItemReplacesItem]
@@ -6440,8 +6513,8 @@ class GetMemoryContextOutputMemoriesItem(TypedDict):
     connection_strength: float
     recall_strength: float
     last_checked_at: str | None
-    check: Literal["current", "pending"]
-    sorted_by: Literal["rules", "model", "as_given"]
+    check: Literal["current", "pending"] | str
+    sorted_by: Literal["rules", "model", "as_given"] | str
     sorting_probability: float | None
 
 
@@ -6477,7 +6550,7 @@ class GetMemoryScoresOutputLabelledDecisions(TypedDict):
 
 
 class GetMemoryScoresOutputTuning(TypedDict):
-    state: Literal["up_to_date", "new_input", "queued", "working"]
+    state: Literal["up_to_date", "new_input", "queued", "working"] | str
     labelled_decisions_since_tuning: float
     labelled_decisions_per_tuning: float
     saved_questions_changed: bool
@@ -6502,12 +6575,12 @@ class GetMemorySourceInput(TypedDict):
 
 
 class GetMemorySourceOutputSignIn(TypedDict):
-    status: Literal["waiting", "signed_in", "expired"]
+    status: Literal["waiting", "signed_in", "expired"] | str
     account: str | None
 
 
 class GetMemorySourceOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -6524,23 +6597,26 @@ class GetMemorySourceOutput(TypedDict):
     knowledge_base_id: str | None
     memory_id: str | None
     name: str
-    kind: Literal[
-        "push",
-        "vapi",
-        "retell",
-        "elevenlabs",
-        "zendesk",
-        "s3",
-        "slack",
-        "notion",
-        "confluence",
-        "zendesk_help_center",
-        "google_drive",
-        "agent",
-        "database",
-    ]
-    sorting: Literal["full", "rules_only", "as_given"] | None
-    status: Literal["active", "failing", "deleting"]
+    kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "agent",
+            "database",
+        ]
+        | str
+    )
+    sorting: Literal["full", "rules_only", "as_given"] | str | None
+    status: Literal["active", "failing", "deleting"] | str
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
@@ -6576,16 +6652,16 @@ class GetMessageInput(_GetMessageInputRequired, total=False):
 
 class GetMessageOutputTurnsItem(TypedDict):
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider"] | None
+    author_kind: Literal["staff", "agent", "end_user", "outsider"] | str | None
     text: str
     sent_at: str | None
 
 
 class GetMessageOutputMemoriesItem(TypedDict):
     id: str
-    type: Literal["event", "fact", "plan", "procedure"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     replaced_by: str | None
 
 
@@ -6595,13 +6671,13 @@ class GetMessageOutput(TypedDict):
     version: float
     conversation_id: str
     text_start: str
-    state: Literal["waiting", "sorted", "superseded", "cancelled", "failed"]
+    state: Literal["waiting", "sorted", "superseded", "cancelled", "failed"] | str
     attempts: float
     memories_written: float
     failure_code: str | None
     received_at: str
     finished_at: str | None
-    kind: Literal["conversation", "message", "record", "deletion"]
+    kind: Literal["conversation", "message", "record", "deletion"] | str
     title: str | None
     turns: list[GetMessageOutputTurnsItem]
     end_user_id: str | None
@@ -6619,7 +6695,7 @@ class GetProjectOutput(TypedDict):
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | None
+    role: Literal["owner", "member"] | str | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -6633,7 +6709,7 @@ class GetProjectEncryptionInput(TypedDict):
 
 class GetProjectEncryptionOutputCustomerKey(TypedDict):
     key_arn: str
-    state: Literal["available", "unavailable"]
+    state: Literal["available", "unavailable"] | str
     failure_code: str | None
     checked_at: str
     unavailable_since: str | None
@@ -6647,7 +6723,7 @@ class GetProjectEncryptionOutputRotation(TypedDict):
 
 class GetProjectEncryptionOutput(TypedDict):
     project_id: str
-    key_source: Literal["himring", "customer"]
+    key_source: Literal["himring", "customer"] | str
     customer_key: GetProjectEncryptionOutputCustomerKey | None
     project_key_created_at: str
     rotation: GetProjectEncryptionOutputRotation | None
@@ -6787,8 +6863,8 @@ class GetQuestionSetOutputLatestScorecardConfiguration(TypedDict):
 
 class GetQuestionSetOutputLatestScorecard(TypedDict):
     id: str
-    purpose: Literal["requested", "before", "after"]
-    status: Literal["queued", "running", "done", "failed"]
+    purpose: Literal["requested", "before", "after"] | str
+    status: Literal["queued", "running", "done", "failed"] | str
     waiting_for_search: bool
     pass_id: str | None
     depth: float
@@ -6808,9 +6884,9 @@ class GetQuestionSetOutputLatestScorecard(TypedDict):
 
 class GetQuestionSetOutputOpenPass(TypedDict):
     id: str
-    trigger: Literal["requested", "automatic"]
-    mode: Literal["propose", "try"]
-    status: Literal["queued", "running", "done", "failed"]
+    trigger: Literal["requested", "automatic"] | str
+    mode: Literal["propose", "try"] | str
+    status: Literal["queued", "running", "done", "failed"] | str
     complete_index: bool
     before_scorecard_id: str | None
     after_scorecard_id: str | None
@@ -6823,9 +6899,9 @@ class GetQuestionSetOutputOpenPass(TypedDict):
 
 class GetQuestionSetOutputLatestPass(TypedDict):
     id: str
-    trigger: Literal["requested", "automatic"]
-    mode: Literal["propose", "try"]
-    status: Literal["queued", "running", "done", "failed"]
+    trigger: Literal["requested", "automatic"] | str
+    mode: Literal["propose", "try"] | str
+    status: Literal["queued", "running", "done", "failed"] | str
     complete_index: bool
     before_scorecard_id: str | None
     after_scorecard_id: str | None
@@ -6933,13 +7009,14 @@ class GetSavedQuestionOutputPassage(TypedDict):
     file_path: str | None
     file_kind: (
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        | str
         | None
     )
     version: float
     first_position: float
     last_position: float
     heading: str | None
-    state: Literal["confirmed", "unconfirmed"]
+    state: Literal["confirmed", "unconfirmed"] | str
     citation: (
         GetSavedQuestionOutputPassageCitationDocument
         | GetSavedQuestionOutputPassageCitationSpreadsheet
@@ -6958,7 +7035,7 @@ class GetSavedQuestionOutputBrokenPrevious(TypedDict):
 
 
 class GetSavedQuestionOutputBroken(TypedDict):
-    change: Literal["changed", "moved", "removed"]
+    change: Literal["changed", "moved", "removed"] | str
     version: float | None
     detected_at: str
     previous: GetSavedQuestionOutputBrokenPrevious | None
@@ -6967,8 +7044,8 @@ class GetSavedQuestionOutputBroken(TypedDict):
 class GetSavedQuestionOutput(TypedDict):
     id: str
     question: str
-    split: Literal["tuning", "held_back"]
-    source: Literal["question_log", "file", "api", "judge"]
+    split: Literal["tuning", "held_back"] | str
+    source: Literal["question_log", "file", "api", "judge"] | str
     question_log_id: str | None
     end_user_id: str | None
     passage: GetSavedQuestionOutputPassage
@@ -7056,8 +7133,8 @@ class GetScorecardOutputConfiguration(TypedDict):
 
 class GetScorecardOutput(TypedDict):
     id: str
-    purpose: Literal["requested", "before", "after"]
-    status: Literal["queued", "running", "done", "failed"]
+    purpose: Literal["requested", "before", "after"] | str
+    status: Literal["queued", "running", "done", "failed"] | str
     waiting_for_search: bool
     pass_id: str | None
     depth: float
@@ -7083,7 +7160,7 @@ class GetSessionOutputAccount(TypedDict):
     id: str
     email: str
     name: str
-    status: Literal["pending", "approved", "rejected"]
+    status: Literal["pending", "approved", "rejected"] | str
     created_at: str
     decided_at: str | None
     is_operator: bool
@@ -7106,12 +7183,12 @@ class GetSourceInput(TypedDict):
 
 
 class GetSourceOutputSignIn(TypedDict):
-    status: Literal["waiting", "signed_in", "expired"]
+    status: Literal["waiting", "signed_in", "expired"] | str
     account: str | None
 
 
 class GetSourceOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -7128,23 +7205,26 @@ class GetSourceOutput(TypedDict):
     knowledge_base_id: str | None
     memory_id: str | None
     name: str
-    kind: Literal[
-        "push",
-        "vapi",
-        "retell",
-        "elevenlabs",
-        "zendesk",
-        "s3",
-        "slack",
-        "notion",
-        "confluence",
-        "zendesk_help_center",
-        "google_drive",
-        "agent",
-        "database",
-    ]
-    sorting: Literal["full", "rules_only", "as_given"] | None
-    status: Literal["active", "failing", "deleting"]
+    kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "agent",
+            "database",
+        ]
+        | str
+    )
+    sorting: Literal["full", "rules_only", "as_given"] | str | None
+    status: Literal["active", "failing", "deleting"] | str
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
@@ -7184,7 +7264,7 @@ class GetTableRowOutputRowKeyItemBlob(TypedDict):
 
 
 class GetTableRowOutputRowCellsItem(TypedDict):
-    type: Literal["integer", "real", "text", "blob"]
+    type: Literal["integer", "real", "text", "blob"] | str
     text: str
     size: float
     truncated: bool
@@ -7236,9 +7316,11 @@ class GetUploadOutputFile(TypedDict):
     id: str
     knowledge_base_id: str
     path: str
-    kind: Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+    kind: (
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
+    )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"]
+    status: Literal["queued", "processing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -7264,11 +7346,11 @@ class GetUploadOutput(TypedDict):
     address: str | None
     size_bytes: float
     content_sha256: str
-    method: Literal["single", "multipart"]
+    method: Literal["single", "multipart"] | str
     part_bytes: float
     part_count: float
-    state: Literal["open", "checking", "completed", "failed"]
-    outcome: Literal["added", "new_version", "unchanged"] | None
+    state: Literal["open", "checking", "completed", "failed"] | str
+    outcome: Literal["added", "new_version", "unchanged"] | str | None
     file: GetUploadOutputFile | None
     failure: GetUploadOutputFailure | None
     created_at: str
@@ -7404,13 +7486,14 @@ class ImportSavedQuestionsOutputSavedQuestionsItemPassage(TypedDict):
     file_path: str | None
     file_kind: (
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        | str
         | None
     )
     version: float
     first_position: float
     last_position: float
     heading: str | None
-    state: Literal["confirmed", "unconfirmed"]
+    state: Literal["confirmed", "unconfirmed"] | str
     citation: (
         ImportSavedQuestionsOutputSavedQuestionsItemPassageCitationDocument
         | ImportSavedQuestionsOutputSavedQuestionsItemPassageCitationSpreadsheet
@@ -7429,7 +7512,7 @@ class ImportSavedQuestionsOutputSavedQuestionsItemBrokenPrevious(TypedDict):
 
 
 class ImportSavedQuestionsOutputSavedQuestionsItemBroken(TypedDict):
-    change: Literal["changed", "moved", "removed"]
+    change: Literal["changed", "moved", "removed"] | str
     version: float | None
     detected_at: str
     previous: ImportSavedQuestionsOutputSavedQuestionsItemBrokenPrevious | None
@@ -7438,8 +7521,8 @@ class ImportSavedQuestionsOutputSavedQuestionsItemBroken(TypedDict):
 class ImportSavedQuestionsOutputSavedQuestionsItem(TypedDict):
     id: str
     question: str
-    split: Literal["tuning", "held_back"]
-    source: Literal["question_log", "file", "api", "judge"]
+    split: Literal["tuning", "held_back"] | str
+    source: Literal["question_log", "file", "api", "judge"] | str
     question_log_id: str | None
     end_user_id: str | None
     passage: ImportSavedQuestionsOutputSavedQuestionsItemPassage
@@ -7542,7 +7625,7 @@ class IngestItemsInput(TypedDict):
 class IngestItemsOutputResultsItem(TypedDict):
     external_id: str
     version: float
-    outcome: Literal["stored", "duplicate", "stale", "conflict"]
+    outcome: Literal["stored", "duplicate", "stale", "conflict"] | str
 
 
 class IngestItemsOutput(TypedDict):
@@ -7584,7 +7667,7 @@ class InsertTableRowOutputRowKeyItemBlob(TypedDict):
 
 
 class InsertTableRowOutputRowCellsItem(TypedDict):
-    type: Literal["integer", "real", "text", "blob"]
+    type: Literal["integer", "real", "text", "blob"] | str
     text: str
     size: float
     truncated: bool
@@ -7636,7 +7719,7 @@ class InspectMemoryInput(TypedDict):
 
 class InspectMemoryOutputPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class InspectMemoryOutputSourcesItem(TypedDict):
@@ -7645,33 +7728,33 @@ class InspectMemoryOutputSourcesItem(TypedDict):
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
 class InspectMemoryOutputLinksItemMemory(TypedDict):
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     replaced: bool
 
 
 class InspectMemoryOutputLinksItem(TypedDict):
-    relation: Literal["replaces", "contradicts", "agrees"]
-    direction: Literal["outgoing", "incoming"]
+    relation: Literal["replaces", "contradicts", "agrees"] | str
+    direction: Literal["outgoing", "incoming"] | str
     memory: InspectMemoryOutputLinksItemMemory
 
 
 class InspectMemoryOutputDecisionsItemMemory(TypedDict):
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     replaced: bool
 
 
 class InspectMemoryOutputDecisionsItem(TypedDict):
     step: str
-    decided_by: Literal["rules", "model", "writer", "recheck", "person"]
+    decided_by: Literal["rules", "model", "writer", "recheck", "person"] | str
     choice: str
     probability: float | None
     memory: InspectMemoryOutputDecisionsItemMemory | None
@@ -7682,17 +7765,20 @@ class InspectMemoryOutputReviewsItem(TypedDict):
     id: str
     memory_id: str
     stored_memory_id: str
-    reason: Literal[
-        "instruction_like",
-        "sensitive",
-        "disputed",
-        "hard_case",
-        "recheck_unsure",
-        "contradicts_file",
-    ]
-    state: Literal["open", "settled"]
+    reason: (
+        Literal[
+            "instruction_like",
+            "sensitive",
+            "disputed",
+            "hard_case",
+            "recheck_unsure",
+            "contradicts_file",
+        ]
+        | str
+    )
+    state: Literal["open", "settled"] | str
     evidence: dict[str, object]
-    settled_trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | None
+    settled_trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str | None
     settled_by: str | None
     created_at: str
     settled_at: str | None
@@ -7701,18 +7787,18 @@ class InspectMemoryOutputReviewsItem(TypedDict):
 class InspectMemoryOutput(TypedDict):
     id: str
     memory_id: str
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     subject: str
     values: dict[str, str | float | bool | None]
     plan: InspectMemoryOutputPlan | None
     sensitive: bool
     instruction_like: bool
-    sorted_by: Literal["rules", "model", "as_given"]
+    sorted_by: Literal["rules", "model", "as_given"] | str
     connection_strength: float
     recall_strength: float
     sources: list[InspectMemoryOutputSourcesItem]
@@ -7745,7 +7831,7 @@ class InviteMemberOutputInvitation(TypedDict):
     project_id: str
     project_name: str
     email: str
-    role: Literal["owner", "member"]
+    role: Literal["owner", "member"] | str
     created_at: str
     expires_at: str
     accepted_at: str | None
@@ -7767,17 +7853,17 @@ class ListApiKeyPermissionChangesInput(_ListApiKeyPermissionChangesInputRequired
 
 
 class ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDatabases(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
 class ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeIndexes(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
 class ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeKnowledgeBases(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
@@ -7787,11 +7873,11 @@ class ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDevices(Typed
 
 
 class ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeMemory(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
 
 
 class _ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeRequired(TypedDict):
-    access: Literal["full", "restricted"]
+    access: Literal["full", "restricted"] | str
     databases: ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDatabases
     indexes: ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeIndexes
     knowledge_bases: ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeKnowledgeBases
@@ -7805,17 +7891,17 @@ class ListApiKeyPermissionChangesOutputChangesItemPermissionsBefore(
 
 
 class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDatabases(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
 class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterIndexes(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
 class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterKnowledgeBases(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
@@ -7825,11 +7911,11 @@ class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDevices(TypedD
 
 
 class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterMemory(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
 
 
 class _ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterRequired(TypedDict):
-    access: Literal["full", "restricted"]
+    access: Literal["full", "restricted"] | str
     databases: ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDatabases
     indexes: ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterIndexes
     knowledge_bases: ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterKnowledgeBases
@@ -7875,17 +7961,17 @@ class ListApiKeysInput(_ListApiKeysInputRequired, total=False):
 
 
 class ListApiKeysOutputApiKeysItemPermissionsDatabases(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
 class ListApiKeysOutputApiKeysItemPermissionsIndexes(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
 class ListApiKeysOutputApiKeysItemPermissionsKnowledgeBases(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
@@ -7895,11 +7981,11 @@ class ListApiKeysOutputApiKeysItemPermissionsDevices(TypedDict):
 
 
 class ListApiKeysOutputApiKeysItemPermissionsMemory(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
 
 
 class _ListApiKeysOutputApiKeysItemPermissionsRequired(TypedDict):
-    access: Literal["full", "restricted"]
+    access: Literal["full", "restricted"] | str
     databases: ListApiKeysOutputApiKeysItemPermissionsDatabases
     indexes: ListApiKeysOutputApiKeysItemPermissionsIndexes
     knowledge_bases: ListApiKeysOutputApiKeysItemPermissionsKnowledgeBases
@@ -7948,9 +8034,9 @@ class ListCorrectionPassesInput(_ListCorrectionPassesInputRequired, total=False)
 
 class ListCorrectionPassesOutputPassesItem(TypedDict):
     id: str
-    trigger: Literal["requested", "automatic"]
-    mode: Literal["propose", "try"]
-    status: Literal["queued", "running", "done", "failed"]
+    trigger: Literal["requested", "automatic"] | str
+    mode: Literal["propose", "try"] | str
+    status: Literal["queued", "running", "done", "failed"] | str
     complete_index: bool
     before_scorecard_id: str | None
     after_scorecard_id: str | None
@@ -8031,115 +8117,118 @@ class ListCorrectionsOutputCorrectionsItemSettingSynonyms(TypedDict):
 
 class ListCorrectionsOutputCorrectionsItemSettingLanguage(TypedDict):
     kind: Literal["language"]
-    language: Literal[
-        "albanian",
-        "amharic",
-        "arabic",
-        "armenian",
-        "azerbaijani",
-        "bambara",
-        "basque",
-        "belarusian",
-        "bengali",
-        "bosnian",
-        "breton",
-        "bulgarian",
-        "burmese",
-        "catalan",
-        "chinese",
-        "croatian",
-        "czech",
-        "dagbani",
-        "danish",
-        "dutch",
-        "english",
-        "esperanto",
-        "estonian",
-        "ewe",
-        "faroese",
-        "fijian",
-        "finnish",
-        "french",
-        "ga",
-        "galician",
-        "georgian",
-        "german",
-        "greek",
-        "guarani",
-        "gujarati",
-        "haitian-creole",
-        "hausa",
-        "hawaiian",
-        "hebrew",
-        "hindi",
-        "hungarian",
-        "icelandic",
-        "igbo",
-        "indonesian",
-        "irish",
-        "italian",
-        "japanese",
-        "kannada",
-        "kazakh",
-        "khmer",
-        "kinyarwanda",
-        "kirundi",
-        "korean",
-        "kurmanji",
-        "kyrgyz",
-        "lao",
-        "latin",
-        "latvian",
-        "lingala",
-        "lithuanian",
-        "luxembourgish",
-        "macedonian",
-        "malagasy",
-        "malay",
-        "malayalam",
-        "maltese",
-        "maori",
-        "marathi",
-        "nepali",
-        "norwegian",
-        "oromo",
-        "persian",
-        "polish",
-        "portuguese",
-        "punjabi",
-        "romanian",
-        "russian",
-        "samoan",
-        "sanskrit",
-        "scottish-gaelic",
-        "serbian",
-        "shona",
-        "sinhala",
-        "slovak",
-        "slovenian",
-        "sorani",
-        "spanish",
-        "swahili",
-        "swedish",
-        "tagalog",
-        "tamil",
-        "tatar",
-        "telugu",
-        "thai",
-        "tibetan",
-        "tigrinya",
-        "tongan",
-        "turkish",
-        "twi",
-        "ukrainian",
-        "urdu",
-        "vietnamese",
-        "welsh",
-        "wolof",
-        "xhosa",
-        "yoruba",
-        "zulu",
-    ]
+    language: (
+        Literal[
+            "albanian",
+            "amharic",
+            "arabic",
+            "armenian",
+            "azerbaijani",
+            "bambara",
+            "basque",
+            "belarusian",
+            "bengali",
+            "bosnian",
+            "breton",
+            "bulgarian",
+            "burmese",
+            "catalan",
+            "chinese",
+            "croatian",
+            "czech",
+            "dagbani",
+            "danish",
+            "dutch",
+            "english",
+            "esperanto",
+            "estonian",
+            "ewe",
+            "faroese",
+            "fijian",
+            "finnish",
+            "french",
+            "ga",
+            "galician",
+            "georgian",
+            "german",
+            "greek",
+            "guarani",
+            "gujarati",
+            "haitian-creole",
+            "hausa",
+            "hawaiian",
+            "hebrew",
+            "hindi",
+            "hungarian",
+            "icelandic",
+            "igbo",
+            "indonesian",
+            "irish",
+            "italian",
+            "japanese",
+            "kannada",
+            "kazakh",
+            "khmer",
+            "kinyarwanda",
+            "kirundi",
+            "korean",
+            "kurmanji",
+            "kyrgyz",
+            "lao",
+            "latin",
+            "latvian",
+            "lingala",
+            "lithuanian",
+            "luxembourgish",
+            "macedonian",
+            "malagasy",
+            "malay",
+            "malayalam",
+            "maltese",
+            "maori",
+            "marathi",
+            "nepali",
+            "norwegian",
+            "oromo",
+            "persian",
+            "polish",
+            "portuguese",
+            "punjabi",
+            "romanian",
+            "russian",
+            "samoan",
+            "sanskrit",
+            "scottish-gaelic",
+            "serbian",
+            "shona",
+            "sinhala",
+            "slovak",
+            "slovenian",
+            "sorani",
+            "spanish",
+            "swahili",
+            "swedish",
+            "tagalog",
+            "tamil",
+            "tatar",
+            "telugu",
+            "thai",
+            "tibetan",
+            "tigrinya",
+            "tongan",
+            "turkish",
+            "twi",
+            "ukrainian",
+            "urdu",
+            "vietnamese",
+            "welsh",
+            "wolof",
+            "xhosa",
+            "yoruba",
+            "zulu",
+        ]
+        | str
+    )
 
 
 class ListCorrectionsOutputCorrectionsItemSettingChunking(TypedDict):
@@ -8210,7 +8299,7 @@ class ListCorrectionsOutputCorrectionsItemQuestionChanges(TypedDict):
 
 class ListCorrectionsOutputCorrectionsItem(TypedDict):
     id: str
-    origin: Literal["himring", "engineer"]
+    origin: Literal["himring", "engineer"] | str
     cause: (
         Literal[
             "ranked_lower",
@@ -8220,19 +8309,23 @@ class ListCorrectionsOutputCorrectionsItem(TypedDict):
             "old_version",
             "passage_missing",
         ]
+        | str
         | None
     )
-    kind: Literal[
-        "field_boost",
-        "fusion",
-        "bm25",
-        "stop_words",
-        "synonyms",
-        "language",
-        "chunking",
-        "rebuild",
-        "agent_depth",
-    ]
+    kind: (
+        Literal[
+            "field_boost",
+            "fusion",
+            "bm25",
+            "stop_words",
+            "synonyms",
+            "language",
+            "chunking",
+            "rebuild",
+            "agent_depth",
+        ]
+        | str
+    )
     setting: (
         ListCorrectionsOutputCorrectionsItemSettingFieldBoost
         | ListCorrectionsOutputCorrectionsItemSettingOption1
@@ -8247,28 +8340,33 @@ class ListCorrectionsOutputCorrectionsItem(TypedDict):
     )
     target_ids: list[str]
     file_kinds: list[
-        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     ]
-    status: Literal["proposed", "trying", "tried", "promoting", "promoted", "discarded", "failed"]
+    status: (
+        Literal["proposed", "trying", "tried", "promoting", "promoted", "discarded", "failed"] | str
+    )
     pass_id: str | None
     estimate: ListCorrectionsOutputCorrectionsItemEstimate
     before: ListCorrectionsOutputCorrectionsItemBefore | None
     after: ListCorrectionsOutputCorrectionsItemAfter | None
-    verdict: Literal[
-        "untried",
-        "trying",
-        "promoted",
-        "waits_for_person",
-        "waits_for_held_back",
-        "lowers_held_back",
-        "no_gain",
-        "discarded",
-        "failed",
-    ]
+    verdict: (
+        Literal[
+            "untried",
+            "trying",
+            "promoted",
+            "waits_for_person",
+            "waits_for_held_back",
+            "lowers_held_back",
+            "no_gain",
+            "discarded",
+            "failed",
+        ]
+        | str
+    )
     question_changes: ListCorrectionsOutputCorrectionsItemQuestionChanges | None
     waits_for_click: bool
     wait_reason: str | None
-    decided_by: Literal["himring", "engineer"] | None
+    decided_by: Literal["himring", "engineer"] | str | None
     decision_note: str | None
     failure_message: str | None
     created_at: str
@@ -8329,7 +8427,7 @@ class ListDatabaseTablesOutputTablesItemIndexesItem(TypedDict):
 
 class ListDatabaseTablesOutputTablesItem(TypedDict):
     name: str
-    kind: Literal["table", "view"]
+    kind: Literal["table", "view"] | str
     sql: str | None
     columns: list[ListDatabaseTablesOutputTablesItemColumnsItem]
     row_key: list[str] | None
@@ -8358,7 +8456,7 @@ class ListDatabasesInput(_ListDatabasesInputRequired, total=False):
 
 
 class ListDatabasesOutputDatabasesItemCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -8367,17 +8465,17 @@ class ListDatabasesOutputDatabasesItemSize(TypedDict):
     used_bytes: int
     file_bytes: int
     limit_bytes: int
-    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"]
+    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"] | str
     measured_at: str
 
 
 class ListDatabasesOutputDatabasesItemCompaction(TypedDict):
-    state: Literal["running", "finished", "failed"]
+    state: Literal["running", "finished", "failed"] | str
     started_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
-    failure_code: Literal["interrupted", "disk_full", "failed"] | None
+    failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
 class ListDatabasesOutputDatabasesItem(TypedDict):
@@ -8492,7 +8590,7 @@ class ListFileVersionsOutputVersionsItem(TypedDict):
     version: float
     content_sha256: str
     size_bytes: float
-    status: Literal["queued", "processing", "ready", "failed", "superseded"]
+    status: Literal["queued", "processing", "ready", "failed", "superseded"] | str
     failure: ListFileVersionsOutputVersionsItemFailure | None
     received_at: str
     processed_at: str | None
@@ -8550,9 +8648,11 @@ class ListFilesOutputFilesItem(TypedDict):
     id: str
     knowledge_base_id: str
     path: str
-    kind: Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+    kind: (
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
+    )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"]
+    status: Literal["queued", "processing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -8589,7 +8689,7 @@ class ListFlaggedQuestionsOutputFlaggedQuestionsItem(TypedDict):
     question_id: str
     question: str
     end_user_id: str | None
-    status: Literal["waiting", "saved", "unsure", "unanswerable"]
+    status: Literal["waiting", "saved", "unsure", "unanswerable"] | str
     signals: list[
         Literal[
             "handoff",
@@ -8601,13 +8701,14 @@ class ListFlaggedQuestionsOutputFlaggedQuestionsItem(TypedDict):
             "passage_changed",
             "follow_ups_past_limit",
         ]
+        | str
     ]
     flagged_at: str
     judged_at: str | None
     probability: float | None
     chosen_rank: float | None
     saved_question_id: str | None
-    settled_by: Literal["judge", "person"] | None
+    settled_by: Literal["judge", "person"] | str | None
 
 
 class ListFlaggedQuestionsOutput(TypedDict):
@@ -8665,9 +8766,11 @@ class ListFolderOutputEntriesItemFileFile(TypedDict):
     id: str
     knowledge_base_id: str
     path: str
-    kind: Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+    kind: (
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
+    )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"]
+    status: Literal["queued", "processing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -8711,7 +8814,7 @@ class ListForgettingSuggestionsInput(_ListForgettingSuggestionsInputRequired, to
 
 class ListForgettingSuggestionsOutputMemoriesItemPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class ListForgettingSuggestionsOutputMemoriesItemSourcesItem(TypedDict):
@@ -8720,25 +8823,25 @@ class ListForgettingSuggestionsOutputMemoriesItemSourcesItem(TypedDict):
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
 class ListForgettingSuggestionsOutputMemoriesItem(TypedDict):
     id: str
     memory_id: str
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     subject: str
     values: dict[str, str | float | bool | None]
     plan: ListForgettingSuggestionsOutputMemoriesItemPlan | None
     sensitive: bool
     instruction_like: bool
-    sorted_by: Literal["rules", "model", "as_given"]
+    sorted_by: Literal["rules", "model", "as_given"] | str
     connection_strength: float
     recall_strength: float
     sources: list[ListForgettingSuggestionsOutputMemoriesItemSourcesItem]
@@ -8802,7 +8905,7 @@ class ListIndexesInput(_ListIndexesInputRequired, total=False):
 
 
 class ListIndexesOutputIndexesItemCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -8850,7 +8953,7 @@ class ListInvitationsOutputInvitationsItem(TypedDict):
     project_id: str
     project_name: str
     email: str
-    role: Literal["owner", "member"]
+    role: Literal["owner", "member"] | str
     created_at: str
     expires_at: str
     accepted_at: str | None
@@ -8881,7 +8984,7 @@ class ListKnowledgeBasesInput(_ListKnowledgeBasesInputRequired, total=False):
 
 
 class ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -8962,7 +9065,7 @@ class ListMembersOutputMembersItem(TypedDict):
     account_id: str
     email: str
     name: str
-    role: Literal["owner", "member"]
+    role: Literal["owner", "member"] | str
     added_at: str
 
 
@@ -8995,7 +9098,7 @@ class ListMemoriesInput(_ListMemoriesInputRequired, total=False):
 
 class ListMemoriesOutputMemoriesItemPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class ListMemoriesOutputMemoriesItemSourcesItem(TypedDict):
@@ -9004,25 +9107,25 @@ class ListMemoriesOutputMemoriesItemSourcesItem(TypedDict):
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
 class ListMemoriesOutputMemoriesItem(TypedDict):
     id: str
     memory_id: str
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     subject: str
     values: dict[str, str | float | bool | None]
     plan: ListMemoriesOutputMemoriesItemPlan | None
     sensitive: bool
     instruction_like: bool
-    sorted_by: Literal["rules", "model", "as_given"]
+    sorted_by: Literal["rules", "model", "as_given"] | str
     connection_strength: float
     recall_strength: float
     sources: list[ListMemoriesOutputMemoriesItemSourcesItem]
@@ -9060,7 +9163,7 @@ class ListMemoryDecisionsInput(_ListMemoryDecisionsInputRequired, total=False):
 
 class ListMemoryDecisionsOutputDecisionsItemMemoryPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class ListMemoryDecisionsOutputDecisionsItemMemorySourcesItem(TypedDict):
@@ -9069,25 +9172,25 @@ class ListMemoryDecisionsOutputDecisionsItemMemorySourcesItem(TypedDict):
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
 class ListMemoryDecisionsOutputDecisionsItemMemory(TypedDict):
     id: str
     memory_id: str
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     subject: str
     values: dict[str, str | float | bool | None]
     plan: ListMemoryDecisionsOutputDecisionsItemMemoryPlan | None
     sensitive: bool
     instruction_like: bool
-    sorted_by: Literal["rules", "model", "as_given"]
+    sorted_by: Literal["rules", "model", "as_given"] | str
     connection_strength: float
     recall_strength: float
     sources: list[ListMemoryDecisionsOutputDecisionsItemMemorySourcesItem]
@@ -9105,7 +9208,7 @@ class ListMemoryDecisionsOutputDecisionsItemMemory(TypedDict):
 class ListMemoryDecisionsOutputDecisionsItemOtherMemory(TypedDict):
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     held_from: str
     held_until: str | None
 
@@ -9122,21 +9225,24 @@ class ListMemoryDecisionsOutputDecisionsItem(TypedDict):
     id: str
     memory_id: str
     stored_memory_id: str
-    kind: Literal[
-        "kept",
-        "merged",
-        "replaced",
-        "disputed",
-        "dropped",
-        "rechecked",
-        "flagged",
-        "file_conflict",
-        "settled",
-        "forgotten",
-        "recovered",
-    ]
-    decided_by: Literal["rules", "model", "writer", "recheck", "person"]
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    kind: (
+        Literal[
+            "kept",
+            "merged",
+            "replaced",
+            "disputed",
+            "dropped",
+            "rechecked",
+            "flagged",
+            "file_conflict",
+            "settled",
+            "forgotten",
+            "recovered",
+        ]
+        | str
+    )
+    decided_by: Literal["rules", "model", "writer", "recheck", "person"] | str
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     probability: float | None
     reason: str | None
     subject: str
@@ -9168,7 +9274,7 @@ class ListMemoryOwnersInput(_ListMemoryOwnersInputRequired, total=False):
 
 
 class ListMemoryOwnersOutputOwnersItem(TypedDict):
-    scope: Literal["end_user", "team"]
+    scope: Literal["end_user", "team"] | str
     owner_id: str
     memory_count: float
     last_occurred_at: str
@@ -9204,13 +9310,13 @@ class ListMemoryReviewsOutputReviewsItemContradictingRecordsItem(TypedDict):
 class ListMemoryReviewsOutputReviewsItemContradictedMemoriesItem(TypedDict):
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     replaced: bool
 
 
 class ListMemoryReviewsOutputReviewsItemMemoryPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class ListMemoryReviewsOutputReviewsItemMemorySourcesItem(TypedDict):
@@ -9219,25 +9325,25 @@ class ListMemoryReviewsOutputReviewsItemMemorySourcesItem(TypedDict):
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
 class ListMemoryReviewsOutputReviewsItemMemory(TypedDict):
     id: str
     memory_id: str
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     subject: str
     values: dict[str, str | float | bool | None]
     plan: ListMemoryReviewsOutputReviewsItemMemoryPlan | None
     sensitive: bool
     instruction_like: bool
-    sorted_by: Literal["rules", "model", "as_given"]
+    sorted_by: Literal["rules", "model", "as_given"] | str
     connection_strength: float
     recall_strength: float
     sources: list[ListMemoryReviewsOutputReviewsItemMemorySourcesItem]
@@ -9256,19 +9362,22 @@ class ListMemoryReviewsOutputReviewsItem(TypedDict):
     id: str
     memory_id: str
     stored_memory_id: str
-    reason: Literal[
-        "instruction_like",
-        "sensitive",
-        "disputed",
-        "hard_case",
-        "recheck_unsure",
-        "contradicts_file",
-    ]
-    state: Literal["open", "settled"]
+    reason: (
+        Literal[
+            "instruction_like",
+            "sensitive",
+            "disputed",
+            "hard_case",
+            "recheck_unsure",
+            "contradicts_file",
+        ]
+        | str
+    )
+    state: Literal["open", "settled"] | str
     evidence: dict[str, object]
     contradicting_records: list[ListMemoryReviewsOutputReviewsItemContradictingRecordsItem]
     contradicted_memories: list[ListMemoryReviewsOutputReviewsItemContradictedMemoriesItem]
-    settled_trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | None
+    settled_trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str | None
     settled_by: str | None
     created_at: str
     settled_at: str | None
@@ -9301,7 +9410,7 @@ class ListMemorySavedQuestionsOutputSavedQuestionsItem(TypedDict):
     end_user_id: str | None
     team_id: str | None
     rank: float | None
-    flag: Literal["memory_replaced", "memory_forgotten"] | None
+    flag: Literal["memory_replaced", "memory_forgotten"] | str | None
     replaced_by: str | None
     created_at: str
 
@@ -9325,12 +9434,12 @@ class ListMemorySourcesInput(_ListMemorySourcesInputRequired, total=False):
 
 
 class ListMemorySourcesOutputSourcesItemSignIn(TypedDict):
-    status: Literal["waiting", "signed_in", "expired"]
+    status: Literal["waiting", "signed_in", "expired"] | str
     account: str | None
 
 
 class ListMemorySourcesOutputSourcesItemCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -9347,23 +9456,26 @@ class ListMemorySourcesOutputSourcesItem(TypedDict):
     knowledge_base_id: str | None
     memory_id: str | None
     name: str
-    kind: Literal[
-        "push",
-        "vapi",
-        "retell",
-        "elevenlabs",
-        "zendesk",
-        "s3",
-        "slack",
-        "notion",
-        "confluence",
-        "zendesk_help_center",
-        "google_drive",
-        "agent",
-        "database",
-    ]
-    sorting: Literal["full", "rules_only", "as_given"] | None
-    status: Literal["active", "failing", "deleting"]
+    kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "agent",
+            "database",
+        ]
+        | str
+    )
+    sorting: Literal["full", "rules_only", "as_given"] | str | None
+    status: Literal["active", "failing", "deleting"] | str
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
@@ -9395,9 +9507,9 @@ class ListMemoryWebhookDeliveriesInput(_ListMemoryWebhookDeliveriesInputRequired
 
 class ListMemoryWebhookDeliveriesOutputDeliveriesItem(TypedDict):
     id: str
-    type: Literal["decision_applied"]
+    type: Literal["decision_applied"] | str
     decision_id: str
-    state: Literal["waiting", "delivered", "failed"]
+    state: Literal["waiting", "delivered", "failed"] | str
     attempts: float
     response_status: float | None
     failure: str | None
@@ -9432,7 +9544,7 @@ class ListMessagesOutputMessagesItem(TypedDict):
     version: float
     conversation_id: str
     text_start: str
-    state: Literal["waiting", "sorted", "superseded", "cancelled", "failed"]
+    state: Literal["waiting", "sorted", "superseded", "cancelled", "failed"] | str
     attempts: float
     memories_written: float
     failure_code: str | None
@@ -9500,16 +9612,16 @@ class ListOperationsInput(TypedDict):
 
 
 class ListOperationsOutputOperationsItemKeyPermissionsItem(TypedDict):
-    resource_kind: Literal["databases", "indexes", "knowledge_bases", "memory"]
-    level: Literal["read", "write"]
-    target: Literal["resource", "every", "any"]
-    resource_id_field: Literal["database_id", "index_id", "knowledge_base_id"] | None
+    resource_kind: Literal["databases", "indexes", "knowledge_bases", "memory"] | str
+    level: Literal["read", "write"] | str
+    target: Literal["resource", "every", "any"] | str
+    resource_id_field: Literal["database_id", "index_id", "knowledge_base_id"] | str | None
     only_with_field: str | None
 
 
 class _ListOperationsOutputOperationsItemRequired(TypedDict):
     id: str
-    method: Literal["GET", "POST", "DELETE"]
+    method: Literal["GET", "POST", "DELETE"] | str
     path: str
     access: str
     key_permissions: list[ListOperationsOutputOperationsItemKeyPermissionsItem] | None
@@ -9517,7 +9629,7 @@ class _ListOperationsOutputOperationsItemRequired(TypedDict):
 
 
 class ListOperationsOutputOperationsItem(_ListOperationsOutputOperationsItemRequired, total=False):
-    device_permission: Literal["list", "revoke"]
+    device_permission: Literal["list", "revoke"] | str
 
 
 class ListOperationsOutput(TypedDict):
@@ -9540,7 +9652,7 @@ class ListProjectsOutputProjectsItem(TypedDict):
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | None
+    role: Literal["owner", "member"] | str | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -9716,6 +9828,7 @@ class ListQuestionsOutputQuestionsItemPassagesItem(TypedDict):
     version: float
     file_kind: (
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        | str
         | None
     )
     heading: str | None
@@ -9814,13 +9927,14 @@ class ListQuestionsOutputQuestionsItemSavedAnswerPassage(TypedDict):
     file_path: str | None
     file_kind: (
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        | str
         | None
     )
     version: float
     first_position: float
     last_position: float
     heading: str | None
-    state: Literal["confirmed", "unconfirmed"]
+    state: Literal["confirmed", "unconfirmed"] | str
     citation: (
         ListQuestionsOutputQuestionsItemSavedAnswerPassageCitationDocument
         | ListQuestionsOutputQuestionsItemSavedAnswerPassageCitationSpreadsheet
@@ -9967,13 +10081,14 @@ class ListSavedQuestionsOutputSavedQuestionsItemPassage(TypedDict):
     file_path: str | None
     file_kind: (
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        | str
         | None
     )
     version: float
     first_position: float
     last_position: float
     heading: str | None
-    state: Literal["confirmed", "unconfirmed"]
+    state: Literal["confirmed", "unconfirmed"] | str
     citation: (
         ListSavedQuestionsOutputSavedQuestionsItemPassageCitationDocument
         | ListSavedQuestionsOutputSavedQuestionsItemPassageCitationSpreadsheet
@@ -9992,7 +10107,7 @@ class ListSavedQuestionsOutputSavedQuestionsItemBrokenPrevious(TypedDict):
 
 
 class ListSavedQuestionsOutputSavedQuestionsItemBroken(TypedDict):
-    change: Literal["changed", "moved", "removed"]
+    change: Literal["changed", "moved", "removed"] | str
     version: float | None
     detected_at: str
     previous: ListSavedQuestionsOutputSavedQuestionsItemBrokenPrevious | None
@@ -10001,8 +10116,8 @@ class ListSavedQuestionsOutputSavedQuestionsItemBroken(TypedDict):
 class ListSavedQuestionsOutputSavedQuestionsItem(TypedDict):
     id: str
     question: str
-    split: Literal["tuning", "held_back"]
-    source: Literal["question_log", "file", "api", "judge"]
+    split: Literal["tuning", "held_back"] | str
+    source: Literal["question_log", "file", "api", "judge"] | str
     question_log_id: str | None
     end_user_id: str | None
     passage: ListSavedQuestionsOutputSavedQuestionsItemPassage
@@ -10073,6 +10188,7 @@ class ListScorecardResultsOutputResultsItemCompared(TypedDict):
             "old_version",
             "passage_missing",
         ]
+        | str
         | None
     )
 
@@ -10080,8 +10196,8 @@ class ListScorecardResultsOutputResultsItemCompared(TypedDict):
 class ListScorecardResultsOutputResultsItem(TypedDict):
     saved_question_id: str
     question: str
-    split: Literal["tuning", "held_back"]
-    passage_state: Literal["confirmed", "unconfirmed"]
+    split: Literal["tuning", "held_back"] | str
+    passage_state: Literal["confirmed", "unconfirmed"] | str
     rank: float | None
     passed: bool
     cause: (
@@ -10093,6 +10209,7 @@ class ListScorecardResultsOutputResultsItem(TypedDict):
             "old_version",
             "passage_missing",
         ]
+        | str
         | None
     )
     cause_detail: ListScorecardResultsOutputResultsItemCauseDetail | None
@@ -10192,8 +10309,8 @@ class ListScorecardsOutputScorecardsItemConfiguration(TypedDict):
 
 class ListScorecardsOutputScorecardsItem(TypedDict):
     id: str
-    purpose: Literal["requested", "before", "after"]
-    status: Literal["queued", "running", "done", "failed"]
+    purpose: Literal["requested", "before", "after"] | str
+    status: Literal["queued", "running", "done", "failed"] | str
     waiting_for_search: bool
     pass_id: str | None
     depth: float
@@ -10234,9 +10351,9 @@ class ListSourceItemsInput(_ListSourceItemsInputRequired, total=False):
 class ListSourceItemsOutputItemsItem(TypedDict):
     external_id: str
     version: float
-    kind: Literal["conversation", "message", "record", "deletion"]
+    kind: Literal["conversation", "message", "record", "deletion"] | str
     document_id: str
-    state: Literal["waiting", "written", "superseded"]
+    state: Literal["waiting", "written", "superseded"] | str
     received_at: str
     file_id: str | None
 
@@ -10266,7 +10383,7 @@ class ListSourceSyncsOutputSyncsItemError(TypedDict):
 
 class ListSourceSyncsOutputSyncsItem(TypedDict):
     id: str
-    status: Literal["syncing", "finished", "failed"]
+    status: Literal["syncing", "finished", "failed"] | str
     started_at: str
     finished_at: str | None
     files_added: float
@@ -10294,12 +10411,12 @@ class ListSourcesInput(_ListSourcesInputRequired, total=False):
 
 
 class ListSourcesOutputSourcesItemSignIn(TypedDict):
-    status: Literal["waiting", "signed_in", "expired"]
+    status: Literal["waiting", "signed_in", "expired"] | str
     account: str | None
 
 
 class ListSourcesOutputSourcesItemCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -10316,23 +10433,26 @@ class ListSourcesOutputSourcesItem(TypedDict):
     knowledge_base_id: str | None
     memory_id: str | None
     name: str
-    kind: Literal[
-        "push",
-        "vapi",
-        "retell",
-        "elevenlabs",
-        "zendesk",
-        "s3",
-        "slack",
-        "notion",
-        "confluence",
-        "zendesk_help_center",
-        "google_drive",
-        "agent",
-        "database",
-    ]
-    sorting: Literal["full", "rules_only", "as_given"] | None
-    status: Literal["active", "failing", "deleting"]
+    kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "agent",
+            "database",
+        ]
+        | str
+    )
+    sorting: Literal["full", "rules_only", "as_given"] | str | None
+    status: Literal["active", "failing", "deleting"] | str
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
@@ -10468,7 +10588,7 @@ class ListTableRowsOutputTableIndexesItem(TypedDict):
 
 class ListTableRowsOutputTable(TypedDict):
     name: str
-    kind: Literal["table", "view"]
+    kind: Literal["table", "view"] | str
     sql: str | None
     columns: list[ListTableRowsOutputTableColumnsItem]
     row_key: list[str] | None
@@ -10487,7 +10607,7 @@ class ListTableRowsOutputRowsItemKeyItemBlob(TypedDict):
 
 
 class ListTableRowsOutputRowsItemCellsItem(TypedDict):
-    type: Literal["integer", "real", "text", "blob"]
+    type: Literal["integer", "real", "text", "blob"] | str
     text: str
     size: float
     truncated: bool
@@ -10543,18 +10663,21 @@ class ListVersionBlocksOutputBlocksItemPlace(TypedDict):
 
 class ListVersionBlocksOutputBlocksItem(TypedDict):
     position: float
-    kind: Literal[
-        "title",
-        "heading",
-        "paragraph",
-        "list_item",
-        "table_row",
-        "caption",
-        "code",
-        "formula",
-        "image_text",
-        "segment",
-    ]
+    kind: (
+        Literal[
+            "title",
+            "heading",
+            "paragraph",
+            "list_item",
+            "table_row",
+            "caption",
+            "code",
+            "formula",
+            "image_text",
+            "segment",
+        ]
+        | str
+    )
     heading_level: float | None
     text: str
     place: ListVersionBlocksOutputBlocksItemPlace
@@ -10711,20 +10834,20 @@ class PreviewIndexSearchInput(_PreviewIndexSearchInputRequired, total=False):
 
 class PreviewIndexSearchOutputSort(TypedDict):
     field: str
-    direction: Literal["asc", "desc"]
+    direction: Literal["asc", "desc"] | str
 
 
 class PreviewIndexSearchOutputTuning(TypedDict, total=False):
     fields: list[str]
     boosts: dict[str, float]
-    term_match: float | Literal["all", "any"]
+    term_match: float | Literal["all", "any"] | str
     tolerance: float
     prefix_length: float
     exact: bool
     prefix: bool
     partial_words: bool
     minimum_score: float
-    fusion: Literal["rrf", "linear"]
+    fusion: Literal["rrf", "linear"] | str
     fusion_constant: float
     vector_weight: float
     minimum_similarity: float
@@ -10750,7 +10873,7 @@ class PreviewIndexSearchOutputFacetsItemValuesItem(
 
 class PreviewIndexSearchOutputFacetsItem(TypedDict):
     field: str
-    counted: Literal["matches", "result_window"]
+    counted: Literal["matches", "result_window"] | str
     values: list[PreviewIndexSearchOutputFacetsItemValuesItem]
     error_bound: float
 
@@ -10812,9 +10935,9 @@ class PreviewIndexSearchOutputResultsItem(TypedDict):
 
 
 class PreviewIndexSearchOutput(TypedDict):
-    mode: Literal["keyword", "vector", "hybrid"]
+    mode: Literal["keyword", "vector", "hybrid"] | str
     vector_field: str | None
-    fusion: Literal["rrf", "linear"] | None
+    fusion: Literal["rrf", "linear"] | str | None
     fusion_constant: float | None
     vector_weight: float | None
     sort: PreviewIndexSearchOutputSort | None
@@ -10951,13 +11074,16 @@ class PreviewTableColumnChangesInput(TypedDict):
 
 class PreviewTableColumnChangesOutputPreviewRowChecksItem(TypedDict):
     column: str
-    check: Literal[
-        "holds_nulls",
-        "values_do_not_convert",
-        "values_change_form",
-        "values_removed",
-        "rows_need_value",
-    ]
+    check: (
+        Literal[
+            "holds_nulls",
+            "values_do_not_convert",
+            "values_change_form",
+            "values_removed",
+            "rows_need_value",
+        ]
+        | str
+    )
     rows: float
     rows_capped: bool
     blocks_change: bool
@@ -11043,115 +11169,118 @@ class PromoteCorrectionOutputSettingSynonyms(TypedDict):
 
 class PromoteCorrectionOutputSettingLanguage(TypedDict):
     kind: Literal["language"]
-    language: Literal[
-        "albanian",
-        "amharic",
-        "arabic",
-        "armenian",
-        "azerbaijani",
-        "bambara",
-        "basque",
-        "belarusian",
-        "bengali",
-        "bosnian",
-        "breton",
-        "bulgarian",
-        "burmese",
-        "catalan",
-        "chinese",
-        "croatian",
-        "czech",
-        "dagbani",
-        "danish",
-        "dutch",
-        "english",
-        "esperanto",
-        "estonian",
-        "ewe",
-        "faroese",
-        "fijian",
-        "finnish",
-        "french",
-        "ga",
-        "galician",
-        "georgian",
-        "german",
-        "greek",
-        "guarani",
-        "gujarati",
-        "haitian-creole",
-        "hausa",
-        "hawaiian",
-        "hebrew",
-        "hindi",
-        "hungarian",
-        "icelandic",
-        "igbo",
-        "indonesian",
-        "irish",
-        "italian",
-        "japanese",
-        "kannada",
-        "kazakh",
-        "khmer",
-        "kinyarwanda",
-        "kirundi",
-        "korean",
-        "kurmanji",
-        "kyrgyz",
-        "lao",
-        "latin",
-        "latvian",
-        "lingala",
-        "lithuanian",
-        "luxembourgish",
-        "macedonian",
-        "malagasy",
-        "malay",
-        "malayalam",
-        "maltese",
-        "maori",
-        "marathi",
-        "nepali",
-        "norwegian",
-        "oromo",
-        "persian",
-        "polish",
-        "portuguese",
-        "punjabi",
-        "romanian",
-        "russian",
-        "samoan",
-        "sanskrit",
-        "scottish-gaelic",
-        "serbian",
-        "shona",
-        "sinhala",
-        "slovak",
-        "slovenian",
-        "sorani",
-        "spanish",
-        "swahili",
-        "swedish",
-        "tagalog",
-        "tamil",
-        "tatar",
-        "telugu",
-        "thai",
-        "tibetan",
-        "tigrinya",
-        "tongan",
-        "turkish",
-        "twi",
-        "ukrainian",
-        "urdu",
-        "vietnamese",
-        "welsh",
-        "wolof",
-        "xhosa",
-        "yoruba",
-        "zulu",
-    ]
+    language: (
+        Literal[
+            "albanian",
+            "amharic",
+            "arabic",
+            "armenian",
+            "azerbaijani",
+            "bambara",
+            "basque",
+            "belarusian",
+            "bengali",
+            "bosnian",
+            "breton",
+            "bulgarian",
+            "burmese",
+            "catalan",
+            "chinese",
+            "croatian",
+            "czech",
+            "dagbani",
+            "danish",
+            "dutch",
+            "english",
+            "esperanto",
+            "estonian",
+            "ewe",
+            "faroese",
+            "fijian",
+            "finnish",
+            "french",
+            "ga",
+            "galician",
+            "georgian",
+            "german",
+            "greek",
+            "guarani",
+            "gujarati",
+            "haitian-creole",
+            "hausa",
+            "hawaiian",
+            "hebrew",
+            "hindi",
+            "hungarian",
+            "icelandic",
+            "igbo",
+            "indonesian",
+            "irish",
+            "italian",
+            "japanese",
+            "kannada",
+            "kazakh",
+            "khmer",
+            "kinyarwanda",
+            "kirundi",
+            "korean",
+            "kurmanji",
+            "kyrgyz",
+            "lao",
+            "latin",
+            "latvian",
+            "lingala",
+            "lithuanian",
+            "luxembourgish",
+            "macedonian",
+            "malagasy",
+            "malay",
+            "malayalam",
+            "maltese",
+            "maori",
+            "marathi",
+            "nepali",
+            "norwegian",
+            "oromo",
+            "persian",
+            "polish",
+            "portuguese",
+            "punjabi",
+            "romanian",
+            "russian",
+            "samoan",
+            "sanskrit",
+            "scottish-gaelic",
+            "serbian",
+            "shona",
+            "sinhala",
+            "slovak",
+            "slovenian",
+            "sorani",
+            "spanish",
+            "swahili",
+            "swedish",
+            "tagalog",
+            "tamil",
+            "tatar",
+            "telugu",
+            "thai",
+            "tibetan",
+            "tigrinya",
+            "tongan",
+            "turkish",
+            "twi",
+            "ukrainian",
+            "urdu",
+            "vietnamese",
+            "welsh",
+            "wolof",
+            "xhosa",
+            "yoruba",
+            "zulu",
+        ]
+        | str
+    )
 
 
 class PromoteCorrectionOutputSettingChunking(TypedDict):
@@ -11222,7 +11351,7 @@ class PromoteCorrectionOutputQuestionChanges(TypedDict):
 
 class PromoteCorrectionOutput(TypedDict):
     id: str
-    origin: Literal["himring", "engineer"]
+    origin: Literal["himring", "engineer"] | str
     cause: (
         Literal[
             "ranked_lower",
@@ -11232,19 +11361,23 @@ class PromoteCorrectionOutput(TypedDict):
             "old_version",
             "passage_missing",
         ]
+        | str
         | None
     )
-    kind: Literal[
-        "field_boost",
-        "fusion",
-        "bm25",
-        "stop_words",
-        "synonyms",
-        "language",
-        "chunking",
-        "rebuild",
-        "agent_depth",
-    ]
+    kind: (
+        Literal[
+            "field_boost",
+            "fusion",
+            "bm25",
+            "stop_words",
+            "synonyms",
+            "language",
+            "chunking",
+            "rebuild",
+            "agent_depth",
+        ]
+        | str
+    )
     setting: (
         PromoteCorrectionOutputSettingFieldBoost
         | PromoteCorrectionOutputSettingOption1
@@ -11259,28 +11392,33 @@ class PromoteCorrectionOutput(TypedDict):
     )
     target_ids: list[str]
     file_kinds: list[
-        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     ]
-    status: Literal["proposed", "trying", "tried", "promoting", "promoted", "discarded", "failed"]
+    status: (
+        Literal["proposed", "trying", "tried", "promoting", "promoted", "discarded", "failed"] | str
+    )
     pass_id: str | None
     estimate: PromoteCorrectionOutputEstimate
     before: PromoteCorrectionOutputBefore | None
     after: PromoteCorrectionOutputAfter | None
-    verdict: Literal[
-        "untried",
-        "trying",
-        "promoted",
-        "waits_for_person",
-        "waits_for_held_back",
-        "lowers_held_back",
-        "no_gain",
-        "discarded",
-        "failed",
-    ]
+    verdict: (
+        Literal[
+            "untried",
+            "trying",
+            "promoted",
+            "waits_for_person",
+            "waits_for_held_back",
+            "lowers_held_back",
+            "no_gain",
+            "discarded",
+            "failed",
+        ]
+        | str
+    )
     question_changes: PromoteCorrectionOutputQuestionChanges | None
     waits_for_click: bool
     wait_reason: str | None
-    decided_by: Literal["himring", "engineer"] | None
+    decided_by: Literal["himring", "engineer"] | str | None
     decision_note: str | None
     failure_message: str | None
     created_at: str
@@ -11301,7 +11439,7 @@ class PromoteMemoryInput(_PromoteMemoryInputRequired, total=False):
 
 class PromoteMemoryOutputPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class PromoteMemoryOutputSourcesItem(TypedDict):
@@ -11310,25 +11448,25 @@ class PromoteMemoryOutputSourcesItem(TypedDict):
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
 class PromoteMemoryOutput(TypedDict):
     id: str
     memory_id: str
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     subject: str
     values: dict[str, str | float | bool | None]
     plan: PromoteMemoryOutputPlan | None
     sensitive: bool
     instruction_like: bool
-    sorted_by: Literal["rules", "model", "as_given"]
+    sorted_by: Literal["rules", "model", "as_given"] | str
     connection_strength: float
     recall_strength: float
     sources: list[PromoteMemoryOutputSourcesItem]
@@ -11350,9 +11488,9 @@ class ProposeCorrectionsInput(TypedDict):
 
 class ProposeCorrectionsOutput(TypedDict):
     id: str
-    trigger: Literal["requested", "automatic"]
-    mode: Literal["propose", "try"]
-    status: Literal["queued", "running", "done", "failed"]
+    trigger: Literal["requested", "automatic"] | str
+    mode: Literal["propose", "try"] | str
+    status: Literal["queued", "running", "done", "failed"] | str
     complete_index: bool
     before_scorecard_id: str | None
     after_scorecard_id: str | None
@@ -11371,7 +11509,7 @@ class ProposeDatabaseChangeInput(TypedDict):
 
 class ProposeDatabaseChangeOutputProposalTablesItem(TypedDict):
     name: str
-    change: Literal["created", "changed", "dropped"]
+    change: Literal["created", "changed", "dropped"] | str
     columns_before: list[str]
     columns_after: list[str]
 
@@ -11408,7 +11546,7 @@ class RecallMemoriesInput(_RecallMemoriesInputRequired, total=False):
 
 class RecallMemoriesOutputMemoriesItemPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class RecallMemoriesOutputMemoriesItemSourcesItem(TypedDict):
@@ -11417,7 +11555,7 @@ class RecallMemoriesOutputMemoriesItemSourcesItem(TypedDict):
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
@@ -11440,7 +11578,7 @@ class RecallMemoriesOutputMemoriesItemHolds(
 class RecallMemoriesOutputMemoriesItemReplacesItem(TypedDict):
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     held_from: str
     held_until: str | None
 
@@ -11448,7 +11586,7 @@ class RecallMemoriesOutputMemoriesItemReplacesItem(TypedDict):
 class RecallMemoriesOutputMemoriesItemReplacedBy(TypedDict):
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     held_from: str
     held_until: str | None
 
@@ -11459,7 +11597,7 @@ class RecallMemoriesOutputMemoriesItemConflictsWithItemMemorySourcesItem(TypedDi
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
@@ -11467,7 +11605,7 @@ class RecallMemoriesOutputMemoriesItemConflictsWithItemMemory(TypedDict):
     kind: Literal["memory"]
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     held_from: str
     sources: list[RecallMemoriesOutputMemoriesItemConflictsWithItemMemorySourcesItem]
 
@@ -11479,7 +11617,7 @@ class RecallMemoriesOutputMemoriesItemConflictsWithItemFile(TypedDict):
     knowledge_base_id: str | None
     file_id: str | None
     file_path: str | None
-    resolution: Literal["open", "memory_replaces_file"]
+    resolution: Literal["open", "memory_replaces_file"] | str
 
 
 class RecallMemoriesOutputMemoriesItemConflictsWithItemWaitingMessage(TypedDict):
@@ -11489,14 +11627,14 @@ class RecallMemoriesOutputMemoriesItemConflictsWithItemWaitingMessage(TypedDict)
     source_id: str
     external_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
 
 
 class RecallMemoriesOutputMemoriesItem(TypedDict):
     id: str
     memory_id: str
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
     subject: str
@@ -11504,7 +11642,7 @@ class RecallMemoriesOutputMemoriesItem(TypedDict):
     text: str
     values: dict[str, str | float | bool | None]
     plan: RecallMemoriesOutputMemoriesItemPlan | None
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     trust_reasons: list[
         Literal[
             "from_records",
@@ -11528,8 +11666,9 @@ class RecallMemoriesOutputMemoriesItem(TypedDict):
             "settled_by_reply",
             "settled_by_person",
         ]
+        | str
     ]
-    agent_may: Literal["use", "ask"]
+    agent_may: Literal["use", "ask"] | str
     sources: list[RecallMemoriesOutputMemoriesItemSourcesItem]
     holds: RecallMemoriesOutputMemoriesItemHolds
     replaces: list[RecallMemoriesOutputMemoriesItemReplacesItem]
@@ -11542,8 +11681,8 @@ class RecallMemoriesOutputMemoriesItem(TypedDict):
     connection_strength: float
     recall_strength: float
     last_checked_at: str | None
-    check: Literal["current", "pending"]
-    sorted_by: Literal["rules", "model", "as_given"]
+    check: Literal["current", "pending"] | str
+    sorted_by: Literal["rules", "model", "as_given"] | str
     sorting_probability: float | None
 
 
@@ -11578,7 +11717,9 @@ class RecordAnswerEventsInput(_RecordAnswerEventsInputRequired, total=False):
 
 class RecordAnswerEventsOutputResultsItem(TypedDict):
     question_id: str
-    outcome: Literal["recorded", "sent_to_person", "follow_up_not_judged", "question_not_found"]
+    outcome: (
+        Literal["recorded", "sent_to_person", "follow_up_not_judged", "question_not_found"] | str
+    )
 
 
 class RecordAnswerEventsOutput(TypedDict):
@@ -11594,7 +11735,7 @@ class RecoverMemoryInput(TypedDict):
 
 class RecoverMemoryOutputPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class RecoverMemoryOutputSourcesItem(TypedDict):
@@ -11603,25 +11744,25 @@ class RecoverMemoryOutputSourcesItem(TypedDict):
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
 class RecoverMemoryOutput(TypedDict):
     id: str
     memory_id: str
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     subject: str
     values: dict[str, str | float | bool | None]
     plan: RecoverMemoryOutputPlan | None
     sensitive: bool
     instruction_like: bool
-    sorted_by: Literal["rules", "model", "as_given"]
+    sorted_by: Literal["rules", "model", "as_given"] | str
     connection_strength: float
     recall_strength: float
     sources: list[RecoverMemoryOutputSourcesItem]
@@ -11679,7 +11820,7 @@ class RemoveProjectCustomerKeyInput(TypedDict):
 
 class RemoveProjectCustomerKeyOutputCustomerKey(TypedDict):
     key_arn: str
-    state: Literal["available", "unavailable"]
+    state: Literal["available", "unavailable"] | str
     failure_code: str | None
     checked_at: str
     unavailable_since: str | None
@@ -11693,7 +11834,7 @@ class RemoveProjectCustomerKeyOutputRotation(TypedDict):
 
 class RemoveProjectCustomerKeyOutput(TypedDict):
     project_id: str
-    key_source: Literal["himring", "customer"]
+    key_source: Literal["himring", "customer"] | str
     customer_key: RemoveProjectCustomerKeyOutputCustomerKey | None
     project_key_created_at: str
     rotation: RemoveProjectCustomerKeyOutputRotation | None
@@ -11707,7 +11848,7 @@ class RestoreDatabaseInput(TypedDict):
 
 
 class RestoreDatabaseOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -11716,17 +11857,17 @@ class RestoreDatabaseOutputSize(TypedDict):
     used_bytes: int
     file_bytes: int
     limit_bytes: int
-    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"]
+    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"] | str
     measured_at: str
 
 
 class RestoreDatabaseOutputCompaction(TypedDict):
-    state: Literal["running", "finished", "failed"]
+    state: Literal["running", "finished", "failed"] | str
     started_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
-    failure_code: Literal["interrupted", "disk_full", "failed"] | None
+    failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
 class RestoreDatabaseOutput(TypedDict):
@@ -11776,9 +11917,11 @@ class RestoreFileOutput(TypedDict):
     id: str
     knowledge_base_id: str
     path: str
-    kind: Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+    kind: (
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
+    )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"]
+    status: Literal["queued", "processing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -11798,7 +11941,7 @@ class RestoreIndexInput(TypedDict):
 
 
 class RestoreIndexOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -11825,7 +11968,7 @@ class RestoreIndexSnapshotInput(TypedDict):
 
 
 class RestoreIndexSnapshotOutputIndexCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -11856,7 +11999,7 @@ class RestoreKnowledgeBaseInput(TypedDict):
 
 
 class RestoreKnowledgeBaseOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -11893,9 +12036,9 @@ class RestoreMemoryOutputSettingsSubjectsItem(TypedDict):
 
 
 class RestoreMemoryOutputSettingsAgentPermissions(TypedDict):
-    confirmed: Literal["use", "ask", "withhold"]
-    likely: Literal["use", "ask", "withhold"]
-    disputed: Literal["use", "ask", "withhold"]
+    confirmed: Literal["use", "ask", "withhold"] | str
+    likely: Literal["use", "ask", "withhold"] | str
+    disputed: Literal["use", "ask", "withhold"] | str
 
 
 class RestoreMemoryOutputSettingsCueWeightsStatementKind(TypedDict):
@@ -11929,7 +12072,7 @@ class RestoreMemoryOutputSettings(TypedDict):
     agreeing_authors_for_confirmed: float
     first_pack_tokens: float
     recall_fade_days: float
-    knowledge_base_choice: Literal["every", "listed"]
+    knowledge_base_choice: Literal["every", "listed"] | str
     checked_knowledge_base_ids: list[str] | None
     subjects: list[RestoreMemoryOutputSettingsSubjectsItem]
     sources_for_likely: float
@@ -11947,7 +12090,7 @@ class RestoreMemoryOutputSettings(TypedDict):
 
 class RestoreMemoryOutputCheckedKnowledgeBasesLeftOutItem(TypedDict):
     knowledge_base_id: str
-    reason: Literal["over_limit", "deleted", "not_found", "not_ready", "in_another_cell"]
+    reason: Literal["over_limit", "deleted", "not_found", "not_ready", "in_another_cell"] | str
 
 
 class RestoreMemoryOutputCheckedKnowledgeBases(TypedDict):
@@ -11958,7 +12101,7 @@ class RestoreMemoryOutputCheckedKnowledgeBases(TypedDict):
 
 
 class RestoreMemoryOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -11984,7 +12127,7 @@ class RestoreProjectOutput(TypedDict):
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | None
+    role: Literal["owner", "member"] | str | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -12007,17 +12150,17 @@ class RevokeApiKeyInput(TypedDict):
 
 
 class RevokeApiKeyOutputPermissionsDatabases(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
 class RevokeApiKeyOutputPermissionsIndexes(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
 class RevokeApiKeyOutputPermissionsKnowledgeBases(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
@@ -12027,11 +12170,11 @@ class RevokeApiKeyOutputPermissionsDevices(TypedDict):
 
 
 class RevokeApiKeyOutputPermissionsMemory(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
 
 
 class _RevokeApiKeyOutputPermissionsRequired(TypedDict):
-    access: Literal["full", "restricted"]
+    access: Literal["full", "restricted"] | str
     databases: RevokeApiKeyOutputPermissionsDatabases
     indexes: RevokeApiKeyOutputPermissionsIndexes
     knowledge_bases: RevokeApiKeyOutputPermissionsKnowledgeBases
@@ -12093,7 +12236,7 @@ class RevokeInvitationOutput(TypedDict):
     project_id: str
     project_name: str
     email: str
-    role: Literal["owner", "member"]
+    role: Literal["owner", "member"] | str
     created_at: str
     expires_at: str
     accepted_at: str | None
@@ -12106,7 +12249,7 @@ class RotateProjectKeyInput(TypedDict):
 
 class RotateProjectKeyOutputCustomerKey(TypedDict):
     key_arn: str
-    state: Literal["available", "unavailable"]
+    state: Literal["available", "unavailable"] | str
     failure_code: str | None
     checked_at: str
     unavailable_since: str | None
@@ -12120,7 +12263,7 @@ class RotateProjectKeyOutputRotation(TypedDict):
 
 class RotateProjectKeyOutput(TypedDict):
     project_id: str
-    key_source: Literal["himring", "customer"]
+    key_source: Literal["himring", "customer"] | str
     customer_key: RotateProjectKeyOutputCustomerKey | None
     project_key_created_at: str
     rotation: RotateProjectKeyOutputRotation | None
@@ -12144,7 +12287,7 @@ class RunDatabaseSqlOutputRowsResultsItemColumnsItem(TypedDict):
 
 
 class RunDatabaseSqlOutputRowsResultsItemRowsItemItem(TypedDict):
-    type: Literal["integer", "real", "text", "blob"]
+    type: Literal["integer", "real", "text", "blob"] | str
     text: str
     size: float
     truncated: bool
@@ -12216,7 +12359,7 @@ class SaveMemoryQuestionOutput(TypedDict):
     end_user_id: str | None
     team_id: str | None
     rank: float | None
-    flag: Literal["memory_replaced", "memory_forgotten"] | None
+    flag: Literal["memory_replaced", "memory_forgotten"] | str | None
     replaced_by: str | None
     created_at: str
 
@@ -12339,13 +12482,14 @@ class SaveQuestionOutputPassage(TypedDict):
     file_path: str | None
     file_kind: (
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        | str
         | None
     )
     version: float
     first_position: float
     last_position: float
     heading: str | None
-    state: Literal["confirmed", "unconfirmed"]
+    state: Literal["confirmed", "unconfirmed"] | str
     citation: (
         SaveQuestionOutputPassageCitationDocument
         | SaveQuestionOutputPassageCitationSpreadsheet
@@ -12364,7 +12508,7 @@ class SaveQuestionOutputBrokenPrevious(TypedDict):
 
 
 class SaveQuestionOutputBroken(TypedDict):
-    change: Literal["changed", "moved", "removed"]
+    change: Literal["changed", "moved", "removed"] | str
     version: float | None
     detected_at: str
     previous: SaveQuestionOutputBrokenPrevious | None
@@ -12373,8 +12517,8 @@ class SaveQuestionOutputBroken(TypedDict):
 class SaveQuestionOutput(TypedDict):
     id: str
     question: str
-    split: Literal["tuning", "held_back"]
-    source: Literal["question_log", "file", "api", "judge"]
+    split: Literal["tuning", "held_back"] | str
+    source: Literal["question_log", "file", "api", "judge"] | str
     question_log_id: str | None
     end_user_id: str | None
     passage: SaveQuestionOutputPassage
@@ -12461,8 +12605,8 @@ class ScoreQuestionSetOutputConfiguration(TypedDict):
 
 class ScoreQuestionSetOutput(TypedDict):
     id: str
-    purpose: Literal["requested", "before", "after"]
-    status: Literal["queued", "running", "done", "failed"]
+    purpose: Literal["requested", "before", "after"] | str
+    status: Literal["queued", "running", "done", "failed"] | str
     waiting_for_search: bool
     pass_id: str | None
     depth: float
@@ -12681,9 +12825,9 @@ class SearchKnowledgeBaseOutputPassagesItem(TypedDict):
     chunk_id: str
     file_id: str
     file_path: str
-    file_kind: Literal[
-        "pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"
-    ]
+    file_kind: (
+        Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
+    )
     version: float
     heading: str | None
     text: str
@@ -12702,7 +12846,7 @@ class SearchKnowledgeBaseOutputPassagesItem(TypedDict):
 
 class SearchKnowledgeBaseOutputMemoriesItemPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class SearchKnowledgeBaseOutputMemoriesItemSourcesItem(TypedDict):
@@ -12711,7 +12855,7 @@ class SearchKnowledgeBaseOutputMemoriesItemSourcesItem(TypedDict):
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
@@ -12735,7 +12879,7 @@ class SearchKnowledgeBaseOutputMemoriesItemHolds(
 class SearchKnowledgeBaseOutputMemoriesItemReplacesItem(TypedDict):
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     held_from: str
     held_until: str | None
 
@@ -12743,7 +12887,7 @@ class SearchKnowledgeBaseOutputMemoriesItemReplacesItem(TypedDict):
 class SearchKnowledgeBaseOutputMemoriesItemReplacedBy(TypedDict):
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     held_from: str
     held_until: str | None
 
@@ -12754,7 +12898,7 @@ class SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemMemorySourcesItem(Ty
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
@@ -12762,7 +12906,7 @@ class SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemMemory(TypedDict):
     kind: Literal["memory"]
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     held_from: str
     sources: list[SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemMemorySourcesItem]
 
@@ -12774,7 +12918,7 @@ class SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemFile(TypedDict):
     knowledge_base_id: str | None
     file_id: str | None
     file_path: str | None
-    resolution: Literal["open", "memory_replaces_file"]
+    resolution: Literal["open", "memory_replaces_file"] | str
 
 
 class SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemWaitingMessage(TypedDict):
@@ -12784,14 +12928,14 @@ class SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemWaitingMessage(Typed
     source_id: str
     external_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
 
 
 class SearchKnowledgeBaseOutputMemoriesItem(TypedDict):
     id: str
     memory_id: str
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
     subject: str
@@ -12799,7 +12943,7 @@ class SearchKnowledgeBaseOutputMemoriesItem(TypedDict):
     text: str
     values: dict[str, str | float | bool | None]
     plan: SearchKnowledgeBaseOutputMemoriesItemPlan | None
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     trust_reasons: list[
         Literal[
             "from_records",
@@ -12823,8 +12967,9 @@ class SearchKnowledgeBaseOutputMemoriesItem(TypedDict):
             "settled_by_reply",
             "settled_by_person",
         ]
+        | str
     ]
-    agent_may: Literal["use", "ask"]
+    agent_may: Literal["use", "ask"] | str
     sources: list[SearchKnowledgeBaseOutputMemoriesItemSourcesItem]
     holds: SearchKnowledgeBaseOutputMemoriesItemHolds
     replaces: list[SearchKnowledgeBaseOutputMemoriesItemReplacesItem]
@@ -12837,8 +12982,8 @@ class SearchKnowledgeBaseOutputMemoriesItem(TypedDict):
     connection_strength: float
     recall_strength: float
     last_checked_at: str | None
-    check: Literal["current", "pending"]
-    sorted_by: Literal["rules", "model", "as_given"]
+    check: Literal["current", "pending"] | str
+    sorted_by: Literal["rules", "model", "as_given"] | str
     sorting_probability: float | None
 
 
@@ -12864,7 +13009,7 @@ class SendMemoryFeedbackInput(_SendMemoryFeedbackInputRequired, total=False):
 class SendMemoryFeedbackOutput(TypedDict):
     id: str
     stored_memory_id: str
-    verdict: Literal["right", "wrong"]
+    verdict: Literal["right", "wrong"] | str
     created_at: str
 
 
@@ -12899,7 +13044,7 @@ class SetDatabaseSyncAccessInput(TypedDict):
 
 
 class SetDatabaseSyncAccessOutput(TypedDict):
-    access: Literal["read_only", "read_write"]
+    access: Literal["read_only", "read_write"] | str
 
 
 class SetFileGrantInput(TypedDict):
@@ -12949,7 +13094,7 @@ class SetProjectCustomerKeyInput(TypedDict):
 
 class SetProjectCustomerKeyOutputCustomerKey(TypedDict):
     key_arn: str
-    state: Literal["available", "unavailable"]
+    state: Literal["available", "unavailable"] | str
     failure_code: str | None
     checked_at: str
     unavailable_since: str | None
@@ -12963,7 +13108,7 @@ class SetProjectCustomerKeyOutputRotation(TypedDict):
 
 class SetProjectCustomerKeyOutput(TypedDict):
     project_id: str
-    key_source: Literal["himring", "customer"]
+    key_source: Literal["himring", "customer"] | str
     customer_key: SetProjectCustomerKeyOutputCustomerKey | None
     project_key_created_at: str
     rotation: SetProjectCustomerKeyOutputRotation | None
@@ -12986,16 +13131,19 @@ class SettleFlaggedQuestionInput(_SettleFlaggedQuestionInputRequired, total=Fals
 
 
 class SettleFlaggedQuestionOutputSignalDetailsItem(TypedDict):
-    kind: Literal[
-        "handoff",
-        "thumbs_down",
-        "verdict",
-        "unsupported_answer",
-        "repeated_question",
-        "near_saved_question",
-        "passage_changed",
-        "follow_ups_past_limit",
-    ]
+    kind: (
+        Literal[
+            "handoff",
+            "thumbs_down",
+            "verdict",
+            "unsupported_answer",
+            "repeated_question",
+            "near_saved_question",
+            "passage_changed",
+            "follow_ups_past_limit",
+        ]
+        | str
+    )
     detail: dict[str, object]
     received_at: str
 
@@ -13004,7 +13152,7 @@ class SettleFlaggedQuestionOutputAnswer(TypedDict):
     answer: str | None
     follow_up: str | None
     cited_chunk_ids: list[str]
-    answered_by: Literal["event", "log", "sdk", "transcript"]
+    answered_by: Literal["event", "log", "sdk", "transcript"] | str
     answered_at: str
 
 
@@ -13082,6 +13230,7 @@ class SettleFlaggedQuestionOutputReturnedPassagesItem(TypedDict):
     file_path: str | None
     file_kind: (
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        | str
         | None
     )
     version: float
@@ -13176,6 +13325,7 @@ class SettleFlaggedQuestionOutputCandidatesItem(TypedDict):
     file_path: str | None
     file_kind: (
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        | str
         | None
     )
     latest_version: float | None
@@ -13194,7 +13344,7 @@ class SettleFlaggedQuestionOutput(TypedDict):
     question_id: str
     question: str
     end_user_id: str | None
-    status: Literal["waiting", "saved", "unsure", "unanswerable"]
+    status: Literal["waiting", "saved", "unsure", "unanswerable"] | str
     signals: list[
         Literal[
             "handoff",
@@ -13206,13 +13356,14 @@ class SettleFlaggedQuestionOutput(TypedDict):
             "passage_changed",
             "follow_ups_past_limit",
         ]
+        | str
     ]
     flagged_at: str
     judged_at: str | None
     probability: float | None
     chosen_rank: float | None
     saved_question_id: str | None
-    settled_by: Literal["judge", "person"] | None
+    settled_by: Literal["judge", "person"] | str | None
     signal_details: list[SettleFlaggedQuestionOutputSignalDetailsItem]
     answer: SettleFlaggedQuestionOutputAnswer | None
     returned_passages: list[SettleFlaggedQuestionOutputReturnedPassagesItem]
@@ -13238,7 +13389,7 @@ class SettleMemoryInput(_SettleMemoryInputRequired, total=False):
 
 class SettleMemoryOutputPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class SettleMemoryOutputSourcesItem(TypedDict):
@@ -13247,25 +13398,25 @@ class SettleMemoryOutputSourcesItem(TypedDict):
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
 class SettleMemoryOutput(TypedDict):
     id: str
     memory_id: str
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     subject: str
     values: dict[str, str | float | bool | None]
     plan: SettleMemoryOutputPlan | None
     sensitive: bool
     instruction_like: bool
-    sorted_by: Literal["rules", "model", "as_given"]
+    sorted_by: Literal["rules", "model", "as_given"] | str
     connection_strength: float
     recall_strength: float
     sources: list[SettleMemoryOutputSourcesItem]
@@ -13304,13 +13455,13 @@ class SettleMemoryReviewOutputContradictingRecordsItem(TypedDict):
 class SettleMemoryReviewOutputContradictedMemoriesItem(TypedDict):
     id: str
     text: str
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     replaced: bool
 
 
 class SettleMemoryReviewOutputMemoryPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class SettleMemoryReviewOutputMemorySourcesItem(TypedDict):
@@ -13319,25 +13470,25 @@ class SettleMemoryReviewOutputMemorySourcesItem(TypedDict):
     version: float
     conversation_id: str
     author: str
-    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"]
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
     sent_at: str
 
 
 class SettleMemoryReviewOutputMemory(TypedDict):
     id: str
     memory_id: str
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     subject: str
     values: dict[str, str | float | bool | None]
     plan: SettleMemoryReviewOutputMemoryPlan | None
     sensitive: bool
     instruction_like: bool
-    sorted_by: Literal["rules", "model", "as_given"]
+    sorted_by: Literal["rules", "model", "as_given"] | str
     connection_strength: float
     recall_strength: float
     sources: list[SettleMemoryReviewOutputMemorySourcesItem]
@@ -13356,19 +13507,22 @@ class SettleMemoryReviewOutput(TypedDict):
     id: str
     memory_id: str
     stored_memory_id: str
-    reason: Literal[
-        "instruction_like",
-        "sensitive",
-        "disputed",
-        "hard_case",
-        "recheck_unsure",
-        "contradicts_file",
-    ]
-    state: Literal["open", "settled"]
+    reason: (
+        Literal[
+            "instruction_like",
+            "sensitive",
+            "disputed",
+            "hard_case",
+            "recheck_unsure",
+            "contradicts_file",
+        ]
+        | str
+    )
+    state: Literal["open", "settled"] | str
     evidence: dict[str, object]
     contradicting_records: list[SettleMemoryReviewOutputContradictingRecordsItem]
     contradicted_memories: list[SettleMemoryReviewOutputContradictedMemoriesItem]
-    settled_trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | None
+    settled_trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str | None
     settled_by: str | None
     created_at: str
     settled_at: str | None
@@ -13471,22 +13625,22 @@ class SortMessageInput(_SortMessageInputRequired, total=False):
 
 class SortMessageOutputMemoriesItemPlan(TypedDict):
     due_at: str | None
-    state: Literal["open", "done", "cancelled", "overdue"]
+    state: Literal["open", "done", "cancelled", "overdue"] | str
 
 
 class SortMessageOutputMemoriesItem(TypedDict):
-    type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "team", "company"] | str
     owner_id: str | None
     personal: bool
-    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"]
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     subject: str
     values: dict[str, str | float | bool | None]
     plan: SortMessageOutputMemoriesItemPlan | None
     sensitive: bool
     instruction_like: bool
-    sorted_by: Literal["rules", "model", "as_given"]
+    sorted_by: Literal["rules", "model", "as_given"] | str
     review_reason: (
         Literal[
             "instruction_like",
@@ -13496,6 +13650,7 @@ class SortMessageOutputMemoriesItem(TypedDict):
             "recheck_unsure",
             "contradicts_file",
         ]
+        | str
         | None
     )
     duplicate_of: str | None
@@ -13556,12 +13711,12 @@ class SyncMemorySourceInput(TypedDict):
 
 
 class SyncMemorySourceOutputSignIn(TypedDict):
-    status: Literal["waiting", "signed_in", "expired"]
+    status: Literal["waiting", "signed_in", "expired"] | str
     account: str | None
 
 
 class SyncMemorySourceOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -13578,23 +13733,26 @@ class SyncMemorySourceOutput(TypedDict):
     knowledge_base_id: str | None
     memory_id: str | None
     name: str
-    kind: Literal[
-        "push",
-        "vapi",
-        "retell",
-        "elevenlabs",
-        "zendesk",
-        "s3",
-        "slack",
-        "notion",
-        "confluence",
-        "zendesk_help_center",
-        "google_drive",
-        "agent",
-        "database",
-    ]
-    sorting: Literal["full", "rules_only", "as_given"] | None
-    status: Literal["active", "failing", "deleting"]
+    kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "agent",
+            "database",
+        ]
+        | str
+    )
+    sorting: Literal["full", "rules_only", "as_given"] | str | None
+    status: Literal["active", "failing", "deleting"] | str
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
@@ -13613,12 +13771,12 @@ class SyncSourceInput(TypedDict):
 
 
 class SyncSourceOutputSignIn(TypedDict):
-    status: Literal["waiting", "signed_in", "expired"]
+    status: Literal["waiting", "signed_in", "expired"] | str
     account: str | None
 
 
 class SyncSourceOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -13635,23 +13793,26 @@ class SyncSourceOutput(TypedDict):
     knowledge_base_id: str | None
     memory_id: str | None
     name: str
-    kind: Literal[
-        "push",
-        "vapi",
-        "retell",
-        "elevenlabs",
-        "zendesk",
-        "s3",
-        "slack",
-        "notion",
-        "confluence",
-        "zendesk_help_center",
-        "google_drive",
-        "agent",
-        "database",
-    ]
-    sorting: Literal["full", "rules_only", "as_given"] | None
-    status: Literal["active", "failing", "deleting"]
+    kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "agent",
+            "database",
+        ]
+        | str
+    )
+    sorting: Literal["full", "rules_only", "as_given"] | str | None
+    status: Literal["active", "failing", "deleting"] | str
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
@@ -13675,9 +13836,9 @@ class TryCorrectionsInput(_TryCorrectionsInputRequired, total=False):
 
 class TryCorrectionsOutput(TypedDict):
     id: str
-    trigger: Literal["requested", "automatic"]
-    mode: Literal["propose", "try"]
-    status: Literal["queued", "running", "done", "failed"]
+    trigger: Literal["requested", "automatic"] | str
+    mode: Literal["propose", "try"] | str
+    status: Literal["queued", "running", "done", "failed"] | str
     complete_index: bool
     before_scorecard_id: str | None
     after_scorecard_id: str | None
@@ -13714,7 +13875,7 @@ class TuneMemoryOutputLabelledDecisions(TypedDict):
 
 
 class TuneMemoryOutputTuning(TypedDict):
-    state: Literal["up_to_date", "new_input", "queued", "working"]
+    state: Literal["up_to_date", "new_input", "queued", "working"] | str
     labelled_decisions_since_tuning: float
     labelled_decisions_per_tuning: float
     saved_questions_changed: bool
@@ -13823,17 +13984,17 @@ class UpdateApiKeyInput(TypedDict):
 
 
 class UpdateApiKeyOutputPermissionsDatabases(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
 class UpdateApiKeyOutputPermissionsIndexes(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
 class UpdateApiKeyOutputPermissionsKnowledgeBases(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
     resource_ids: list[str] | None
 
 
@@ -13843,11 +14004,11 @@ class UpdateApiKeyOutputPermissionsDevices(TypedDict):
 
 
 class UpdateApiKeyOutputPermissionsMemory(TypedDict):
-    level: Literal["none", "read", "write"]
+    level: Literal["none", "read", "write"] | str
 
 
 class _UpdateApiKeyOutputPermissionsRequired(TypedDict):
-    access: Literal["full", "restricted"]
+    access: Literal["full", "restricted"] | str
     databases: UpdateApiKeyOutputPermissionsDatabases
     indexes: UpdateApiKeyOutputPermissionsIndexes
     knowledge_bases: UpdateApiKeyOutputPermissionsKnowledgeBases
@@ -13885,7 +14046,7 @@ class UpdateDatabaseInput(_UpdateDatabaseInputRequired, total=False):
 
 
 class UpdateDatabaseOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -13894,17 +14055,17 @@ class UpdateDatabaseOutputSize(TypedDict):
     used_bytes: int
     file_bytes: int
     limit_bytes: int
-    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"]
+    state: Literal["room", "over_80_percent", "over_95_percent", "at_limit"] | str
     measured_at: str
 
 
 class UpdateDatabaseOutputCompaction(TypedDict):
-    state: Literal["running", "finished", "failed"]
+    state: Literal["running", "finished", "failed"] | str
     started_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
-    failure_code: Literal["interrupted", "disk_full", "failed"] | None
+    failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
 class UpdateDatabaseOutput(TypedDict):
@@ -14079,7 +14240,7 @@ class UpdateIndexInput(_UpdateIndexInputRequired, total=False):
 
 
 class UpdateIndexOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -14113,7 +14274,7 @@ class UpdateKnowledgeBaseInput(_UpdateKnowledgeBaseInputRequired, total=False):
 
 
 class UpdateKnowledgeBaseOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -14211,9 +14372,9 @@ class UpdateMemoryOutputSettingsSubjectsItem(TypedDict):
 
 
 class UpdateMemoryOutputSettingsAgentPermissions(TypedDict):
-    confirmed: Literal["use", "ask", "withhold"]
-    likely: Literal["use", "ask", "withhold"]
-    disputed: Literal["use", "ask", "withhold"]
+    confirmed: Literal["use", "ask", "withhold"] | str
+    likely: Literal["use", "ask", "withhold"] | str
+    disputed: Literal["use", "ask", "withhold"] | str
 
 
 class UpdateMemoryOutputSettingsCueWeightsStatementKind(TypedDict):
@@ -14247,7 +14408,7 @@ class UpdateMemoryOutputSettings(TypedDict):
     agreeing_authors_for_confirmed: float
     first_pack_tokens: float
     recall_fade_days: float
-    knowledge_base_choice: Literal["every", "listed"]
+    knowledge_base_choice: Literal["every", "listed"] | str
     checked_knowledge_base_ids: list[str] | None
     subjects: list[UpdateMemoryOutputSettingsSubjectsItem]
     sources_for_likely: float
@@ -14265,7 +14426,7 @@ class UpdateMemoryOutputSettings(TypedDict):
 
 class UpdateMemoryOutputCheckedKnowledgeBasesLeftOutItem(TypedDict):
     knowledge_base_id: str
-    reason: Literal["over_limit", "deleted", "not_found", "not_ready", "in_another_cell"]
+    reason: Literal["over_limit", "deleted", "not_found", "not_ready", "in_another_cell"] | str
 
 
 class UpdateMemoryOutputCheckedKnowledgeBases(TypedDict):
@@ -14276,7 +14437,7 @@ class UpdateMemoryOutputCheckedKnowledgeBases(TypedDict):
 
 
 class UpdateMemoryOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -14309,12 +14470,12 @@ class UpdateMemorySourceInput(_UpdateMemorySourceInputRequired, total=False):
 
 
 class UpdateMemorySourceOutputSignIn(TypedDict):
-    status: Literal["waiting", "signed_in", "expired"]
+    status: Literal["waiting", "signed_in", "expired"] | str
     account: str | None
 
 
 class UpdateMemorySourceOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -14331,23 +14492,26 @@ class UpdateMemorySourceOutput(TypedDict):
     knowledge_base_id: str | None
     memory_id: str | None
     name: str
-    kind: Literal[
-        "push",
-        "vapi",
-        "retell",
-        "elevenlabs",
-        "zendesk",
-        "s3",
-        "slack",
-        "notion",
-        "confluence",
-        "zendesk_help_center",
-        "google_drive",
-        "agent",
-        "database",
-    ]
-    sorting: Literal["full", "rules_only", "as_given"] | None
-    status: Literal["active", "failing", "deleting"]
+    kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "agent",
+            "database",
+        ]
+        | str
+    )
+    sorting: Literal["full", "rules_only", "as_given"] | str | None
+    status: Literal["active", "failing", "deleting"] | str
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
@@ -14447,13 +14611,14 @@ class UpdateSavedQuestionOutputPassage(TypedDict):
     file_path: str | None
     file_kind: (
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"]
+        | str
         | None
     )
     version: float
     first_position: float
     last_position: float
     heading: str | None
-    state: Literal["confirmed", "unconfirmed"]
+    state: Literal["confirmed", "unconfirmed"] | str
     citation: (
         UpdateSavedQuestionOutputPassageCitationDocument
         | UpdateSavedQuestionOutputPassageCitationSpreadsheet
@@ -14472,7 +14637,7 @@ class UpdateSavedQuestionOutputBrokenPrevious(TypedDict):
 
 
 class UpdateSavedQuestionOutputBroken(TypedDict):
-    change: Literal["changed", "moved", "removed"]
+    change: Literal["changed", "moved", "removed"] | str
     version: float | None
     detected_at: str
     previous: UpdateSavedQuestionOutputBrokenPrevious | None
@@ -14481,8 +14646,8 @@ class UpdateSavedQuestionOutputBroken(TypedDict):
 class UpdateSavedQuestionOutput(TypedDict):
     id: str
     question: str
-    split: Literal["tuning", "held_back"]
-    source: Literal["question_log", "file", "api", "judge"]
+    split: Literal["tuning", "held_back"] | str
+    source: Literal["question_log", "file", "api", "judge"] | str
     question_log_id: str | None
     end_user_id: str | None
     passage: UpdateSavedQuestionOutputPassage
@@ -14505,12 +14670,12 @@ class UpdateSourceInput(_UpdateSourceInputRequired, total=False):
 
 
 class UpdateSourceOutputSignIn(TypedDict):
-    status: Literal["waiting", "signed_in", "expired"]
+    status: Literal["waiting", "signed_in", "expired"] | str
     account: str | None
 
 
 class UpdateSourceOutputCreatedBy(TypedDict):
-    kind: Literal["account", "key"]
+    kind: Literal["account", "key"] | str
     id: str
     name: str
 
@@ -14527,23 +14692,26 @@ class UpdateSourceOutput(TypedDict):
     knowledge_base_id: str | None
     memory_id: str | None
     name: str
-    kind: Literal[
-        "push",
-        "vapi",
-        "retell",
-        "elevenlabs",
-        "zendesk",
-        "s3",
-        "slack",
-        "notion",
-        "confluence",
-        "zendesk_help_center",
-        "google_drive",
-        "agent",
-        "database",
-    ]
-    sorting: Literal["full", "rules_only", "as_given"] | None
-    status: Literal["active", "failing", "deleting"]
+    kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "agent",
+            "database",
+        ]
+        | str
+    )
+    sorting: Literal["full", "rules_only", "as_given"] | str | None
+    status: Literal["active", "failing", "deleting"] | str
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
@@ -14622,7 +14790,7 @@ class UpdateTableRowOutputRowKeyItemBlob(TypedDict):
 
 
 class UpdateTableRowOutputRowCellsItem(TypedDict):
-    type: Literal["integer", "real", "text", "blob"]
+    type: Literal["integer", "real", "text", "blob"] | str
     text: str
     size: float
     truncated: bool
@@ -14677,15 +14845,16 @@ class UploadTableImportOutputTableImportColumnsItem(TypedDict):
     source_index: float
     header: str
     name: str
-    inferred_type: Literal[
-        "text", "integer", "real", "numeric", "blob", "boolean", "date", "datetime", "time"
-    ]
+    inferred_type: (
+        Literal["text", "integer", "real", "numeric", "blob", "boolean", "date", "datetime", "time"]
+        | str
+    )
 
 
 class UploadTableImportOutputTableImport(TypedDict):
     id: str
     table_name: str
-    format: Literal["csv", "xlsx"]
+    format: Literal["csv", "xlsx"] | str
     file_bytes: float
     row_count: float
     expires_at: str
@@ -14711,7 +14880,7 @@ class VerifySecondFactorOutputSessionAccount(TypedDict):
     id: str
     email: str
     name: str
-    status: Literal["pending", "approved", "rejected"]
+    status: Literal["pending", "approved", "rejected"] | str
     created_at: str
     decided_at: str | None
     is_operator: bool
