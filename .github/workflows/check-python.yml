@@ -18,7 +18,7 @@ env:
 jobs:
   check:
     name: Check the affected Python projects
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
 
     steps:
@@ -58,7 +58,7 @@ jobs:
 
   oldest-python:
     name: Test the Python packages on the oldest Python that each supports
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
