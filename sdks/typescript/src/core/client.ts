@@ -102,13 +102,16 @@ function downloadNameOf(input: unknown, extension: string): string {
   return `download${extension}`
 }
 
-function downloadExtensionOf(operation: HimringOperationDescription, contentType: string): string {
+function downloadExtensionOf(operation: HimringOperationDescription, contentType: string | undefined): string {
   const response = operation.response
   if (response.kind !== 'download') return ''
-  const mediaType = contentType.split(';', 1)[0]?.trim().toLowerCase() ?? ''
+  const mediaType = (contentType ?? assumedContentTypeOf(operation)).split(';', 1)[0]?.trim().toLowerCase() ?? ''
   const extensions = response.fileExtensionsByMediaType
   if (extensions && Object.hasOwn(extensions, mediaType)) return extensions[mediaType] ?? response.fileExtension
-  return response.fileExtension
+  if (!contentType || response.contentTypes.some(declared => declared.toLowerCase() === mediaType)) {
+    return response.fileExtension
+  }
+  return ''
 }
 
 function assumedContentTypeOf(operation: HimringOperationDescription): string {
@@ -196,7 +199,7 @@ export function createHimringClient(options: HimringClientOptions = {}): Himring
       })
     }
     const length = Number(sent.response.headers.get('content-length') ?? Number.NaN)
-    const contentType = headerOf(sent.response, 'content-type') ?? assumedContentTypeOf(operation)
+    const contentType = headerOf(sent.response, 'content-type')
     const extension = downloadExtensionOf(operation, contentType)
     const stalled = () =>
       new HimringApiError(
@@ -209,7 +212,7 @@ export function createHimringClient(options: HimringClientOptions = {}): Himring
       body: idleLimitedStream(sent.response.body, uploadIdleTimeoutMs, stalled, requestOptions.signal),
       file_name: fileNameOf(sent.response, downloadNameOf(input, extension)),
       file_extension: extension,
-      content_type: contentType,
+      content_type: contentType ?? assumedContentTypeOf(operation),
       content_length: Number.isSafeInteger(length) && length >= 0 ? length : undefined,
       content_range: headerOf(sent.response, 'content-range'),
       accept_ranges: headerOf(sent.response, 'accept-ranges'),
