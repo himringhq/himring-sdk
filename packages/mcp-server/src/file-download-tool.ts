@@ -23,7 +23,7 @@ export function registerFileDownloadTool(server: McpServer, options: FileDownloa
       description: `Download one version of a file of a knowledge base straight from storage, through a link that Himring signs for a few minutes, or with rendition=pdf the PDF that Himring made of a Word file or a slide deck. Writes the file into ${options.downloadDirectory}, under file_name or the name of the file, and never replaces a file that exists. ${accessSentencesOf('get_download_link')}`,
       inputSchema: toolSchemaOf(
         operationInputOf('get_download_link', {
-          properties: { file_name: downloadFileNameSchema('') },
+          properties: { file_name: downloadFileNameSchema() },
           omitted: ['disposition'],
         }),
       ),
@@ -44,7 +44,7 @@ export function registerFileDownloadTool(server: McpServer, options: FileDownloa
         )
         const guard = { idleTimeoutMs: options.timeoutMs, signal }
         return succeeded(
-          await writeDownload(download, options.downloadDirectory, optionalTextOf(input, 'file_name'), '', guard),
+          await writeDownload(download, options.downloadDirectory, optionalTextOf(input, 'file_name'), guard),
         )
       } catch (error) {
         return failed(error)

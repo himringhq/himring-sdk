@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { lstat, mkdir, readdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { type ContractServer, startContractServer } from '@himring/contract-server'
@@ -65,21 +66,48 @@ describe('writing downloads', () => {
     await removeScratchFolders()
   })
 
-  it('refuses a file name that leaves the folder or lacks the documented extension, before any request', async () => {
+  it('keeps the file name that the API sends for a cluster snapshot', async () => {
+    const name = 'stations.himring.ndjson'
+    const contentType = 'application/vnd.himring.index+ndjson'
+    const header = '{"format":"himring_index","version":1,"config":{"schema":{"title":"string"}}}\n'
+    const footer = { record_count: 0, sha256: createHash('sha256').update(header).digest('hex') }
+    const snapshot = `${header}${JSON.stringify(footer)}\n`
+    api.stub('download_index', {
+      status: 200,
+      raw: snapshot,
+      headers: { 'content-type': contentType, 'content-disposition': `attachment; filename="${name}"` },
+    })
+    const result = await mcp.callTool('download_index', TARGET)
+    expect(result.isError, textOf(result)).not.toBe(true)
+    expect(result.structuredContent).toMatchObject({ file: join(downloads, name), content_type: contentType })
+    expect(await readdir(downloads)).toEqual([name])
+    expect(await readFile(join(downloads, name), 'utf8')).toBe(snapshot)
+    const copy = 'field-stations.himring.ndjson'
+    const renamed = await mcp.callTool('download_index', { ...TARGET, file_name: copy })
+    expect(renamed.isError, textOf(renamed)).not.toBe(true)
+    expect(await readFile(join(downloads, copy), 'utf8')).toBe(snapshot)
+    const wrongFormat = await mcp.callTool('download_index', { ...TARGET, file_name: 'field-stations.nrsl' })
+    expect(textOf(wrongFormat)).toMatch(/^download_refused: /)
+    expect((await readdir(downloads)).sort()).toEqual([copy, name])
+  })
+
+  it('refuses unsafe names before contacting the API and writes no file under a wrong extension', async () => {
     for (const fileName of [
       `../escaped${extension}`,
       `nested/escaped${extension}`,
       `/tmp/escaped${extension}`,
       `.hidden${extension}`,
-      'escaped.sh',
-      `escaped${extension}.sh`,
-      `escaped${extension.toUpperCase()}x`,
       '',
     ]) {
       const refused = await mcp.callTool('download_index', { ...TARGET, file_name: fileName })
       expect(refused.isError, fileName).toBe(true)
     }
     expect(api.requests).toEqual([])
+    api.stub('download_index', snapshotReply(`stations${extension}`))
+    for (const fileName of ['escaped.sh', `escaped${extension}.sh`, `escaped${extension.toUpperCase()}x`]) {
+      const refused = await mcp.callTool('download_index', { ...TARGET, file_name: fileName })
+      expect(refused.isError, fileName).toBe(true)
+    }
     expect(await readdir(downloads)).toEqual([])
     expect(await readdir(workspace)).toEqual(['downloads', 'outside'])
   })

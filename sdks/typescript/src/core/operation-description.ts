@@ -5,6 +5,7 @@ export type HimringOperationResponse =
       readonly status: number
       readonly contentTypes: readonly string[]
       readonly fileExtension: string
+      readonly fileExtensionsByMediaType?: Readonly<Record<string, string>>
     }
 
 interface OperationDescriptionBase {

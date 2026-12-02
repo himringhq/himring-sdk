@@ -7,7 +7,10 @@ function literal(value: unknown): string {
 function responseOf(operation: OperationModel): string {
   const { response } = operation
   if (response.kind === 'json') return `{ kind: 'json', status: ${response.status} }`
-  return `{ kind: 'download', status: ${response.status}, contentTypes: ${literal(response.contentTypes)}, fileExtension: ${literal(response.fileExtension)} }`
+  const extensions = Object.keys(response.fileExtensionsByMediaType).length
+    ? `, fileExtensionsByMediaType: ${literal(response.fileExtensionsByMediaType)}`
+    : ''
+  return `{ kind: 'download', status: ${response.status}, contentTypes: ${literal(response.contentTypes)}, fileExtension: ${literal(response.fileExtension)}${extensions} }`
 }
 
 function bodyOf(operation: OperationModel): string {

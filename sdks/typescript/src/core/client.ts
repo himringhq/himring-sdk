@@ -1,4 +1,5 @@
 import * as v from 'valibot'
+import { suggestedDownloadExtension } from '../downloads/download-names.js'
 import { createFileTransfers, type FileTransfers } from '../files/file-transfers.js'
 import { bindOperationMethods, type HimringOperationMethods } from '../generated/methods.js'
 import { HIMRING_OPERATIONS, HIMRING_SPEC_API_URL, type HimringOperationId } from '../generated/operations.js'
@@ -84,23 +85,39 @@ function decodedFileName(encoded: string | undefined): string | undefined {
   }
 }
 
-function fileNameOf(response: Response, fallback: string): string {
+function fileNameOf(response: Response): string | undefined {
   const disposition = response.headers.get('content-disposition') ?? ''
-  return (
-    decodedFileName(ENCODED_FILE_NAME_PATTERN.exec(disposition)?.[1]) ??
-    FILE_NAME_PATTERN.exec(disposition)?.[1] ??
-    fallback
-  )
+  return decodedFileName(ENCODED_FILE_NAME_PATTERN.exec(disposition)?.[1]) ?? FILE_NAME_PATTERN.exec(disposition)?.[1]
 }
 
-function downloadNameOf(input: unknown, operation: HimringOperationDescription): string {
-  const extension = operation.response.kind === 'download' ? operation.response.fileExtension : ''
+function downloadNameOf(input: unknown, extension: string): string {
   const record = typeof input === 'object' && input !== null ? input : {}
   for (const field of DOWNLOAD_ID_FIELDS) {
     const id = Reflect.get(record, field)
     if (typeof id === 'string' && id.length > 0) return `${id}${extension}`
   }
   return `download${extension}`
+}
+
+function mediaTypeOf(contentType: string): string {
+  return contentType.split(';', 1)[0]?.trim().toLowerCase() ?? ''
+}
+
+function downloadExtensionOf(
+  operation: HimringOperationDescription,
+  contentType: string,
+  suggestedName: string,
+): string {
+  const response = operation.response
+  if (response.kind !== 'download') return ''
+  const mediaType = mediaTypeOf(contentType)
+  const extensions = response.fileExtensionsByMediaType
+  if (extensions && Object.hasOwn(extensions, mediaType)) return extensions[mediaType] ?? response.fileExtension
+  if (response.fileExtension === '' || response.contentTypes.some(declared => mediaTypeOf(declared) === mediaType)) {
+    return response.fileExtension
+  }
+  if (!suggestedName) return ''
+  return suggestedDownloadExtension(suggestedName, mediaType) ?? response.fileExtension
 }
 
 function assumedContentTypeOf(operation: HimringOperationDescription): string {
@@ -188,6 +205,9 @@ export function createHimringClient(options: HimringClientOptions = {}): Himring
       })
     }
     const length = Number(sent.response.headers.get('content-length') ?? Number.NaN)
+    const contentType = headerOf(sent.response, 'content-type') ?? assumedContentTypeOf(operation)
+    const suggestedName = fileNameOf(sent.response)
+    const extension = downloadExtensionOf(operation, contentType, suggestedName ?? '')
     const stalled = () =>
       new HimringApiError(
         'timeout',
@@ -197,8 +217,9 @@ export function createHimringClient(options: HimringClientOptions = {}): Himring
     return {
       status: sent.response.status,
       body: idleLimitedStream(sent.response.body, uploadIdleTimeoutMs, stalled, requestOptions.signal),
-      file_name: fileNameOf(sent.response, downloadNameOf(input, operation)),
-      content_type: headerOf(sent.response, 'content-type') ?? assumedContentTypeOf(operation),
+      file_name: suggestedName ?? downloadNameOf(input, extension),
+      file_extension: extension,
+      content_type: contentType,
       content_length: Number.isSafeInteger(length) && length >= 0 ? length : undefined,
       content_range: headerOf(sent.response, 'content-range'),
       accept_ranges: headerOf(sent.response, 'accept-ranges'),

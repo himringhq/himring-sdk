@@ -6,6 +6,7 @@ import { type ContractServer, errorReply, startContractServer } from '@himring/c
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { EXIT, failureCodeOf, runCli } from './support/cli-run.js'
 import { scratchFolders } from './support/scratch.js'
+import { specDownloadFormats } from './support/spec-oracle.js'
 
 const PROJECT = 'prj_0123456789abcdef0123456789abcdef'
 const INDEX = 'ix_0123456789abcdef0123456789abcdef'
@@ -73,6 +74,23 @@ describe('downloads', () => {
   afterAll(async () => {
     await server.stop()
   })
+
+  it.each(specDownloadFormats('download_index'))(
+    'uses $extension for a $mediaType snapshot without a file name',
+    async ({ mediaType, extension }) => {
+      const work = await scratch.make('snapshot')
+      server.stub('download_index', {
+        status: 200,
+        raw: SNAPSHOT,
+        headers: { 'content-type': `${mediaType.toUpperCase()}; charset=utf-8` },
+      })
+      const result = await download(work)
+      expect(result.exitCode, result.stderr).toBe(EXIT.success)
+      const file = INDEX + extension
+      expect(await readdir(work)).toEqual([file])
+      expect(await readFile(join(work, file), 'utf8')).toBe(SNAPSHOT)
+    },
+  )
 
   it.each(ESCAPING_NAMES)('keeps a download named %s inside the working folder', async disposition => {
     const root = await scratch.make('escape')
