@@ -56,7 +56,9 @@ Seven tools go beyond a single request:
 
 The file tools read only from the upload folder. They refuse an absolute path, a path that leads outside the folder, a symbolic link that points outside it, and a hidden file or folder. Each import tool refuses a file larger than the maximum that the OpenAPI documents give for its operation before it sends a byte.
 
-The download tools write only into the download folder, under a plain file name that ends in the extension that the documents give for the download, such as `.nrsl` for `download_index`. They never replace a file or write through a symbolic link that holds the name, and they give each file owner-only permissions. Each download goes to a hidden temporary file first and takes its name only once every byte has arrived, so a download that fails or stalls leaves no file under the name.
+The download tools write only into the download folder. For an index snapshot, the server uses `.nrsl` for a native snapshot and `.himring.ndjson` for a cluster snapshot. When you supply `file_name`, the server checks that it is a plain file name before it contacts the API and that its extension matches the format before it writes the file. With an older OpenAPI document, the server can use the API's suggested snapshot name when its extension matches the format in `Content-Type`.
+
+The tools never replace a file or write through a symbolic link that holds the name, and they give each file owner-only permissions. Each download goes to a hidden temporary file first and takes its name only once every byte has arrived, so a download that fails or stalls leaves no file under the name.
 
 ## Errors
 

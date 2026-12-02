@@ -164,7 +164,13 @@ function responseOf(operation: Record<string, unknown>, place: string): Response
       if (typeof suffix !== 'string' || !DOWNLOAD_EXTENSION_PATTERN.test(suffix)) {
         throw new SpecModelError(`${place} has an invalid file extension for ${mediaType}.`)
       }
-      fileExtensionsByMediaType[mediaType.toLowerCase()] = suffix
+      const baseMediaType = mediaType.split(';', 1)[0]?.trim().toLowerCase()
+      if (!baseMediaType) throw new SpecModelError(`${place} gives a file extension without a media type.`)
+      const existing = fileExtensionsByMediaType[baseMediaType]
+      if (existing !== undefined && existing !== suffix) {
+        throw new SpecModelError(`${place} gives conflicting file extensions for ${baseMediaType}.`)
+      }
+      fileExtensionsByMediaType[baseMediaType] = suffix
     }
     return {
       kind: 'download',

@@ -82,23 +82,32 @@ describe('writing downloads', () => {
     expect(result.structuredContent).toMatchObject({ file: join(downloads, name), content_type: contentType })
     expect(await readdir(downloads)).toEqual([name])
     expect(await readFile(join(downloads, name), 'utf8')).toBe(snapshot)
+    const copy = 'field-stations.himring.ndjson'
+    const renamed = await mcp.callTool('download_index', { ...TARGET, file_name: copy })
+    expect(renamed.isError, textOf(renamed)).not.toBe(true)
+    expect(await readFile(join(downloads, copy), 'utf8')).toBe(snapshot)
+    const wrongFormat = await mcp.callTool('download_index', { ...TARGET, file_name: 'field-stations.nrsl' })
+    expect(textOf(wrongFormat)).toMatch(/^download_refused: /)
+    expect((await readdir(downloads)).sort()).toEqual([copy, name])
   })
 
-  it('refuses a file name that leaves the folder or lacks the documented extension, before any request', async () => {
+  it('refuses unsafe names before contacting the API and writes no file under a wrong extension', async () => {
     for (const fileName of [
       `../escaped${extension}`,
       `nested/escaped${extension}`,
       `/tmp/escaped${extension}`,
       `.hidden${extension}`,
-      'escaped.sh',
-      `escaped${extension}.sh`,
-      `escaped${extension.toUpperCase()}x`,
       '',
     ]) {
       const refused = await mcp.callTool('download_index', { ...TARGET, file_name: fileName })
       expect(refused.isError, fileName).toBe(true)
     }
     expect(api.requests).toEqual([])
+    api.stub('download_index', snapshotReply(`stations${extension}`))
+    for (const fileName of ['escaped.sh', `escaped${extension}.sh`, `escaped${extension.toUpperCase()}x`]) {
+      const refused = await mcp.callTool('download_index', { ...TARGET, file_name: fileName })
+      expect(refused.isError, fileName).toBe(true)
+    }
     expect(await readdir(downloads)).toEqual([])
     expect(await readdir(workspace)).toEqual(['downloads', 'outside'])
   })

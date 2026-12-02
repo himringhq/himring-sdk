@@ -53,7 +53,8 @@ function registerDownloadTool(
   id: HimringOperationId,
   response: Extract<HimringOperationResponse, { kind: 'download' }>,
 ): void {
-  const extensions = [...new Set([response.fileExtension, ...Object.values(response.fileExtensionsByMediaType ?? {})])]
+  const formats = response.fileExtensionsByMediaType
+  const extensions = formats ? [...new Set([response.fileExtension, ...Object.values(formats)])] : []
   server.registerTool(
     id,
     {
