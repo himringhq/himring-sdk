@@ -1,3 +1,7 @@
+## 0.4.0 (2026-12-03)
+
+This release records no changes to the package.
+
 ## 0.3.0 (2026-12-03)
 
 ### Fixes
