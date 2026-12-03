@@ -15050,12 +15050,36 @@ pub struct FinishSourceSignInOutput {
     pub last_error: Option<FinishSourceSignInOutputLastError>,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum ForgetMemoryInputDeleteNow {
+    #[serde(rename = "true")]
+    True,
+    #[serde(rename = "false")]
+    False,
+}
+impl ForgetMemoryInputDeleteNow {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::True => "true",
+            Self::False => "false",
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct ForgetMemoryInput {
     pub project_id: String,
     pub memory_id: String,
     pub stored_memory_id: String,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub delete_now: Option<ForgetMemoryInputDeleteNow>,
 }
 impl ForgetMemoryInput {
     #[must_use]
@@ -15068,7 +15092,13 @@ impl ForgetMemoryInput {
             project_id: project_id.into(),
             memory_id: memory_id.into(),
             stored_memory_id: stored_memory_id.into(),
+            delete_now: None,
         }
+    }
+    #[must_use]
+    pub fn delete_now(mut self, value: ForgetMemoryInputDeleteNow) -> Self {
+        self.delete_now = Some(value);
+        self
     }
 }
 
@@ -15190,6 +15220,122 @@ pub struct ForgetMemoryOutput {
     pub occurred_at: String,
     pub created_at: String,
     pub updated_at: String,
+    pub forgotten_count: f64,
+    pub deleted_count: f64,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum ForgetOwnerMemoriesInputScope {
+    #[serde(rename = "end_user")]
+    EndUser,
+    #[serde(rename = "group")]
+    Group,
+    #[serde(rename = "end_user_organization")]
+    EndUserOrganization,
+}
+impl ForgetOwnerMemoriesInputScope {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::EndUser => "end_user",
+            Self::Group => "group",
+            Self::EndUserOrganization => "end_user_organization",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum ForgetOwnerMemoriesInputDeleteNow {
+    #[serde(rename = "true")]
+    True,
+    #[serde(rename = "false")]
+    False,
+}
+impl ForgetOwnerMemoriesInputDeleteNow {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::True => "true",
+            Self::False => "false",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum ForgetOwnerMemoriesInputDeleteMessages {
+    #[serde(rename = "true")]
+    True,
+    #[serde(rename = "false")]
+    False,
+}
+impl ForgetOwnerMemoriesInputDeleteMessages {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::True => "true",
+            Self::False => "false",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ForgetOwnerMemoriesInput {
+    pub project_id: String,
+    pub memory_id: String,
+    pub scope: ForgetOwnerMemoriesInputScope,
+    pub owner_id: String,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub delete_now: Option<ForgetOwnerMemoriesInputDeleteNow>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub delete_messages: Option<ForgetOwnerMemoriesInputDeleteMessages>,
+}
+impl ForgetOwnerMemoriesInput {
+    #[must_use]
+    pub fn new(
+        project_id: impl Into<String>,
+        memory_id: impl Into<String>,
+        scope: ForgetOwnerMemoriesInputScope,
+        owner_id: impl Into<String>,
+    ) -> Self {
+        Self {
+            project_id: project_id.into(),
+            memory_id: memory_id.into(),
+            scope: scope,
+            owner_id: owner_id.into(),
+            delete_now: None,
+            delete_messages: None,
+        }
+    }
+    #[must_use]
+    pub fn delete_now(mut self, value: ForgetOwnerMemoriesInputDeleteNow) -> Self {
+        self.delete_now = Some(value);
+        self
+    }
+    #[must_use]
+    pub fn delete_messages(mut self, value: ForgetOwnerMemoriesInputDeleteMessages) -> Self {
+        self.delete_messages = Some(value);
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ForgetOwnerMemoriesOutput {
+    pub forgotten_count: f64,
+    pub deleted_count: f64,
+    pub deleted_message_count: f64,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]

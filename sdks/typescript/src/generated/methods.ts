@@ -62,6 +62,7 @@ export interface HimringOperationMethods {
   exportTableRows(input: Types.ExportTableRowsInput, options?: RequestOptions): Promise<Types.ExportTableRowsOutput>
   finishSourceSignIn(input: Types.FinishSourceSignInInput, options?: RequestOptions): Promise<Types.FinishSourceSignInOutput>
   forgetMemory(input: Types.ForgetMemoryInput, options?: RequestOptions): Promise<Types.ForgetMemoryOutput>
+  forgetOwnerMemories(input: Types.ForgetOwnerMemoriesInput, options?: RequestOptions): Promise<Types.ForgetOwnerMemoriesOutput>
   getAccountPhoto(input?: Types.GetAccountPhotoInput, options?: RequestOptions): Promise<Types.GetAccountPhotoOutput>
   getBilling(input: Types.GetBillingInput, options?: RequestOptions): Promise<Types.GetBillingOutput>
   getBillingWebhook(input: Types.GetBillingWebhookInput, options?: RequestOptions): Promise<Types.GetBillingWebhookOutput>
@@ -306,6 +307,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     exportTableRows: (input, options) => call('export_table_rows', input, options),
     finishSourceSignIn: (input, options) => call('finish_source_sign_in', input, options),
     forgetMemory: (input, options) => call('forget_memory', input, options),
+    forgetOwnerMemories: (input, options) => call('forget_owner_memories', input, options),
     getAccountPhoto: (input, options) => call('get_account_photo', input, options),
     getBilling: (input, options) => call('get_billing', input, options),
     getBillingWebhook: (input, options) => call('get_billing_webhook', input, options),

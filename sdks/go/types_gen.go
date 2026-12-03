@@ -4833,9 +4833,10 @@ type FinishSourceSignInOutput struct {
 }
 
 type ForgetMemoryInput struct {
-	ProjectID      string `json:"project_id"`
-	MemoryID       string `json:"memory_id"`
-	StoredMemoryID string `json:"stored_memory_id"`
+	ProjectID      string  `json:"project_id"`
+	MemoryID       string  `json:"memory_id"`
+	StoredMemoryID string  `json:"stored_memory_id"`
+	DeleteNow      *string `json:"delete_now,omitzero"`
 }
 
 type ForgetMemoryOutputValuesValue struct {
@@ -4900,6 +4901,23 @@ type ForgetMemoryOutput struct {
 	OccurredAt         string                                    `json:"occurred_at"`
 	CreatedAt          string                                    `json:"created_at"`
 	UpdatedAt          string                                    `json:"updated_at"`
+	ForgottenCount     float64                                   `json:"forgotten_count"`
+	DeletedCount       float64                                   `json:"deleted_count"`
+}
+
+type ForgetOwnerMemoriesInput struct {
+	ProjectID      string  `json:"project_id"`
+	MemoryID       string  `json:"memory_id"`
+	Scope          string  `json:"scope"`
+	OwnerID        string  `json:"owner_id"`
+	DeleteNow      *string `json:"delete_now,omitzero"`
+	DeleteMessages *string `json:"delete_messages,omitzero"`
+}
+
+type ForgetOwnerMemoriesOutput struct {
+	ForgottenCount      float64 `json:"forgotten_count"`
+	DeletedCount        float64 `json:"deleted_count"`
+	DeletedMessageCount float64 `json:"deleted_message_count"`
 }
 
 type GetAccountPhotoInput struct{}

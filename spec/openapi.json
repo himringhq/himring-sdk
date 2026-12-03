@@ -62740,6 +62740,184 @@
             "only_with_field": null
           }
         ]
+      },
+      "delete": {
+        "operationId": "forget_owner_memories",
+        "tags": [
+          "memory"
+        ],
+        "summary": "Forget the memories of one end user, group, or end-user organization and keep the owner. For an end user, Himring also forgets memories that came only from that person and their older versions. You can recover forgotten memories until their purge time.",
+        "description": "Forget the memories of one end user, group, or end-user organization and keep the owner. For an end user, Himring also forgets memories that came only from that person and their older versions. You can recover forgotten memories until their purge time.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "memory_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^mem_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "end_user",
+                "group",
+                "end_user_organization"
+              ],
+              "type": "string"
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "owner_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "x-himring-rules": [
+                {
+                  "kind": "min_code_points",
+                  "expects": ">=1",
+                  "message": "Send the ID that your system gives the end user."
+                },
+                {
+                  "kind": "max_code_points",
+                  "expects": "<=512",
+                  "message": "Shorten the end user ID to 512 Unicode code points or fewer."
+                },
+                {
+                  "kind": "check",
+                  "expects": null,
+                  "message": "Send the end user ID as valid Unicode text."
+                },
+                {
+                  "kind": "check",
+                  "expects": null,
+                  "message": "Remove whitespace from the beginning and end of the end user ID."
+                },
+                {
+                  "kind": "check",
+                  "expects": null,
+                  "message": "Remove the control characters from the end user ID."
+                }
+              ]
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "delete_now",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Set to true to delete the selected memories permanently.",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "type": "string",
+              "x-himring-parsed-default": false
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "delete_messages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Set to true to delete raw messages from this end user permanently, including their turns in shared conversations.",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "type": "string",
+              "x-himring-parsed-default": false
+            },
+            "style": "form",
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "forgotten_count": {
+                      "type": "number"
+                    },
+                    "deleted_count": {
+                      "type": "number"
+                    },
+                    "deleted_message_count": {
+                      "type": "number",
+                      "description": "The number of raw messages that Himring deleted. Each removed conversation turn counts as one message."
+                    }
+                  },
+                  "required": [
+                    "forgotten_count",
+                    "deleted_count",
+                    "deleted_message_count"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "memory-decisions forget-owner",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": true,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "memory",
+            "level": "write",
+            "target": "every",
+            "resource_id_field": null,
+            "only_with_field": null
+          }
+        ]
       }
     },
     "/v1/projects/{project_id}/memory/{memory_id}/memories/{stored_memory_id}": {
@@ -63364,8 +63542,8 @@
         "tags": [
           "memory"
         ],
-        "summary": "Forget a memory, so that no agent receives it. You can bring it back with recover_memory until the purge time in the response, when Himring removes it for good.",
-        "description": "Forget a memory, so that no agent receives it. You can bring it back with recover_memory until the purge time in the response, when Himring removes it for good.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "summary": "Forget a memory and its older versions. You can use recover_memory until the purge time in the response. Set delete_now to true to delete them permanently, and the response shows the memory as it was before the deletion.",
+        "description": "Forget a memory and its older versions. You can use recover_memory until the purge time in the response. Set delete_now to true to delete them permanently, and the response shows the memory as it was before the deletion.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
         "security": [
           {
             "api_key": []
@@ -63401,6 +63579,22 @@
               "type": "string",
               "pattern": "^mm_[0-9a-f]{32}$"
             }
+          },
+          {
+            "name": "delete_now",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Set to true to delete the selected memories permanently.",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "type": "string",
+              "x-himring-parsed-default": false
+            },
+            "style": "form",
+            "explode": false
           }
         ],
         "responses": {
@@ -63673,6 +63867,12 @@
                     },
                     "updated_at": {
                       "type": "string"
+                    },
+                    "forgotten_count": {
+                      "type": "number"
+                    },
+                    "deleted_count": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -63701,7 +63901,9 @@
                     "purge_after",
                     "occurred_at",
                     "created_at",
-                    "updated_at"
+                    "updated_at",
+                    "forgotten_count",
+                    "deleted_count"
                   ]
                 }
               }
@@ -76791,6 +76993,7 @@
           "recall_reader_missing",
           "recall_date_in_future",
           "memory_scope_invalid",
+          "memory_message_owner_invalid",
           "memory_owner_scope_missing",
           "memory_export_record_too_large",
           "source_kind_memory_only",
@@ -77626,6 +77829,10 @@
           "memory_scope_invalid": {
             "status": 422,
             "message": "Send the group or end-user organization ID for that scope. Omit the owner ID for company memory."
+          },
+          "memory_message_owner_invalid": {
+            "status": 422,
+            "message": "Choose the end_user scope to delete raw messages."
           },
           "memory_owner_scope_missing": {
             "status": 422,

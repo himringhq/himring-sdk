@@ -126,8 +126,8 @@ importers:
   spec:
     devDependencies:
       '@himring/openapi':
-        specifier: 0.2.6
-        version: 0.2.6
+        specifier: 0.2.7
+        version: 0.2.7
       '@readme/openapi-parser':
         specifier: 10.0.0
         version: 10.0.0(openapi-types@12.1.3)
@@ -965,8 +965,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@himring/openapi@0.2.6':
-    resolution: {integrity: sha512-4V4XDL1uB7DMrMQN+CJAT6n84PzYwZlZgRA0+YdZJKE3Gk7/uiZo9G/cD0W6W3MgcnpX9+8Yw4g2H9eTt6T+OA==}
+  '@himring/openapi@0.2.7':
+    resolution: {integrity: sha512-V0f9NjfGCuy8RVPYYCZz47naqYpuih37yD5/ntDH/G0HToaQJop1S16N46akouFyQ2M//ZI2PjKKHxzikC6c0w==}
 
   '@humanwhocodes/momoa@2.0.4':
     resolution: {integrity: sha512-RE815I4arJFtt+FVeU1Tgp9/Xvecacji8w/V6XtXsWWH/wz/eNkNbhb+ny/+PlVZjV0rxQpRSQKNKE3lcktHEA==}
@@ -3582,7 +3582,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@himring/openapi@0.2.6': {}
+  '@himring/openapi@0.2.7': {}
 
   '@humanwhocodes/momoa@2.0.4': {}
 
