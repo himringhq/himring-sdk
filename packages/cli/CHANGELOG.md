@@ -1,3 +1,13 @@
+## 0.3.0 (2026-12-03)
+
+### Fixes
+
+- **downloads:** select the file extension from the response media type ([3dcc950](https://github.com/himringhq/himring-sdk/commit/3dcc950392faae1ea08480068b57946df0e4efc2))
+
+### Other changes
+
+- drop the checks against released clients before launch ([ab0847e](https://github.com/himringhq/himring-sdk/commit/ab0847e2b0f6d3577fb73942d1672c9330cf3213))
+
 ## 0.2.0 (2026-11-29)
 
 ### Features
