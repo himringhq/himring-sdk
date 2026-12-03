@@ -23,6 +23,7 @@ from himring._generated.types import (
     BeginSecondFactorSetupOutput,
     CancelUploadOutput,
     ChangeAccountPasswordOutput,
+    ChangePricingTierOutput,
     ChangeTableColumnsInputChangesItemAdd,
     ChangeTableColumnsInputChangesItemAlter,
     ChangeTableColumnsInputChangesItemDrop,
@@ -92,11 +93,14 @@ from himring._generated.types import (
     FinishSourceSignInOutput,
     ForgetMemoryOutput,
     GetAccountPhotoOutput,
+    GetBillingOutput,
+    GetBillingWebhookOutput,
     GetCorrectionOutput,
     GetCorrectionPassOutput,
     GetDatabaseOutput,
     GetDatabaseSyncAccessOutput,
     GetDownloadLinkOutput,
+    GetEndUserErasureOutput,
     GetFileOutput,
     GetFlaggedQuestionOutput,
     GetIndexOutput,
@@ -135,6 +139,7 @@ from himring._generated.types import (
     InviteMemberOutput,
     ListApiKeyPermissionChangesOutput,
     ListApiKeysOutput,
+    ListBillingWebhookDeliveriesOutput,
     ListCorrectionPassesOutput,
     ListCorrectionsOutput,
     ListDatabaseMigrationsOutput,
@@ -199,14 +204,17 @@ from himring._generated.types import (
     ProposeCorrectionsOutput,
     ProposeDatabaseChangeOutput,
     RecallMemoriesOutput,
+    ReceiveBillingWebhookOutput,
     RecordAnswerEventsInputEventsItem,
     RecordAnswerEventsOutput,
     RecoverMemoryOutput,
     RegenerateBackupCodesOutput,
     RemoveAccountPhotoOutput,
+    RemoveBillingWebhookOutput,
     RemoveMemberOutput,
     RemoveMemoryWebhookOutput,
     RemoveProjectCustomerKeyOutput,
+    RemoveUnitCapOutput,
     RestoreDatabaseOutput,
     RestoreFileOutput,
     RestoreIndexOutput,
@@ -214,6 +222,7 @@ from himring._generated.types import (
     RestoreKnowledgeBaseOutput,
     RestoreMemoryOutput,
     RestoreProjectOutput,
+    ResumeIdleResourceOutput,
     ReviewFlaggedQuestionsOutput,
     RevokeApiKeyOutput,
     RevokeDatabaseSyncAccessOutput,
@@ -230,15 +239,18 @@ from himring._generated.types import (
     SearchKnowledgeBaseOutput,
     SendMemoryFeedbackOutput,
     SetAccountPhotoOutput,
+    SetBillingWebhookOutput,
     SetDatabaseSyncAccessOutput,
     SetDatabaseSyncOutput,
     SetFileGrantOutput,
     SetIndexSyncOutput,
     SetMemoryWebhookOutput,
     SetProjectCustomerKeyOutput,
+    SetSpendBudgetOutput,
     SettleFlaggedQuestionOutput,
     SettleMemoryOutput,
     SettleMemoryReviewOutput,
+    SetUnitCapOutput,
     SignInOutput,
     SignOutOtherSessionsOutput,
     SignOutOutput,
@@ -247,6 +259,7 @@ from himring._generated.types import (
     SignUpOutput,
     SortMessageOutput,
     StartMemorySourceSignInOutput,
+    StartPaymentSetupOutput,
     StartSourceSignInOutput,
     SuggestIndexTermsOutput,
     SyncMemorySourceOutput,
@@ -502,6 +515,22 @@ class SyncOperationMethods(ABC):
             self._call_operation(
                 "change_account_password",
                 {"password": password, "code": code, "new_password": new_password},
+                timeout_seconds,
+            ),
+        )
+
+    def change_pricing_tier(
+        self,
+        *,
+        pricing_tier: Literal["sandbox", "pro", "team"],
+        billing_interval: Literal["month", "year"] | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ChangePricingTierOutput:
+        return cast(
+            "ChangePricingTierOutput",
+            self._call_operation(
+                "change_pricing_tier",
+                {"pricing_tier": pricing_tier, "billing_interval": billing_interval},
                 timeout_seconds,
             ),
         )
@@ -1725,6 +1754,27 @@ class SyncOperationMethods(ABC):
             "GetAccountPhotoOutput", self._call_operation("get_account_photo", {}, timeout_seconds)
         )
 
+    def get_billing(
+        self,
+        *,
+        preview_tier: Literal["sandbox"] | None = None,
+        timeout_seconds: float | None = None,
+    ) -> GetBillingOutput:
+        return cast(
+            "GetBillingOutput",
+            self._call_operation("get_billing", {"preview_tier": preview_tier}, timeout_seconds),
+        )
+
+    def get_billing_webhook(
+        self,
+        *,
+        timeout_seconds: float | None = None,
+    ) -> GetBillingWebhookOutput:
+        return cast(
+            "GetBillingWebhookOutput",
+            self._call_operation("get_billing_webhook", {}, timeout_seconds),
+        )
+
     def get_correction(
         self,
         *,
@@ -1825,6 +1875,22 @@ class SyncOperationMethods(ABC):
                     "rendition": rendition,
                     "disposition": disposition,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    def get_end_user_erasure(
+        self,
+        *,
+        project_id: str,
+        erasure_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetEndUserErasureOutput:
+        return cast(
+            "GetEndUserErasureOutput",
+            self._call_operation(
+                "get_end_user_erasure",
+                {"project_id": project_id, "erasure_id": erasure_id},
                 timeout_seconds,
             ),
         )
@@ -2415,6 +2481,16 @@ class SyncOperationMethods(ABC):
                 },
                 timeout_seconds,
             ),
+        )
+
+    def list_billing_webhook_deliveries(
+        self,
+        *,
+        timeout_seconds: float | None = None,
+    ) -> ListBillingWebhookDeliveriesOutput:
+        return cast(
+            "ListBillingWebhookDeliveriesOutput",
+            self._call_operation("list_billing_webhook_deliveries", {}, timeout_seconds),
         )
 
     def list_correction_passes(
@@ -3845,6 +3921,17 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def receive_billing_webhook(
+        self,
+        *,
+        content: FileContent,
+        timeout_seconds: float | None = None,
+    ) -> ReceiveBillingWebhookOutput:
+        return cast(
+            "ReceiveBillingWebhookOutput",
+            self._call_operation("receive_billing_webhook", {"content": content}, timeout_seconds),
+        )
+
     def record_answer_events(
         self,
         *,
@@ -3913,6 +4000,16 @@ class SyncOperationMethods(ABC):
             self._call_operation("remove_account_photo", {}, timeout_seconds),
         )
 
+    def remove_billing_webhook(
+        self,
+        *,
+        timeout_seconds: float | None = None,
+    ) -> RemoveBillingWebhookOutput:
+        return cast(
+            "RemoveBillingWebhookOutput",
+            self._call_operation("remove_billing_webhook", {}, timeout_seconds),
+        )
+
     def remove_member(
         self,
         *,
@@ -3956,6 +4053,42 @@ class SyncOperationMethods(ABC):
             self._call_operation(
                 "remove_project_customer_key", {"project_id": project_id}, timeout_seconds
             ),
+        )
+
+    def remove_unit_cap(
+        self,
+        *,
+        unit: Literal[
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ],
+        timeout_seconds: float | None = None,
+    ) -> RemoveUnitCapOutput:
+        return cast(
+            "RemoveUnitCapOutput",
+            self._call_operation("remove_unit_cap", {"unit": unit}, timeout_seconds),
         )
 
     def restore_database(
@@ -4067,6 +4200,19 @@ class SyncOperationMethods(ABC):
         return cast(
             "RestoreProjectOutput",
             self._call_operation("restore_project", {"project_id": project_id}, timeout_seconds),
+        )
+
+    def resume_idle_resource(
+        self,
+        *,
+        resource_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ResumeIdleResourceOutput:
+        return cast(
+            "ResumeIdleResourceOutput",
+            self._call_operation(
+                "resume_idle_resource", {"resource_id": resource_id}, timeout_seconds
+            ),
         )
 
     def review_flagged_questions(
@@ -4407,6 +4553,17 @@ class SyncOperationMethods(ABC):
             self._call_operation("set_account_photo", {"photo": photo}, timeout_seconds),
         )
 
+    def set_billing_webhook(
+        self,
+        *,
+        url: str,
+        timeout_seconds: float | None = None,
+    ) -> SetBillingWebhookOutput:
+        return cast(
+            "SetBillingWebhookOutput",
+            self._call_operation("set_billing_webhook", {"url": url}, timeout_seconds),
+        )
+
     def set_database_sync(
         self,
         *,
@@ -4530,6 +4687,61 @@ class SyncOperationMethods(ABC):
             self._call_operation(
                 "set_project_customer_key",
                 {"project_id": project_id, "key_arn": key_arn},
+                timeout_seconds,
+            ),
+        )
+
+    def set_spend_budget(
+        self,
+        *,
+        spend_budget_usd: float,
+        timeout_seconds: float | None = None,
+    ) -> SetSpendBudgetOutput:
+        return cast(
+            "SetSpendBudgetOutput",
+            self._call_operation(
+                "set_spend_budget", {"spend_budget_usd": spend_budget_usd}, timeout_seconds
+            ),
+        )
+
+    def set_unit_cap(
+        self,
+        *,
+        unit: Literal[
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ],
+        monthly_limit: int,
+        action: Literal["stop", "alert"],
+        timeout_seconds: float | None = None,
+    ) -> SetUnitCapOutput:
+        return cast(
+            "SetUnitCapOutput",
+            self._call_operation(
+                "set_unit_cap",
+                {"unit": unit, "monthly_limit": monthly_limit, "action": action},
                 timeout_seconds,
             ),
         )
@@ -4754,6 +4966,19 @@ class SyncOperationMethods(ABC):
                 "start_memory_source_sign_in",
                 {"project_id": project_id, "memory_id": memory_id, "source_id": source_id},
                 timeout_seconds,
+            ),
+        )
+
+    def start_payment_setup(
+        self,
+        *,
+        pricing_tier: Literal["pro", "team", "enterprise"],
+        timeout_seconds: float | None = None,
+    ) -> StartPaymentSetupOutput:
+        return cast(
+            "StartPaymentSetupOutput",
+            self._call_operation(
+                "start_payment_setup", {"pricing_tier": pricing_tier}, timeout_seconds
             ),
         )
 

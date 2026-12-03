@@ -712,6 +712,114 @@ type ChangeAccountPasswordOutput struct {
 	Saved bool `json:"saved"`
 }
 
+type ChangePricingTierInput struct {
+	PricingTier     string  `json:"pricing_tier"`
+	BillingInterval *string `json:"billing_interval,omitzero"`
+}
+
+type ChangePricingTierOutputBillingSelfServePricesPro struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type ChangePricingTierOutputBillingSelfServePricesTeam struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type ChangePricingTierOutputBillingSelfServePrices struct {
+	Pro  ChangePricingTierOutputBillingSelfServePricesPro  `json:"pro"`
+	Team ChangePricingTierOutputBillingSelfServePricesTeam `json:"team"`
+}
+
+type ChangePricingTierOutputBillingFeeWaiver struct {
+	Months   float64 `json:"months"`
+	StartsAt string  `json:"starts_at"`
+	EndsAt   string  `json:"ends_at"`
+}
+
+type ChangePricingTierOutputBillingUnitCapsItem struct {
+	Unit           string  `json:"unit"`
+	MonthlyLimit   float64 `json:"monthly_limit"`
+	Action         string  `json:"action"`
+	Used           float64 `json:"used"`
+	AlertedPercent float64 `json:"alerted_percent"`
+}
+
+type ChangePricingTierOutputBillingSandboxOveragesItem struct {
+	Allowance  string  `json:"allowance"`
+	Measure    string  `json:"measure"`
+	Used       float64 `json:"used"`
+	Limit      float64 `json:"limit"`
+	ProjectID  *string `json:"project_id"`
+	ResourceID *string `json:"resource_id"`
+	Name       *string `json:"name"`
+}
+
+type ChangePricingTierOutputBillingAllowancesItem struct {
+	Allowance string   `json:"allowance"`
+	Count     float64  `json:"count"`
+	Bytes     *float64 `json:"bytes"`
+	Used      float64  `json:"used"`
+}
+
+type ChangePricingTierOutputBillingHeldWorkItem struct {
+	KnowledgeBaseID string `json:"knowledge_base_id"`
+	ProjectID       string `json:"project_id"`
+	Product         string `json:"product"`
+	Name            string `json:"name"`
+	WaitsOn         string `json:"waits_on"`
+	HeldAt          string `json:"held_at"`
+}
+
+type ChangePricingTierOutputBillingIdleResourcesItem struct {
+	ResourceID string `json:"resource_id"`
+	Kind       string `json:"kind"`
+	ProjectID  string `json:"project_id"`
+	Name       string `json:"name"`
+	PausedAt   string `json:"paused_at"`
+	DeletesAt  string `json:"deletes_at"`
+}
+
+type ChangePricingTierOutputBillingEntitlements struct {
+	Regions             string   `json:"regions"`
+	Replicas            bool     `json:"replicas"`
+	PausesIdleResources bool     `json:"pauses_idle_resources"`
+	Support             string   `json:"support"`
+	MemberLimit         *float64 `json:"member_limit"`
+	ProjectLimit        *float64 `json:"project_limit"`
+}
+
+type ChangePricingTierOutputBilling struct {
+	PricingTier          string                                              `json:"pricing_tier"`
+	BillingInterval      string                                              `json:"billing_interval"`
+	PaymentState         string                                              `json:"payment_state"`
+	PaymentMethods       []string                                            `json:"payment_methods"`
+	HasPaymentMethod     bool                                                `json:"has_payment_method"`
+	Period               string                                              `json:"period"`
+	SpendBudgetUsd       float64                                             `json:"spend_budget_usd"`
+	SpentUsd             float64                                             `json:"spent_usd"`
+	HeldUsd              float64                                             `json:"held_usd"`
+	MonthlyMinimumUsd    float64                                             `json:"monthly_minimum_usd"`
+	AnnualFeeUsd         *float64                                            `json:"annual_fee_usd"`
+	SelfServePrices      ChangePricingTierOutputBillingSelfServePrices       `json:"self_serve_prices"`
+	PaidUsd              float64                                             `json:"paid_usd"`
+	CreditUsd            float64                                             `json:"credit_usd"`
+	MidMonthThresholdUsd *float64                                            `json:"mid_month_threshold_usd"`
+	FeeWaiver            *ChangePricingTierOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
+	UnitCaps             []ChangePricingTierOutputBillingUnitCapsItem        `json:"unit_caps"`
+	SandboxMonthlyUnits  map[string]int64                                    `json:"sandbox_monthly_units,omitzero"`
+	SandboxOverages      []ChangePricingTierOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
+	Allowances           []ChangePricingTierOutputBillingAllowancesItem      `json:"allowances"`
+	HeldWork             []ChangePricingTierOutputBillingHeldWorkItem        `json:"held_work"`
+	IdleResources        []ChangePricingTierOutputBillingIdleResourcesItem   `json:"idle_resources"`
+	Entitlements         ChangePricingTierOutputBillingEntitlements          `json:"entitlements"`
+}
+
+type ChangePricingTierOutput struct {
+	Billing ChangePricingTierOutputBilling `json:"billing"`
+}
+
 type ChangeTableColumnsInputChangesItemAddDefaultValueValue struct {
 	Number *float64
 	String *string
@@ -1106,6 +1214,11 @@ type CompactDatabaseInput struct {
 	DatabaseID string `json:"database_id"`
 }
 
+type CompactDatabaseOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type CompactDatabaseOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -1133,6 +1246,7 @@ type CompactDatabaseOutput struct {
 	EndUserID           *string                          `json:"end_user_id"`
 	DeviceSync          bool                             `json:"device_sync"`
 	SyncLimitBytes      *float64                         `json:"sync_limit_bytes"`
+	IdlePause           *CompactDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
 	ID                  string                           `json:"id"`
 	ProjectID           string                           `json:"project_id"`
 	Name                string                           `json:"name"`
@@ -2254,6 +2368,11 @@ type CreateDatabaseInput struct {
 	SQLChangedRowsLimit Nullable[CreateDatabaseInputSQLChangedRowsLimit] `json:"sql_changed_rows_limit,omitzero"`
 }
 
+type CreateDatabaseOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type CreateDatabaseOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -2281,6 +2400,7 @@ type CreateDatabaseOutput struct {
 	EndUserID           *string                         `json:"end_user_id"`
 	DeviceSync          bool                            `json:"device_sync"`
 	SyncLimitBytes      *float64                        `json:"sync_limit_bytes"`
+	IdlePause           *CreateDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
 	ID                  string                          `json:"id"`
 	ProjectID           string                          `json:"project_id"`
 	Name                string                          `json:"name"`
@@ -2427,6 +2547,11 @@ type CreateIndexInput struct {
 	SyncLimitBytes *int64                 `json:"sync_limit_bytes,omitzero"`
 }
 
+type CreateIndexOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type CreateIndexOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -2434,18 +2559,19 @@ type CreateIndexOutputCreatedBy struct {
 }
 
 type CreateIndexOutput struct {
-	EndUserID      *string                    `json:"end_user_id"`
-	DeviceSync     bool                       `json:"device_sync"`
-	SyncLimitBytes *float64                   `json:"sync_limit_bytes"`
-	ID             string                     `json:"id"`
-	ProjectID      string                     `json:"project_id"`
-	Name           string                     `json:"name"`
-	CreatedAt      string                     `json:"created_at"`
-	CreatedBy      CreateIndexOutputCreatedBy `json:"created_by"`
-	DeletedAt      *string                    `json:"deleted_at"`
-	PurgeAfter     *string                    `json:"purge_after"`
-	Config         map[string]any             `json:"config"`
-	NarsilURL      string                     `json:"narsil_url"`
+	EndUserID      *string                     `json:"end_user_id"`
+	DeviceSync     bool                        `json:"device_sync"`
+	SyncLimitBytes *float64                    `json:"sync_limit_bytes"`
+	IdlePause      *CreateIndexOutputIdlePause `json:"idle_pause,omitzero"`
+	ID             string                      `json:"id"`
+	ProjectID      string                      `json:"project_id"`
+	Name           string                      `json:"name"`
+	CreatedAt      string                      `json:"created_at"`
+	CreatedBy      CreateIndexOutputCreatedBy  `json:"created_by"`
+	DeletedAt      *string                     `json:"deleted_at"`
+	PurgeAfter     *string                     `json:"purge_after"`
+	Config         map[string]any              `json:"config"`
+	NarsilURL      string                      `json:"narsil_url"`
 }
 
 type CreateKnowledgeBaseInputChunkTokens struct {
@@ -2502,24 +2628,36 @@ type CreateKnowledgeBaseOutputCreatedBy struct {
 	Name string `json:"name"`
 }
 
+type CreateKnowledgeBaseOutputBillingHold struct {
+	WaitsOn string `json:"waits_on"`
+	HeldAt  string `json:"held_at"`
+}
+
+type CreateKnowledgeBaseOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type CreateKnowledgeBaseOutput struct {
-	EndUserID                *string                            `json:"end_user_id"`
-	DeviceSync               bool                               `json:"device_sync"`
-	SyncLimitBytes           *float64                           `json:"sync_limit_bytes"`
-	ID                       string                             `json:"id"`
-	ProjectID                string                             `json:"project_id"`
-	Name                     string                             `json:"name"`
-	Language                 string                             `json:"language"`
-	ChunkTokens              float64                            `json:"chunk_tokens"`
-	QuestionLogRetentionDays *float64                           `json:"question_log_retention_days"`
-	CreatedAt                string                             `json:"created_at"`
-	CreatedBy                CreateKnowledgeBaseOutputCreatedBy `json:"created_by"`
-	DeletedAt                *string                            `json:"deleted_at"`
-	PurgeAfter               *string                            `json:"purge_after"`
-	DatabaseID               string                             `json:"database_id"`
-	LiveIndexID              string                             `json:"live_index_id"`
-	SirannonURL              string                             `json:"sirannon_url"`
-	SearchPendingSince       *string                            `json:"search_pending_since"`
+	EndUserID                *string                               `json:"end_user_id"`
+	DeviceSync               bool                                  `json:"device_sync"`
+	SyncLimitBytes           *float64                              `json:"sync_limit_bytes"`
+	ID                       string                                `json:"id"`
+	ProjectID                string                                `json:"project_id"`
+	Name                     string                                `json:"name"`
+	Language                 string                                `json:"language"`
+	ChunkTokens              float64                               `json:"chunk_tokens"`
+	QuestionLogRetentionDays *float64                              `json:"question_log_retention_days"`
+	CreatedAt                string                                `json:"created_at"`
+	CreatedBy                CreateKnowledgeBaseOutputCreatedBy    `json:"created_by"`
+	DeletedAt                *string                               `json:"deleted_at"`
+	PurgeAfter               *string                               `json:"purge_after"`
+	DatabaseID               string                                `json:"database_id"`
+	LiveIndexID              string                                `json:"live_index_id"`
+	SirannonURL              string                                `json:"sirannon_url"`
+	SearchPendingSince       *string                               `json:"search_pending_since"`
+	BillingHold              *CreateKnowledgeBaseOutputBillingHold `json:"billing_hold"`
+	IdlePause                *CreateKnowledgeBaseOutputIdlePause   `json:"idle_pause,omitzero"`
 }
 
 type CreateMemorySourceInput struct {
@@ -2860,6 +2998,11 @@ type DeleteDatabaseInput struct {
 	DatabaseID string `json:"database_id"`
 }
 
+type DeleteDatabaseOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type DeleteDatabaseOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -2887,6 +3030,7 @@ type DeleteDatabaseOutput struct {
 	EndUserID           *string                         `json:"end_user_id"`
 	DeviceSync          bool                            `json:"device_sync"`
 	SyncLimitBytes      *float64                        `json:"sync_limit_bytes"`
+	IdlePause           *DeleteDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
 	ID                  string                          `json:"id"`
 	ProjectID           string                          `json:"project_id"`
 	Name                string                          `json:"name"`
@@ -2951,6 +3095,11 @@ type DeleteIndexInput struct {
 	IndexID   string `json:"index_id"`
 }
 
+type DeleteIndexOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type DeleteIndexOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -2958,18 +3107,19 @@ type DeleteIndexOutputCreatedBy struct {
 }
 
 type DeleteIndexOutput struct {
-	EndUserID      *string                    `json:"end_user_id"`
-	DeviceSync     bool                       `json:"device_sync"`
-	SyncLimitBytes *float64                   `json:"sync_limit_bytes"`
-	ID             string                     `json:"id"`
-	ProjectID      string                     `json:"project_id"`
-	Name           string                     `json:"name"`
-	CreatedAt      string                     `json:"created_at"`
-	CreatedBy      DeleteIndexOutputCreatedBy `json:"created_by"`
-	DeletedAt      *string                    `json:"deleted_at"`
-	PurgeAfter     *string                    `json:"purge_after"`
-	Config         map[string]any             `json:"config"`
-	NarsilURL      string                     `json:"narsil_url"`
+	EndUserID      *string                     `json:"end_user_id"`
+	DeviceSync     bool                        `json:"device_sync"`
+	SyncLimitBytes *float64                    `json:"sync_limit_bytes"`
+	IdlePause      *DeleteIndexOutputIdlePause `json:"idle_pause,omitzero"`
+	ID             string                      `json:"id"`
+	ProjectID      string                      `json:"project_id"`
+	Name           string                      `json:"name"`
+	CreatedAt      string                      `json:"created_at"`
+	CreatedBy      DeleteIndexOutputCreatedBy  `json:"created_by"`
+	DeletedAt      *string                     `json:"deleted_at"`
+	PurgeAfter     *string                     `json:"purge_after"`
+	Config         map[string]any              `json:"config"`
+	NarsilURL      string                      `json:"narsil_url"`
 }
 
 type DeleteIndexRecordInput struct {
@@ -2993,24 +3143,36 @@ type DeleteKnowledgeBaseOutputCreatedBy struct {
 	Name string `json:"name"`
 }
 
+type DeleteKnowledgeBaseOutputBillingHold struct {
+	WaitsOn string `json:"waits_on"`
+	HeldAt  string `json:"held_at"`
+}
+
+type DeleteKnowledgeBaseOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type DeleteKnowledgeBaseOutput struct {
-	EndUserID                *string                            `json:"end_user_id"`
-	DeviceSync               bool                               `json:"device_sync"`
-	SyncLimitBytes           *float64                           `json:"sync_limit_bytes"`
-	ID                       string                             `json:"id"`
-	ProjectID                string                             `json:"project_id"`
-	Name                     string                             `json:"name"`
-	Language                 string                             `json:"language"`
-	ChunkTokens              float64                            `json:"chunk_tokens"`
-	QuestionLogRetentionDays *float64                           `json:"question_log_retention_days"`
-	CreatedAt                string                             `json:"created_at"`
-	CreatedBy                DeleteKnowledgeBaseOutputCreatedBy `json:"created_by"`
-	DeletedAt                *string                            `json:"deleted_at"`
-	PurgeAfter               *string                            `json:"purge_after"`
-	DatabaseID               string                             `json:"database_id"`
-	LiveIndexID              string                             `json:"live_index_id"`
-	SirannonURL              string                             `json:"sirannon_url"`
-	SearchPendingSince       *string                            `json:"search_pending_since"`
+	EndUserID                *string                               `json:"end_user_id"`
+	DeviceSync               bool                                  `json:"device_sync"`
+	SyncLimitBytes           *float64                              `json:"sync_limit_bytes"`
+	ID                       string                                `json:"id"`
+	ProjectID                string                                `json:"project_id"`
+	Name                     string                                `json:"name"`
+	Language                 string                                `json:"language"`
+	ChunkTokens              float64                               `json:"chunk_tokens"`
+	QuestionLogRetentionDays *float64                              `json:"question_log_retention_days"`
+	CreatedAt                string                                `json:"created_at"`
+	CreatedBy                DeleteKnowledgeBaseOutputCreatedBy    `json:"created_by"`
+	DeletedAt                *string                               `json:"deleted_at"`
+	PurgeAfter               *string                               `json:"purge_after"`
+	DatabaseID               string                                `json:"database_id"`
+	LiveIndexID              string                                `json:"live_index_id"`
+	SirannonURL              string                                `json:"sirannon_url"`
+	SearchPendingSince       *string                               `json:"search_pending_since"`
+	BillingHold              *DeleteKnowledgeBaseOutputBillingHold `json:"billing_hold"`
+	IdlePause                *DeleteKnowledgeBaseOutputIdlePause   `json:"idle_pause,omitzero"`
 }
 
 type DeleteMemoryInput struct {
@@ -3095,6 +3257,16 @@ type DeleteMemoryOutputCreatedBy struct {
 	Name string `json:"name"`
 }
 
+type DeleteMemoryOutputBillingHold struct {
+	WaitsOn string `json:"waits_on"`
+	HeldAt  string `json:"held_at"`
+}
+
+type DeleteMemoryOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type DeleteMemoryOutput struct {
 	ID                    string                                  `json:"id"`
 	ProjectID             string                                  `json:"project_id"`
@@ -3106,6 +3278,8 @@ type DeleteMemoryOutput struct {
 	DeletedAt             *string                                 `json:"deleted_at"`
 	PurgeAfter            *string                                 `json:"purge_after"`
 	SortingPendingSince   *string                                 `json:"sorting_pending_since"`
+	BillingHold           *DeleteMemoryOutputBillingHold          `json:"billing_hold"`
+	IdlePause             *DeleteMemoryOutputIdlePause            `json:"idle_pause,omitzero"`
 }
 
 type DeleteMemorySavedQuestionInput struct {
@@ -4276,6 +4450,16 @@ type EnableMemoryOutputCreatedBy struct {
 	Name string `json:"name"`
 }
 
+type EnableMemoryOutputBillingHold struct {
+	WaitsOn string `json:"waits_on"`
+	HeldAt  string `json:"held_at"`
+}
+
+type EnableMemoryOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type EnableMemoryOutput struct {
 	ID                    string                                  `json:"id"`
 	ProjectID             string                                  `json:"project_id"`
@@ -4287,6 +4471,8 @@ type EnableMemoryOutput struct {
 	DeletedAt             *string                                 `json:"deleted_at"`
 	PurgeAfter            *string                                 `json:"purge_after"`
 	SortingPendingSince   *string                                 `json:"sorting_pending_since"`
+	BillingHold           *EnableMemoryOutputBillingHold          `json:"billing_hold"`
+	IdlePause             *EnableMemoryOutputIdlePause            `json:"idle_pause,omitzero"`
 }
 
 type EraseEndUserInput struct {
@@ -4295,6 +4481,8 @@ type EraseEndUserInput struct {
 }
 
 type EraseEndUserOutput struct {
+	ErasureID       string  `json:"erasure_id"`
+	Status          string  `json:"status"`
 	EndUserID       string  `json:"end_user_id"`
 	ErasedQuestions float64 `json:"erased_questions"`
 	KnowledgeBases  float64 `json:"knowledge_bases"`
@@ -4516,6 +4704,121 @@ type GetAccountPhotoInput struct{}
 
 type GetAccountPhotoOutput struct {
 	Jpeg *string `json:"jpeg"`
+}
+
+type GetBillingInput struct {
+	PreviewTier *string `json:"preview_tier,omitzero"`
+}
+
+type GetBillingOutputBillingSelfServePricesPro struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type GetBillingOutputBillingSelfServePricesTeam struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type GetBillingOutputBillingSelfServePrices struct {
+	Pro  GetBillingOutputBillingSelfServePricesPro  `json:"pro"`
+	Team GetBillingOutputBillingSelfServePricesTeam `json:"team"`
+}
+
+type GetBillingOutputBillingFeeWaiver struct {
+	Months   float64 `json:"months"`
+	StartsAt string  `json:"starts_at"`
+	EndsAt   string  `json:"ends_at"`
+}
+
+type GetBillingOutputBillingUnitCapsItem struct {
+	Unit           string  `json:"unit"`
+	MonthlyLimit   float64 `json:"monthly_limit"`
+	Action         string  `json:"action"`
+	Used           float64 `json:"used"`
+	AlertedPercent float64 `json:"alerted_percent"`
+}
+
+type GetBillingOutputBillingSandboxOveragesItem struct {
+	Allowance  string  `json:"allowance"`
+	Measure    string  `json:"measure"`
+	Used       float64 `json:"used"`
+	Limit      float64 `json:"limit"`
+	ProjectID  *string `json:"project_id"`
+	ResourceID *string `json:"resource_id"`
+	Name       *string `json:"name"`
+}
+
+type GetBillingOutputBillingAllowancesItem struct {
+	Allowance string   `json:"allowance"`
+	Count     float64  `json:"count"`
+	Bytes     *float64 `json:"bytes"`
+	Used      float64  `json:"used"`
+}
+
+type GetBillingOutputBillingHeldWorkItem struct {
+	KnowledgeBaseID string `json:"knowledge_base_id"`
+	ProjectID       string `json:"project_id"`
+	Product         string `json:"product"`
+	Name            string `json:"name"`
+	WaitsOn         string `json:"waits_on"`
+	HeldAt          string `json:"held_at"`
+}
+
+type GetBillingOutputBillingIdleResourcesItem struct {
+	ResourceID string `json:"resource_id"`
+	Kind       string `json:"kind"`
+	ProjectID  string `json:"project_id"`
+	Name       string `json:"name"`
+	PausedAt   string `json:"paused_at"`
+	DeletesAt  string `json:"deletes_at"`
+}
+
+type GetBillingOutputBillingEntitlements struct {
+	Regions             string   `json:"regions"`
+	Replicas            bool     `json:"replicas"`
+	PausesIdleResources bool     `json:"pauses_idle_resources"`
+	Support             string   `json:"support"`
+	MemberLimit         *float64 `json:"member_limit"`
+	ProjectLimit        *float64 `json:"project_limit"`
+}
+
+type GetBillingOutputBilling struct {
+	PricingTier          string                                       `json:"pricing_tier"`
+	BillingInterval      string                                       `json:"billing_interval"`
+	PaymentState         string                                       `json:"payment_state"`
+	PaymentMethods       []string                                     `json:"payment_methods"`
+	HasPaymentMethod     bool                                         `json:"has_payment_method"`
+	Period               string                                       `json:"period"`
+	SpendBudgetUsd       float64                                      `json:"spend_budget_usd"`
+	SpentUsd             float64                                      `json:"spent_usd"`
+	HeldUsd              float64                                      `json:"held_usd"`
+	MonthlyMinimumUsd    float64                                      `json:"monthly_minimum_usd"`
+	AnnualFeeUsd         *float64                                     `json:"annual_fee_usd"`
+	SelfServePrices      GetBillingOutputBillingSelfServePrices       `json:"self_serve_prices"`
+	PaidUsd              float64                                      `json:"paid_usd"`
+	CreditUsd            float64                                      `json:"credit_usd"`
+	MidMonthThresholdUsd *float64                                     `json:"mid_month_threshold_usd"`
+	FeeWaiver            *GetBillingOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
+	UnitCaps             []GetBillingOutputBillingUnitCapsItem        `json:"unit_caps"`
+	SandboxMonthlyUnits  map[string]int64                             `json:"sandbox_monthly_units,omitzero"`
+	SandboxOverages      []GetBillingOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
+	Allowances           []GetBillingOutputBillingAllowancesItem      `json:"allowances"`
+	HeldWork             []GetBillingOutputBillingHeldWorkItem        `json:"held_work"`
+	IdleResources        []GetBillingOutputBillingIdleResourcesItem   `json:"idle_resources"`
+	Entitlements         GetBillingOutputBillingEntitlements          `json:"entitlements"`
+}
+
+type GetBillingOutput struct {
+	Billing GetBillingOutputBilling `json:"billing"`
+}
+
+type GetBillingWebhookInput struct{}
+
+type GetBillingWebhookOutput struct {
+	URL       string `json:"url"`
+	CreatedAt string `json:"created_at"`
+	UpdatedAt string `json:"updated_at"`
 }
 
 type GetCorrectionInput struct {
@@ -4742,6 +5045,11 @@ type GetDatabaseInput struct {
 	DatabaseID string `json:"database_id"`
 }
 
+type GetDatabaseOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type GetDatabaseOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -4769,6 +5077,7 @@ type GetDatabaseOutput struct {
 	EndUserID           *string                      `json:"end_user_id"`
 	DeviceSync          bool                         `json:"device_sync"`
 	SyncLimitBytes      *float64                     `json:"sync_limit_bytes"`
+	IdlePause           *GetDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
 	ID                  string                       `json:"id"`
 	ProjectID           string                       `json:"project_id"`
 	Name                string                       `json:"name"`
@@ -4812,6 +5121,21 @@ type GetDownloadLinkOutput struct {
 	Disposition string  `json:"disposition"`
 	SizeBytes   float64 `json:"size_bytes"`
 	EntityTag   string  `json:"entity_tag"`
+}
+
+type GetEndUserErasureInput struct {
+	ProjectID string `json:"project_id"`
+	ErasureID string `json:"erasure_id"`
+}
+
+type GetEndUserErasureOutput struct {
+	ErasureID       string  `json:"erasure_id"`
+	Status          string  `json:"status"`
+	EndUserID       string  `json:"end_user_id"`
+	ErasedQuestions float64 `json:"erased_questions"`
+	KnowledgeBases  float64 `json:"knowledge_bases"`
+	ErasedMemories  float64 `json:"erased_memories"`
+	ErasedMessages  float64 `json:"erased_messages"`
 }
 
 type GetFileInput struct {
@@ -5152,6 +5476,11 @@ type GetIndexInput struct {
 	IndexID   string `json:"index_id"`
 }
 
+type GetIndexOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type GetIndexOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -5159,18 +5488,19 @@ type GetIndexOutputCreatedBy struct {
 }
 
 type GetIndexOutput struct {
-	EndUserID      *string                 `json:"end_user_id"`
-	DeviceSync     bool                    `json:"device_sync"`
-	SyncLimitBytes *float64                `json:"sync_limit_bytes"`
-	ID             string                  `json:"id"`
-	ProjectID      string                  `json:"project_id"`
-	Name           string                  `json:"name"`
-	CreatedAt      string                  `json:"created_at"`
-	CreatedBy      GetIndexOutputCreatedBy `json:"created_by"`
-	DeletedAt      *string                 `json:"deleted_at"`
-	PurgeAfter     *string                 `json:"purge_after"`
-	Config         map[string]any          `json:"config"`
-	NarsilURL      string                  `json:"narsil_url"`
+	EndUserID      *string                  `json:"end_user_id"`
+	DeviceSync     bool                     `json:"device_sync"`
+	SyncLimitBytes *float64                 `json:"sync_limit_bytes"`
+	IdlePause      *GetIndexOutputIdlePause `json:"idle_pause,omitzero"`
+	ID             string                   `json:"id"`
+	ProjectID      string                   `json:"project_id"`
+	Name           string                   `json:"name"`
+	CreatedAt      string                   `json:"created_at"`
+	CreatedBy      GetIndexOutputCreatedBy  `json:"created_by"`
+	DeletedAt      *string                  `json:"deleted_at"`
+	PurgeAfter     *string                  `json:"purge_after"`
+	Config         map[string]any           `json:"config"`
+	NarsilURL      string                   `json:"narsil_url"`
 }
 
 type GetIndexRecordInput struct {
@@ -5222,10 +5552,21 @@ type GetKnowledgeBaseOutputCreatedBy struct {
 	Name string `json:"name"`
 }
 
+type GetKnowledgeBaseOutputBillingHold struct {
+	WaitsOn string `json:"waits_on"`
+	HeldAt  string `json:"held_at"`
+}
+
+type GetKnowledgeBaseOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type GetKnowledgeBaseOutputFileProgress struct {
 	FileCount       float64 `json:"file_count"`
 	QueuedCount     float64 `json:"queued_count"`
 	ProcessingCount float64 `json:"processing_count"`
+	IndexingCount   float64 `json:"indexing_count"`
 	ReadyCount      float64 `json:"ready_count"`
 	FailedCount     float64 `json:"failed_count"`
 	LastReadAt      *string `json:"last_read_at"`
@@ -5249,6 +5590,8 @@ type GetKnowledgeBaseOutput struct {
 	LiveIndexID              string                              `json:"live_index_id"`
 	SirannonURL              string                              `json:"sirannon_url"`
 	SearchPendingSince       *string                             `json:"search_pending_since"`
+	BillingHold              *GetKnowledgeBaseOutputBillingHold  `json:"billing_hold"`
+	IdlePause                *GetKnowledgeBaseOutputIdlePause    `json:"idle_pause,omitzero"`
 	FileProgress             *GetKnowledgeBaseOutputFileProgress `json:"file_progress"`
 }
 
@@ -5334,6 +5677,16 @@ type GetMemoryOutputCreatedBy struct {
 	Name string `json:"name"`
 }
 
+type GetMemoryOutputBillingHold struct {
+	WaitsOn string `json:"waits_on"`
+	HeldAt  string `json:"held_at"`
+}
+
+type GetMemoryOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type GetMemoryOutputProgress struct {
 	WaitingCount    float64 `json:"waiting_count"`
 	SortedCount     float64 `json:"sorted_count"`
@@ -5353,6 +5706,8 @@ type GetMemoryOutput struct {
 	DeletedAt             *string                              `json:"deleted_at"`
 	PurgeAfter            *string                              `json:"purge_after"`
 	SortingPendingSince   *string                              `json:"sorting_pending_since"`
+	BillingHold           *GetMemoryOutputBillingHold          `json:"billing_hold"`
+	IdlePause             *GetMemoryOutputIdlePause            `json:"idle_pause,omitzero"`
 	Progress              *GetMemoryOutputProgress             `json:"progress"`
 }
 
@@ -7207,6 +7562,23 @@ type ListAPIKeysOutput struct {
 	Offset     float64                        `json:"offset"`
 }
 
+type ListBillingWebhookDeliveriesInput struct{}
+
+type ListBillingWebhookDeliveriesOutputDeliveriesItem struct {
+	ID          string   `json:"id"`
+	Type        *string  `json:"type"`
+	State       string   `json:"state"`
+	Attempts    float64  `json:"attempts"`
+	LastStatus  *float64 `json:"last_status"`
+	LastFailure *string  `json:"last_failure"`
+	CreatedAt   string   `json:"created_at"`
+	FinishedAt  *string  `json:"finished_at"`
+}
+
+type ListBillingWebhookDeliveriesOutput struct {
+	Deliveries []ListBillingWebhookDeliveriesOutputDeliveriesItem `json:"deliveries"`
+}
+
 type ListCorrectionPassesInput struct {
 	ProjectID       string  `json:"project_id"`
 	KnowledgeBaseID string  `json:"knowledge_base_id"`
@@ -7518,6 +7890,11 @@ type ListDatabasesInput struct {
 	Offset      *string `json:"offset,omitzero"`
 }
 
+type ListDatabasesOutputDatabasesItemIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type ListDatabasesOutputDatabasesItemCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -7545,6 +7922,7 @@ type ListDatabasesOutputDatabasesItem struct {
 	EndUserID           *string                                     `json:"end_user_id"`
 	DeviceSync          bool                                        `json:"device_sync"`
 	SyncLimitBytes      *float64                                    `json:"sync_limit_bytes"`
+	IdlePause           *ListDatabasesOutputDatabasesItemIdlePause  `json:"idle_pause,omitzero"`
 	ID                  string                                      `json:"id"`
 	ProjectID           string                                      `json:"project_id"`
 	Name                string                                      `json:"name"`
@@ -7766,6 +8144,7 @@ type ListFolderOutputEntriesItemFolder struct {
 	FileCount       float64 `json:"file_count"`
 	QueuedCount     float64 `json:"queued_count"`
 	ProcessingCount float64 `json:"processing_count"`
+	IndexingCount   float64 `json:"indexing_count"`
 	ReadyCount      float64 `json:"ready_count"`
 	FailedCount     float64 `json:"failed_count"`
 	SizeBytes       float64 `json:"size_bytes"`
@@ -7826,7 +8205,7 @@ type ListFolderOutputEntriesItem struct {
 }
 
 var listFolderOutputEntriesItemMembers = []unionMember{
-	{kind: unionObject, required: []string{"type", "name", "path", "file_count", "queued_count", "processing_count", "ready_count", "failed_count", "size_bytes", "updated_at"}, properties: []string{"type", "name", "path", "file_count", "queued_count", "processing_count", "ready_count", "failed_count", "size_bytes", "updated_at"}, constants: map[string]any{"type": "folder"}},
+	{kind: unionObject, required: []string{"type", "name", "path", "file_count", "queued_count", "processing_count", "indexing_count", "ready_count", "failed_count", "size_bytes", "updated_at"}, properties: []string{"type", "name", "path", "file_count", "queued_count", "processing_count", "indexing_count", "ready_count", "failed_count", "size_bytes", "updated_at"}, constants: map[string]any{"type": "folder"}},
 	{kind: unionObject, required: []string{"type", "name", "path", "file_count", "size_bytes", "updated_at", "file"}, properties: []string{"type", "name", "path", "file_count", "size_bytes", "updated_at", "file"}, constants: map[string]any{"type": "file", "file_count": float64(1)}},
 }
 
@@ -7959,6 +8338,11 @@ type ListIndexesInput struct {
 	Offset      *string `json:"offset,omitzero"`
 }
 
+type ListIndexesOutputIndexesItemIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type ListIndexesOutputIndexesItemCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -7966,18 +8350,19 @@ type ListIndexesOutputIndexesItemCreatedBy struct {
 }
 
 type ListIndexesOutputIndexesItem struct {
-	EndUserID      *string                               `json:"end_user_id"`
-	DeviceSync     bool                                  `json:"device_sync"`
-	SyncLimitBytes *float64                              `json:"sync_limit_bytes"`
-	ID             string                                `json:"id"`
-	ProjectID      string                                `json:"project_id"`
-	Name           string                                `json:"name"`
-	CreatedAt      string                                `json:"created_at"`
-	CreatedBy      ListIndexesOutputIndexesItemCreatedBy `json:"created_by"`
-	DeletedAt      *string                               `json:"deleted_at"`
-	PurgeAfter     *string                               `json:"purge_after"`
-	Config         map[string]any                        `json:"config"`
-	NarsilURL      string                                `json:"narsil_url"`
+	EndUserID      *string                                `json:"end_user_id"`
+	DeviceSync     bool                                   `json:"device_sync"`
+	SyncLimitBytes *float64                               `json:"sync_limit_bytes"`
+	IdlePause      *ListIndexesOutputIndexesItemIdlePause `json:"idle_pause,omitzero"`
+	ID             string                                 `json:"id"`
+	ProjectID      string                                 `json:"project_id"`
+	Name           string                                 `json:"name"`
+	CreatedAt      string                                 `json:"created_at"`
+	CreatedBy      ListIndexesOutputIndexesItemCreatedBy  `json:"created_by"`
+	DeletedAt      *string                                `json:"deleted_at"`
+	PurgeAfter     *string                                `json:"purge_after"`
+	Config         map[string]any                         `json:"config"`
+	NarsilURL      string                                 `json:"narsil_url"`
 }
 
 type ListIndexesOutput struct {
@@ -8038,24 +8423,36 @@ type ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy struct {
 	Name string `json:"name"`
 }
 
+type ListKnowledgeBasesOutputKnowledgeBasesItemBillingHold struct {
+	WaitsOn string `json:"waits_on"`
+	HeldAt  string `json:"held_at"`
+}
+
+type ListKnowledgeBasesOutputKnowledgeBasesItemIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type ListKnowledgeBasesOutputKnowledgeBasesItem struct {
-	EndUserID                *string                                             `json:"end_user_id"`
-	DeviceSync               bool                                                `json:"device_sync"`
-	SyncLimitBytes           *float64                                            `json:"sync_limit_bytes"`
-	ID                       string                                              `json:"id"`
-	ProjectID                string                                              `json:"project_id"`
-	Name                     string                                              `json:"name"`
-	Language                 string                                              `json:"language"`
-	ChunkTokens              float64                                             `json:"chunk_tokens"`
-	QuestionLogRetentionDays *float64                                            `json:"question_log_retention_days"`
-	CreatedAt                string                                              `json:"created_at"`
-	CreatedBy                ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy `json:"created_by"`
-	DeletedAt                *string                                             `json:"deleted_at"`
-	PurgeAfter               *string                                             `json:"purge_after"`
-	DatabaseID               string                                              `json:"database_id"`
-	LiveIndexID              string                                              `json:"live_index_id"`
-	SirannonURL              string                                              `json:"sirannon_url"`
-	SearchPendingSince       *string                                             `json:"search_pending_since"`
+	EndUserID                *string                                                `json:"end_user_id"`
+	DeviceSync               bool                                                   `json:"device_sync"`
+	SyncLimitBytes           *float64                                               `json:"sync_limit_bytes"`
+	ID                       string                                                 `json:"id"`
+	ProjectID                string                                                 `json:"project_id"`
+	Name                     string                                                 `json:"name"`
+	Language                 string                                                 `json:"language"`
+	ChunkTokens              float64                                                `json:"chunk_tokens"`
+	QuestionLogRetentionDays *float64                                               `json:"question_log_retention_days"`
+	CreatedAt                string                                                 `json:"created_at"`
+	CreatedBy                ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy    `json:"created_by"`
+	DeletedAt                *string                                                `json:"deleted_at"`
+	PurgeAfter               *string                                                `json:"purge_after"`
+	DatabaseID               string                                                 `json:"database_id"`
+	LiveIndexID              string                                                 `json:"live_index_id"`
+	SirannonURL              string                                                 `json:"sirannon_url"`
+	SearchPendingSince       *string                                                `json:"search_pending_since"`
+	BillingHold              *ListKnowledgeBasesOutputKnowledgeBasesItemBillingHold `json:"billing_hold"`
+	IdlePause                *ListKnowledgeBasesOutputKnowledgeBasesItemIdlePause   `json:"idle_pause,omitzero"`
 }
 
 type ListKnowledgeBasesOutput struct {
@@ -11194,6 +11591,14 @@ type RecallMemoriesOutput struct {
 	Memories   []RecallMemoriesOutputMemoriesItem `json:"memories"`
 }
 
+type ReceiveBillingWebhookInput struct {
+	Content FileContent `json:"-"`
+}
+
+type ReceiveBillingWebhookOutput struct {
+	Received bool `json:"received"`
+}
+
 type RecordAnswerEventsInputEventsItem struct {
 	QuestionID    string   `json:"question_id"`
 	Answer        *string  `json:"answer,omitzero"`
@@ -11306,6 +11711,14 @@ type RemoveAccountPhotoOutput struct {
 	Saved bool `json:"saved"`
 }
 
+type RemoveBillingWebhookInput struct{}
+
+type RemoveBillingWebhookOutput struct {
+	URL       string `json:"url"`
+	CreatedAt string `json:"created_at"`
+	UpdatedAt string `json:"updated_at"`
+}
+
 type RemoveMemberInput struct {
 	ProjectID string `json:"project_id"`
 	AccountID string `json:"account_id"`
@@ -11354,9 +11767,121 @@ type RemoveProjectCustomerKeyOutput struct {
 	EncryptionContextKey string                                     `json:"encryption_context_key"`
 }
 
+type RemoveUnitCapInput struct {
+	Unit string `json:"unit"`
+}
+
+type RemoveUnitCapOutputBillingSelfServePricesPro struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type RemoveUnitCapOutputBillingSelfServePricesTeam struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type RemoveUnitCapOutputBillingSelfServePrices struct {
+	Pro  RemoveUnitCapOutputBillingSelfServePricesPro  `json:"pro"`
+	Team RemoveUnitCapOutputBillingSelfServePricesTeam `json:"team"`
+}
+
+type RemoveUnitCapOutputBillingFeeWaiver struct {
+	Months   float64 `json:"months"`
+	StartsAt string  `json:"starts_at"`
+	EndsAt   string  `json:"ends_at"`
+}
+
+type RemoveUnitCapOutputBillingUnitCapsItem struct {
+	Unit           string  `json:"unit"`
+	MonthlyLimit   float64 `json:"monthly_limit"`
+	Action         string  `json:"action"`
+	Used           float64 `json:"used"`
+	AlertedPercent float64 `json:"alerted_percent"`
+}
+
+type RemoveUnitCapOutputBillingSandboxOveragesItem struct {
+	Allowance  string  `json:"allowance"`
+	Measure    string  `json:"measure"`
+	Used       float64 `json:"used"`
+	Limit      float64 `json:"limit"`
+	ProjectID  *string `json:"project_id"`
+	ResourceID *string `json:"resource_id"`
+	Name       *string `json:"name"`
+}
+
+type RemoveUnitCapOutputBillingAllowancesItem struct {
+	Allowance string   `json:"allowance"`
+	Count     float64  `json:"count"`
+	Bytes     *float64 `json:"bytes"`
+	Used      float64  `json:"used"`
+}
+
+type RemoveUnitCapOutputBillingHeldWorkItem struct {
+	KnowledgeBaseID string `json:"knowledge_base_id"`
+	ProjectID       string `json:"project_id"`
+	Product         string `json:"product"`
+	Name            string `json:"name"`
+	WaitsOn         string `json:"waits_on"`
+	HeldAt          string `json:"held_at"`
+}
+
+type RemoveUnitCapOutputBillingIdleResourcesItem struct {
+	ResourceID string `json:"resource_id"`
+	Kind       string `json:"kind"`
+	ProjectID  string `json:"project_id"`
+	Name       string `json:"name"`
+	PausedAt   string `json:"paused_at"`
+	DeletesAt  string `json:"deletes_at"`
+}
+
+type RemoveUnitCapOutputBillingEntitlements struct {
+	Regions             string   `json:"regions"`
+	Replicas            bool     `json:"replicas"`
+	PausesIdleResources bool     `json:"pauses_idle_resources"`
+	Support             string   `json:"support"`
+	MemberLimit         *float64 `json:"member_limit"`
+	ProjectLimit        *float64 `json:"project_limit"`
+}
+
+type RemoveUnitCapOutputBilling struct {
+	PricingTier          string                                          `json:"pricing_tier"`
+	BillingInterval      string                                          `json:"billing_interval"`
+	PaymentState         string                                          `json:"payment_state"`
+	PaymentMethods       []string                                        `json:"payment_methods"`
+	HasPaymentMethod     bool                                            `json:"has_payment_method"`
+	Period               string                                          `json:"period"`
+	SpendBudgetUsd       float64                                         `json:"spend_budget_usd"`
+	SpentUsd             float64                                         `json:"spent_usd"`
+	HeldUsd              float64                                         `json:"held_usd"`
+	MonthlyMinimumUsd    float64                                         `json:"monthly_minimum_usd"`
+	AnnualFeeUsd         *float64                                        `json:"annual_fee_usd"`
+	SelfServePrices      RemoveUnitCapOutputBillingSelfServePrices       `json:"self_serve_prices"`
+	PaidUsd              float64                                         `json:"paid_usd"`
+	CreditUsd            float64                                         `json:"credit_usd"`
+	MidMonthThresholdUsd *float64                                        `json:"mid_month_threshold_usd"`
+	FeeWaiver            *RemoveUnitCapOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
+	UnitCaps             []RemoveUnitCapOutputBillingUnitCapsItem        `json:"unit_caps"`
+	SandboxMonthlyUnits  map[string]int64                                `json:"sandbox_monthly_units,omitzero"`
+	SandboxOverages      []RemoveUnitCapOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
+	Allowances           []RemoveUnitCapOutputBillingAllowancesItem      `json:"allowances"`
+	HeldWork             []RemoveUnitCapOutputBillingHeldWorkItem        `json:"held_work"`
+	IdleResources        []RemoveUnitCapOutputBillingIdleResourcesItem   `json:"idle_resources"`
+	Entitlements         RemoveUnitCapOutputBillingEntitlements          `json:"entitlements"`
+}
+
+type RemoveUnitCapOutput struct {
+	Billing RemoveUnitCapOutputBilling `json:"billing"`
+}
+
 type RestoreDatabaseInput struct {
 	ProjectID  string `json:"project_id"`
 	DatabaseID string `json:"database_id"`
+}
+
+type RestoreDatabaseOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
 }
 
 type RestoreDatabaseOutputCreatedBy struct {
@@ -11386,6 +11911,7 @@ type RestoreDatabaseOutput struct {
 	EndUserID           *string                          `json:"end_user_id"`
 	DeviceSync          bool                             `json:"device_sync"`
 	SyncLimitBytes      *float64                         `json:"sync_limit_bytes"`
+	IdlePause           *RestoreDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
 	ID                  string                           `json:"id"`
 	ProjectID           string                           `json:"project_id"`
 	Name                string                           `json:"name"`
@@ -11450,6 +11976,11 @@ type RestoreIndexInput struct {
 	IndexID   string `json:"index_id"`
 }
 
+type RestoreIndexOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type RestoreIndexOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -11457,24 +11988,30 @@ type RestoreIndexOutputCreatedBy struct {
 }
 
 type RestoreIndexOutput struct {
-	EndUserID      *string                     `json:"end_user_id"`
-	DeviceSync     bool                        `json:"device_sync"`
-	SyncLimitBytes *float64                    `json:"sync_limit_bytes"`
-	ID             string                      `json:"id"`
-	ProjectID      string                      `json:"project_id"`
-	Name           string                      `json:"name"`
-	CreatedAt      string                      `json:"created_at"`
-	CreatedBy      RestoreIndexOutputCreatedBy `json:"created_by"`
-	DeletedAt      *string                     `json:"deleted_at"`
-	PurgeAfter     *string                     `json:"purge_after"`
-	Config         map[string]any              `json:"config"`
-	NarsilURL      string                      `json:"narsil_url"`
+	EndUserID      *string                      `json:"end_user_id"`
+	DeviceSync     bool                         `json:"device_sync"`
+	SyncLimitBytes *float64                     `json:"sync_limit_bytes"`
+	IdlePause      *RestoreIndexOutputIdlePause `json:"idle_pause,omitzero"`
+	ID             string                       `json:"id"`
+	ProjectID      string                       `json:"project_id"`
+	Name           string                       `json:"name"`
+	CreatedAt      string                       `json:"created_at"`
+	CreatedBy      RestoreIndexOutputCreatedBy  `json:"created_by"`
+	DeletedAt      *string                      `json:"deleted_at"`
+	PurgeAfter     *string                      `json:"purge_after"`
+	Config         map[string]any               `json:"config"`
+	NarsilURL      string                       `json:"narsil_url"`
 }
 
 type RestoreIndexSnapshotInput struct {
 	ProjectID string      `json:"project_id"`
 	IndexID   string      `json:"index_id"`
 	Content   FileContent `json:"-"`
+}
+
+type RestoreIndexSnapshotOutputIndexIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
 }
 
 type RestoreIndexSnapshotOutputIndexCreatedBy struct {
@@ -11484,18 +12021,19 @@ type RestoreIndexSnapshotOutputIndexCreatedBy struct {
 }
 
 type RestoreIndexSnapshotOutputIndex struct {
-	EndUserID      *string                                  `json:"end_user_id"`
-	DeviceSync     bool                                     `json:"device_sync"`
-	SyncLimitBytes *float64                                 `json:"sync_limit_bytes"`
-	ID             string                                   `json:"id"`
-	ProjectID      string                                   `json:"project_id"`
-	Name           string                                   `json:"name"`
-	CreatedAt      string                                   `json:"created_at"`
-	CreatedBy      RestoreIndexSnapshotOutputIndexCreatedBy `json:"created_by"`
-	DeletedAt      *string                                  `json:"deleted_at"`
-	PurgeAfter     *string                                  `json:"purge_after"`
-	Config         map[string]any                           `json:"config"`
-	NarsilURL      string                                   `json:"narsil_url"`
+	EndUserID      *string                                   `json:"end_user_id"`
+	DeviceSync     bool                                      `json:"device_sync"`
+	SyncLimitBytes *float64                                  `json:"sync_limit_bytes"`
+	IdlePause      *RestoreIndexSnapshotOutputIndexIdlePause `json:"idle_pause,omitzero"`
+	ID             string                                    `json:"id"`
+	ProjectID      string                                    `json:"project_id"`
+	Name           string                                    `json:"name"`
+	CreatedAt      string                                    `json:"created_at"`
+	CreatedBy      RestoreIndexSnapshotOutputIndexCreatedBy  `json:"created_by"`
+	DeletedAt      *string                                   `json:"deleted_at"`
+	PurgeAfter     *string                                   `json:"purge_after"`
+	Config         map[string]any                            `json:"config"`
+	NarsilURL      string                                    `json:"narsil_url"`
 }
 
 type RestoreIndexSnapshotOutput struct {
@@ -11514,24 +12052,36 @@ type RestoreKnowledgeBaseOutputCreatedBy struct {
 	Name string `json:"name"`
 }
 
+type RestoreKnowledgeBaseOutputBillingHold struct {
+	WaitsOn string `json:"waits_on"`
+	HeldAt  string `json:"held_at"`
+}
+
+type RestoreKnowledgeBaseOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type RestoreKnowledgeBaseOutput struct {
-	EndUserID                *string                             `json:"end_user_id"`
-	DeviceSync               bool                                `json:"device_sync"`
-	SyncLimitBytes           *float64                            `json:"sync_limit_bytes"`
-	ID                       string                              `json:"id"`
-	ProjectID                string                              `json:"project_id"`
-	Name                     string                              `json:"name"`
-	Language                 string                              `json:"language"`
-	ChunkTokens              float64                             `json:"chunk_tokens"`
-	QuestionLogRetentionDays *float64                            `json:"question_log_retention_days"`
-	CreatedAt                string                              `json:"created_at"`
-	CreatedBy                RestoreKnowledgeBaseOutputCreatedBy `json:"created_by"`
-	DeletedAt                *string                             `json:"deleted_at"`
-	PurgeAfter               *string                             `json:"purge_after"`
-	DatabaseID               string                              `json:"database_id"`
-	LiveIndexID              string                              `json:"live_index_id"`
-	SirannonURL              string                              `json:"sirannon_url"`
-	SearchPendingSince       *string                             `json:"search_pending_since"`
+	EndUserID                *string                                `json:"end_user_id"`
+	DeviceSync               bool                                   `json:"device_sync"`
+	SyncLimitBytes           *float64                               `json:"sync_limit_bytes"`
+	ID                       string                                 `json:"id"`
+	ProjectID                string                                 `json:"project_id"`
+	Name                     string                                 `json:"name"`
+	Language                 string                                 `json:"language"`
+	ChunkTokens              float64                                `json:"chunk_tokens"`
+	QuestionLogRetentionDays *float64                               `json:"question_log_retention_days"`
+	CreatedAt                string                                 `json:"created_at"`
+	CreatedBy                RestoreKnowledgeBaseOutputCreatedBy    `json:"created_by"`
+	DeletedAt                *string                                `json:"deleted_at"`
+	PurgeAfter               *string                                `json:"purge_after"`
+	DatabaseID               string                                 `json:"database_id"`
+	LiveIndexID              string                                 `json:"live_index_id"`
+	SirannonURL              string                                 `json:"sirannon_url"`
+	SearchPendingSince       *string                                `json:"search_pending_since"`
+	BillingHold              *RestoreKnowledgeBaseOutputBillingHold `json:"billing_hold"`
+	IdlePause                *RestoreKnowledgeBaseOutputIdlePause   `json:"idle_pause,omitzero"`
 }
 
 type RestoreMemoryInput struct {
@@ -11616,6 +12166,16 @@ type RestoreMemoryOutputCreatedBy struct {
 	Name string `json:"name"`
 }
 
+type RestoreMemoryOutputBillingHold struct {
+	WaitsOn string `json:"waits_on"`
+	HeldAt  string `json:"held_at"`
+}
+
+type RestoreMemoryOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type RestoreMemoryOutput struct {
 	ID                    string                                   `json:"id"`
 	ProjectID             string                                   `json:"project_id"`
@@ -11627,6 +12187,8 @@ type RestoreMemoryOutput struct {
 	DeletedAt             *string                                  `json:"deleted_at"`
 	PurgeAfter            *string                                  `json:"purge_after"`
 	SortingPendingSince   *string                                  `json:"sorting_pending_since"`
+	BillingHold           *RestoreMemoryOutputBillingHold          `json:"billing_hold"`
+	IdlePause             *RestoreMemoryOutputIdlePause            `json:"idle_pause,omitzero"`
 }
 
 type RestoreProjectInput struct {
@@ -11643,6 +12205,113 @@ type RestoreProjectOutput struct {
 	PurgeAfter  *string `json:"purge_after"`
 	SirannonURL string  `json:"sirannon_url"`
 	NarsilURL   string  `json:"narsil_url"`
+}
+
+type ResumeIdleResourceInput struct {
+	ResourceID string `json:"resource_id"`
+}
+
+type ResumeIdleResourceOutputBillingSelfServePricesPro struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type ResumeIdleResourceOutputBillingSelfServePricesTeam struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type ResumeIdleResourceOutputBillingSelfServePrices struct {
+	Pro  ResumeIdleResourceOutputBillingSelfServePricesPro  `json:"pro"`
+	Team ResumeIdleResourceOutputBillingSelfServePricesTeam `json:"team"`
+}
+
+type ResumeIdleResourceOutputBillingFeeWaiver struct {
+	Months   float64 `json:"months"`
+	StartsAt string  `json:"starts_at"`
+	EndsAt   string  `json:"ends_at"`
+}
+
+type ResumeIdleResourceOutputBillingUnitCapsItem struct {
+	Unit           string  `json:"unit"`
+	MonthlyLimit   float64 `json:"monthly_limit"`
+	Action         string  `json:"action"`
+	Used           float64 `json:"used"`
+	AlertedPercent float64 `json:"alerted_percent"`
+}
+
+type ResumeIdleResourceOutputBillingSandboxOveragesItem struct {
+	Allowance  string  `json:"allowance"`
+	Measure    string  `json:"measure"`
+	Used       float64 `json:"used"`
+	Limit      float64 `json:"limit"`
+	ProjectID  *string `json:"project_id"`
+	ResourceID *string `json:"resource_id"`
+	Name       *string `json:"name"`
+}
+
+type ResumeIdleResourceOutputBillingAllowancesItem struct {
+	Allowance string   `json:"allowance"`
+	Count     float64  `json:"count"`
+	Bytes     *float64 `json:"bytes"`
+	Used      float64  `json:"used"`
+}
+
+type ResumeIdleResourceOutputBillingHeldWorkItem struct {
+	KnowledgeBaseID string `json:"knowledge_base_id"`
+	ProjectID       string `json:"project_id"`
+	Product         string `json:"product"`
+	Name            string `json:"name"`
+	WaitsOn         string `json:"waits_on"`
+	HeldAt          string `json:"held_at"`
+}
+
+type ResumeIdleResourceOutputBillingIdleResourcesItem struct {
+	ResourceID string `json:"resource_id"`
+	Kind       string `json:"kind"`
+	ProjectID  string `json:"project_id"`
+	Name       string `json:"name"`
+	PausedAt   string `json:"paused_at"`
+	DeletesAt  string `json:"deletes_at"`
+}
+
+type ResumeIdleResourceOutputBillingEntitlements struct {
+	Regions             string   `json:"regions"`
+	Replicas            bool     `json:"replicas"`
+	PausesIdleResources bool     `json:"pauses_idle_resources"`
+	Support             string   `json:"support"`
+	MemberLimit         *float64 `json:"member_limit"`
+	ProjectLimit        *float64 `json:"project_limit"`
+}
+
+type ResumeIdleResourceOutputBilling struct {
+	PricingTier          string                                               `json:"pricing_tier"`
+	BillingInterval      string                                               `json:"billing_interval"`
+	PaymentState         string                                               `json:"payment_state"`
+	PaymentMethods       []string                                             `json:"payment_methods"`
+	HasPaymentMethod     bool                                                 `json:"has_payment_method"`
+	Period               string                                               `json:"period"`
+	SpendBudgetUsd       float64                                              `json:"spend_budget_usd"`
+	SpentUsd             float64                                              `json:"spent_usd"`
+	HeldUsd              float64                                              `json:"held_usd"`
+	MonthlyMinimumUsd    float64                                              `json:"monthly_minimum_usd"`
+	AnnualFeeUsd         *float64                                             `json:"annual_fee_usd"`
+	SelfServePrices      ResumeIdleResourceOutputBillingSelfServePrices       `json:"self_serve_prices"`
+	PaidUsd              float64                                              `json:"paid_usd"`
+	CreditUsd            float64                                              `json:"credit_usd"`
+	MidMonthThresholdUsd *float64                                             `json:"mid_month_threshold_usd"`
+	FeeWaiver            *ResumeIdleResourceOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
+	UnitCaps             []ResumeIdleResourceOutputBillingUnitCapsItem        `json:"unit_caps"`
+	SandboxMonthlyUnits  map[string]int64                                     `json:"sandbox_monthly_units,omitzero"`
+	SandboxOverages      []ResumeIdleResourceOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
+	Allowances           []ResumeIdleResourceOutputBillingAllowancesItem      `json:"allowances"`
+	HeldWork             []ResumeIdleResourceOutputBillingHeldWorkItem        `json:"held_work"`
+	IdleResources        []ResumeIdleResourceOutputBillingIdleResourcesItem   `json:"idle_resources"`
+	Entitlements         ResumeIdleResourceOutputBillingEntitlements          `json:"entitlements"`
+}
+
+type ResumeIdleResourceOutput struct {
+	Billing ResumeIdleResourceOutputBilling `json:"billing"`
 }
 
 type ReviewFlaggedQuestionsInput struct {
@@ -12710,6 +13379,17 @@ type SetAccountPhotoOutput struct {
 	Saved bool `json:"saved"`
 }
 
+type SetBillingWebhookInput struct {
+	URL string `json:"url"`
+}
+
+type SetBillingWebhookOutput struct {
+	URL           string `json:"url"`
+	CreatedAt     string `json:"created_at"`
+	UpdatedAt     string `json:"updated_at"`
+	SigningSecret string `json:"signing_secret"`
+}
+
 type SetDatabaseSyncInput struct {
 	ProjectID      string `json:"project_id"`
 	DatabaseID     string `json:"database_id"`
@@ -12797,6 +13477,222 @@ type SetProjectCustomerKeyOutput struct {
 	Rotation             *SetProjectCustomerKeyOutputRotation    `json:"rotation"`
 	HimringPrincipalArn  *string                                 `json:"himring_principal_arn"`
 	EncryptionContextKey string                                  `json:"encryption_context_key"`
+}
+
+type SetSpendBudgetInput struct {
+	SpendBudgetUsd float64 `json:"spend_budget_usd"`
+}
+
+type SetSpendBudgetOutputBillingSelfServePricesPro struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type SetSpendBudgetOutputBillingSelfServePricesTeam struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type SetSpendBudgetOutputBillingSelfServePrices struct {
+	Pro  SetSpendBudgetOutputBillingSelfServePricesPro  `json:"pro"`
+	Team SetSpendBudgetOutputBillingSelfServePricesTeam `json:"team"`
+}
+
+type SetSpendBudgetOutputBillingFeeWaiver struct {
+	Months   float64 `json:"months"`
+	StartsAt string  `json:"starts_at"`
+	EndsAt   string  `json:"ends_at"`
+}
+
+type SetSpendBudgetOutputBillingUnitCapsItem struct {
+	Unit           string  `json:"unit"`
+	MonthlyLimit   float64 `json:"monthly_limit"`
+	Action         string  `json:"action"`
+	Used           float64 `json:"used"`
+	AlertedPercent float64 `json:"alerted_percent"`
+}
+
+type SetSpendBudgetOutputBillingSandboxOveragesItem struct {
+	Allowance  string  `json:"allowance"`
+	Measure    string  `json:"measure"`
+	Used       float64 `json:"used"`
+	Limit      float64 `json:"limit"`
+	ProjectID  *string `json:"project_id"`
+	ResourceID *string `json:"resource_id"`
+	Name       *string `json:"name"`
+}
+
+type SetSpendBudgetOutputBillingAllowancesItem struct {
+	Allowance string   `json:"allowance"`
+	Count     float64  `json:"count"`
+	Bytes     *float64 `json:"bytes"`
+	Used      float64  `json:"used"`
+}
+
+type SetSpendBudgetOutputBillingHeldWorkItem struct {
+	KnowledgeBaseID string `json:"knowledge_base_id"`
+	ProjectID       string `json:"project_id"`
+	Product         string `json:"product"`
+	Name            string `json:"name"`
+	WaitsOn         string `json:"waits_on"`
+	HeldAt          string `json:"held_at"`
+}
+
+type SetSpendBudgetOutputBillingIdleResourcesItem struct {
+	ResourceID string `json:"resource_id"`
+	Kind       string `json:"kind"`
+	ProjectID  string `json:"project_id"`
+	Name       string `json:"name"`
+	PausedAt   string `json:"paused_at"`
+	DeletesAt  string `json:"deletes_at"`
+}
+
+type SetSpendBudgetOutputBillingEntitlements struct {
+	Regions             string   `json:"regions"`
+	Replicas            bool     `json:"replicas"`
+	PausesIdleResources bool     `json:"pauses_idle_resources"`
+	Support             string   `json:"support"`
+	MemberLimit         *float64 `json:"member_limit"`
+	ProjectLimit        *float64 `json:"project_limit"`
+}
+
+type SetSpendBudgetOutputBilling struct {
+	PricingTier          string                                           `json:"pricing_tier"`
+	BillingInterval      string                                           `json:"billing_interval"`
+	PaymentState         string                                           `json:"payment_state"`
+	PaymentMethods       []string                                         `json:"payment_methods"`
+	HasPaymentMethod     bool                                             `json:"has_payment_method"`
+	Period               string                                           `json:"period"`
+	SpendBudgetUsd       float64                                          `json:"spend_budget_usd"`
+	SpentUsd             float64                                          `json:"spent_usd"`
+	HeldUsd              float64                                          `json:"held_usd"`
+	MonthlyMinimumUsd    float64                                          `json:"monthly_minimum_usd"`
+	AnnualFeeUsd         *float64                                         `json:"annual_fee_usd"`
+	SelfServePrices      SetSpendBudgetOutputBillingSelfServePrices       `json:"self_serve_prices"`
+	PaidUsd              float64                                          `json:"paid_usd"`
+	CreditUsd            float64                                          `json:"credit_usd"`
+	MidMonthThresholdUsd *float64                                         `json:"mid_month_threshold_usd"`
+	FeeWaiver            *SetSpendBudgetOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
+	UnitCaps             []SetSpendBudgetOutputBillingUnitCapsItem        `json:"unit_caps"`
+	SandboxMonthlyUnits  map[string]int64                                 `json:"sandbox_monthly_units,omitzero"`
+	SandboxOverages      []SetSpendBudgetOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
+	Allowances           []SetSpendBudgetOutputBillingAllowancesItem      `json:"allowances"`
+	HeldWork             []SetSpendBudgetOutputBillingHeldWorkItem        `json:"held_work"`
+	IdleResources        []SetSpendBudgetOutputBillingIdleResourcesItem   `json:"idle_resources"`
+	Entitlements         SetSpendBudgetOutputBillingEntitlements          `json:"entitlements"`
+}
+
+type SetSpendBudgetOutput struct {
+	Billing SetSpendBudgetOutputBilling `json:"billing"`
+}
+
+type SetUnitCapInput struct {
+	Unit         string `json:"unit"`
+	MonthlyLimit int64  `json:"monthly_limit"`
+	Action       string `json:"action"`
+}
+
+type SetUnitCapOutputBillingSelfServePricesPro struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type SetUnitCapOutputBillingSelfServePricesTeam struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type SetUnitCapOutputBillingSelfServePrices struct {
+	Pro  SetUnitCapOutputBillingSelfServePricesPro  `json:"pro"`
+	Team SetUnitCapOutputBillingSelfServePricesTeam `json:"team"`
+}
+
+type SetUnitCapOutputBillingFeeWaiver struct {
+	Months   float64 `json:"months"`
+	StartsAt string  `json:"starts_at"`
+	EndsAt   string  `json:"ends_at"`
+}
+
+type SetUnitCapOutputBillingUnitCapsItem struct {
+	Unit           string  `json:"unit"`
+	MonthlyLimit   float64 `json:"monthly_limit"`
+	Action         string  `json:"action"`
+	Used           float64 `json:"used"`
+	AlertedPercent float64 `json:"alerted_percent"`
+}
+
+type SetUnitCapOutputBillingSandboxOveragesItem struct {
+	Allowance  string  `json:"allowance"`
+	Measure    string  `json:"measure"`
+	Used       float64 `json:"used"`
+	Limit      float64 `json:"limit"`
+	ProjectID  *string `json:"project_id"`
+	ResourceID *string `json:"resource_id"`
+	Name       *string `json:"name"`
+}
+
+type SetUnitCapOutputBillingAllowancesItem struct {
+	Allowance string   `json:"allowance"`
+	Count     float64  `json:"count"`
+	Bytes     *float64 `json:"bytes"`
+	Used      float64  `json:"used"`
+}
+
+type SetUnitCapOutputBillingHeldWorkItem struct {
+	KnowledgeBaseID string `json:"knowledge_base_id"`
+	ProjectID       string `json:"project_id"`
+	Product         string `json:"product"`
+	Name            string `json:"name"`
+	WaitsOn         string `json:"waits_on"`
+	HeldAt          string `json:"held_at"`
+}
+
+type SetUnitCapOutputBillingIdleResourcesItem struct {
+	ResourceID string `json:"resource_id"`
+	Kind       string `json:"kind"`
+	ProjectID  string `json:"project_id"`
+	Name       string `json:"name"`
+	PausedAt   string `json:"paused_at"`
+	DeletesAt  string `json:"deletes_at"`
+}
+
+type SetUnitCapOutputBillingEntitlements struct {
+	Regions             string   `json:"regions"`
+	Replicas            bool     `json:"replicas"`
+	PausesIdleResources bool     `json:"pauses_idle_resources"`
+	Support             string   `json:"support"`
+	MemberLimit         *float64 `json:"member_limit"`
+	ProjectLimit        *float64 `json:"project_limit"`
+}
+
+type SetUnitCapOutputBilling struct {
+	PricingTier          string                                       `json:"pricing_tier"`
+	BillingInterval      string                                       `json:"billing_interval"`
+	PaymentState         string                                       `json:"payment_state"`
+	PaymentMethods       []string                                     `json:"payment_methods"`
+	HasPaymentMethod     bool                                         `json:"has_payment_method"`
+	Period               string                                       `json:"period"`
+	SpendBudgetUsd       float64                                      `json:"spend_budget_usd"`
+	SpentUsd             float64                                      `json:"spent_usd"`
+	HeldUsd              float64                                      `json:"held_usd"`
+	MonthlyMinimumUsd    float64                                      `json:"monthly_minimum_usd"`
+	AnnualFeeUsd         *float64                                     `json:"annual_fee_usd"`
+	SelfServePrices      SetUnitCapOutputBillingSelfServePrices       `json:"self_serve_prices"`
+	PaidUsd              float64                                      `json:"paid_usd"`
+	CreditUsd            float64                                      `json:"credit_usd"`
+	MidMonthThresholdUsd *float64                                     `json:"mid_month_threshold_usd"`
+	FeeWaiver            *SetUnitCapOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
+	UnitCaps             []SetUnitCapOutputBillingUnitCapsItem        `json:"unit_caps"`
+	SandboxMonthlyUnits  map[string]int64                             `json:"sandbox_monthly_units,omitzero"`
+	SandboxOverages      []SetUnitCapOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
+	Allowances           []SetUnitCapOutputBillingAllowancesItem      `json:"allowances"`
+	HeldWork             []SetUnitCapOutputBillingHeldWorkItem        `json:"held_work"`
+	IdleResources        []SetUnitCapOutputBillingIdleResourcesItem   `json:"idle_resources"`
+	Entitlements         SetUnitCapOutputBillingEntitlements          `json:"entitlements"`
+}
+
+type SetUnitCapOutput struct {
+	Billing SetUnitCapOutputBilling `json:"billing"`
 }
 
 type SettleFlaggedQuestionInputVersion struct {
@@ -13451,6 +14347,14 @@ type StartMemorySourceSignInOutput struct {
 	ExpiresAt string `json:"expires_at"`
 }
 
+type StartPaymentSetupInput struct {
+	PricingTier string `json:"pricing_tier"`
+}
+
+type StartPaymentSetupOutput struct {
+	URL string `json:"url"`
+}
+
 type StartSourceSignInInput struct {
 	ProjectID       string `json:"project_id"`
 	KnowledgeBaseID string `json:"knowledge_base_id"`
@@ -13811,6 +14715,11 @@ type UpdateDatabaseInput struct {
 	SQLChangedRowsLimit Nullable[UpdateDatabaseInputSQLChangedRowsLimit] `json:"sql_changed_rows_limit,omitzero"`
 }
 
+type UpdateDatabaseOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type UpdateDatabaseOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -13838,6 +14747,7 @@ type UpdateDatabaseOutput struct {
 	EndUserID           *string                         `json:"end_user_id"`
 	DeviceSync          bool                            `json:"device_sync"`
 	SyncLimitBytes      *float64                        `json:"sync_limit_bytes"`
+	IdlePause           *UpdateDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
 	ID                  string                          `json:"id"`
 	ProjectID           string                          `json:"project_id"`
 	Name                string                          `json:"name"`
@@ -14092,6 +15002,11 @@ type UpdateIndexInput struct {
 	SearchDefaults Nullable[UpdateIndexInputSearchDefaults] `json:"search_defaults,omitzero"`
 }
 
+type UpdateIndexOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type UpdateIndexOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -14099,18 +15014,19 @@ type UpdateIndexOutputCreatedBy struct {
 }
 
 type UpdateIndexOutput struct {
-	EndUserID      *string                    `json:"end_user_id"`
-	DeviceSync     bool                       `json:"device_sync"`
-	SyncLimitBytes *float64                   `json:"sync_limit_bytes"`
-	ID             string                     `json:"id"`
-	ProjectID      string                     `json:"project_id"`
-	Name           string                     `json:"name"`
-	CreatedAt      string                     `json:"created_at"`
-	CreatedBy      UpdateIndexOutputCreatedBy `json:"created_by"`
-	DeletedAt      *string                    `json:"deleted_at"`
-	PurgeAfter     *string                    `json:"purge_after"`
-	Config         map[string]any             `json:"config"`
-	NarsilURL      string                     `json:"narsil_url"`
+	EndUserID      *string                     `json:"end_user_id"`
+	DeviceSync     bool                        `json:"device_sync"`
+	SyncLimitBytes *float64                    `json:"sync_limit_bytes"`
+	IdlePause      *UpdateIndexOutputIdlePause `json:"idle_pause,omitzero"`
+	ID             string                      `json:"id"`
+	ProjectID      string                      `json:"project_id"`
+	Name           string                      `json:"name"`
+	CreatedAt      string                      `json:"created_at"`
+	CreatedBy      UpdateIndexOutputCreatedBy  `json:"created_by"`
+	DeletedAt      *string                     `json:"deleted_at"`
+	PurgeAfter     *string                     `json:"purge_after"`
+	Config         map[string]any              `json:"config"`
+	NarsilURL      string                      `json:"narsil_url"`
 }
 
 type UpdateKnowledgeBaseInputQuestionLogRetentionDays struct {
@@ -14201,24 +15117,36 @@ type UpdateKnowledgeBaseOutputCreatedBy struct {
 	Name string `json:"name"`
 }
 
+type UpdateKnowledgeBaseOutputBillingHold struct {
+	WaitsOn string `json:"waits_on"`
+	HeldAt  string `json:"held_at"`
+}
+
+type UpdateKnowledgeBaseOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type UpdateKnowledgeBaseOutput struct {
-	EndUserID                *string                            `json:"end_user_id"`
-	DeviceSync               bool                               `json:"device_sync"`
-	SyncLimitBytes           *float64                           `json:"sync_limit_bytes"`
-	ID                       string                             `json:"id"`
-	ProjectID                string                             `json:"project_id"`
-	Name                     string                             `json:"name"`
-	Language                 string                             `json:"language"`
-	ChunkTokens              float64                            `json:"chunk_tokens"`
-	QuestionLogRetentionDays *float64                           `json:"question_log_retention_days"`
-	CreatedAt                string                             `json:"created_at"`
-	CreatedBy                UpdateKnowledgeBaseOutputCreatedBy `json:"created_by"`
-	DeletedAt                *string                            `json:"deleted_at"`
-	PurgeAfter               *string                            `json:"purge_after"`
-	DatabaseID               string                             `json:"database_id"`
-	LiveIndexID              string                             `json:"live_index_id"`
-	SirannonURL              string                             `json:"sirannon_url"`
-	SearchPendingSince       *string                            `json:"search_pending_since"`
+	EndUserID                *string                               `json:"end_user_id"`
+	DeviceSync               bool                                  `json:"device_sync"`
+	SyncLimitBytes           *float64                              `json:"sync_limit_bytes"`
+	ID                       string                                `json:"id"`
+	ProjectID                string                                `json:"project_id"`
+	Name                     string                                `json:"name"`
+	Language                 string                                `json:"language"`
+	ChunkTokens              float64                               `json:"chunk_tokens"`
+	QuestionLogRetentionDays *float64                              `json:"question_log_retention_days"`
+	CreatedAt                string                                `json:"created_at"`
+	CreatedBy                UpdateKnowledgeBaseOutputCreatedBy    `json:"created_by"`
+	DeletedAt                *string                               `json:"deleted_at"`
+	PurgeAfter               *string                               `json:"purge_after"`
+	DatabaseID               string                                `json:"database_id"`
+	LiveIndexID              string                                `json:"live_index_id"`
+	SirannonURL              string                                `json:"sirannon_url"`
+	SearchPendingSince       *string                               `json:"search_pending_since"`
+	BillingHold              *UpdateKnowledgeBaseOutputBillingHold `json:"billing_hold"`
+	IdlePause                *UpdateKnowledgeBaseOutputIdlePause   `json:"idle_pause,omitzero"`
 }
 
 type UpdateMemoryInputSubjectsItem struct {
@@ -14844,6 +15772,16 @@ type UpdateMemoryOutputCreatedBy struct {
 	Name string `json:"name"`
 }
 
+type UpdateMemoryOutputBillingHold struct {
+	WaitsOn string `json:"waits_on"`
+	HeldAt  string `json:"held_at"`
+}
+
+type UpdateMemoryOutputIdlePause struct {
+	PausedAt  string `json:"paused_at"`
+	DeletesAt string `json:"deletes_at"`
+}
+
 type UpdateMemoryOutput struct {
 	ID                    string                                  `json:"id"`
 	ProjectID             string                                  `json:"project_id"`
@@ -14855,6 +15793,8 @@ type UpdateMemoryOutput struct {
 	DeletedAt             *string                                 `json:"deleted_at"`
 	PurgeAfter            *string                                 `json:"purge_after"`
 	SortingPendingSince   *string                                 `json:"sorting_pending_since"`
+	BillingHold           *UpdateMemoryOutputBillingHold          `json:"billing_hold"`
+	IdlePause             *UpdateMemoryOutputIdlePause            `json:"idle_pause,omitzero"`
 }
 
 type UpdateMemorySourceInput struct {

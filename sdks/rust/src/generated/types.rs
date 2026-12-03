@@ -2012,6 +2012,7 @@ crate::response_enum::response_enum! {
     CancelUploadOutputFileStatus {
         Queued => "queued",
         Processing => "processing",
+        Indexing => "indexing",
         Ready => "ready",
         Failed => "failed",
         _ => Unknown
@@ -2131,6 +2132,394 @@ impl ChangeAccountPasswordInput {
 pub struct ChangeAccountPasswordOutput {
     #[serde(deserialize_with = "crate::serde_fields::boolean_constant::<_, _, true>")]
     pub saved: bool,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum ChangePricingTierInputPricingTier {
+    #[serde(rename = "sandbox")]
+    Sandbox,
+    #[serde(rename = "pro")]
+    Pro,
+    #[serde(rename = "team")]
+    Team,
+}
+impl ChangePricingTierInputPricingTier {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Sandbox => "sandbox",
+            Self::Pro => "pro",
+            Self::Team => "team",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum ChangePricingTierInputBillingInterval {
+    #[serde(rename = "month")]
+    Month,
+    #[serde(rename = "year")]
+    Year,
+}
+impl ChangePricingTierInputBillingInterval {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Month => "month",
+            Self::Year => "year",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierInput {
+    pub pricing_tier: ChangePricingTierInputPricingTier,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub billing_interval: Option<ChangePricingTierInputBillingInterval>,
+}
+impl ChangePricingTierInput {
+    #[must_use]
+    pub fn new(pricing_tier: ChangePricingTierInputPricingTier) -> Self {
+        Self {
+            pricing_tier: pricing_tier,
+            billing_interval: None,
+        }
+    }
+    #[must_use]
+    pub fn billing_interval(mut self, value: ChangePricingTierInputBillingInterval) -> Self {
+        self.billing_interval = Some(value);
+        self
+    }
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingPricingTier {
+        Sandbox => "sandbox",
+        Pro => "pro",
+        Team => "team",
+        Enterprise => "enterprise",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingBillingInterval {
+        Month => "month",
+        Year => "year",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingPaymentState {
+        Current => "current",
+        AwaitingFirstPayment => "awaiting_first_payment",
+        ChargeFailed => "charge_failed",
+        Suspended => "suspended",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingPaymentMethodsItem {
+        Card => "card",
+        AchDebit => "ach_debit",
+        BankTransfer => "bank_transfer",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierOutputBillingSelfServePricesPro {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierOutputBillingSelfServePricesTeam {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierOutputBillingSelfServePrices {
+    pub pro: ChangePricingTierOutputBillingSelfServePricesPro,
+    pub team: ChangePricingTierOutputBillingSelfServePricesTeam,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierOutputBillingFeeWaiver {
+    pub months: f64,
+    pub starts_at: String,
+    pub ends_at: String,
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingUnitCapsItemUnit {
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingUnitCapsItemAction {
+        Stop => "stop",
+        Alert => "alert",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierOutputBillingUnitCapsItem {
+    pub unit: ChangePricingTierOutputBillingUnitCapsItemUnit,
+    pub monthly_limit: f64,
+    pub action: ChangePricingTierOutputBillingUnitCapsItemAction,
+    pub used: f64,
+    pub alerted_percent: f64,
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingSandboxOveragesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingSandboxOveragesItemMeasure {
+        Count => "count",
+        Bytes => "bytes",
+        Documents => "documents",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierOutputBillingSandboxOveragesItem {
+    pub allowance: ChangePricingTierOutputBillingSandboxOveragesItemAllowance,
+    pub measure: ChangePricingTierOutputBillingSandboxOveragesItemMeasure,
+    pub used: f64,
+    pub limit: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub resource_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub name: Option<String>,
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingAllowancesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierOutputBillingAllowancesItem {
+    pub allowance: ChangePricingTierOutputBillingAllowancesItemAllowance,
+    pub count: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub bytes: Option<f64>,
+    pub used: f64,
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingHeldWorkItemProduct {
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingHeldWorkItemWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierOutputBillingHeldWorkItem {
+    pub knowledge_base_id: String,
+    pub project_id: String,
+    pub product: ChangePricingTierOutputBillingHeldWorkItemProduct,
+    pub name: String,
+    pub waits_on: ChangePricingTierOutputBillingHeldWorkItemWaitsOn,
+    pub held_at: String,
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingIdleResourcesItemKind {
+        Database => "database",
+        Index => "index",
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierOutputBillingIdleResourcesItem {
+    pub resource_id: String,
+    pub kind: ChangePricingTierOutputBillingIdleResourcesItemKind,
+    pub project_id: String,
+    pub name: String,
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingEntitlementsRegions {
+        UsOnly => "us_only",
+        EveryRegion => "every_region",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingEntitlementsSupport {
+        Community => "community",
+        Email => "email",
+        PriorityEmail => "priority_email",
+        AroundTheClock => "around_the_clock",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierOutputBillingEntitlements {
+    pub regions: ChangePricingTierOutputBillingEntitlementsRegions,
+    pub replicas: bool,
+    pub pauses_idle_resources: bool,
+    pub support: ChangePricingTierOutputBillingEntitlementsSupport,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub member_limit: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_limit: Option<f64>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierOutputBilling {
+    pub pricing_tier: ChangePricingTierOutputBillingPricingTier,
+    pub billing_interval: ChangePricingTierOutputBillingBillingInterval,
+    pub payment_state: ChangePricingTierOutputBillingPaymentState,
+    pub payment_methods: Vec<ChangePricingTierOutputBillingPaymentMethodsItem>,
+    pub has_payment_method: bool,
+    pub period: String,
+    pub spend_budget_usd: f64,
+    pub spent_usd: f64,
+    pub held_usd: f64,
+    pub monthly_minimum_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub annual_fee_usd: Option<f64>,
+    pub self_serve_prices: ChangePricingTierOutputBillingSelfServePrices,
+    pub paid_usd: f64,
+    pub credit_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub mid_month_threshold_usd: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fee_waiver: Option<ChangePricingTierOutputBillingFeeWaiver>,
+    pub unit_caps: Vec<ChangePricingTierOutputBillingUnitCapsItem>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_overages: Option<Vec<ChangePricingTierOutputBillingSandboxOveragesItem>>,
+    pub allowances: Vec<ChangePricingTierOutputBillingAllowancesItem>,
+    pub held_work: Vec<ChangePricingTierOutputBillingHeldWorkItem>,
+    pub idle_resources: Vec<ChangePricingTierOutputBillingIdleResourcesItem>,
+    pub entitlements: ChangePricingTierOutputBillingEntitlements,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierOutput {
+    pub billing: ChangePricingTierOutputBilling,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -3477,6 +3866,13 @@ impl CompactDatabaseInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CompactDatabaseOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 crate::response_enum::response_enum! {
     CompactDatabaseOutputCreatedByKind {
         Account => "account",
@@ -3553,6 +3949,8 @@ pub struct CompactDatabaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<CompactDatabaseOutputIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -4637,6 +5035,7 @@ crate::response_enum::response_enum! {
     CompleteUploadOutputFileStatus {
         Queued => "queued",
         Processing => "processing",
+        Indexing => "indexing",
         Ready => "ready",
         Failed => "failed",
         _ => Unknown
@@ -7000,6 +7399,13 @@ impl CreateDatabaseInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CreateDatabaseOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 crate::response_enum::response_enum! {
     CreateDatabaseOutputCreatedByKind {
         Account => "account",
@@ -7076,6 +7482,8 @@ pub struct CreateDatabaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<CreateDatabaseOutputIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -7852,6 +8260,13 @@ impl CreateIndexInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CreateIndexOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 crate::response_enum::response_enum! {
     CreateIndexOutputCreatedByKind {
         Account => "account",
@@ -7876,6 +8291,8 @@ pub struct CreateIndexOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<CreateIndexOutputIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -8356,6 +8773,53 @@ pub struct CreateKnowledgeBaseOutputCreatedBy {
     pub name: String,
 }
 
+crate::response_enum::response_enum! {
+    CreateKnowledgeBaseOutputBillingHoldWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CreateKnowledgeBaseOutputBillingHold {
+    pub waits_on: CreateKnowledgeBaseOutputBillingHoldWaitsOn,
+    pub held_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CreateKnowledgeBaseOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct CreateKnowledgeBaseOutput {
@@ -8382,6 +8846,10 @@ pub struct CreateKnowledgeBaseOutput {
     pub sirannon_url: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub search_pending_since: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub billing_hold: Option<CreateKnowledgeBaseOutputBillingHold>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<CreateKnowledgeBaseOutputIdlePause>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -9407,6 +9875,7 @@ crate::response_enum::response_enum! {
     CreateUploadOutputUploadFileStatus {
         Queued => "queued",
         Processing => "processing",
+        Indexing => "indexing",
         Ready => "ready",
         Failed => "failed",
         _ => Unknown
@@ -9549,6 +10018,13 @@ impl DeleteDatabaseInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct DeleteDatabaseOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 crate::response_enum::response_enum! {
     DeleteDatabaseOutputCreatedByKind {
         Account => "account",
@@ -9625,6 +10101,8 @@ pub struct DeleteDatabaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<DeleteDatabaseOutputIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -9685,6 +10163,7 @@ crate::response_enum::response_enum! {
     DeleteFileOutputStatus {
         Queued => "queued",
         Processing => "processing",
+        Indexing => "indexing",
         Ready => "ready",
         Failed => "failed",
         _ => Unknown
@@ -9762,6 +10241,13 @@ impl DeleteIndexInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct DeleteIndexOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 crate::response_enum::response_enum! {
     DeleteIndexOutputCreatedByKind {
         Account => "account",
@@ -9786,6 +10272,8 @@ pub struct DeleteIndexOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<DeleteIndexOutputIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -9859,6 +10347,53 @@ pub struct DeleteKnowledgeBaseOutputCreatedBy {
     pub name: String,
 }
 
+crate::response_enum::response_enum! {
+    DeleteKnowledgeBaseOutputBillingHoldWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct DeleteKnowledgeBaseOutputBillingHold {
+    pub waits_on: DeleteKnowledgeBaseOutputBillingHoldWaitsOn,
+    pub held_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct DeleteKnowledgeBaseOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct DeleteKnowledgeBaseOutput {
@@ -9885,6 +10420,10 @@ pub struct DeleteKnowledgeBaseOutput {
     pub sirannon_url: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub search_pending_since: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub billing_hold: Option<DeleteKnowledgeBaseOutputBillingHold>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<DeleteKnowledgeBaseOutputIdlePause>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -10059,6 +10598,53 @@ pub struct DeleteMemoryOutputCreatedBy {
     pub name: String,
 }
 
+crate::response_enum::response_enum! {
+    DeleteMemoryOutputBillingHoldWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct DeleteMemoryOutputBillingHold {
+    pub waits_on: DeleteMemoryOutputBillingHoldWaitsOn,
+    pub held_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct DeleteMemoryOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct DeleteMemoryOutput {
@@ -10075,6 +10661,10 @@ pub struct DeleteMemoryOutput {
     pub purge_after: Option<String>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sorting_pending_since: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub billing_hold: Option<DeleteMemoryOutputBillingHold>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<DeleteMemoryOutputIdlePause>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -12915,6 +13505,53 @@ pub struct EnableMemoryOutputCreatedBy {
     pub name: String,
 }
 
+crate::response_enum::response_enum! {
+    EnableMemoryOutputBillingHoldWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct EnableMemoryOutputBillingHold {
+    pub waits_on: EnableMemoryOutputBillingHoldWaitsOn,
+    pub held_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct EnableMemoryOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct EnableMemoryOutput {
@@ -12931,6 +13568,10 @@ pub struct EnableMemoryOutput {
     pub purge_after: Option<String>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sorting_pending_since: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub billing_hold: Option<EnableMemoryOutputBillingHold>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<EnableMemoryOutputIdlePause>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -12949,9 +13590,19 @@ impl EraseEndUserInput {
     }
 }
 
+crate::response_enum::response_enum! {
+    EraseEndUserOutputStatus {
+        Pending => "pending",
+        Completed => "completed",
+        _ => Unknown
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct EraseEndUserOutput {
+    pub erasure_id: String,
+    pub status: EraseEndUserOutputStatus,
     pub end_user_id: String,
     pub erased_questions: f64,
     pub knowledge_bases: f64,
@@ -13707,6 +14358,385 @@ impl GetAccountPhotoInput {
 pub struct GetAccountPhotoOutput {
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub jpeg: Option<String>,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum GetBillingInputPreviewTier {
+    #[default]
+    #[serde(rename = "sandbox")]
+    Sandbox,
+}
+impl GetBillingInputPreviewTier {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Sandbox => "sandbox",
+        }
+    }
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingInput {
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub preview_tier: Option<GetBillingInputPreviewTier>,
+}
+impl GetBillingInput {
+    #[must_use]
+    pub fn new() -> Self {
+        Self { preview_tier: None }
+    }
+    #[must_use]
+    pub fn preview_tier(mut self, value: GetBillingInputPreviewTier) -> Self {
+        self.preview_tier = Some(value);
+        self
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingPricingTier {
+        Sandbox => "sandbox",
+        Pro => "pro",
+        Team => "team",
+        Enterprise => "enterprise",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingBillingInterval {
+        Month => "month",
+        Year => "year",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingPaymentState {
+        Current => "current",
+        AwaitingFirstPayment => "awaiting_first_payment",
+        ChargeFailed => "charge_failed",
+        Suspended => "suspended",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingPaymentMethodsItem {
+        Card => "card",
+        AchDebit => "ach_debit",
+        BankTransfer => "bank_transfer",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingOutputBillingSelfServePricesPro {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingOutputBillingSelfServePricesTeam {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingOutputBillingSelfServePrices {
+    pub pro: GetBillingOutputBillingSelfServePricesPro,
+    pub team: GetBillingOutputBillingSelfServePricesTeam,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingOutputBillingFeeWaiver {
+    pub months: f64,
+    pub starts_at: String,
+    pub ends_at: String,
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingUnitCapsItemUnit {
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingUnitCapsItemAction {
+        Stop => "stop",
+        Alert => "alert",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingOutputBillingUnitCapsItem {
+    pub unit: GetBillingOutputBillingUnitCapsItemUnit,
+    pub monthly_limit: f64,
+    pub action: GetBillingOutputBillingUnitCapsItemAction,
+    pub used: f64,
+    pub alerted_percent: f64,
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingSandboxOveragesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingSandboxOveragesItemMeasure {
+        Count => "count",
+        Bytes => "bytes",
+        Documents => "documents",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingOutputBillingSandboxOveragesItem {
+    pub allowance: GetBillingOutputBillingSandboxOveragesItemAllowance,
+    pub measure: GetBillingOutputBillingSandboxOveragesItemMeasure,
+    pub used: f64,
+    pub limit: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub resource_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub name: Option<String>,
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingAllowancesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingOutputBillingAllowancesItem {
+    pub allowance: GetBillingOutputBillingAllowancesItemAllowance,
+    pub count: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub bytes: Option<f64>,
+    pub used: f64,
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingHeldWorkItemProduct {
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingHeldWorkItemWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingOutputBillingHeldWorkItem {
+    pub knowledge_base_id: String,
+    pub project_id: String,
+    pub product: GetBillingOutputBillingHeldWorkItemProduct,
+    pub name: String,
+    pub waits_on: GetBillingOutputBillingHeldWorkItemWaitsOn,
+    pub held_at: String,
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingIdleResourcesItemKind {
+        Database => "database",
+        Index => "index",
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingOutputBillingIdleResourcesItem {
+    pub resource_id: String,
+    pub kind: GetBillingOutputBillingIdleResourcesItemKind,
+    pub project_id: String,
+    pub name: String,
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingEntitlementsRegions {
+        UsOnly => "us_only",
+        EveryRegion => "every_region",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetBillingOutputBillingEntitlementsSupport {
+        Community => "community",
+        Email => "email",
+        PriorityEmail => "priority_email",
+        AroundTheClock => "around_the_clock",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingOutputBillingEntitlements {
+    pub regions: GetBillingOutputBillingEntitlementsRegions,
+    pub replicas: bool,
+    pub pauses_idle_resources: bool,
+    pub support: GetBillingOutputBillingEntitlementsSupport,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub member_limit: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_limit: Option<f64>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingOutputBilling {
+    pub pricing_tier: GetBillingOutputBillingPricingTier,
+    pub billing_interval: GetBillingOutputBillingBillingInterval,
+    pub payment_state: GetBillingOutputBillingPaymentState,
+    pub payment_methods: Vec<GetBillingOutputBillingPaymentMethodsItem>,
+    pub has_payment_method: bool,
+    pub period: String,
+    pub spend_budget_usd: f64,
+    pub spent_usd: f64,
+    pub held_usd: f64,
+    pub monthly_minimum_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub annual_fee_usd: Option<f64>,
+    pub self_serve_prices: GetBillingOutputBillingSelfServePrices,
+    pub paid_usd: f64,
+    pub credit_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub mid_month_threshold_usd: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fee_waiver: Option<GetBillingOutputBillingFeeWaiver>,
+    pub unit_caps: Vec<GetBillingOutputBillingUnitCapsItem>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_overages: Option<Vec<GetBillingOutputBillingSandboxOveragesItem>>,
+    pub allowances: Vec<GetBillingOutputBillingAllowancesItem>,
+    pub held_work: Vec<GetBillingOutputBillingHeldWorkItem>,
+    pub idle_resources: Vec<GetBillingOutputBillingIdleResourcesItem>,
+    pub entitlements: GetBillingOutputBillingEntitlements,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingOutput {
+    pub billing: GetBillingOutputBilling,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingWebhookInput {}
+impl GetBillingWebhookInput {
+    #[must_use]
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingWebhookOutput {
+    pub url: String,
+    pub created_at: String,
+    pub updated_at: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -14495,6 +15525,13 @@ impl GetDatabaseInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetDatabaseOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 crate::response_enum::response_enum! {
     GetDatabaseOutputCreatedByKind {
         Account => "account",
@@ -14571,6 +15608,8 @@ pub struct GetDatabaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<GetDatabaseOutputIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -14744,6 +15783,42 @@ pub struct GetDownloadLinkOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct GetEndUserErasureInput {
+    pub project_id: String,
+    pub erasure_id: String,
+}
+impl GetEndUserErasureInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, erasure_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            erasure_id: erasure_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetEndUserErasureOutputStatus {
+        Pending => "pending",
+        Completed => "completed",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetEndUserErasureOutput {
+    pub erasure_id: String,
+    pub status: GetEndUserErasureOutputStatus,
+    pub end_user_id: String,
+    pub erased_questions: f64,
+    pub knowledge_bases: f64,
+    pub erased_memories: f64,
+    pub erased_messages: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct GetFileInput {
     pub project_id: String,
     pub knowledge_base_id: String,
@@ -14782,6 +15857,7 @@ crate::response_enum::response_enum! {
     GetFileOutputStatus {
         Queued => "queued",
         Processing => "processing",
+        Indexing => "indexing",
         Ready => "ready",
         Failed => "failed",
         _ => Unknown
@@ -14820,6 +15896,7 @@ crate::response_enum::response_enum! {
     GetFileOutputVersionsItemStatus {
         Queued => "queued",
         Processing => "processing",
+        Indexing => "indexing",
         Ready => "ready",
         Failed => "failed",
         Superseded => "superseded",
@@ -15602,6 +16679,13 @@ impl GetIndexInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetIndexOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 crate::response_enum::response_enum! {
     GetIndexOutputCreatedByKind {
         Account => "account",
@@ -15626,6 +16710,8 @@ pub struct GetIndexOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<GetIndexOutputIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -15747,12 +16833,60 @@ pub struct GetKnowledgeBaseOutputCreatedBy {
     pub name: String,
 }
 
+crate::response_enum::response_enum! {
+    GetKnowledgeBaseOutputBillingHoldWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetKnowledgeBaseOutputBillingHold {
+    pub waits_on: GetKnowledgeBaseOutputBillingHoldWaitsOn,
+    pub held_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetKnowledgeBaseOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct GetKnowledgeBaseOutputFileProgress {
     pub file_count: f64,
     pub queued_count: f64,
     pub processing_count: f64,
+    pub indexing_count: f64,
     pub ready_count: f64,
     pub failed_count: f64,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -15785,6 +16919,10 @@ pub struct GetKnowledgeBaseOutput {
     pub sirannon_url: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub search_pending_since: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub billing_hold: Option<GetKnowledgeBaseOutputBillingHold>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<GetKnowledgeBaseOutputIdlePause>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub file_progress: Option<GetKnowledgeBaseOutputFileProgress>,
 }
@@ -15989,6 +17127,53 @@ pub struct GetMemoryOutputCreatedBy {
     pub name: String,
 }
 
+crate::response_enum::response_enum! {
+    GetMemoryOutputBillingHoldWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetMemoryOutputBillingHold {
+    pub waits_on: GetMemoryOutputBillingHoldWaitsOn,
+    pub held_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetMemoryOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct GetMemoryOutputProgress {
@@ -16015,6 +17200,10 @@ pub struct GetMemoryOutput {
     pub purge_after: Option<String>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sorting_pending_since: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub billing_hold: Option<GetMemoryOutputBillingHold>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<GetMemoryOutputIdlePause>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub progress: Option<GetMemoryOutputProgress>,
 }
@@ -18564,6 +19753,7 @@ crate::response_enum::response_enum! {
     GetUploadOutputFileStatus {
         Queued => "queued",
         Processing => "processing",
+        Indexing => "indexing",
         Ready => "ready",
         Failed => "failed",
         _ => Unknown
@@ -20969,6 +22159,48 @@ pub struct ListApiKeysOutput {
     pub offset: f64,
 }
 
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListBillingWebhookDeliveriesInput {}
+impl ListBillingWebhookDeliveriesInput {
+    #[must_use]
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+crate::response_enum::response_enum! {
+    ListBillingWebhookDeliveriesOutputDeliveriesItemState {
+        Waiting => "waiting",
+        Delivered => "delivered",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListBillingWebhookDeliveriesOutputDeliveriesItem {
+    pub id: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub r#type: Option<String>,
+    pub state: ListBillingWebhookDeliveriesOutputDeliveriesItemState,
+    pub attempts: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_status: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_failure: Option<String>,
+    pub created_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListBillingWebhookDeliveriesOutput {
+    pub deliveries: Vec<ListBillingWebhookDeliveriesOutputDeliveriesItem>,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum ListCorrectionPassesInputDirection {
@@ -22193,6 +23425,13 @@ impl ListDatabasesInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabasesOutputDatabasesItemIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 crate::response_enum::response_enum! {
     ListDatabasesOutputDatabasesItemCreatedByKind {
         Account => "account",
@@ -22269,6 +23508,8 @@ pub struct ListDatabasesOutputDatabasesItem {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<ListDatabasesOutputDatabasesItemIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -22605,6 +23846,7 @@ crate::response_enum::response_enum! {
     ListFileVersionsOutputVersionsItemStatus {
         Queued => "queued",
         Processing => "processing",
+        Indexing => "indexing",
         Ready => "ready",
         Failed => "failed",
         Superseded => "superseded",
@@ -22867,6 +24109,7 @@ crate::response_enum::response_enum! {
     ListFilesOutputFilesItemStatus {
         Queued => "queued",
         Processing => "processing",
+        Indexing => "indexing",
         Ready => "ready",
         Failed => "failed",
         _ => Unknown
@@ -23222,6 +24465,7 @@ pub struct ListFolderOutputEntriesItemFolder {
     pub file_count: f64,
     pub queued_count: f64,
     pub processing_count: f64,
+    pub indexing_count: f64,
     pub ready_count: f64,
     pub failed_count: f64,
     pub size_bytes: f64,
@@ -23262,6 +24506,7 @@ crate::response_enum::response_enum! {
     ListFolderOutputEntriesItemFileFileStatus {
         Queued => "queued",
         Processing => "processing",
+        Indexing => "indexing",
         Ready => "ready",
         Failed => "failed",
         _ => Unknown
@@ -23804,6 +25049,13 @@ impl ListIndexesInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexesOutputIndexesItemIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 crate::response_enum::response_enum! {
     ListIndexesOutputIndexesItemCreatedByKind {
         Account => "account",
@@ -23828,6 +25080,8 @@ pub struct ListIndexesOutputIndexesItem {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<ListIndexesOutputIndexesItemIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -24239,6 +25493,53 @@ pub struct ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy {
     pub name: String,
 }
 
+crate::response_enum::response_enum! {
+    ListKnowledgeBasesOutputKnowledgeBasesItemBillingHoldWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListKnowledgeBasesOutputKnowledgeBasesItemBillingHold {
+    pub waits_on: ListKnowledgeBasesOutputKnowledgeBasesItemBillingHoldWaitsOn,
+    pub held_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListKnowledgeBasesOutputKnowledgeBasesItemIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct ListKnowledgeBasesOutputKnowledgeBasesItem {
@@ -24265,6 +25566,10 @@ pub struct ListKnowledgeBasesOutputKnowledgeBasesItem {
     pub sirannon_url: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub search_pending_since: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub billing_hold: Option<ListKnowledgeBasesOutputKnowledgeBasesItemBillingHold>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<ListKnowledgeBasesOutputKnowledgeBasesItemIdlePause>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -33552,6 +34857,22 @@ pub struct RecallMemoriesOutput {
     pub memories: Vec<RecallMemoriesOutputMemoriesItem>,
 }
 
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ReceiveBillingWebhookInput {}
+impl ReceiveBillingWebhookInput {
+    #[must_use]
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ReceiveBillingWebhookOutput {
+    pub received: bool,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum RecordAnswerEventsInputOrigin {
@@ -33894,6 +35215,24 @@ pub struct RemoveAccountPhotoOutput {
     pub saved: bool,
 }
 
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveBillingWebhookInput {}
+impl RemoveBillingWebhookInput {
+    #[must_use]
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveBillingWebhookOutput {
+    pub url: String,
+    pub created_at: String,
+    pub updated_at: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct RemoveMemberInput {
@@ -34006,6 +35345,425 @@ pub struct RemoveProjectCustomerKeyOutput {
     pub encryption_context_key: String,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum RemoveUnitCapInputUnit {
+    #[serde(rename = "database_rows_read")]
+    DatabaseRowsRead,
+    #[serde(rename = "database_rows_written")]
+    DatabaseRowsWritten,
+    #[serde(rename = "database_open_hours")]
+    DatabaseOpenHours,
+    #[serde(rename = "database_storage_byte_months")]
+    DatabaseStorageByteMonths,
+    #[serde(rename = "database_internet_bytes")]
+    DatabaseInternetBytes,
+    #[serde(rename = "database_change_proposals")]
+    DatabaseChangeProposals,
+    #[serde(rename = "search_searches")]
+    SearchSearches,
+    #[serde(rename = "search_documents_written")]
+    SearchDocumentsWritten,
+    #[serde(rename = "search_open_hours")]
+    SearchOpenHours,
+    #[serde(rename = "search_storage_byte_months")]
+    SearchStorageByteMonths,
+    #[serde(rename = "search_document_micromonths")]
+    SearchDocumentMicromonths,
+    #[serde(rename = "knowledge_base_pages_parsed")]
+    KnowledgeBasePagesParsed,
+    #[serde(rename = "knowledge_base_recording_minutes")]
+    KnowledgeBaseRecordingMinutes,
+    #[serde(rename = "knowledge_base_searches")]
+    KnowledgeBaseSearches,
+    #[serde(rename = "knowledge_base_written_answers")]
+    KnowledgeBaseWrittenAnswers,
+    #[serde(rename = "knowledge_base_scoring_runs")]
+    KnowledgeBaseScoringRuns,
+    #[serde(rename = "knowledge_base_storage_byte_months")]
+    KnowledgeBaseStorageByteMonths,
+    #[serde(rename = "knowledge_base_original_file_byte_months")]
+    KnowledgeBaseOriginalFileByteMonths,
+    #[serde(rename = "knowledge_base_chunks_embedded")]
+    KnowledgeBaseChunksEmbedded,
+    #[serde(rename = "memory_messages_sorted")]
+    MemoryMessagesSorted,
+    #[serde(rename = "memory_memories_stored")]
+    MemoryMemoriesStored,
+    #[serde(rename = "memory_recalls")]
+    MemoryRecalls,
+    #[serde(rename = "memory_raw_messages")]
+    MemoryRawMessages,
+    #[serde(rename = "memory_memories_embedded")]
+    MemoryMemoriesEmbedded,
+}
+impl RemoveUnitCapInputUnit {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::DatabaseRowsRead => "database_rows_read",
+            Self::DatabaseRowsWritten => "database_rows_written",
+            Self::DatabaseOpenHours => "database_open_hours",
+            Self::DatabaseStorageByteMonths => "database_storage_byte_months",
+            Self::DatabaseInternetBytes => "database_internet_bytes",
+            Self::DatabaseChangeProposals => "database_change_proposals",
+            Self::SearchSearches => "search_searches",
+            Self::SearchDocumentsWritten => "search_documents_written",
+            Self::SearchOpenHours => "search_open_hours",
+            Self::SearchStorageByteMonths => "search_storage_byte_months",
+            Self::SearchDocumentMicromonths => "search_document_micromonths",
+            Self::KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+            Self::KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+            Self::KnowledgeBaseSearches => "knowledge_base_searches",
+            Self::KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+            Self::KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+            Self::KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+            Self::KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+            Self::KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+            Self::MemoryMessagesSorted => "memory_messages_sorted",
+            Self::MemoryMemoriesStored => "memory_memories_stored",
+            Self::MemoryRecalls => "memory_recalls",
+            Self::MemoryRawMessages => "memory_raw_messages",
+            Self::MemoryMemoriesEmbedded => "memory_memories_embedded",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapInput {
+    pub unit: RemoveUnitCapInputUnit,
+}
+impl RemoveUnitCapInput {
+    #[must_use]
+    pub fn new(unit: RemoveUnitCapInputUnit) -> Self {
+        Self { unit: unit }
+    }
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingPricingTier {
+        Sandbox => "sandbox",
+        Pro => "pro",
+        Team => "team",
+        Enterprise => "enterprise",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingBillingInterval {
+        Month => "month",
+        Year => "year",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingPaymentState {
+        Current => "current",
+        AwaitingFirstPayment => "awaiting_first_payment",
+        ChargeFailed => "charge_failed",
+        Suspended => "suspended",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingPaymentMethodsItem {
+        Card => "card",
+        AchDebit => "ach_debit",
+        BankTransfer => "bank_transfer",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapOutputBillingSelfServePricesPro {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapOutputBillingSelfServePricesTeam {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapOutputBillingSelfServePrices {
+    pub pro: RemoveUnitCapOutputBillingSelfServePricesPro,
+    pub team: RemoveUnitCapOutputBillingSelfServePricesTeam,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapOutputBillingFeeWaiver {
+    pub months: f64,
+    pub starts_at: String,
+    pub ends_at: String,
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingUnitCapsItemUnit {
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingUnitCapsItemAction {
+        Stop => "stop",
+        Alert => "alert",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapOutputBillingUnitCapsItem {
+    pub unit: RemoveUnitCapOutputBillingUnitCapsItemUnit,
+    pub monthly_limit: f64,
+    pub action: RemoveUnitCapOutputBillingUnitCapsItemAction,
+    pub used: f64,
+    pub alerted_percent: f64,
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingSandboxOveragesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingSandboxOveragesItemMeasure {
+        Count => "count",
+        Bytes => "bytes",
+        Documents => "documents",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapOutputBillingSandboxOveragesItem {
+    pub allowance: RemoveUnitCapOutputBillingSandboxOveragesItemAllowance,
+    pub measure: RemoveUnitCapOutputBillingSandboxOveragesItemMeasure,
+    pub used: f64,
+    pub limit: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub resource_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub name: Option<String>,
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingAllowancesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapOutputBillingAllowancesItem {
+    pub allowance: RemoveUnitCapOutputBillingAllowancesItemAllowance,
+    pub count: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub bytes: Option<f64>,
+    pub used: f64,
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingHeldWorkItemProduct {
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingHeldWorkItemWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapOutputBillingHeldWorkItem {
+    pub knowledge_base_id: String,
+    pub project_id: String,
+    pub product: RemoveUnitCapOutputBillingHeldWorkItemProduct,
+    pub name: String,
+    pub waits_on: RemoveUnitCapOutputBillingHeldWorkItemWaitsOn,
+    pub held_at: String,
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingIdleResourcesItemKind {
+        Database => "database",
+        Index => "index",
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapOutputBillingIdleResourcesItem {
+    pub resource_id: String,
+    pub kind: RemoveUnitCapOutputBillingIdleResourcesItemKind,
+    pub project_id: String,
+    pub name: String,
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingEntitlementsRegions {
+        UsOnly => "us_only",
+        EveryRegion => "every_region",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingEntitlementsSupport {
+        Community => "community",
+        Email => "email",
+        PriorityEmail => "priority_email",
+        AroundTheClock => "around_the_clock",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapOutputBillingEntitlements {
+    pub regions: RemoveUnitCapOutputBillingEntitlementsRegions,
+    pub replicas: bool,
+    pub pauses_idle_resources: bool,
+    pub support: RemoveUnitCapOutputBillingEntitlementsSupport,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub member_limit: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_limit: Option<f64>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapOutputBilling {
+    pub pricing_tier: RemoveUnitCapOutputBillingPricingTier,
+    pub billing_interval: RemoveUnitCapOutputBillingBillingInterval,
+    pub payment_state: RemoveUnitCapOutputBillingPaymentState,
+    pub payment_methods: Vec<RemoveUnitCapOutputBillingPaymentMethodsItem>,
+    pub has_payment_method: bool,
+    pub period: String,
+    pub spend_budget_usd: f64,
+    pub spent_usd: f64,
+    pub held_usd: f64,
+    pub monthly_minimum_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub annual_fee_usd: Option<f64>,
+    pub self_serve_prices: RemoveUnitCapOutputBillingSelfServePrices,
+    pub paid_usd: f64,
+    pub credit_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub mid_month_threshold_usd: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fee_waiver: Option<RemoveUnitCapOutputBillingFeeWaiver>,
+    pub unit_caps: Vec<RemoveUnitCapOutputBillingUnitCapsItem>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_overages: Option<Vec<RemoveUnitCapOutputBillingSandboxOveragesItem>>,
+    pub allowances: Vec<RemoveUnitCapOutputBillingAllowancesItem>,
+    pub held_work: Vec<RemoveUnitCapOutputBillingHeldWorkItem>,
+    pub idle_resources: Vec<RemoveUnitCapOutputBillingIdleResourcesItem>,
+    pub entitlements: RemoveUnitCapOutputBillingEntitlements,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapOutput {
+    pub billing: RemoveUnitCapOutputBilling,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct RestoreDatabaseInput {
@@ -34020,6 +35778,13 @@ impl RestoreDatabaseInput {
             database_id: database_id.into(),
         }
     }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreDatabaseOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
 }
 
 crate::response_enum::response_enum! {
@@ -34098,6 +35863,8 @@ pub struct RestoreDatabaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<RestoreDatabaseOutputIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -34158,6 +35925,7 @@ crate::response_enum::response_enum! {
     RestoreFileOutputStatus {
         Queued => "queued",
         Processing => "processing",
+        Indexing => "indexing",
         Ready => "ready",
         Failed => "failed",
         _ => Unknown
@@ -34235,6 +36003,13 @@ impl RestoreIndexInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreIndexOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 crate::response_enum::response_enum! {
     RestoreIndexOutputCreatedByKind {
         Account => "account",
@@ -34259,6 +36034,8 @@ pub struct RestoreIndexOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<RestoreIndexOutputIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -34288,6 +36065,13 @@ impl RestoreIndexSnapshotInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreIndexSnapshotOutputIndexIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 crate::response_enum::response_enum! {
     RestoreIndexSnapshotOutputIndexCreatedByKind {
         Account => "account",
@@ -34312,6 +36096,8 @@ pub struct RestoreIndexSnapshotOutputIndex {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<RestoreIndexSnapshotOutputIndexIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -34364,6 +36150,53 @@ pub struct RestoreKnowledgeBaseOutputCreatedBy {
     pub name: String,
 }
 
+crate::response_enum::response_enum! {
+    RestoreKnowledgeBaseOutputBillingHoldWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreKnowledgeBaseOutputBillingHold {
+    pub waits_on: RestoreKnowledgeBaseOutputBillingHoldWaitsOn,
+    pub held_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreKnowledgeBaseOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct RestoreKnowledgeBaseOutput {
@@ -34390,6 +36223,10 @@ pub struct RestoreKnowledgeBaseOutput {
     pub sirannon_url: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub search_pending_since: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub billing_hold: Option<RestoreKnowledgeBaseOutputBillingHold>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<RestoreKnowledgeBaseOutputIdlePause>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -34564,6 +36401,53 @@ pub struct RestoreMemoryOutputCreatedBy {
     pub name: String,
 }
 
+crate::response_enum::response_enum! {
+    RestoreMemoryOutputBillingHoldWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreMemoryOutputBillingHold {
+    pub waits_on: RestoreMemoryOutputBillingHoldWaitsOn,
+    pub held_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreMemoryOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct RestoreMemoryOutput {
@@ -34580,6 +36464,10 @@ pub struct RestoreMemoryOutput {
     pub purge_after: Option<String>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sorting_pending_since: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub billing_hold: Option<RestoreMemoryOutputBillingHold>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<RestoreMemoryOutputIdlePause>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -34619,6 +36507,343 @@ pub struct RestoreProjectOutput {
     pub purge_after: Option<String>,
     pub sirannon_url: String,
     pub narsil_url: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceInput {
+    pub resource_id: String,
+}
+impl ResumeIdleResourceInput {
+    #[must_use]
+    pub fn new(resource_id: impl Into<String>) -> Self {
+        Self {
+            resource_id: resource_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingPricingTier {
+        Sandbox => "sandbox",
+        Pro => "pro",
+        Team => "team",
+        Enterprise => "enterprise",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingBillingInterval {
+        Month => "month",
+        Year => "year",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingPaymentState {
+        Current => "current",
+        AwaitingFirstPayment => "awaiting_first_payment",
+        ChargeFailed => "charge_failed",
+        Suspended => "suspended",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingPaymentMethodsItem {
+        Card => "card",
+        AchDebit => "ach_debit",
+        BankTransfer => "bank_transfer",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceOutputBillingSelfServePricesPro {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceOutputBillingSelfServePricesTeam {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceOutputBillingSelfServePrices {
+    pub pro: ResumeIdleResourceOutputBillingSelfServePricesPro,
+    pub team: ResumeIdleResourceOutputBillingSelfServePricesTeam,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceOutputBillingFeeWaiver {
+    pub months: f64,
+    pub starts_at: String,
+    pub ends_at: String,
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingUnitCapsItemUnit {
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingUnitCapsItemAction {
+        Stop => "stop",
+        Alert => "alert",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceOutputBillingUnitCapsItem {
+    pub unit: ResumeIdleResourceOutputBillingUnitCapsItemUnit,
+    pub monthly_limit: f64,
+    pub action: ResumeIdleResourceOutputBillingUnitCapsItemAction,
+    pub used: f64,
+    pub alerted_percent: f64,
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingSandboxOveragesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingSandboxOveragesItemMeasure {
+        Count => "count",
+        Bytes => "bytes",
+        Documents => "documents",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceOutputBillingSandboxOveragesItem {
+    pub allowance: ResumeIdleResourceOutputBillingSandboxOveragesItemAllowance,
+    pub measure: ResumeIdleResourceOutputBillingSandboxOveragesItemMeasure,
+    pub used: f64,
+    pub limit: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub resource_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub name: Option<String>,
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingAllowancesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceOutputBillingAllowancesItem {
+    pub allowance: ResumeIdleResourceOutputBillingAllowancesItemAllowance,
+    pub count: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub bytes: Option<f64>,
+    pub used: f64,
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingHeldWorkItemProduct {
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingHeldWorkItemWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceOutputBillingHeldWorkItem {
+    pub knowledge_base_id: String,
+    pub project_id: String,
+    pub product: ResumeIdleResourceOutputBillingHeldWorkItemProduct,
+    pub name: String,
+    pub waits_on: ResumeIdleResourceOutputBillingHeldWorkItemWaitsOn,
+    pub held_at: String,
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingIdleResourcesItemKind {
+        Database => "database",
+        Index => "index",
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceOutputBillingIdleResourcesItem {
+    pub resource_id: String,
+    pub kind: ResumeIdleResourceOutputBillingIdleResourcesItemKind,
+    pub project_id: String,
+    pub name: String,
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingEntitlementsRegions {
+        UsOnly => "us_only",
+        EveryRegion => "every_region",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingEntitlementsSupport {
+        Community => "community",
+        Email => "email",
+        PriorityEmail => "priority_email",
+        AroundTheClock => "around_the_clock",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceOutputBillingEntitlements {
+    pub regions: ResumeIdleResourceOutputBillingEntitlementsRegions,
+    pub replicas: bool,
+    pub pauses_idle_resources: bool,
+    pub support: ResumeIdleResourceOutputBillingEntitlementsSupport,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub member_limit: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_limit: Option<f64>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceOutputBilling {
+    pub pricing_tier: ResumeIdleResourceOutputBillingPricingTier,
+    pub billing_interval: ResumeIdleResourceOutputBillingBillingInterval,
+    pub payment_state: ResumeIdleResourceOutputBillingPaymentState,
+    pub payment_methods: Vec<ResumeIdleResourceOutputBillingPaymentMethodsItem>,
+    pub has_payment_method: bool,
+    pub period: String,
+    pub spend_budget_usd: f64,
+    pub spent_usd: f64,
+    pub held_usd: f64,
+    pub monthly_minimum_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub annual_fee_usd: Option<f64>,
+    pub self_serve_prices: ResumeIdleResourceOutputBillingSelfServePrices,
+    pub paid_usd: f64,
+    pub credit_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub mid_month_threshold_usd: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fee_waiver: Option<ResumeIdleResourceOutputBillingFeeWaiver>,
+    pub unit_caps: Vec<ResumeIdleResourceOutputBillingUnitCapsItem>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_overages: Option<Vec<ResumeIdleResourceOutputBillingSandboxOveragesItem>>,
+    pub allowances: Vec<ResumeIdleResourceOutputBillingAllowancesItem>,
+    pub held_work: Vec<ResumeIdleResourceOutputBillingHeldWorkItem>,
+    pub idle_resources: Vec<ResumeIdleResourceOutputBillingIdleResourcesItem>,
+    pub entitlements: ResumeIdleResourceOutputBillingEntitlements,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceOutput {
+    pub billing: ResumeIdleResourceOutputBilling,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -37235,6 +39460,27 @@ pub struct SetAccountPhotoOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct SetBillingWebhookInput {
+    pub url: String,
+}
+impl SetBillingWebhookInput {
+    #[must_use]
+    pub fn new(url: impl Into<String>) -> Self {
+        Self { url: url.into() }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetBillingWebhookOutput {
+    pub url: String,
+    pub created_at: String,
+    pub updated_at: String,
+    pub signing_secret: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct SetDatabaseSyncInput {
     pub project_id: String,
     pub database_id: String,
@@ -37504,6 +39750,790 @@ pub struct SetProjectCustomerKeyOutput {
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub himring_principal_arn: Option<String>,
     pub encryption_context_key: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetInput {
+    pub spend_budget_usd: f64,
+}
+impl SetSpendBudgetInput {
+    #[must_use]
+    pub fn new(spend_budget_usd: f64) -> Self {
+        Self {
+            spend_budget_usd: spend_budget_usd,
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingPricingTier {
+        Sandbox => "sandbox",
+        Pro => "pro",
+        Team => "team",
+        Enterprise => "enterprise",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingBillingInterval {
+        Month => "month",
+        Year => "year",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingPaymentState {
+        Current => "current",
+        AwaitingFirstPayment => "awaiting_first_payment",
+        ChargeFailed => "charge_failed",
+        Suspended => "suspended",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingPaymentMethodsItem {
+        Card => "card",
+        AchDebit => "ach_debit",
+        BankTransfer => "bank_transfer",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetOutputBillingSelfServePricesPro {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetOutputBillingSelfServePricesTeam {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetOutputBillingSelfServePrices {
+    pub pro: SetSpendBudgetOutputBillingSelfServePricesPro,
+    pub team: SetSpendBudgetOutputBillingSelfServePricesTeam,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetOutputBillingFeeWaiver {
+    pub months: f64,
+    pub starts_at: String,
+    pub ends_at: String,
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingUnitCapsItemUnit {
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingUnitCapsItemAction {
+        Stop => "stop",
+        Alert => "alert",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetOutputBillingUnitCapsItem {
+    pub unit: SetSpendBudgetOutputBillingUnitCapsItemUnit,
+    pub monthly_limit: f64,
+    pub action: SetSpendBudgetOutputBillingUnitCapsItemAction,
+    pub used: f64,
+    pub alerted_percent: f64,
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingSandboxOveragesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingSandboxOveragesItemMeasure {
+        Count => "count",
+        Bytes => "bytes",
+        Documents => "documents",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetOutputBillingSandboxOveragesItem {
+    pub allowance: SetSpendBudgetOutputBillingSandboxOveragesItemAllowance,
+    pub measure: SetSpendBudgetOutputBillingSandboxOveragesItemMeasure,
+    pub used: f64,
+    pub limit: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub resource_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub name: Option<String>,
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingAllowancesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetOutputBillingAllowancesItem {
+    pub allowance: SetSpendBudgetOutputBillingAllowancesItemAllowance,
+    pub count: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub bytes: Option<f64>,
+    pub used: f64,
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingHeldWorkItemProduct {
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingHeldWorkItemWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetOutputBillingHeldWorkItem {
+    pub knowledge_base_id: String,
+    pub project_id: String,
+    pub product: SetSpendBudgetOutputBillingHeldWorkItemProduct,
+    pub name: String,
+    pub waits_on: SetSpendBudgetOutputBillingHeldWorkItemWaitsOn,
+    pub held_at: String,
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingIdleResourcesItemKind {
+        Database => "database",
+        Index => "index",
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetOutputBillingIdleResourcesItem {
+    pub resource_id: String,
+    pub kind: SetSpendBudgetOutputBillingIdleResourcesItemKind,
+    pub project_id: String,
+    pub name: String,
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingEntitlementsRegions {
+        UsOnly => "us_only",
+        EveryRegion => "every_region",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingEntitlementsSupport {
+        Community => "community",
+        Email => "email",
+        PriorityEmail => "priority_email",
+        AroundTheClock => "around_the_clock",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetOutputBillingEntitlements {
+    pub regions: SetSpendBudgetOutputBillingEntitlementsRegions,
+    pub replicas: bool,
+    pub pauses_idle_resources: bool,
+    pub support: SetSpendBudgetOutputBillingEntitlementsSupport,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub member_limit: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_limit: Option<f64>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetOutputBilling {
+    pub pricing_tier: SetSpendBudgetOutputBillingPricingTier,
+    pub billing_interval: SetSpendBudgetOutputBillingBillingInterval,
+    pub payment_state: SetSpendBudgetOutputBillingPaymentState,
+    pub payment_methods: Vec<SetSpendBudgetOutputBillingPaymentMethodsItem>,
+    pub has_payment_method: bool,
+    pub period: String,
+    pub spend_budget_usd: f64,
+    pub spent_usd: f64,
+    pub held_usd: f64,
+    pub monthly_minimum_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub annual_fee_usd: Option<f64>,
+    pub self_serve_prices: SetSpendBudgetOutputBillingSelfServePrices,
+    pub paid_usd: f64,
+    pub credit_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub mid_month_threshold_usd: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fee_waiver: Option<SetSpendBudgetOutputBillingFeeWaiver>,
+    pub unit_caps: Vec<SetSpendBudgetOutputBillingUnitCapsItem>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_overages: Option<Vec<SetSpendBudgetOutputBillingSandboxOveragesItem>>,
+    pub allowances: Vec<SetSpendBudgetOutputBillingAllowancesItem>,
+    pub held_work: Vec<SetSpendBudgetOutputBillingHeldWorkItem>,
+    pub idle_resources: Vec<SetSpendBudgetOutputBillingIdleResourcesItem>,
+    pub entitlements: SetSpendBudgetOutputBillingEntitlements,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetOutput {
+    pub billing: SetSpendBudgetOutputBilling,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SetUnitCapInputUnit {
+    #[serde(rename = "database_rows_read")]
+    DatabaseRowsRead,
+    #[serde(rename = "database_rows_written")]
+    DatabaseRowsWritten,
+    #[serde(rename = "database_open_hours")]
+    DatabaseOpenHours,
+    #[serde(rename = "database_storage_byte_months")]
+    DatabaseStorageByteMonths,
+    #[serde(rename = "database_internet_bytes")]
+    DatabaseInternetBytes,
+    #[serde(rename = "database_change_proposals")]
+    DatabaseChangeProposals,
+    #[serde(rename = "search_searches")]
+    SearchSearches,
+    #[serde(rename = "search_documents_written")]
+    SearchDocumentsWritten,
+    #[serde(rename = "search_open_hours")]
+    SearchOpenHours,
+    #[serde(rename = "search_storage_byte_months")]
+    SearchStorageByteMonths,
+    #[serde(rename = "search_document_micromonths")]
+    SearchDocumentMicromonths,
+    #[serde(rename = "knowledge_base_pages_parsed")]
+    KnowledgeBasePagesParsed,
+    #[serde(rename = "knowledge_base_recording_minutes")]
+    KnowledgeBaseRecordingMinutes,
+    #[serde(rename = "knowledge_base_searches")]
+    KnowledgeBaseSearches,
+    #[serde(rename = "knowledge_base_written_answers")]
+    KnowledgeBaseWrittenAnswers,
+    #[serde(rename = "knowledge_base_scoring_runs")]
+    KnowledgeBaseScoringRuns,
+    #[serde(rename = "knowledge_base_storage_byte_months")]
+    KnowledgeBaseStorageByteMonths,
+    #[serde(rename = "knowledge_base_original_file_byte_months")]
+    KnowledgeBaseOriginalFileByteMonths,
+    #[serde(rename = "knowledge_base_chunks_embedded")]
+    KnowledgeBaseChunksEmbedded,
+    #[serde(rename = "memory_messages_sorted")]
+    MemoryMessagesSorted,
+    #[serde(rename = "memory_memories_stored")]
+    MemoryMemoriesStored,
+    #[serde(rename = "memory_recalls")]
+    MemoryRecalls,
+    #[serde(rename = "memory_raw_messages")]
+    MemoryRawMessages,
+    #[serde(rename = "memory_memories_embedded")]
+    MemoryMemoriesEmbedded,
+}
+impl SetUnitCapInputUnit {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::DatabaseRowsRead => "database_rows_read",
+            Self::DatabaseRowsWritten => "database_rows_written",
+            Self::DatabaseOpenHours => "database_open_hours",
+            Self::DatabaseStorageByteMonths => "database_storage_byte_months",
+            Self::DatabaseInternetBytes => "database_internet_bytes",
+            Self::DatabaseChangeProposals => "database_change_proposals",
+            Self::SearchSearches => "search_searches",
+            Self::SearchDocumentsWritten => "search_documents_written",
+            Self::SearchOpenHours => "search_open_hours",
+            Self::SearchStorageByteMonths => "search_storage_byte_months",
+            Self::SearchDocumentMicromonths => "search_document_micromonths",
+            Self::KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+            Self::KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+            Self::KnowledgeBaseSearches => "knowledge_base_searches",
+            Self::KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+            Self::KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+            Self::KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+            Self::KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+            Self::KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+            Self::MemoryMessagesSorted => "memory_messages_sorted",
+            Self::MemoryMemoriesStored => "memory_memories_stored",
+            Self::MemoryRecalls => "memory_recalls",
+            Self::MemoryRawMessages => "memory_raw_messages",
+            Self::MemoryMemoriesEmbedded => "memory_memories_embedded",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SetUnitCapInputAction {
+    #[serde(rename = "stop")]
+    Stop,
+    #[serde(rename = "alert")]
+    Alert,
+}
+impl SetUnitCapInputAction {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Stop => "stop",
+            Self::Alert => "alert",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapInput {
+    pub unit: SetUnitCapInputUnit,
+    pub monthly_limit: i64,
+    pub action: SetUnitCapInputAction,
+}
+impl SetUnitCapInput {
+    #[must_use]
+    pub fn new(
+        unit: SetUnitCapInputUnit,
+        monthly_limit: i64,
+        action: SetUnitCapInputAction,
+    ) -> Self {
+        Self {
+            unit: unit,
+            monthly_limit: monthly_limit,
+            action: action,
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingPricingTier {
+        Sandbox => "sandbox",
+        Pro => "pro",
+        Team => "team",
+        Enterprise => "enterprise",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingBillingInterval {
+        Month => "month",
+        Year => "year",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingPaymentState {
+        Current => "current",
+        AwaitingFirstPayment => "awaiting_first_payment",
+        ChargeFailed => "charge_failed",
+        Suspended => "suspended",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingPaymentMethodsItem {
+        Card => "card",
+        AchDebit => "ach_debit",
+        BankTransfer => "bank_transfer",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapOutputBillingSelfServePricesPro {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapOutputBillingSelfServePricesTeam {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapOutputBillingSelfServePrices {
+    pub pro: SetUnitCapOutputBillingSelfServePricesPro,
+    pub team: SetUnitCapOutputBillingSelfServePricesTeam,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapOutputBillingFeeWaiver {
+    pub months: f64,
+    pub starts_at: String,
+    pub ends_at: String,
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingUnitCapsItemUnit {
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingUnitCapsItemAction {
+        Stop => "stop",
+        Alert => "alert",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapOutputBillingUnitCapsItem {
+    pub unit: SetUnitCapOutputBillingUnitCapsItemUnit,
+    pub monthly_limit: f64,
+    pub action: SetUnitCapOutputBillingUnitCapsItemAction,
+    pub used: f64,
+    pub alerted_percent: f64,
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingSandboxOveragesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingSandboxOveragesItemMeasure {
+        Count => "count",
+        Bytes => "bytes",
+        Documents => "documents",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapOutputBillingSandboxOveragesItem {
+    pub allowance: SetUnitCapOutputBillingSandboxOveragesItemAllowance,
+    pub measure: SetUnitCapOutputBillingSandboxOveragesItemMeasure,
+    pub used: f64,
+    pub limit: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub resource_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub name: Option<String>,
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingAllowancesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapOutputBillingAllowancesItem {
+    pub allowance: SetUnitCapOutputBillingAllowancesItemAllowance,
+    pub count: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub bytes: Option<f64>,
+    pub used: f64,
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingHeldWorkItemProduct {
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingHeldWorkItemWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapOutputBillingHeldWorkItem {
+    pub knowledge_base_id: String,
+    pub project_id: String,
+    pub product: SetUnitCapOutputBillingHeldWorkItemProduct,
+    pub name: String,
+    pub waits_on: SetUnitCapOutputBillingHeldWorkItemWaitsOn,
+    pub held_at: String,
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingIdleResourcesItemKind {
+        Database => "database",
+        Index => "index",
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapOutputBillingIdleResourcesItem {
+    pub resource_id: String,
+    pub kind: SetUnitCapOutputBillingIdleResourcesItemKind,
+    pub project_id: String,
+    pub name: String,
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingEntitlementsRegions {
+        UsOnly => "us_only",
+        EveryRegion => "every_region",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingEntitlementsSupport {
+        Community => "community",
+        Email => "email",
+        PriorityEmail => "priority_email",
+        AroundTheClock => "around_the_clock",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapOutputBillingEntitlements {
+    pub regions: SetUnitCapOutputBillingEntitlementsRegions,
+    pub replicas: bool,
+    pub pauses_idle_resources: bool,
+    pub support: SetUnitCapOutputBillingEntitlementsSupport,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub member_limit: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_limit: Option<f64>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapOutputBilling {
+    pub pricing_tier: SetUnitCapOutputBillingPricingTier,
+    pub billing_interval: SetUnitCapOutputBillingBillingInterval,
+    pub payment_state: SetUnitCapOutputBillingPaymentState,
+    pub payment_methods: Vec<SetUnitCapOutputBillingPaymentMethodsItem>,
+    pub has_payment_method: bool,
+    pub period: String,
+    pub spend_budget_usd: f64,
+    pub spent_usd: f64,
+    pub held_usd: f64,
+    pub monthly_minimum_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub annual_fee_usd: Option<f64>,
+    pub self_serve_prices: SetUnitCapOutputBillingSelfServePrices,
+    pub paid_usd: f64,
+    pub credit_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub mid_month_threshold_usd: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fee_waiver: Option<SetUnitCapOutputBillingFeeWaiver>,
+    pub unit_caps: Vec<SetUnitCapOutputBillingUnitCapsItem>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_overages: Option<Vec<SetUnitCapOutputBillingSandboxOveragesItem>>,
+    pub allowances: Vec<SetUnitCapOutputBillingAllowancesItem>,
+    pub held_work: Vec<SetUnitCapOutputBillingHeldWorkItem>,
+    pub idle_resources: Vec<SetUnitCapOutputBillingIdleResourcesItem>,
+    pub entitlements: SetUnitCapOutputBillingEntitlements,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapOutput {
+    pub billing: SetUnitCapOutputBilling,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -39375,6 +42405,47 @@ pub struct StartMemorySourceSignInOutput {
     pub expires_at: String,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum StartPaymentSetupInputPricingTier {
+    #[serde(rename = "pro")]
+    Pro,
+    #[serde(rename = "team")]
+    Team,
+    #[serde(rename = "enterprise")]
+    Enterprise,
+}
+impl StartPaymentSetupInputPricingTier {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Pro => "pro",
+            Self::Team => "team",
+            Self::Enterprise => "enterprise",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct StartPaymentSetupInput {
+    pub pricing_tier: StartPaymentSetupInputPricingTier,
+}
+impl StartPaymentSetupInput {
+    #[must_use]
+    pub fn new(pricing_tier: StartPaymentSetupInputPricingTier) -> Self {
+        Self {
+            pricing_tier: pricing_tier,
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct StartPaymentSetupOutput {
+    pub url: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct StartSourceSignInInput {
@@ -40462,6 +43533,13 @@ impl UpdateDatabaseInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UpdateDatabaseOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 crate::response_enum::response_enum! {
     UpdateDatabaseOutputCreatedByKind {
         Account => "account",
@@ -40538,6 +43616,8 @@ pub struct UpdateDatabaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<UpdateDatabaseOutputIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -41290,6 +44370,13 @@ impl UpdateIndexInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UpdateIndexOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 crate::response_enum::response_enum! {
     UpdateIndexOutputCreatedByKind {
         Account => "account",
@@ -41314,6 +44401,8 @@ pub struct UpdateIndexOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<UpdateIndexOutputIdlePause>,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -41419,6 +44508,53 @@ pub struct UpdateKnowledgeBaseOutputCreatedBy {
     pub name: String,
 }
 
+crate::response_enum::response_enum! {
+    UpdateKnowledgeBaseOutputBillingHoldWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UpdateKnowledgeBaseOutputBillingHold {
+    pub waits_on: UpdateKnowledgeBaseOutputBillingHoldWaitsOn,
+    pub held_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UpdateKnowledgeBaseOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct UpdateKnowledgeBaseOutput {
@@ -41445,6 +44581,10 @@ pub struct UpdateKnowledgeBaseOutput {
     pub sirannon_url: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub search_pending_since: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub billing_hold: Option<UpdateKnowledgeBaseOutputBillingHold>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<UpdateKnowledgeBaseOutputIdlePause>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -42230,6 +45370,53 @@ pub struct UpdateMemoryOutputCreatedBy {
     pub name: String,
 }
 
+crate::response_enum::response_enum! {
+    UpdateMemoryOutputBillingHoldWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UpdateMemoryOutputBillingHold {
+    pub waits_on: UpdateMemoryOutputBillingHoldWaitsOn,
+    pub held_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UpdateMemoryOutputIdlePause {
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct UpdateMemoryOutput {
@@ -42246,6 +45433,10 @@ pub struct UpdateMemoryOutput {
     pub purge_after: Option<String>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sorting_pending_since: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub billing_hold: Option<UpdateMemoryOutputBillingHold>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub idle_pause: Option<UpdateMemoryOutputIdlePause>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]

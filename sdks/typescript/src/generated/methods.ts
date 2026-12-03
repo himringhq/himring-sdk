@@ -12,6 +12,7 @@ export interface HimringOperationMethods {
   beginSecondFactorSetup(input: Types.BeginSecondFactorSetupInput, options?: RequestOptions): Promise<Types.BeginSecondFactorSetupOutput>
   cancelUpload(input: Types.CancelUploadInput, options?: RequestOptions): Promise<Types.CancelUploadOutput>
   changeAccountPassword(input: Types.ChangeAccountPasswordInput, options?: RequestOptions): Promise<Types.ChangeAccountPasswordOutput>
+  changePricingTier(input: Types.ChangePricingTierInput, options?: RequestOptions): Promise<Types.ChangePricingTierOutput>
   changeTableColumns(input: Types.ChangeTableColumnsInput, options?: RequestOptions): Promise<Types.ChangeTableColumnsOutput>
   checkTableImport(input: Types.CheckTableImportInput, options?: RequestOptions): Promise<Types.CheckTableImportOutput>
   compactDatabase(input: Types.CompactDatabaseInput, options?: RequestOptions): Promise<Types.CompactDatabaseOutput>
@@ -55,11 +56,14 @@ export interface HimringOperationMethods {
   finishSourceSignIn(input: Types.FinishSourceSignInInput, options?: RequestOptions): Promise<Types.FinishSourceSignInOutput>
   forgetMemory(input: Types.ForgetMemoryInput, options?: RequestOptions): Promise<Types.ForgetMemoryOutput>
   getAccountPhoto(input?: Types.GetAccountPhotoInput, options?: RequestOptions): Promise<Types.GetAccountPhotoOutput>
+  getBilling(input?: Types.GetBillingInput, options?: RequestOptions): Promise<Types.GetBillingOutput>
+  getBillingWebhook(input?: Types.GetBillingWebhookInput, options?: RequestOptions): Promise<Types.GetBillingWebhookOutput>
   getCorrection(input: Types.GetCorrectionInput, options?: RequestOptions): Promise<Types.GetCorrectionOutput>
   getCorrectionPass(input: Types.GetCorrectionPassInput, options?: RequestOptions): Promise<Types.GetCorrectionPassOutput>
   getDatabase(input: Types.GetDatabaseInput, options?: RequestOptions): Promise<Types.GetDatabaseOutput>
   getDatabaseSyncAccess(input: Types.GetDatabaseSyncAccessInput, options?: RequestOptions): Promise<Types.GetDatabaseSyncAccessOutput>
   getDownloadLink(input: Types.GetDownloadLinkInput, options?: RequestOptions): Promise<Types.GetDownloadLinkOutput>
+  getEndUserErasure(input: Types.GetEndUserErasureInput, options?: RequestOptions): Promise<Types.GetEndUserErasureOutput>
   getFile(input: Types.GetFileInput, options?: RequestOptions): Promise<Types.GetFileOutput>
   getFlaggedQuestion(input: Types.GetFlaggedQuestionInput, options?: RequestOptions): Promise<Types.GetFlaggedQuestionOutput>
   getIndex(input: Types.GetIndexInput, options?: RequestOptions): Promise<Types.GetIndexOutput>
@@ -90,6 +94,7 @@ export interface HimringOperationMethods {
   inviteMember(input: Types.InviteMemberInput, options?: RequestOptions): Promise<Types.InviteMemberOutput>
   listApiKeyPermissionChanges(input: Types.ListApiKeyPermissionChangesInput, options?: RequestOptions): Promise<Types.ListApiKeyPermissionChangesOutput>
   listApiKeys(input: Types.ListApiKeysInput, options?: RequestOptions): Promise<Types.ListApiKeysOutput>
+  listBillingWebhookDeliveries(input?: Types.ListBillingWebhookDeliveriesInput, options?: RequestOptions): Promise<Types.ListBillingWebhookDeliveriesOutput>
   listCorrectionPasses(input: Types.ListCorrectionPassesInput, options?: RequestOptions): Promise<Types.ListCorrectionPassesOutput>
   listCorrections(input: Types.ListCorrectionsInput, options?: RequestOptions): Promise<Types.ListCorrectionsOutput>
   listDatabaseMigrations(input: Types.ListDatabaseMigrationsInput, options?: RequestOptions): Promise<Types.ListDatabaseMigrationsOutput>
@@ -140,13 +145,16 @@ export interface HimringOperationMethods {
   proposeCorrections(input: Types.ProposeCorrectionsInput, options?: RequestOptions): Promise<Types.ProposeCorrectionsOutput>
   proposeDatabaseChange(input: Types.ProposeDatabaseChangeInput, options?: RequestOptions): Promise<Types.ProposeDatabaseChangeOutput>
   recallMemories(input: Types.RecallMemoriesInput, options?: RequestOptions): Promise<Types.RecallMemoriesOutput>
+  receiveBillingWebhook(input: Types.ReceiveBillingWebhookInput, options?: RequestOptions): Promise<Types.ReceiveBillingWebhookOutput>
   recordAnswerEvents(input: Types.RecordAnswerEventsInput, options?: RequestOptions): Promise<Types.RecordAnswerEventsOutput>
   recoverMemory(input: Types.RecoverMemoryInput, options?: RequestOptions): Promise<Types.RecoverMemoryOutput>
   regenerateBackupCodes(input: Types.RegenerateBackupCodesInput, options?: RequestOptions): Promise<Types.RegenerateBackupCodesOutput>
   removeAccountPhoto(input?: Types.RemoveAccountPhotoInput, options?: RequestOptions): Promise<Types.RemoveAccountPhotoOutput>
+  removeBillingWebhook(input?: Types.RemoveBillingWebhookInput, options?: RequestOptions): Promise<Types.RemoveBillingWebhookOutput>
   removeMember(input: Types.RemoveMemberInput, options?: RequestOptions): Promise<Types.RemoveMemberOutput>
   removeMemoryWebhook(input: Types.RemoveMemoryWebhookInput, options?: RequestOptions): Promise<Types.RemoveMemoryWebhookOutput>
   removeProjectCustomerKey(input: Types.RemoveProjectCustomerKeyInput, options?: RequestOptions): Promise<Types.RemoveProjectCustomerKeyOutput>
+  removeUnitCap(input: Types.RemoveUnitCapInput, options?: RequestOptions): Promise<Types.RemoveUnitCapOutput>
   restoreDatabase(input: Types.RestoreDatabaseInput, options?: RequestOptions): Promise<Types.RestoreDatabaseOutput>
   restoreFile(input: Types.RestoreFileInput, options?: RequestOptions): Promise<Types.RestoreFileOutput>
   restoreIndex(input: Types.RestoreIndexInput, options?: RequestOptions): Promise<Types.RestoreIndexOutput>
@@ -154,6 +162,7 @@ export interface HimringOperationMethods {
   restoreKnowledgeBase(input: Types.RestoreKnowledgeBaseInput, options?: RequestOptions): Promise<Types.RestoreKnowledgeBaseOutput>
   restoreMemory(input: Types.RestoreMemoryInput, options?: RequestOptions): Promise<Types.RestoreMemoryOutput>
   restoreProject(input: Types.RestoreProjectInput, options?: RequestOptions): Promise<Types.RestoreProjectOutput>
+  resumeIdleResource(input: Types.ResumeIdleResourceInput, options?: RequestOptions): Promise<Types.ResumeIdleResourceOutput>
   reviewFlaggedQuestions(input: Types.ReviewFlaggedQuestionsInput, options?: RequestOptions): Promise<Types.ReviewFlaggedQuestionsOutput>
   revokeApiKey(input: Types.RevokeApiKeyInput, options?: RequestOptions): Promise<Types.RevokeApiKeyOutput>
   revokeDatabaseSyncAccess(input: Types.RevokeDatabaseSyncAccessInput, options?: RequestOptions): Promise<Types.RevokeDatabaseSyncAccessOutput>
@@ -170,12 +179,15 @@ export interface HimringOperationMethods {
   searchKnowledgeBase(input: Types.SearchKnowledgeBaseInput, options?: RequestOptions): Promise<Types.SearchKnowledgeBaseOutput>
   sendMemoryFeedback(input: Types.SendMemoryFeedbackInput, options?: RequestOptions): Promise<Types.SendMemoryFeedbackOutput>
   setAccountPhoto(input: Types.SetAccountPhotoInput, options?: RequestOptions): Promise<Types.SetAccountPhotoOutput>
+  setBillingWebhook(input: Types.SetBillingWebhookInput, options?: RequestOptions): Promise<Types.SetBillingWebhookOutput>
   setDatabaseSync(input: Types.SetDatabaseSyncInput, options?: RequestOptions): Promise<Types.SetDatabaseSyncOutput>
   setDatabaseSyncAccess(input: Types.SetDatabaseSyncAccessInput, options?: RequestOptions): Promise<Types.SetDatabaseSyncAccessOutput>
   setFileGrant(input: Types.SetFileGrantInput, options?: RequestOptions): Promise<Types.SetFileGrantOutput>
   setIndexSync(input: Types.SetIndexSyncInput, options?: RequestOptions): Promise<Types.SetIndexSyncOutput>
   setMemoryWebhook(input: Types.SetMemoryWebhookInput, options?: RequestOptions): Promise<Types.SetMemoryWebhookOutput>
   setProjectCustomerKey(input: Types.SetProjectCustomerKeyInput, options?: RequestOptions): Promise<Types.SetProjectCustomerKeyOutput>
+  setSpendBudget(input: Types.SetSpendBudgetInput, options?: RequestOptions): Promise<Types.SetSpendBudgetOutput>
+  setUnitCap(input: Types.SetUnitCapInput, options?: RequestOptions): Promise<Types.SetUnitCapOutput>
   settleFlaggedQuestion(input: Types.SettleFlaggedQuestionInput, options?: RequestOptions): Promise<Types.SettleFlaggedQuestionOutput>
   settleMemory(input: Types.SettleMemoryInput, options?: RequestOptions): Promise<Types.SettleMemoryOutput>
   settleMemoryReview(input: Types.SettleMemoryReviewInput, options?: RequestOptions): Promise<Types.SettleMemoryReviewOutput>
@@ -186,6 +198,7 @@ export interface HimringOperationMethods {
   signUploadParts(input: Types.SignUploadPartsInput, options?: RequestOptions): Promise<Types.SignUploadPartsOutput>
   sortMessage(input: Types.SortMessageInput, options?: RequestOptions): Promise<Types.SortMessageOutput>
   startMemorySourceSignIn(input: Types.StartMemorySourceSignInInput, options?: RequestOptions): Promise<Types.StartMemorySourceSignInOutput>
+  startPaymentSetup(input: Types.StartPaymentSetupInput, options?: RequestOptions): Promise<Types.StartPaymentSetupOutput>
   startSourceSignIn(input: Types.StartSourceSignInInput, options?: RequestOptions): Promise<Types.StartSourceSignInOutput>
   suggestIndexTerms(input: Types.SuggestIndexTermsInput, options?: RequestOptions): Promise<Types.SuggestIndexTermsOutput>
   syncMemorySource(input: Types.SyncMemorySourceInput, options?: RequestOptions): Promise<Types.SyncMemorySourceOutput>
@@ -219,6 +232,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     beginSecondFactorSetup: (input, options) => call('begin_second_factor_setup', input, options),
     cancelUpload: (input, options) => call('cancel_upload', input, options),
     changeAccountPassword: (input, options) => call('change_account_password', input, options),
+    changePricingTier: (input, options) => call('change_pricing_tier', input, options),
     changeTableColumns: (input, options) => call('change_table_columns', input, options),
     checkTableImport: (input, options) => call('check_table_import', input, options),
     compactDatabase: (input, options) => call('compact_database', input, options),
@@ -262,11 +276,14 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     finishSourceSignIn: (input, options) => call('finish_source_sign_in', input, options),
     forgetMemory: (input, options) => call('forget_memory', input, options),
     getAccountPhoto: (input, options) => call('get_account_photo', input, options),
+    getBilling: (input, options) => call('get_billing', input, options),
+    getBillingWebhook: (input, options) => call('get_billing_webhook', input, options),
     getCorrection: (input, options) => call('get_correction', input, options),
     getCorrectionPass: (input, options) => call('get_correction_pass', input, options),
     getDatabase: (input, options) => call('get_database', input, options),
     getDatabaseSyncAccess: (input, options) => call('get_database_sync_access', input, options),
     getDownloadLink: (input, options) => call('get_download_link', input, options),
+    getEndUserErasure: (input, options) => call('get_end_user_erasure', input, options),
     getFile: (input, options) => call('get_file', input, options),
     getFlaggedQuestion: (input, options) => call('get_flagged_question', input, options),
     getIndex: (input, options) => call('get_index', input, options),
@@ -297,6 +314,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     inviteMember: (input, options) => call('invite_member', input, options),
     listApiKeyPermissionChanges: (input, options) => call('list_api_key_permission_changes', input, options),
     listApiKeys: (input, options) => call('list_api_keys', input, options),
+    listBillingWebhookDeliveries: (input, options) => call('list_billing_webhook_deliveries', input, options),
     listCorrectionPasses: (input, options) => call('list_correction_passes', input, options),
     listCorrections: (input, options) => call('list_corrections', input, options),
     listDatabaseMigrations: (input, options) => call('list_database_migrations', input, options),
@@ -347,13 +365,16 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     proposeCorrections: (input, options) => call('propose_corrections', input, options),
     proposeDatabaseChange: (input, options) => call('propose_database_change', input, options),
     recallMemories: (input, options) => call('recall_memories', input, options),
+    receiveBillingWebhook: (input, options) => call('receive_billing_webhook', input, options),
     recordAnswerEvents: (input, options) => call('record_answer_events', input, options),
     recoverMemory: (input, options) => call('recover_memory', input, options),
     regenerateBackupCodes: (input, options) => call('regenerate_backup_codes', input, options),
     removeAccountPhoto: (input, options) => call('remove_account_photo', input, options),
+    removeBillingWebhook: (input, options) => call('remove_billing_webhook', input, options),
     removeMember: (input, options) => call('remove_member', input, options),
     removeMemoryWebhook: (input, options) => call('remove_memory_webhook', input, options),
     removeProjectCustomerKey: (input, options) => call('remove_project_customer_key', input, options),
+    removeUnitCap: (input, options) => call('remove_unit_cap', input, options),
     restoreDatabase: (input, options) => call('restore_database', input, options),
     restoreFile: (input, options) => call('restore_file', input, options),
     restoreIndex: (input, options) => call('restore_index', input, options),
@@ -361,6 +382,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     restoreKnowledgeBase: (input, options) => call('restore_knowledge_base', input, options),
     restoreMemory: (input, options) => call('restore_memory', input, options),
     restoreProject: (input, options) => call('restore_project', input, options),
+    resumeIdleResource: (input, options) => call('resume_idle_resource', input, options),
     reviewFlaggedQuestions: (input, options) => call('review_flagged_questions', input, options),
     revokeApiKey: (input, options) => call('revoke_api_key', input, options),
     revokeDatabaseSyncAccess: (input, options) => call('revoke_database_sync_access', input, options),
@@ -377,12 +399,15 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     searchKnowledgeBase: (input, options) => call('search_knowledge_base', input, options),
     sendMemoryFeedback: (input, options) => call('send_memory_feedback', input, options),
     setAccountPhoto: (input, options) => call('set_account_photo', input, options),
+    setBillingWebhook: (input, options) => call('set_billing_webhook', input, options),
     setDatabaseSync: (input, options) => call('set_database_sync', input, options),
     setDatabaseSyncAccess: (input, options) => call('set_database_sync_access', input, options),
     setFileGrant: (input, options) => call('set_file_grant', input, options),
     setIndexSync: (input, options) => call('set_index_sync', input, options),
     setMemoryWebhook: (input, options) => call('set_memory_webhook', input, options),
     setProjectCustomerKey: (input, options) => call('set_project_customer_key', input, options),
+    setSpendBudget: (input, options) => call('set_spend_budget', input, options),
+    setUnitCap: (input, options) => call('set_unit_cap', input, options),
     settleFlaggedQuestion: (input, options) => call('settle_flagged_question', input, options),
     settleMemory: (input, options) => call('settle_memory', input, options),
     settleMemoryReview: (input, options) => call('settle_memory_review', input, options),
@@ -393,6 +418,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     signUploadParts: (input, options) => call('sign_upload_parts', input, options),
     sortMessage: (input, options) => call('sort_message', input, options),
     startMemorySourceSignIn: (input, options) => call('start_memory_source_sign_in', input, options),
+    startPaymentSetup: (input, options) => call('start_payment_setup', input, options),
     startSourceSignIn: (input, options) => call('start_source_sign_in', input, options),
     suggestIndexTerms: (input, options) => call('suggest_index_terms', input, options),
     syncMemorySource: (input, options) => call('sync_memory_source', input, options),

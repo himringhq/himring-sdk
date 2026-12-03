@@ -9,32 +9,34 @@ use crate::types::{
     BeginAuthenticatorReplacementInput, BeginAuthenticatorReplacementOutput, BeginEmailChangeInput,
     BeginEmailChangeOutput, BeginSecondFactorSetupInput, BeginSecondFactorSetupOutput,
     CancelUploadInput, CancelUploadOutput, ChangeAccountPasswordInput, ChangeAccountPasswordOutput,
-    ChangeTableColumnsInput, ChangeTableColumnsOutput, CheckTableImportInput,
-    CheckTableImportOutput, CompactDatabaseInput, CompactDatabaseOutput, CompareIndexSearchInput,
-    CompareIndexSearchOutput, CompleteUploadInput, CompleteUploadOutput,
-    ConfirmAuthenticatorReplacementInput, ConfirmAuthenticatorReplacementOutput,
-    ConfirmEmailChangeInput, ConfirmEmailChangeOutput, ConfirmSecondFactorSetupInput,
-    ConfirmSecondFactorSetupOutput, CreateApiKeyInput, CreateApiKeyOutput, CreateCorrectionInput,
-    CreateCorrectionOutput, CreateDatabaseInput, CreateDatabaseOutput, CreateIndexInput,
-    CreateIndexOutput, CreateKnowledgeBaseInput, CreateKnowledgeBaseOutput,
-    CreateMemorySourceInput, CreateMemorySourceOutput, CreateProjectInput, CreateProjectOutput,
-    CreateSourceInput, CreateSourceOutput, CreateTableInput, CreateTableOutput, CreateUploadInput,
-    CreateUploadOutput, DeleteDatabaseInput, DeleteDatabaseOutput, DeleteFileInput,
-    DeleteFileOutput, DeleteIndexInput, DeleteIndexOutput, DeleteIndexRecordInput,
-    DeleteIndexRecordOutput, DeleteKnowledgeBaseInput, DeleteKnowledgeBaseOutput,
-    DeleteMemoryInput, DeleteMemoryOutput, DeleteMemorySavedQuestionInput,
-    DeleteMemorySavedQuestionOutput, DeleteMemorySourceInput, DeleteMemorySourceOutput,
-    DeleteProjectInput, DeleteProjectOutput, DeleteSavedQueryInput, DeleteSavedQueryOutput,
-    DeleteSavedQuestionInput, DeleteSavedQuestionOutput, DeleteSourceInput, DeleteSourceOutput,
-    DeleteTableRowsInput, DeleteTableRowsOutput, DiscardCorrectionInput, DiscardCorrectionOutput,
-    DiscardTableImportInput, DiscardTableImportOutput, DismissFlaggedQuestionInput,
-    DismissFlaggedQuestionOutput, DownloadIndexInput, EnableMemoryInput, EnableMemoryOutput,
-    EraseEndUserInput, EraseEndUserOutput, ExportIndexRecordsInput, ExportMemoriesInput,
-    ExportTableRowsInput, FinishSourceSignInInput, FinishSourceSignInOutput, ForgetMemoryInput,
-    ForgetMemoryOutput, GetAccountPhotoInput, GetAccountPhotoOutput, GetCorrectionInput,
-    GetCorrectionOutput, GetCorrectionPassInput, GetCorrectionPassOutput, GetDatabaseInput,
-    GetDatabaseOutput, GetDatabaseSyncAccessInput, GetDatabaseSyncAccessOutput,
-    GetDownloadLinkInput, GetDownloadLinkOutput, GetFileInput, GetFileOutput,
+    ChangePricingTierInput, ChangePricingTierOutput, ChangeTableColumnsInput,
+    ChangeTableColumnsOutput, CheckTableImportInput, CheckTableImportOutput, CompactDatabaseInput,
+    CompactDatabaseOutput, CompareIndexSearchInput, CompareIndexSearchOutput, CompleteUploadInput,
+    CompleteUploadOutput, ConfirmAuthenticatorReplacementInput,
+    ConfirmAuthenticatorReplacementOutput, ConfirmEmailChangeInput, ConfirmEmailChangeOutput,
+    ConfirmSecondFactorSetupInput, ConfirmSecondFactorSetupOutput, CreateApiKeyInput,
+    CreateApiKeyOutput, CreateCorrectionInput, CreateCorrectionOutput, CreateDatabaseInput,
+    CreateDatabaseOutput, CreateIndexInput, CreateIndexOutput, CreateKnowledgeBaseInput,
+    CreateKnowledgeBaseOutput, CreateMemorySourceInput, CreateMemorySourceOutput,
+    CreateProjectInput, CreateProjectOutput, CreateSourceInput, CreateSourceOutput,
+    CreateTableInput, CreateTableOutput, CreateUploadInput, CreateUploadOutput,
+    DeleteDatabaseInput, DeleteDatabaseOutput, DeleteFileInput, DeleteFileOutput, DeleteIndexInput,
+    DeleteIndexOutput, DeleteIndexRecordInput, DeleteIndexRecordOutput, DeleteKnowledgeBaseInput,
+    DeleteKnowledgeBaseOutput, DeleteMemoryInput, DeleteMemoryOutput,
+    DeleteMemorySavedQuestionInput, DeleteMemorySavedQuestionOutput, DeleteMemorySourceInput,
+    DeleteMemorySourceOutput, DeleteProjectInput, DeleteProjectOutput, DeleteSavedQueryInput,
+    DeleteSavedQueryOutput, DeleteSavedQuestionInput, DeleteSavedQuestionOutput, DeleteSourceInput,
+    DeleteSourceOutput, DeleteTableRowsInput, DeleteTableRowsOutput, DiscardCorrectionInput,
+    DiscardCorrectionOutput, DiscardTableImportInput, DiscardTableImportOutput,
+    DismissFlaggedQuestionInput, DismissFlaggedQuestionOutput, DownloadIndexInput,
+    EnableMemoryInput, EnableMemoryOutput, EraseEndUserInput, EraseEndUserOutput,
+    ExportIndexRecordsInput, ExportMemoriesInput, ExportTableRowsInput, FinishSourceSignInInput,
+    FinishSourceSignInOutput, ForgetMemoryInput, ForgetMemoryOutput, GetAccountPhotoInput,
+    GetAccountPhotoOutput, GetBillingInput, GetBillingOutput, GetBillingWebhookInput,
+    GetBillingWebhookOutput, GetCorrectionInput, GetCorrectionOutput, GetCorrectionPassInput,
+    GetCorrectionPassOutput, GetDatabaseInput, GetDatabaseOutput, GetDatabaseSyncAccessInput,
+    GetDatabaseSyncAccessOutput, GetDownloadLinkInput, GetDownloadLinkOutput,
+    GetEndUserErasureInput, GetEndUserErasureOutput, GetFileInput, GetFileOutput,
     GetFlaggedQuestionInput, GetFlaggedQuestionOutput, GetIndexInput, GetIndexOutput,
     GetIndexRecordInput, GetIndexRecordOutput, GetIndexStatsInput, GetIndexStatsOutput,
     GetKnowledgeBaseInput, GetKnowledgeBaseOutput, GetMemoryContextInput, GetMemoryContextOutput,
@@ -50,6 +52,7 @@ use crate::types::{
     InsertTableRowInput, InsertTableRowOutput, InspectMemoryInput, InspectMemoryOutput,
     InviteMemberInput, InviteMemberOutput, ListApiKeyPermissionChangesInput,
     ListApiKeyPermissionChangesOutput, ListApiKeysInput, ListApiKeysOutput,
+    ListBillingWebhookDeliveriesInput, ListBillingWebhookDeliveriesOutput,
     ListCorrectionPassesInput, ListCorrectionPassesOutput, ListCorrectionsInput,
     ListCorrectionsOutput, ListDatabaseMigrationsInput, ListDatabaseMigrationsOutput,
     ListDatabaseTablesInput, ListDatabaseTablesOutput, ListDatabasesInput, ListDatabasesOutput,
@@ -78,34 +81,39 @@ use crate::types::{
     PreviewTableColumnChangesOutput, PromoteCorrectionInput, PromoteCorrectionOutput,
     PromoteMemoryInput, PromoteMemoryOutput, ProposeCorrectionsInput, ProposeCorrectionsOutput,
     ProposeDatabaseChangeInput, ProposeDatabaseChangeOutput, RecallMemoriesInput,
-    RecallMemoriesOutput, RecordAnswerEventsInput, RecordAnswerEventsOutput, RecoverMemoryInput,
-    RecoverMemoryOutput, RegenerateBackupCodesInput, RegenerateBackupCodesOutput,
-    RemoveAccountPhotoInput, RemoveAccountPhotoOutput, RemoveMemberInput, RemoveMemberOutput,
-    RemoveMemoryWebhookInput, RemoveMemoryWebhookOutput, RemoveProjectCustomerKeyInput,
-    RemoveProjectCustomerKeyOutput, RestoreDatabaseInput, RestoreDatabaseOutput, RestoreFileInput,
+    RecallMemoriesOutput, ReceiveBillingWebhookInput, ReceiveBillingWebhookOutput,
+    RecordAnswerEventsInput, RecordAnswerEventsOutput, RecoverMemoryInput, RecoverMemoryOutput,
+    RegenerateBackupCodesInput, RegenerateBackupCodesOutput, RemoveAccountPhotoInput,
+    RemoveAccountPhotoOutput, RemoveBillingWebhookInput, RemoveBillingWebhookOutput,
+    RemoveMemberInput, RemoveMemberOutput, RemoveMemoryWebhookInput, RemoveMemoryWebhookOutput,
+    RemoveProjectCustomerKeyInput, RemoveProjectCustomerKeyOutput, RemoveUnitCapInput,
+    RemoveUnitCapOutput, RestoreDatabaseInput, RestoreDatabaseOutput, RestoreFileInput,
     RestoreFileOutput, RestoreIndexInput, RestoreIndexOutput, RestoreIndexSnapshotInput,
     RestoreIndexSnapshotOutput, RestoreKnowledgeBaseInput, RestoreKnowledgeBaseOutput,
     RestoreMemoryInput, RestoreMemoryOutput, RestoreProjectInput, RestoreProjectOutput,
-    ReviewFlaggedQuestionsInput, ReviewFlaggedQuestionsOutput, RevokeApiKeyInput,
-    RevokeApiKeyOutput, RevokeDatabaseSyncAccessInput, RevokeDatabaseSyncAccessOutput,
-    RevokeDeviceInput, RevokeDeviceOutput, RevokeInvitationInput, RevokeInvitationOutput,
-    RotateProjectKeyInput, RotateProjectKeyOutput, RunDatabaseSqlInput, RunDatabaseSqlOutput,
-    SaveIndexRecordInput, SaveIndexRecordOutput, SaveMemoryQuestionInput, SaveMemoryQuestionOutput,
-    SaveQueryInput, SaveQueryOutput, SaveQuestionInput, SaveQuestionOutput, ScoreQuestionSetInput,
+    ResumeIdleResourceInput, ResumeIdleResourceOutput, ReviewFlaggedQuestionsInput,
+    ReviewFlaggedQuestionsOutput, RevokeApiKeyInput, RevokeApiKeyOutput,
+    RevokeDatabaseSyncAccessInput, RevokeDatabaseSyncAccessOutput, RevokeDeviceInput,
+    RevokeDeviceOutput, RevokeInvitationInput, RevokeInvitationOutput, RotateProjectKeyInput,
+    RotateProjectKeyOutput, RunDatabaseSqlInput, RunDatabaseSqlOutput, SaveIndexRecordInput,
+    SaveIndexRecordOutput, SaveMemoryQuestionInput, SaveMemoryQuestionOutput, SaveQueryInput,
+    SaveQueryOutput, SaveQuestionInput, SaveQuestionOutput, ScoreQuestionSetInput,
     ScoreQuestionSetOutput, SearchFoldersInput, SearchFoldersOutput, SearchKnowledgeBaseInput,
     SearchKnowledgeBaseOutput, SendMemoryFeedbackInput, SendMemoryFeedbackOutput,
-    SetAccountPhotoInput, SetAccountPhotoOutput, SetDatabaseSyncAccessInput,
-    SetDatabaseSyncAccessOutput, SetDatabaseSyncInput, SetDatabaseSyncOutput, SetFileGrantInput,
-    SetFileGrantOutput, SetIndexSyncInput, SetIndexSyncOutput, SetMemoryWebhookInput,
-    SetMemoryWebhookOutput, SetProjectCustomerKeyInput, SetProjectCustomerKeyOutput,
-    SettleFlaggedQuestionInput, SettleFlaggedQuestionOutput, SettleMemoryInput, SettleMemoryOutput,
-    SettleMemoryReviewInput, SettleMemoryReviewOutput, SignInInput, SignInOutput, SignOutInput,
-    SignOutOtherSessionsInput, SignOutOtherSessionsOutput, SignOutOutput, SignUpInput,
-    SignUpOutput, SignUploadPartsInput, SignUploadPartsOutput, SortMessageInput, SortMessageOutput,
-    StartMemorySourceSignInInput, StartMemorySourceSignInOutput, StartSourceSignInInput,
-    StartSourceSignInOutput, SuggestIndexTermsInput, SuggestIndexTermsOutput,
-    SyncMemorySourceInput, SyncMemorySourceOutput, SyncSourceInput, SyncSourceOutput,
-    TryCorrectionsInput, TryCorrectionsOutput, TuneMemoryInput, TuneMemoryOutput,
+    SetAccountPhotoInput, SetAccountPhotoOutput, SetBillingWebhookInput, SetBillingWebhookOutput,
+    SetDatabaseSyncAccessInput, SetDatabaseSyncAccessOutput, SetDatabaseSyncInput,
+    SetDatabaseSyncOutput, SetFileGrantInput, SetFileGrantOutput, SetIndexSyncInput,
+    SetIndexSyncOutput, SetMemoryWebhookInput, SetMemoryWebhookOutput, SetProjectCustomerKeyInput,
+    SetProjectCustomerKeyOutput, SetSpendBudgetInput, SetSpendBudgetOutput, SetUnitCapInput,
+    SetUnitCapOutput, SettleFlaggedQuestionInput, SettleFlaggedQuestionOutput, SettleMemoryInput,
+    SettleMemoryOutput, SettleMemoryReviewInput, SettleMemoryReviewOutput, SignInInput,
+    SignInOutput, SignOutInput, SignOutOtherSessionsInput, SignOutOtherSessionsOutput,
+    SignOutOutput, SignUpInput, SignUpOutput, SignUploadPartsInput, SignUploadPartsOutput,
+    SortMessageInput, SortMessageOutput, StartMemorySourceSignInInput,
+    StartMemorySourceSignInOutput, StartPaymentSetupInput, StartPaymentSetupOutput,
+    StartSourceSignInInput, StartSourceSignInOutput, SuggestIndexTermsInput,
+    SuggestIndexTermsOutput, SyncMemorySourceInput, SyncMemorySourceOutput, SyncSourceInput,
+    SyncSourceOutput, TryCorrectionsInput, TryCorrectionsOutput, TuneMemoryInput, TuneMemoryOutput,
     UndoLearnedChangeInput, UndoLearnedChangeOutput, UpdateAccountNameInput,
     UpdateAccountNameOutput, UpdateApiKeyInput, UpdateApiKeyOutput, UpdateDatabaseInput,
     UpdateDatabaseOutput, UpdateIndexInput, UpdateIndexOutput, UpdateKnowledgeBaseInput,
@@ -179,6 +187,13 @@ impl Himring {
         input: ChangeAccountPasswordInput,
     ) -> OperationCall<'_, ChangeAccountPasswordOutput> {
         OperationCall::new(self, "change_account_password", &input)
+    }
+
+    pub fn change_pricing_tier(
+        &self,
+        input: ChangePricingTierInput,
+    ) -> OperationCall<'_, ChangePricingTierOutput> {
+        OperationCall::new(self, "change_pricing_tier", &input)
     }
 
     pub fn change_table_columns(
@@ -443,6 +458,17 @@ impl Himring {
         OperationCall::new(self, "get_account_photo", &input)
     }
 
+    pub fn get_billing(&self, input: GetBillingInput) -> OperationCall<'_, GetBillingOutput> {
+        OperationCall::new(self, "get_billing", &input)
+    }
+
+    pub fn get_billing_webhook(
+        &self,
+        input: GetBillingWebhookInput,
+    ) -> OperationCall<'_, GetBillingWebhookOutput> {
+        OperationCall::new(self, "get_billing_webhook", &input)
+    }
+
     pub fn get_correction(
         &self,
         input: GetCorrectionInput,
@@ -473,6 +499,13 @@ impl Himring {
         input: GetDownloadLinkInput,
     ) -> OperationCall<'_, GetDownloadLinkOutput> {
         OperationCall::new(self, "get_download_link", &input)
+    }
+
+    pub fn get_end_user_erasure(
+        &self,
+        input: GetEndUserErasureInput,
+    ) -> OperationCall<'_, GetEndUserErasureOutput> {
+        OperationCall::new(self, "get_end_user_erasure", &input)
     }
 
     pub fn get_file(&self, input: GetFileInput) -> OperationCall<'_, GetFileOutput> {
@@ -647,6 +680,13 @@ impl Himring {
 
     pub fn list_api_keys(&self, input: ListApiKeysInput) -> OperationCall<'_, ListApiKeysOutput> {
         OperationCall::new(self, "list_api_keys", &input)
+    }
+
+    pub fn list_billing_webhook_deliveries(
+        &self,
+        input: ListBillingWebhookDeliveriesInput,
+    ) -> OperationCall<'_, ListBillingWebhookDeliveriesOutput> {
+        OperationCall::new(self, "list_billing_webhook_deliveries", &input)
     }
 
     pub fn list_correction_passes(
@@ -972,6 +1012,14 @@ impl Himring {
         OperationCall::new(self, "recall_memories", &input)
     }
 
+    pub fn receive_billing_webhook(
+        &self,
+        input: ReceiveBillingWebhookInput,
+        content: FileContent,
+    ) -> OperationCall<'_, ReceiveBillingWebhookOutput> {
+        OperationCall::with_file(self, "receive_billing_webhook", &input, content)
+    }
+
     pub fn record_answer_events(
         &self,
         input: RecordAnswerEventsInput,
@@ -1000,6 +1048,13 @@ impl Himring {
         OperationCall::new(self, "remove_account_photo", &input)
     }
 
+    pub fn remove_billing_webhook(
+        &self,
+        input: RemoveBillingWebhookInput,
+    ) -> OperationCall<'_, RemoveBillingWebhookOutput> {
+        OperationCall::new(self, "remove_billing_webhook", &input)
+    }
+
     pub fn remove_member(&self, input: RemoveMemberInput) -> OperationCall<'_, RemoveMemberOutput> {
         OperationCall::new(self, "remove_member", &input)
     }
@@ -1016,6 +1071,13 @@ impl Himring {
         input: RemoveProjectCustomerKeyInput,
     ) -> OperationCall<'_, RemoveProjectCustomerKeyOutput> {
         OperationCall::new(self, "remove_project_customer_key", &input)
+    }
+
+    pub fn remove_unit_cap(
+        &self,
+        input: RemoveUnitCapInput,
+    ) -> OperationCall<'_, RemoveUnitCapOutput> {
+        OperationCall::new(self, "remove_unit_cap", &input)
     }
 
     pub fn restore_database(
@@ -1060,6 +1122,13 @@ impl Himring {
         input: RestoreProjectInput,
     ) -> OperationCall<'_, RestoreProjectOutput> {
         OperationCall::new(self, "restore_project", &input)
+    }
+
+    pub fn resume_idle_resource(
+        &self,
+        input: ResumeIdleResourceInput,
+    ) -> OperationCall<'_, ResumeIdleResourceOutput> {
+        OperationCall::new(self, "resume_idle_resource", &input)
     }
 
     pub fn review_flagged_questions(
@@ -1165,6 +1234,13 @@ impl Himring {
         OperationCall::new(self, "set_account_photo", &input)
     }
 
+    pub fn set_billing_webhook(
+        &self,
+        input: SetBillingWebhookInput,
+    ) -> OperationCall<'_, SetBillingWebhookOutput> {
+        OperationCall::new(self, "set_billing_webhook", &input)
+    }
+
     pub fn set_database_sync(
         &self,
         input: SetDatabaseSyncInput,
@@ -1205,6 +1281,17 @@ impl Himring {
         input: SetProjectCustomerKeyInput,
     ) -> OperationCall<'_, SetProjectCustomerKeyOutput> {
         OperationCall::new(self, "set_project_customer_key", &input)
+    }
+
+    pub fn set_spend_budget(
+        &self,
+        input: SetSpendBudgetInput,
+    ) -> OperationCall<'_, SetSpendBudgetOutput> {
+        OperationCall::new(self, "set_spend_budget", &input)
+    }
+
+    pub fn set_unit_cap(&self, input: SetUnitCapInput) -> OperationCall<'_, SetUnitCapOutput> {
+        OperationCall::new(self, "set_unit_cap", &input)
     }
 
     pub fn settle_flagged_question(
@@ -1260,6 +1347,13 @@ impl Himring {
         input: StartMemorySourceSignInInput,
     ) -> OperationCall<'_, StartMemorySourceSignInOutput> {
         OperationCall::new(self, "start_memory_source_sign_in", &input)
+    }
+
+    pub fn start_payment_setup(
+        &self,
+        input: StartPaymentSetupInput,
+    ) -> OperationCall<'_, StartPaymentSetupOutput> {
+        OperationCall::new(self, "start_payment_setup", &input)
     }
 
     pub fn start_source_sign_in(
