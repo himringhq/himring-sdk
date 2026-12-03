@@ -17,6 +17,8 @@ const INDEX_RECORD = {
   id: INDEX,
   project_id: PROJECT,
   name: 'articles',
+  group_id: null,
+  end_user_organization_id: null,
   end_user_id: null,
   device_sync: false,
   sync_limit_bytes: null,

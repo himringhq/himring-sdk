@@ -19,6 +19,7 @@ const ACCOUNT = {
   email: 'owner@example.com',
   name: 'Support lead',
   status: 'approved',
+  organization_creation_status: 'approved',
   created_at: '2026-11-01T00:00:00.000Z',
   decided_at: '2026-11-02T00:00:00.000Z',
   is_operator: false,
