@@ -89,9 +89,9 @@ jobs:
           if [[ "$latest" == "$pinned" ]]; then
             echo "spec/ already holds $SPEC_PACKAGE $pinned."
           elif git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
-            pull_request="$(gh pr list --head "$branch" --base main --state all --json state,isDraft --jq '.[0] // empty | "\(.state) draft=\(.isDraft)"')"
+            pull_request="$(gh pr list --head "$branch" --base main --state all --json state,isDraft,title --jq '.[0] // empty | "\(.state) draft=\(.isDraft) breaking=\(.title | test("^[a-z]+(\\([^)]*\\))?!:"))"')"
             case "$pull_request" in
-              "OPEN draft=false")
+              "OPEN draft=false breaking=false")
                 echo "An open pull request already updates spec/ to $latest, so this run merges it once its checks pass."
                 resume=true
                 ;;
@@ -120,6 +120,7 @@ jobs:
         env:
           LATEST: ${{ steps.versions.outputs.latest }}
         run: |
+          cp -R spec "$RUNNER_TEMP/released-spec"
           pnpm --filter spec add --save-exact --save-dev "$SPEC_PACKAGE@$LATEST"
           pnpm exec nx run spec:sync
           pnpm exec nx run-many -t generate --outputStyle=static
@@ -128,6 +129,18 @@ jobs:
         if: steps.versions.outputs.update == 'true'
         run: pnpm exec nx run-many -t validate generate:check lint typecheck build test --outputStyle=static
 
+      - name: Check whether the new documents break the released clients
+        id: compatibility
+        if: steps.versions.outputs.update == 'true'
+        run: |
+          go install github.com/oasdiff/oasdiff@v1.41.0
+          if node tools/release/check-api.mjs "$RUNNER_TEMP/released-spec" spec; then
+            echo "breaking=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The new documents break the released clients, so the pull request waits for a maintainer."
+            echo "breaking=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Push the branch and open the pull request
         if: steps.versions.outputs.update == 'true'
         env:
@@ -135,6 +148,7 @@ jobs:
           LATEST: ${{ steps.versions.outputs.latest }}
           PINNED: ${{ steps.versions.outputs.pinned }}
           BRANCH: ${{ steps.versions.outputs.branch }}
+          BREAKING: ${{ steps.compatibility.outputs.breaking }}
         run: |
           if [[ -z "$GH_TOKEN" ]]; then
             echo "::error::The RELEASE_PAT secret is required to open a pull request that CI checks."
@@ -148,7 +162,12 @@ jobs:
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
           summary="This pull request pins $SPEC_PACKAGE $LATEST, copies its OpenAPI documents into spec/, and regenerates the TypeScript, Python, Go, and Rust SDKs. Every project passed its validate, generate:check, lint, typecheck, build, and test targets before the workflow opened it."
           title="chore(spec): update $SPEC_PACKAGE from $PINNED to $LATEST"
-          pull_request_options=(--body "$summary The workflow merges this pull request once CI passes, and the merge starts the npm releases.")
+          if [[ "$BREAKING" == "true" ]]; then
+            title="chore(spec)!: update $SPEC_PACKAGE from $PINNED to $LATEST"
+            pull_request_options=(--draft --body "$summary The new documents break the released clients, so a maintainer reviews and merges this pull request.")
+          else
+            pull_request_options=(--body "$summary The new documents keep every released client working, so the workflow merges this pull request once CI passes, and the merge starts the npm releases.")
+          fi
           for attempt in 1 2 3 4 5; do
             opened="$(gh pr list --head "$BRANCH" --base main --state open --json number --jq 'length' || echo 0)"
             if [[ "$opened" != "0" ]]; then exit 0; fi
@@ -190,7 +209,7 @@ jobs:
           done <<< "$open_spec_pull_requests"
 
       - name: Merge the pull request once every check passes
-        if: steps.versions.outputs.resume == 'true' || steps.versions.outputs.update == 'true'
+        if: steps.versions.outputs.resume == 'true' || (steps.versions.outputs.update == 'true' && steps.compatibility.outputs.breaking == 'false')
         env:
           GH_TOKEN: ${{ secrets.RELEASE_PAT }}
           BRANCH: ${{ steps.versions.outputs.branch }}
