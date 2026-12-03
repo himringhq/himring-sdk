@@ -22,6 +22,7 @@ const INDEX_RECORD = {
   end_user_id: null,
   device_sync: false,
   sync_limit_bytes: null,
+  embed: null,
   created_at: '2026-11-01T00:00:00.000Z',
   created_by: { kind: 'key', id: 'key_0123456789abcdef0123456789abcdef', name: 'CI' },
   deleted_at: null,
