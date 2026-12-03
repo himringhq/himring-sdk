@@ -1,3 +1,15 @@
+## 0.3.0 (2026-12-03)
+
+### Features
+
+- **sdk:** accept new string values in response enums ([4698106](https://github.com/himringhq/himring-sdk/commit/46981065178c9fe4336569f6d5d583f01f39cd8f))
+
+### Fixes
+
+- **mcp:** validate the requested name against the snapshot format ([63eaa0e](https://github.com/himringhq/himring-sdk/commit/63eaa0e8c52653c9fb1ac7d09ceaac22138ca8fe))
+- **sdk:** preserve suggested names for new download formats ([f20e315](https://github.com/himringhq/himring-sdk/commit/f20e315e3f3030fee18d6b8a22069d63caafbd3f))
+- **downloads:** select the file extension from the response media type ([3dcc950](https://github.com/himringhq/himring-sdk/commit/3dcc950392faae1ea08480068b57946df0e4efc2))
+
 ## 0.2.0 (2026-11-29)
 
 ### Features
