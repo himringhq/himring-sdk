@@ -1,3 +1,10 @@
+## 0.4.0 (2026-12-03)
+
+### Other changes
+
+- **spec:** update @himring/openapi from 0\.2\.6 to 0\.2\.7 ([b28c7fc](https://github.com/himringhq/himring-sdk/commit/b28c7fc269923c90038aab1e5d300a6659c8ed99))
+- restore the checks against released clients ([7965e16](https://github.com/himringhq/himring-sdk/commit/7965e16d50c64fa58f6b4ae036e02956805206ca))
+
 ## 0.3.0 (2026-12-03)
 
 ### Features
