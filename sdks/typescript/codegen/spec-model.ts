@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { type ClientInterfaces, clientInterfacesOf } from './client-interfaces.ts'
@@ -67,6 +68,11 @@ export interface SpecModel {
 
 export class SpecModelError extends Error {
   override readonly name = 'SpecModelError'
+}
+
+const LEGACY_DOCUMENT_DIGESTS = {
+  api: 'ef615bd219436b663da26941e1a1c0d62dd502ab4598334e8419ae4314d21769',
+  session: 'a0c29f8035b3b2bf8100511aac2d7bb18f991022205b653574b87d0182cd7962',
 }
 
 const JSON_MEDIA_TYPE = 'application/json'
@@ -215,6 +221,7 @@ function operationOf(
   path: string,
   methodKey: string,
   raw: unknown,
+  legacy: boolean,
   method: OperationModel['method'],
 ): OperationModel {
   const place = `${DOCUMENT_FILES[document]} ${methodKey.toUpperCase()} ${path}`
@@ -239,7 +246,7 @@ function operationOf(
   }
   const dataAccess = operation['x-himring-data-access']
   return {
-    ...clientInterfacesOf(id, operation),
+    ...clientInterfacesOf(id, operation, legacy),
     id,
     document,
     method,
@@ -320,6 +327,8 @@ export function loadSpecModel(directory = SPEC_DIRECTORY): SpecModel {
   for (const document of ['api', 'session'] as const) {
     const file = DOCUMENT_FILES[document]
     const contents = readFileSync(join(directory, file))
+    const digest = createHash('sha256').update(contents).digest('hex')
+    const legacy = digest === LEGACY_DOCUMENT_DIGESTS[document]
     const parsed = recordAt(JSON.parse(contents.toString('utf8')), file)
     const documentComponents = recordAt(parsed.components, `${file} components`)
     components[document] = documentComponents
@@ -329,7 +338,7 @@ export function loadSpecModel(directory = SPEC_DIRECTORY): SpecModel {
       for (const [methodKey, raw] of Object.entries(recordAt(item, `${file} ${path}`))) {
         const method = methodOf(methodKey)
         if (method === undefined) throw new SpecModelError(`${file} ${path} has the method ${methodKey}.`)
-        operations.push(operationOf(document, path, methodKey, raw, method))
+        operations.push(operationOf(document, path, methodKey, raw, legacy, method))
       }
     }
     for (const code of errorCodesOf(parsed, file)) {
