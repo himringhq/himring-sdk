@@ -1,6 +1,6 @@
 {
   "name": "@himring/mcp-server",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "The Himring MCP server, which gives an AI agent the operations of the Himring API as tools over stdio.",
   "license": "MIT",
   "homepage": "https://himring.ai",
