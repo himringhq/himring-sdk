@@ -23,6 +23,7 @@ from himring._generated.types import (
     BeginSecondFactorSetupOutput,
     CancelUploadOutput,
     ChangeAccountPasswordOutput,
+    ChangePricingTierOutput,
     ChangeTableColumnsInputChangesItemAdd,
     ChangeTableColumnsInputChangesItemAlter,
     ChangeTableColumnsInputChangesItemDrop,
@@ -55,16 +56,22 @@ from himring._generated.types import (
     CreateCorrectionOutput,
     CreateDatabaseInputMigrationsItem,
     CreateDatabaseOutput,
+    CreateEndUserGroupOutput,
+    CreateEndUserOrganizationOutput,
+    CreateEndUserOutput,
     CreateIndexInputConfig,
     CreateIndexOutput,
     CreateKnowledgeBaseOutput,
     CreateMemorySourceOutput,
+    CreateOrganizationOutput,
     CreateProjectOutput,
     CreateSourceOutput,
     CreateTableInputColumnsItem,
     CreateTableOutput,
     CreateUploadOutput,
     DeleteDatabaseOutput,
+    DeleteEndUserGroupOutput,
+    DeleteEndUserOrganizationOutput,
     DeleteFileOutput,
     DeleteIndexOutput,
     DeleteIndexRecordOutput,
@@ -72,6 +79,7 @@ from himring._generated.types import (
     DeleteMemoryOutput,
     DeleteMemorySavedQuestionOutput,
     DeleteMemorySourceOutput,
+    DeleteOrganizationOutput,
     DeleteProjectOutput,
     DeleteSavedQueryOutput,
     DeleteSavedQuestionOutput,
@@ -92,11 +100,17 @@ from himring._generated.types import (
     FinishSourceSignInOutput,
     ForgetMemoryOutput,
     GetAccountPhotoOutput,
+    GetBillingOutput,
+    GetBillingWebhookOutput,
     GetCorrectionOutput,
     GetCorrectionPassOutput,
     GetDatabaseOutput,
     GetDatabaseSyncAccessOutput,
     GetDownloadLinkOutput,
+    GetEndUserErasureOutput,
+    GetEndUserGroupOutput,
+    GetEndUserOrganizationOutput,
+    GetEndUserOutput,
     GetFileOutput,
     GetFlaggedQuestionOutput,
     GetIndexOutput,
@@ -109,6 +123,7 @@ from himring._generated.types import (
     GetMemorySourceOutput,
     GetMemoryWebhookOutput,
     GetMessageOutput,
+    GetOrganizationOutput,
     GetProjectEncryptionOutput,
     GetProjectOutput,
     GetQuestionSetOutput,
@@ -135,12 +150,16 @@ from himring._generated.types import (
     InviteMemberOutput,
     ListApiKeyPermissionChangesOutput,
     ListApiKeysOutput,
+    ListBillingWebhookDeliveriesOutput,
     ListCorrectionPassesOutput,
     ListCorrectionsOutput,
     ListDatabaseMigrationsOutput,
     ListDatabasesOutput,
     ListDatabaseTablesOutput,
     ListDevicesOutput,
+    ListEndUserGroupMembersOutput,
+    ListEndUserGroupsOutput,
+    ListEndUserOrganizationsOutput,
     ListEndUsersOutput,
     ListFileGrantsOutput,
     ListFilesOutput,
@@ -165,12 +184,14 @@ from himring._generated.types import (
     ListMetadataKeysOutput,
     ListMetadataValuesOutput,
     ListOperationsOutput,
+    ListOrganizationsOutput,
     ListProjectsOutput,
     ListQuestionsOutput,
     ListSavedQueriesOutput,
     ListSavedQuestionsOutput,
     ListScorecardResultsOutput,
     ListScorecardsOutput,
+    ListSourceEndUserIdentitiesOutput,
     ListSourceItemsOutput,
     ListSourcesOutput,
     ListSourceSyncsOutput,
@@ -183,6 +204,7 @@ from himring._generated.types import (
     ListTableRowsOutput,
     ListVersionBlocksOutput,
     MintDeviceTokenOutput,
+    MoveProjectOutput,
     PreviewCreateTableInputColumnsItem,
     PreviewCreateTableOutput,
     PreviewIndexSearchInputFacetRangesValueItem,
@@ -199,14 +221,20 @@ from himring._generated.types import (
     ProposeCorrectionsOutput,
     ProposeDatabaseChangeOutput,
     RecallMemoriesOutput,
+    ReceiveBillingWebhookOutput,
     RecordAnswerEventsInputEventsItem,
     RecordAnswerEventsOutput,
     RecoverMemoryOutput,
     RegenerateBackupCodesOutput,
     RemoveAccountPhotoOutput,
+    RemoveBillingWebhookOutput,
     RemoveMemberOutput,
     RemoveMemoryWebhookOutput,
     RemoveProjectCustomerKeyOutput,
+    RemoveUnitCapOutput,
+    RenameEndUserGroupOutput,
+    RenameEndUserOrganizationOutput,
+    RenameOrganizationOutput,
     RestoreDatabaseOutput,
     RestoreFileOutput,
     RestoreIndexOutput,
@@ -214,6 +242,7 @@ from himring._generated.types import (
     RestoreKnowledgeBaseOutput,
     RestoreMemoryOutput,
     RestoreProjectOutput,
+    ResumeIdleResourceOutput,
     ReviewFlaggedQuestionsOutput,
     RevokeApiKeyOutput,
     RevokeDatabaseSyncAccessOutput,
@@ -230,15 +259,22 @@ from himring._generated.types import (
     SearchKnowledgeBaseOutput,
     SendMemoryFeedbackOutput,
     SetAccountPhotoOutput,
+    SetBillingWebhookOutput,
     SetDatabaseSyncAccessOutput,
     SetDatabaseSyncOutput,
+    SetEndUserGroupChildOutput,
+    SetEndUserGroupMemberOutput,
     SetFileGrantOutput,
     SetIndexSyncOutput,
     SetMemoryWebhookOutput,
+    SetOrganizationMemberRoleOutput,
     SetProjectCustomerKeyOutput,
+    SetSourceEndUserIdentityOutput,
+    SetSpendBudgetOutput,
     SettleFlaggedQuestionOutput,
     SettleMemoryOutput,
     SettleMemoryReviewOutput,
+    SetUnitCapOutput,
     SignInOutput,
     SignOutOtherSessionsOutput,
     SignOutOutput,
@@ -247,6 +283,7 @@ from himring._generated.types import (
     SignUpOutput,
     SortMessageOutput,
     StartMemorySourceSignInOutput,
+    StartPaymentSetupOutput,
     StartSourceSignInOutput,
     SuggestIndexTermsOutput,
     SyncMemorySourceOutput,
@@ -368,6 +405,7 @@ class AsyncOperationMethods(ABC):
         folder: str | None = None,
         metadata: Mapping[str, str | Sequence[str]] | None = None,
         end_user_id: str | None = None,
+        end_user_organization_id: str | None = None,
         call_id: str | None = None,
         timeout_seconds: float | None = None,
     ) -> AnswerQuestionOutput:
@@ -383,6 +421,7 @@ class AsyncOperationMethods(ABC):
                     "folder": folder,
                     "metadata": metadata,
                     "end_user_id": end_user_id,
+                    "end_user_organization_id": end_user_organization_id,
                     "call_id": call_id,
                 },
                 timeout_seconds,
@@ -502,6 +541,27 @@ class AsyncOperationMethods(ABC):
             await self._call_operation(
                 "change_account_password",
                 {"password": password, "code": code, "new_password": new_password},
+                timeout_seconds,
+            ),
+        )
+
+    async def change_pricing_tier(
+        self,
+        *,
+        organization_id: str,
+        pricing_tier: Literal["sandbox", "pro", "team"],
+        billing_interval: Literal["month", "year"] | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ChangePricingTierOutput:
+        return cast(
+            "ChangePricingTierOutput",
+            await self._call_operation(
+                "change_pricing_tier",
+                {
+                    "organization_id": organization_id,
+                    "pricing_tier": pricing_tier,
+                    "billing_interval": billing_interval,
+                },
                 timeout_seconds,
             ),
         )
@@ -775,6 +835,8 @@ class AsyncOperationMethods(ABC):
         *,
         project_id: str,
         name: str,
+        group_id: str | None = None,
+        end_user_organization_id: str | None = None,
         end_user_id: str | None = None,
         device_sync: bool | None = None,
         sync_limit_bytes: int | None = None,
@@ -790,6 +852,8 @@ class AsyncOperationMethods(ABC):
                 {
                     "project_id": project_id,
                     "name": name,
+                    "group_id": group_id,
+                    "end_user_organization_id": end_user_organization_id,
                     "end_user_id": end_user_id,
                     "device_sync": device_sync,
                     "sync_limit_bytes": sync_limit_bytes,
@@ -801,12 +865,79 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def create_end_user(
+        self,
+        *,
+        project_id: str,
+        end_user_id: str,
+        end_user_organization_id: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> CreateEndUserOutput:
+        return cast(
+            "CreateEndUserOutput",
+            await self._call_operation(
+                "create_end_user",
+                {
+                    "project_id": project_id,
+                    "end_user_id": end_user_id,
+                    "end_user_organization_id": end_user_organization_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    async def create_end_user_group(
+        self,
+        *,
+        project_id: str,
+        end_user_organization_id: str,
+        group_id: str,
+        name: str,
+        timeout_seconds: float | None = None,
+    ) -> CreateEndUserGroupOutput:
+        return cast(
+            "CreateEndUserGroupOutput",
+            await self._call_operation(
+                "create_end_user_group",
+                {
+                    "project_id": project_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "group_id": group_id,
+                    "name": name,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    async def create_end_user_organization(
+        self,
+        *,
+        project_id: str,
+        end_user_organization_id: str,
+        name: str,
+        timeout_seconds: float | None = None,
+    ) -> CreateEndUserOrganizationOutput:
+        return cast(
+            "CreateEndUserOrganizationOutput",
+            await self._call_operation(
+                "create_end_user_organization",
+                {
+                    "project_id": project_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "name": name,
+                },
+                timeout_seconds,
+            ),
+        )
+
     async def create_index(
         self,
         *,
         project_id: str,
         name: str,
         config: CreateIndexInputConfig,
+        group_id: str | None = None,
+        end_user_organization_id: str | None = None,
         end_user_id: str | None = None,
         device_sync: bool | None = None,
         sync_limit_bytes: int | None = None,
@@ -820,6 +951,8 @@ class AsyncOperationMethods(ABC):
                     "project_id": project_id,
                     "name": name,
                     "config": config,
+                    "group_id": group_id,
+                    "end_user_organization_id": end_user_organization_id,
                     "end_user_id": end_user_id,
                     "device_sync": device_sync,
                     "sync_limit_bytes": sync_limit_bytes,
@@ -833,6 +966,8 @@ class AsyncOperationMethods(ABC):
         *,
         project_id: str,
         name: str,
+        group_id: str | None = None,
+        end_user_organization_id: str | None = None,
         end_user_id: str | None = None,
         device_sync: bool | None = None,
         sync_limit_bytes: int | None = None,
@@ -958,6 +1093,8 @@ class AsyncOperationMethods(ABC):
                 {
                     "project_id": project_id,
                     "name": name,
+                    "group_id": group_id,
+                    "end_user_organization_id": end_user_organization_id,
                     "end_user_id": end_user_id,
                     "device_sync": device_sync,
                     "sync_limit_bytes": sync_limit_bytes,
@@ -1013,15 +1150,34 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def create_organization(
+        self,
+        *,
+        name: str,
+        pricing_tier: Literal["sandbox", "pro", "team", "enterprise"],
+        timeout_seconds: float | None = None,
+    ) -> CreateOrganizationOutput:
+        return cast(
+            "CreateOrganizationOutput",
+            await self._call_operation(
+                "create_organization", {"name": name, "pricing_tier": pricing_tier}, timeout_seconds
+            ),
+        )
+
     async def create_project(
         self,
         *,
+        organization_id: str,
         name: str,
         timeout_seconds: float | None = None,
     ) -> CreateProjectOutput:
         return cast(
             "CreateProjectOutput",
-            await self._call_operation("create_project", {"name": name}, timeout_seconds),
+            await self._call_operation(
+                "create_project",
+                {"organization_id": organization_id, "name": name},
+                timeout_seconds,
+            ),
         )
 
     async def create_source(
@@ -1131,6 +1287,38 @@ class AsyncOperationMethods(ABC):
             await self._call_operation(
                 "delete_database",
                 {"project_id": project_id, "database_id": database_id},
+                timeout_seconds,
+            ),
+        )
+
+    async def delete_end_user_group(
+        self,
+        *,
+        project_id: str,
+        group_id: str,
+        timeout_seconds: float | None = None,
+    ) -> DeleteEndUserGroupOutput:
+        return cast(
+            "DeleteEndUserGroupOutput",
+            await self._call_operation(
+                "delete_end_user_group",
+                {"project_id": project_id, "group_id": group_id},
+                timeout_seconds,
+            ),
+        )
+
+    async def delete_end_user_organization(
+        self,
+        *,
+        project_id: str,
+        end_user_organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> DeleteEndUserOrganizationOutput:
+        return cast(
+            "DeleteEndUserOrganizationOutput",
+            await self._call_operation(
+                "delete_end_user_organization",
+                {"project_id": project_id, "end_user_organization_id": end_user_organization_id},
                 timeout_seconds,
             ),
         )
@@ -1252,6 +1440,19 @@ class AsyncOperationMethods(ABC):
                 "delete_memory_source",
                 {"project_id": project_id, "memory_id": memory_id, "source_id": source_id},
                 timeout_seconds,
+            ),
+        )
+
+    async def delete_organization(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> DeleteOrganizationOutput:
+        return cast(
+            "DeleteOrganizationOutput",
+            await self._call_operation(
+                "delete_organization", {"organization_id": organization_id}, timeout_seconds
             ),
         )
 
@@ -1728,6 +1929,35 @@ class AsyncOperationMethods(ABC):
             await self._call_operation("get_account_photo", {}, timeout_seconds),
         )
 
+    async def get_billing(
+        self,
+        *,
+        organization_id: str,
+        preview_tier: Literal["sandbox"] | None = None,
+        timeout_seconds: float | None = None,
+    ) -> GetBillingOutput:
+        return cast(
+            "GetBillingOutput",
+            await self._call_operation(
+                "get_billing",
+                {"organization_id": organization_id, "preview_tier": preview_tier},
+                timeout_seconds,
+            ),
+        )
+
+    async def get_billing_webhook(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetBillingWebhookOutput:
+        return cast(
+            "GetBillingWebhookOutput",
+            await self._call_operation(
+                "get_billing_webhook", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
     async def get_correction(
         self,
         *,
@@ -1792,13 +2022,19 @@ class AsyncOperationMethods(ABC):
         project_id: str,
         database_id: str,
         end_user_id: str,
+        end_user_organization_id: str | None = None,
         timeout_seconds: float | None = None,
     ) -> GetDatabaseSyncAccessOutput:
         return cast(
             "GetDatabaseSyncAccessOutput",
             await self._call_operation(
                 "get_database_sync_access",
-                {"project_id": project_id, "database_id": database_id, "end_user_id": end_user_id},
+                {
+                    "project_id": project_id,
+                    "database_id": database_id,
+                    "end_user_id": end_user_id,
+                    "end_user_organization_id": end_user_organization_id,
+                },
                 timeout_seconds,
             ),
         )
@@ -1811,6 +2047,7 @@ class AsyncOperationMethods(ABC):
         file_id: str,
         version: str,
         end_user_id: str | None = None,
+        end_user_organization_id: str | None = None,
         rendition: Literal["pdf"] | None = None,
         disposition: Literal["inline", "attachment"] | None = None,
         timeout_seconds: float | None = None,
@@ -1825,9 +2062,74 @@ class AsyncOperationMethods(ABC):
                     "file_id": file_id,
                     "version": version,
                     "end_user_id": end_user_id,
+                    "end_user_organization_id": end_user_organization_id,
                     "rendition": rendition,
                     "disposition": disposition,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    async def get_end_user(
+        self,
+        *,
+        project_id: str,
+        end_user_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetEndUserOutput:
+        return cast(
+            "GetEndUserOutput",
+            await self._call_operation(
+                "get_end_user",
+                {"project_id": project_id, "end_user_id": end_user_id},
+                timeout_seconds,
+            ),
+        )
+
+    async def get_end_user_erasure(
+        self,
+        *,
+        project_id: str,
+        erasure_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetEndUserErasureOutput:
+        return cast(
+            "GetEndUserErasureOutput",
+            await self._call_operation(
+                "get_end_user_erasure",
+                {"project_id": project_id, "erasure_id": erasure_id},
+                timeout_seconds,
+            ),
+        )
+
+    async def get_end_user_group(
+        self,
+        *,
+        project_id: str,
+        group_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetEndUserGroupOutput:
+        return cast(
+            "GetEndUserGroupOutput",
+            await self._call_operation(
+                "get_end_user_group",
+                {"project_id": project_id, "group_id": group_id},
+                timeout_seconds,
+            ),
+        )
+
+    async def get_end_user_organization(
+        self,
+        *,
+        project_id: str,
+        end_user_organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetEndUserOrganizationOutput:
+        return cast(
+            "GetEndUserOrganizationOutput",
+            await self._call_operation(
+                "get_end_user_organization",
+                {"project_id": project_id, "end_user_organization_id": end_user_organization_id},
                 timeout_seconds,
             ),
         )
@@ -1955,7 +2257,8 @@ class AsyncOperationMethods(ABC):
         project_id: str,
         memory_id: str,
         end_user_id: str | None = None,
-        team_id: str | None = None,
+        end_user_organization_id: str | None = None,
+        group_id: str | None = None,
         agent_id: str | None = None,
         as_of: str | None = None,
         timeout_seconds: float | None = None,
@@ -1968,7 +2271,8 @@ class AsyncOperationMethods(ABC):
                     "project_id": project_id,
                     "memory_id": memory_id,
                     "end_user_id": end_user_id,
-                    "team_id": team_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "group_id": group_id,
                     "agent_id": agent_id,
                     "as_of": as_of,
                 },
@@ -2047,6 +2351,19 @@ class AsyncOperationMethods(ABC):
                     "version": version,
                 },
                 timeout_seconds,
+            ),
+        )
+
+    async def get_organization(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetOrganizationOutput:
+        return cast(
+            "GetOrganizationOutput",
+            await self._call_operation(
+                "get_organization", {"organization_id": organization_id}, timeout_seconds
             ),
         )
 
@@ -2357,7 +2674,7 @@ class AsyncOperationMethods(ABC):
     async def invite_member(
         self,
         *,
-        project_id: str,
+        organization_id: str,
         email: str,
         role: Literal["owner", "member"] | None = None,
         timeout_seconds: float | None = None,
@@ -2366,7 +2683,7 @@ class AsyncOperationMethods(ABC):
             "InviteMemberOutput",
             await self._call_operation(
                 "invite_member",
-                {"project_id": project_id, "email": email, "role": role},
+                {"organization_id": organization_id, "email": email, "role": role},
                 timeout_seconds,
             ),
         )
@@ -2418,6 +2735,21 @@ class AsyncOperationMethods(ABC):
                     "limit": limit,
                     "offset": offset,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    async def list_billing_webhook_deliveries(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListBillingWebhookDeliveriesOutput:
+        return cast(
+            "ListBillingWebhookDeliveriesOutput",
+            await self._call_operation(
+                "list_billing_webhook_deliveries",
+                {"organization_id": organization_id},
                 timeout_seconds,
             ),
         )
@@ -2572,10 +2904,70 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def list_end_user_group_members(
+        self,
+        *,
+        project_id: str,
+        group_id: str,
+        limit: str | None = None,
+        offset: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListEndUserGroupMembersOutput:
+        return cast(
+            "ListEndUserGroupMembersOutput",
+            await self._call_operation(
+                "list_end_user_group_members",
+                {"project_id": project_id, "group_id": group_id, "limit": limit, "offset": offset},
+                timeout_seconds,
+            ),
+        )
+
+    async def list_end_user_groups(
+        self,
+        *,
+        project_id: str,
+        end_user_organization_id: str | None = None,
+        limit: str | None = None,
+        offset: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListEndUserGroupsOutput:
+        return cast(
+            "ListEndUserGroupsOutput",
+            await self._call_operation(
+                "list_end_user_groups",
+                {
+                    "project_id": project_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "limit": limit,
+                    "offset": offset,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    async def list_end_user_organizations(
+        self,
+        *,
+        project_id: str,
+        limit: str | None = None,
+        offset: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListEndUserOrganizationsOutput:
+        return cast(
+            "ListEndUserOrganizationsOutput",
+            await self._call_operation(
+                "list_end_user_organizations",
+                {"project_id": project_id, "limit": limit, "offset": offset},
+                timeout_seconds,
+            ),
+        )
+
     async def list_end_users(
         self,
         *,
         project_id: str,
+        end_user_organization_id: str | None = None,
+        offset: str | None = None,
         database_id: str | None = None,
         search: str | None = None,
         after: str | None = None,
@@ -2588,6 +2980,8 @@ class AsyncOperationMethods(ABC):
                 "list_end_users",
                 {
                     "project_id": project_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "offset": offset,
                     "database_id": database_id,
                     "search": search,
                     "after": after,
@@ -2603,7 +2997,7 @@ class AsyncOperationMethods(ABC):
         project_id: str,
         knowledge_base_id: str,
         file_id: str,
-        after: str | None = None,
+        offset: str | None = None,
         limit: str | None = None,
         timeout_seconds: float | None = None,
     ) -> ListFileGrantsOutput:
@@ -2615,7 +3009,7 @@ class AsyncOperationMethods(ABC):
                     "project_id": project_id,
                     "knowledge_base_id": knowledge_base_id,
                     "file_id": file_id,
-                    "after": after,
+                    "offset": offset,
                     "limit": limit,
                 },
                 timeout_seconds,
@@ -2831,7 +3225,7 @@ class AsyncOperationMethods(ABC):
     async def list_invitations(
         self,
         *,
-        project_id: str,
+        organization_id: str,
         role: str | None = None,
         status: str | None = None,
         created_from: str | None = None,
@@ -2848,7 +3242,7 @@ class AsyncOperationMethods(ABC):
             await self._call_operation(
                 "list_invitations",
                 {
-                    "project_id": project_id,
+                    "organization_id": organization_id,
                     "role": role,
                     "status": status,
                     "created_from": created_from,
@@ -2924,7 +3318,7 @@ class AsyncOperationMethods(ABC):
     async def list_members(
         self,
         *,
-        project_id: str,
+        organization_id: str,
         role: str | None = None,
         added_from: str | None = None,
         added_to: str | None = None,
@@ -2940,7 +3334,7 @@ class AsyncOperationMethods(ABC):
             await self._call_operation(
                 "list_members",
                 {
-                    "project_id": project_id,
+                    "organization_id": organization_id,
                     "role": role,
                     "added_from": added_from,
                     "added_to": added_to,
@@ -2961,7 +3355,8 @@ class AsyncOperationMethods(ABC):
         memory_id: str,
         query: str | None = None,
         end_user_id: str | None = None,
-        team_id: str | None = None,
+        end_user_organization_id: str | None = None,
+        group_id: str | None = None,
         owner_id: str | None = None,
         scope: str | None = None,
         type: str | None = None,
@@ -2982,7 +3377,8 @@ class AsyncOperationMethods(ABC):
                     "memory_id": memory_id,
                     "query": query,
                     "end_user_id": end_user_id,
-                    "team_id": team_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "group_id": group_id,
                     "owner_id": owner_id,
                     "scope": scope,
                     "type": type,
@@ -3248,9 +3644,24 @@ class AsyncOperationMethods(ABC):
             await self._call_operation("list_operations", {}, timeout_seconds),
         )
 
+    async def list_organizations(
+        self,
+        *,
+        limit: str | None = None,
+        offset: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListOrganizationsOutput:
+        return cast(
+            "ListOrganizationsOutput",
+            await self._call_operation(
+                "list_organizations", {"limit": limit, "offset": offset}, timeout_seconds
+            ),
+        )
+
     async def list_projects(
         self,
         *,
+        organization_id: str | None = None,
         state: Literal["live", "deleted"] | None = None,
         role: str | None = None,
         created_from: str | None = None,
@@ -3267,6 +3678,7 @@ class AsyncOperationMethods(ABC):
             await self._call_operation(
                 "list_projects",
                 {
+                    "organization_id": organization_id,
                     "state": state,
                     "role": role,
                     "created_from": created_from,
@@ -3414,6 +3826,29 @@ class AsyncOperationMethods(ABC):
                     "project_id": project_id,
                     "knowledge_base_id": knowledge_base_id,
                     "direction": direction,
+                    "limit": limit,
+                    "offset": offset,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    async def list_source_end_user_identities(
+        self,
+        *,
+        project_id: str,
+        source_id: str,
+        limit: str | None = None,
+        offset: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListSourceEndUserIdentitiesOutput:
+        return cast(
+            "ListSourceEndUserIdentitiesOutput",
+            await self._call_operation(
+                "list_source_end_user_identities",
+                {
+                    "project_id": project_id,
+                    "source_id": source_id,
                     "limit": limit,
                     "offset": offset,
                 },
@@ -3587,6 +4022,7 @@ class AsyncOperationMethods(ABC):
         device_id: str,
         end_user_id: str,
         resource_ids: Sequence[str],
+        end_user_organization_id: str | None = None,
         read_only_database_ids: Sequence[str] | None = None,
         timeout_seconds: float | None = None,
     ) -> MintDeviceTokenOutput:
@@ -3599,7 +4035,27 @@ class AsyncOperationMethods(ABC):
                     "device_id": device_id,
                     "end_user_id": end_user_id,
                     "resource_ids": resource_ids,
+                    "end_user_organization_id": end_user_organization_id,
                     "read_only_database_ids": read_only_database_ids,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    async def move_project(
+        self,
+        *,
+        project_id: str,
+        destination_organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> MoveProjectOutput:
+        return cast(
+            "MoveProjectOutput",
+            await self._call_operation(
+                "move_project",
+                {
+                    "project_id": project_id,
+                    "destination_organization_id": destination_organization_id,
                 },
                 timeout_seconds,
             ),
@@ -3764,8 +4220,9 @@ class AsyncOperationMethods(ABC):
         project_id: str,
         memory_id: str,
         stored_memory_id: str,
-        scope: Literal["team", "company"],
-        team_id: str | None = None,
+        scope: Literal["group", "end_user_organization", "company"],
+        end_user_organization_id: str | None = None,
+        group_id: str | None = None,
         timeout_seconds: float | None = None,
     ) -> PromoteMemoryOutput:
         return cast(
@@ -3777,7 +4234,8 @@ class AsyncOperationMethods(ABC):
                     "memory_id": memory_id,
                     "stored_memory_id": stored_memory_id,
                     "scope": scope,
-                    "team_id": team_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "group_id": group_id,
                 },
                 timeout_seconds,
             ),
@@ -3823,7 +4281,8 @@ class AsyncOperationMethods(ABC):
         memory_id: str,
         query: str,
         end_user_id: str | None = None,
-        team_id: str | None = None,
+        end_user_organization_id: str | None = None,
+        group_id: str | None = None,
         agent_id: str | None = None,
         as_of: str | None = None,
         type: str | Sequence[str] | None = None,
@@ -3840,7 +4299,8 @@ class AsyncOperationMethods(ABC):
                     "memory_id": memory_id,
                     "query": query,
                     "end_user_id": end_user_id,
-                    "team_id": team_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "group_id": group_id,
                     "agent_id": agent_id,
                     "as_of": as_of,
                     "type": type,
@@ -3848,6 +4308,19 @@ class AsyncOperationMethods(ABC):
                     "trial": trial,
                 },
                 timeout_seconds,
+            ),
+        )
+
+    async def receive_billing_webhook(
+        self,
+        *,
+        content: FileContent,
+        timeout_seconds: float | None = None,
+    ) -> ReceiveBillingWebhookOutput:
+        return cast(
+            "ReceiveBillingWebhookOutput",
+            await self._call_operation(
+                "receive_billing_webhook", {"content": content}, timeout_seconds
             ),
         )
 
@@ -3919,10 +4392,23 @@ class AsyncOperationMethods(ABC):
             await self._call_operation("remove_account_photo", {}, timeout_seconds),
         )
 
+    async def remove_billing_webhook(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RemoveBillingWebhookOutput:
+        return cast(
+            "RemoveBillingWebhookOutput",
+            await self._call_operation(
+                "remove_billing_webhook", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
     async def remove_member(
         self,
         *,
-        project_id: str,
+        organization_id: str,
         account_id: str,
         timeout_seconds: float | None = None,
     ) -> RemoveMemberOutput:
@@ -3930,7 +4416,7 @@ class AsyncOperationMethods(ABC):
             "RemoveMemberOutput",
             await self._call_operation(
                 "remove_member",
-                {"project_id": project_id, "account_id": account_id},
+                {"organization_id": organization_id, "account_id": account_id},
                 timeout_seconds,
             ),
         )
@@ -3961,6 +4447,101 @@ class AsyncOperationMethods(ABC):
             "RemoveProjectCustomerKeyOutput",
             await self._call_operation(
                 "remove_project_customer_key", {"project_id": project_id}, timeout_seconds
+            ),
+        )
+
+    async def remove_unit_cap(
+        self,
+        *,
+        organization_id: str,
+        unit: Literal[
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ],
+        timeout_seconds: float | None = None,
+    ) -> RemoveUnitCapOutput:
+        return cast(
+            "RemoveUnitCapOutput",
+            await self._call_operation(
+                "remove_unit_cap",
+                {"organization_id": organization_id, "unit": unit},
+                timeout_seconds,
+            ),
+        )
+
+    async def rename_end_user_group(
+        self,
+        *,
+        project_id: str,
+        group_id: str,
+        name: str,
+        timeout_seconds: float | None = None,
+    ) -> RenameEndUserGroupOutput:
+        return cast(
+            "RenameEndUserGroupOutput",
+            await self._call_operation(
+                "rename_end_user_group",
+                {"project_id": project_id, "group_id": group_id, "name": name},
+                timeout_seconds,
+            ),
+        )
+
+    async def rename_end_user_organization(
+        self,
+        *,
+        project_id: str,
+        end_user_organization_id: str,
+        name: str,
+        timeout_seconds: float | None = None,
+    ) -> RenameEndUserOrganizationOutput:
+        return cast(
+            "RenameEndUserOrganizationOutput",
+            await self._call_operation(
+                "rename_end_user_organization",
+                {
+                    "project_id": project_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "name": name,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    async def rename_organization(
+        self,
+        *,
+        organization_id: str,
+        name: str,
+        timeout_seconds: float | None = None,
+    ) -> RenameOrganizationOutput:
+        return cast(
+            "RenameOrganizationOutput",
+            await self._call_operation(
+                "rename_organization",
+                {"organization_id": organization_id, "name": name},
+                timeout_seconds,
             ),
         )
 
@@ -4077,6 +4658,22 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def resume_idle_resource(
+        self,
+        *,
+        organization_id: str,
+        resource_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ResumeIdleResourceOutput:
+        return cast(
+            "ResumeIdleResourceOutput",
+            await self._call_operation(
+                "resume_idle_resource",
+                {"organization_id": organization_id, "resource_id": resource_id},
+                timeout_seconds,
+            ),
+        )
+
     async def review_flagged_questions(
         self,
         *,
@@ -4144,7 +4741,7 @@ class AsyncOperationMethods(ABC):
     async def revoke_invitation(
         self,
         *,
-        project_id: str,
+        organization_id: str,
         invitation_id: str,
         timeout_seconds: float | None = None,
     ) -> RevokeInvitationOutput:
@@ -4152,7 +4749,7 @@ class AsyncOperationMethods(ABC):
             "RevokeInvitationOutput",
             await self._call_operation(
                 "revoke_invitation",
-                {"project_id": project_id, "invitation_id": invitation_id},
+                {"organization_id": organization_id, "invitation_id": invitation_id},
                 timeout_seconds,
             ),
         )
@@ -4224,7 +4821,8 @@ class AsyncOperationMethods(ABC):
         question: str,
         stored_memory_id: str,
         end_user_id: str | None = None,
-        team_id: str | None = None,
+        end_user_organization_id: str | None = None,
+        group_id: str | None = None,
         timeout_seconds: float | None = None,
     ) -> SaveMemoryQuestionOutput:
         return cast(
@@ -4237,7 +4835,8 @@ class AsyncOperationMethods(ABC):
                     "question": question,
                     "stored_memory_id": stored_memory_id,
                     "end_user_id": end_user_id,
-                    "team_id": team_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "group_id": group_id,
                 },
                 timeout_seconds,
             ),
@@ -4281,6 +4880,7 @@ class AsyncOperationMethods(ABC):
         last_position: int | str | None = None,
         question_log_id: str | None = None,
         end_user_id: str | None = None,
+        end_user_organization_id: str | None = None,
         timeout_seconds: float | None = None,
     ) -> SaveQuestionOutput:
         return cast(
@@ -4298,6 +4898,7 @@ class AsyncOperationMethods(ABC):
                     "last_position": last_position,
                     "question_log_id": question_log_id,
                     "end_user_id": end_user_id,
+                    "end_user_organization_id": end_user_organization_id,
                 },
                 timeout_seconds,
             ),
@@ -4356,7 +4957,8 @@ class AsyncOperationMethods(ABC):
         end_user_id: str | None = None,
         call_id: str | None = None,
         with_memories: bool | None = None,
-        team_id: str | None = None,
+        end_user_organization_id: str | None = None,
+        group_id: str | None = None,
         agent_id: str | None = None,
         timeout_seconds: float | None = None,
     ) -> SearchKnowledgeBaseOutput:
@@ -4374,7 +4976,8 @@ class AsyncOperationMethods(ABC):
                     "end_user_id": end_user_id,
                     "call_id": call_id,
                     "with_memories": with_memories,
-                    "team_id": team_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "group_id": group_id,
                     "agent_id": agent_id,
                 },
                 timeout_seconds,
@@ -4417,6 +5020,22 @@ class AsyncOperationMethods(ABC):
             await self._call_operation("set_account_photo", {"photo": photo}, timeout_seconds),
         )
 
+    async def set_billing_webhook(
+        self,
+        *,
+        organization_id: str,
+        url: str,
+        timeout_seconds: float | None = None,
+    ) -> SetBillingWebhookOutput:
+        return cast(
+            "SetBillingWebhookOutput",
+            await self._call_operation(
+                "set_billing_webhook",
+                {"organization_id": organization_id, "url": url},
+                timeout_seconds,
+            ),
+        )
+
     async def set_database_sync(
         self,
         *,
@@ -4447,6 +5066,7 @@ class AsyncOperationMethods(ABC):
         database_id: str,
         end_user_id: str,
         access: Literal["read_only", "read_write"],
+        end_user_organization_id: str | None = None,
         timeout_seconds: float | None = None,
     ) -> SetDatabaseSyncAccessOutput:
         return cast(
@@ -4458,6 +5078,55 @@ class AsyncOperationMethods(ABC):
                     "database_id": database_id,
                     "end_user_id": end_user_id,
                     "access": access,
+                    "end_user_organization_id": end_user_organization_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    async def set_end_user_group_child(
+        self,
+        *,
+        project_id: str,
+        group_id: str,
+        child_group_id: str,
+        member: bool,
+        timeout_seconds: float | None = None,
+    ) -> SetEndUserGroupChildOutput:
+        return cast(
+            "SetEndUserGroupChildOutput",
+            await self._call_operation(
+                "set_end_user_group_child",
+                {
+                    "project_id": project_id,
+                    "group_id": group_id,
+                    "child_group_id": child_group_id,
+                    "member": member,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    async def set_end_user_group_member(
+        self,
+        *,
+        project_id: str,
+        group_id: str,
+        end_user_id: str,
+        member: bool,
+        end_user_organization_id: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> SetEndUserGroupMemberOutput:
+        return cast(
+            "SetEndUserGroupMemberOutput",
+            await self._call_operation(
+                "set_end_user_group_member",
+                {
+                    "project_id": project_id,
+                    "group_id": group_id,
+                    "end_user_id": end_user_id,
+                    "member": member,
+                    "end_user_organization_id": end_user_organization_id,
                 },
                 timeout_seconds,
             ),
@@ -4469,8 +5138,10 @@ class AsyncOperationMethods(ABC):
         project_id: str,
         knowledge_base_id: str,
         file_id: str,
-        end_user_id: str,
+        principal_type: Literal["end_user", "group", "end_user_organization", "everyone"],
+        principal_id: str | None,
         granted: bool,
+        end_user_organization_id: str | None = None,
         timeout_seconds: float | None = None,
     ) -> SetFileGrantOutput:
         return cast(
@@ -4481,8 +5152,10 @@ class AsyncOperationMethods(ABC):
                     "project_id": project_id,
                     "knowledge_base_id": knowledge_base_id,
                     "file_id": file_id,
-                    "end_user_id": end_user_id,
+                    "principal_type": principal_type,
+                    "principal_id": principal_id,
                     "granted": granted,
+                    "end_user_organization_id": end_user_organization_id,
                 },
                 timeout_seconds,
             ),
@@ -4528,6 +5201,23 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def set_organization_member_role(
+        self,
+        *,
+        organization_id: str,
+        account_id: str,
+        role: Literal["owner", "member"],
+        timeout_seconds: float | None = None,
+    ) -> SetOrganizationMemberRoleOutput:
+        return cast(
+            "SetOrganizationMemberRoleOutput",
+            await self._call_operation(
+                "set_organization_member_role",
+                {"organization_id": organization_id, "account_id": account_id, "role": role},
+                timeout_seconds,
+            ),
+        )
+
     async def set_project_customer_key(
         self,
         *,
@@ -4540,6 +5230,95 @@ class AsyncOperationMethods(ABC):
             await self._call_operation(
                 "set_project_customer_key",
                 {"project_id": project_id, "key_arn": key_arn},
+                timeout_seconds,
+            ),
+        )
+
+    async def set_source_end_user_identity(
+        self,
+        *,
+        project_id: str,
+        source_id: str,
+        external_id: str,
+        end_user_id: str,
+        end_user_organization_id: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> SetSourceEndUserIdentityOutput:
+        return cast(
+            "SetSourceEndUserIdentityOutput",
+            await self._call_operation(
+                "set_source_end_user_identity",
+                {
+                    "project_id": project_id,
+                    "source_id": source_id,
+                    "external_id": external_id,
+                    "end_user_id": end_user_id,
+                    "end_user_organization_id": end_user_organization_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    async def set_spend_budget(
+        self,
+        *,
+        organization_id: str,
+        spend_budget_usd: float,
+        timeout_seconds: float | None = None,
+    ) -> SetSpendBudgetOutput:
+        return cast(
+            "SetSpendBudgetOutput",
+            await self._call_operation(
+                "set_spend_budget",
+                {"organization_id": organization_id, "spend_budget_usd": spend_budget_usd},
+                timeout_seconds,
+            ),
+        )
+
+    async def set_unit_cap(
+        self,
+        *,
+        organization_id: str,
+        unit: Literal[
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ],
+        monthly_limit: int,
+        action: Literal["stop", "alert"],
+        timeout_seconds: float | None = None,
+    ) -> SetUnitCapOutput:
+        return cast(
+            "SetUnitCapOutput",
+            await self._call_operation(
+                "set_unit_cap",
+                {
+                    "organization_id": organization_id,
+                    "unit": unit,
+                    "monthly_limit": monthly_limit,
+                    "action": action,
+                },
                 timeout_seconds,
             ),
         )
@@ -4583,7 +5362,7 @@ class AsyncOperationMethods(ABC):
         stored_memory_id: str,
         trust_level: Literal["confirmed", "likely", "disputed", "not_kept"],
         type: Literal["event", "fact", "plan", "procedure"] | None = None,
-        scope: Literal["end_user", "team", "company"] | None = None,
+        scope: Literal["end_user", "group", "end_user_organization", "company"] | None = None,
         owner_id: str | None = None,
         expires_at: str | Omitted | None = OMITTED,
         over_file: bool | None = None,
@@ -4616,7 +5395,7 @@ class AsyncOperationMethods(ABC):
         review_id: str,
         trust_level: Literal["confirmed", "likely", "disputed", "not_kept"],
         type: Literal["event", "fact", "plan", "procedure"] | None = None,
-        scope: Literal["end_user", "team", "company"] | None = None,
+        scope: Literal["end_user", "group", "end_user_organization", "company"] | None = None,
         owner_id: str | None = None,
         timeout_seconds: float | None = None,
     ) -> SettleMemoryReviewOutput:
@@ -4681,12 +5460,20 @@ class AsyncOperationMethods(ABC):
         email: str,
         password: str,
         name: str,
+        organization_invitation: str | None = None,
         timeout_seconds: float | None = None,
     ) -> SignUpOutput:
         return cast(
             "SignUpOutput",
             await self._call_operation(
-                "sign_up", {"email": email, "password": password, "name": name}, timeout_seconds
+                "sign_up",
+                {
+                    "email": email,
+                    "password": password,
+                    "name": name,
+                    "organization_invitation": organization_invitation,
+                },
+                timeout_seconds,
             ),
         )
 
@@ -4724,7 +5511,8 @@ class AsyncOperationMethods(ABC):
         sent_at: str | None = None,
         conversation_id: str | None = None,
         end_user_id: str | None = None,
-        team_id: str | None = None,
+        end_user_organization_id: str | None = None,
+        group_id: str | None = None,
         private: bool | None = None,
         sorting: Literal["full", "rules_only", "as_given"] | None = None,
         timeout_seconds: float | None = None,
@@ -4742,7 +5530,8 @@ class AsyncOperationMethods(ABC):
                     "sent_at": sent_at,
                     "conversation_id": conversation_id,
                     "end_user_id": end_user_id,
-                    "team_id": team_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "group_id": group_id,
                     "private": private,
                     "sorting": sorting,
                 },
@@ -4763,6 +5552,22 @@ class AsyncOperationMethods(ABC):
             await self._call_operation(
                 "start_memory_source_sign_in",
                 {"project_id": project_id, "memory_id": memory_id, "source_id": source_id},
+                timeout_seconds,
+            ),
+        )
+
+    async def start_payment_setup(
+        self,
+        *,
+        organization_id: str,
+        pricing_tier: Literal["pro", "team", "enterprise"],
+        timeout_seconds: float | None = None,
+    ) -> StartPaymentSetupOutput:
+        return cast(
+            "StartPaymentSetupOutput",
+            await self._call_operation(
+                "start_payment_setup",
+                {"organization_id": organization_id, "pricing_tier": pricing_tier},
                 timeout_seconds,
             ),
         )

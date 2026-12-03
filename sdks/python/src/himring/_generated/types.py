@@ -12,10 +12,16 @@ __all__ = [
     "AddDatabaseMigrationOutput",
     "AddMessagesInput",
     "AddMessagesInputItemsItemConversation",
+    "AddMessagesInputItemsItemConversationAccessListItemOption1",
+    "AddMessagesInputItemsItemConversationAccessListItemOption2",
     "AddMessagesInputItemsItemConversationTurnsItem",
     "AddMessagesInputItemsItemDeletion",
     "AddMessagesInputItemsItemMessage",
+    "AddMessagesInputItemsItemMessageAccessListItemOption1",
+    "AddMessagesInputItemsItemMessageAccessListItemOption2",
     "AddMessagesInputItemsItemRecord",
+    "AddMessagesInputItemsItemRecordAccessListItemOption1",
+    "AddMessagesInputItemsItemRecordAccessListItemOption2",
     "AddMessagesOutput",
     "AddMessagesOutputResultsItem",
     "AnswerQuestionInput",
@@ -72,6 +78,19 @@ __all__ = [
     "CancelUploadOutputFileUnreadPartsItemFailure",
     "ChangeAccountPasswordInput",
     "ChangeAccountPasswordOutput",
+    "ChangePricingTierInput",
+    "ChangePricingTierOutput",
+    "ChangePricingTierOutputBilling",
+    "ChangePricingTierOutputBillingAllowancesItem",
+    "ChangePricingTierOutputBillingEntitlements",
+    "ChangePricingTierOutputBillingFeeWaiver",
+    "ChangePricingTierOutputBillingHeldWorkItem",
+    "ChangePricingTierOutputBillingIdleResourcesItem",
+    "ChangePricingTierOutputBillingSandboxOveragesItem",
+    "ChangePricingTierOutputBillingSelfServePrices",
+    "ChangePricingTierOutputBillingSelfServePricesPro",
+    "ChangePricingTierOutputBillingSelfServePricesTeam",
+    "ChangePricingTierOutputBillingUnitCapsItem",
     "ChangeTableColumnsInput",
     "ChangeTableColumnsInputChangesItemAdd",
     "ChangeTableColumnsInputChangesItemAddDefaultCurrentDate",
@@ -107,6 +126,7 @@ __all__ = [
     "CompactDatabaseOutput",
     "CompactDatabaseOutputCompaction",
     "CompactDatabaseOutputCreatedBy",
+    "CompactDatabaseOutputIdlePause",
     "CompactDatabaseOutputSize",
     "CompareIndexSearchInput",
     "CompareIndexSearchInputBm25",
@@ -213,7 +233,14 @@ __all__ = [
     "CreateDatabaseOutput",
     "CreateDatabaseOutputCompaction",
     "CreateDatabaseOutputCreatedBy",
+    "CreateDatabaseOutputIdlePause",
     "CreateDatabaseOutputSize",
+    "CreateEndUserGroupInput",
+    "CreateEndUserGroupOutput",
+    "CreateEndUserInput",
+    "CreateEndUserOrganizationInput",
+    "CreateEndUserOrganizationOutput",
+    "CreateEndUserOutput",
     "CreateIndexInput",
     "CreateIndexInputConfig",
     "CreateIndexInputConfigBm25",
@@ -222,14 +249,19 @@ __all__ = [
     "CreateIndexInputConfigSynonymsItemOption2",
     "CreateIndexOutput",
     "CreateIndexOutputCreatedBy",
+    "CreateIndexOutputIdlePause",
     "CreateKnowledgeBaseInput",
     "CreateKnowledgeBaseOutput",
+    "CreateKnowledgeBaseOutputBillingHold",
     "CreateKnowledgeBaseOutputCreatedBy",
+    "CreateKnowledgeBaseOutputIdlePause",
     "CreateMemorySourceInput",
     "CreateMemorySourceOutput",
     "CreateMemorySourceOutputCreatedBy",
     "CreateMemorySourceOutputLastError",
     "CreateMemorySourceOutputSignIn",
+    "CreateOrganizationInput",
+    "CreateOrganizationOutput",
     "CreateProjectInput",
     "CreateProjectOutput",
     "CreateSourceInput",
@@ -260,7 +292,12 @@ __all__ = [
     "DeleteDatabaseOutput",
     "DeleteDatabaseOutputCompaction",
     "DeleteDatabaseOutputCreatedBy",
+    "DeleteDatabaseOutputIdlePause",
     "DeleteDatabaseOutputSize",
+    "DeleteEndUserGroupInput",
+    "DeleteEndUserGroupOutput",
+    "DeleteEndUserOrganizationInput",
+    "DeleteEndUserOrganizationOutput",
     "DeleteFileInput",
     "DeleteFileOutput",
     "DeleteFileOutputFailure",
@@ -269,16 +306,21 @@ __all__ = [
     "DeleteIndexInput",
     "DeleteIndexOutput",
     "DeleteIndexOutputCreatedBy",
+    "DeleteIndexOutputIdlePause",
     "DeleteIndexRecordInput",
     "DeleteIndexRecordOutput",
     "DeleteKnowledgeBaseInput",
     "DeleteKnowledgeBaseOutput",
+    "DeleteKnowledgeBaseOutputBillingHold",
     "DeleteKnowledgeBaseOutputCreatedBy",
+    "DeleteKnowledgeBaseOutputIdlePause",
     "DeleteMemoryInput",
     "DeleteMemoryOutput",
+    "DeleteMemoryOutputBillingHold",
     "DeleteMemoryOutputCheckedKnowledgeBases",
     "DeleteMemoryOutputCheckedKnowledgeBasesLeftOutItem",
     "DeleteMemoryOutputCreatedBy",
+    "DeleteMemoryOutputIdlePause",
     "DeleteMemoryOutputSettings",
     "DeleteMemoryOutputSettingsAgentPermissions",
     "DeleteMemoryOutputSettingsCueWeights",
@@ -292,6 +334,8 @@ __all__ = [
     "DeleteMemorySourceOutputCreatedBy",
     "DeleteMemorySourceOutputLastError",
     "DeleteMemorySourceOutputSignIn",
+    "DeleteOrganizationInput",
+    "DeleteOrganizationOutput",
     "DeleteProjectInput",
     "DeleteProjectOutput",
     "DeleteSavedQueryInput",
@@ -354,9 +398,11 @@ __all__ = [
     "EnableMemoryInputCueWeightsStatementKind",
     "EnableMemoryInputSubjectsItem",
     "EnableMemoryOutput",
+    "EnableMemoryOutputBillingHold",
     "EnableMemoryOutputCheckedKnowledgeBases",
     "EnableMemoryOutputCheckedKnowledgeBasesLeftOutItem",
     "EnableMemoryOutputCreatedBy",
+    "EnableMemoryOutputIdlePause",
     "EnableMemoryOutputSettings",
     "EnableMemoryOutputSettingsAgentPermissions",
     "EnableMemoryOutputSettingsCueWeights",
@@ -385,6 +431,21 @@ __all__ = [
     "ForgetMemoryOutputSourcesItem",
     "GetAccountPhotoInput",
     "GetAccountPhotoOutput",
+    "GetBillingInput",
+    "GetBillingOutput",
+    "GetBillingOutputBilling",
+    "GetBillingOutputBillingAllowancesItem",
+    "GetBillingOutputBillingEntitlements",
+    "GetBillingOutputBillingFeeWaiver",
+    "GetBillingOutputBillingHeldWorkItem",
+    "GetBillingOutputBillingIdleResourcesItem",
+    "GetBillingOutputBillingSandboxOveragesItem",
+    "GetBillingOutputBillingSelfServePrices",
+    "GetBillingOutputBillingSelfServePricesPro",
+    "GetBillingOutputBillingSelfServePricesTeam",
+    "GetBillingOutputBillingUnitCapsItem",
+    "GetBillingWebhookInput",
+    "GetBillingWebhookOutput",
     "GetCorrectionInput",
     "GetCorrectionOutput",
     "GetCorrectionOutputAfter",
@@ -413,11 +474,20 @@ __all__ = [
     "GetDatabaseOutput",
     "GetDatabaseOutputCompaction",
     "GetDatabaseOutputCreatedBy",
+    "GetDatabaseOutputIdlePause",
     "GetDatabaseOutputSize",
     "GetDatabaseSyncAccessInput",
     "GetDatabaseSyncAccessOutput",
     "GetDownloadLinkInput",
     "GetDownloadLinkOutput",
+    "GetEndUserErasureInput",
+    "GetEndUserErasureOutput",
+    "GetEndUserGroupInput",
+    "GetEndUserGroupOutput",
+    "GetEndUserInput",
+    "GetEndUserOrganizationInput",
+    "GetEndUserOrganizationOutput",
+    "GetEndUserOutput",
     "GetFileInput",
     "GetFileOutput",
     "GetFileOutputFailure",
@@ -456,6 +526,7 @@ __all__ = [
     "GetIndexInput",
     "GetIndexOutput",
     "GetIndexOutputCreatedBy",
+    "GetIndexOutputIdlePause",
     "GetIndexRecordInput",
     "GetIndexRecordOutput",
     "GetIndexStatsInput",
@@ -464,8 +535,10 @@ __all__ = [
     "GetIndexStatsOutputVectorFieldsItem",
     "GetKnowledgeBaseInput",
     "GetKnowledgeBaseOutput",
+    "GetKnowledgeBaseOutputBillingHold",
     "GetKnowledgeBaseOutputCreatedBy",
     "GetKnowledgeBaseOutputFileProgress",
+    "GetKnowledgeBaseOutputIdlePause",
     "GetMemoryContextInput",
     "GetMemoryContextOutput",
     "GetMemoryContextOutputMemoriesItem",
@@ -480,9 +553,11 @@ __all__ = [
     "GetMemoryContextOutputMemoriesItemSourcesItem",
     "GetMemoryInput",
     "GetMemoryOutput",
+    "GetMemoryOutputBillingHold",
     "GetMemoryOutputCheckedKnowledgeBases",
     "GetMemoryOutputCheckedKnowledgeBasesLeftOutItem",
     "GetMemoryOutputCreatedBy",
+    "GetMemoryOutputIdlePause",
     "GetMemoryOutputProgress",
     "GetMemoryOutputSettings",
     "GetMemoryOutputSettingsAgentPermissions",
@@ -507,6 +582,8 @@ __all__ = [
     "GetMessageOutput",
     "GetMessageOutputMemoriesItem",
     "GetMessageOutputTurnsItem",
+    "GetOrganizationInput",
+    "GetOrganizationOutput",
     "GetProjectEncryptionInput",
     "GetProjectEncryptionOutput",
     "GetProjectEncryptionOutputCustomerKey",
@@ -614,10 +691,16 @@ __all__ = [
     "ImportSavedQuestionsOutputSavedQuestionsItemPassageCitationWebPage",
     "IngestItemsInput",
     "IngestItemsInputItemsItemConversation",
+    "IngestItemsInputItemsItemConversationAccessListItemOption1",
+    "IngestItemsInputItemsItemConversationAccessListItemOption2",
     "IngestItemsInputItemsItemConversationTurnsItem",
     "IngestItemsInputItemsItemDeletion",
     "IngestItemsInputItemsItemMessage",
+    "IngestItemsInputItemsItemMessageAccessListItemOption1",
+    "IngestItemsInputItemsItemMessageAccessListItemOption2",
     "IngestItemsInputItemsItemRecord",
+    "IngestItemsInputItemsItemRecordAccessListItemOption1",
+    "IngestItemsInputItemsItemRecordAccessListItemOption2",
     "IngestItemsOutput",
     "IngestItemsOutputResultsItem",
     "InsertTableRowInput",
@@ -666,6 +749,9 @@ __all__ = [
     "ListApiKeysOutputApiKeysItemPermissionsIndexes",
     "ListApiKeysOutputApiKeysItemPermissionsKnowledgeBases",
     "ListApiKeysOutputApiKeysItemPermissionsMemory",
+    "ListBillingWebhookDeliveriesInput",
+    "ListBillingWebhookDeliveriesOutput",
+    "ListBillingWebhookDeliveriesOutputDeliveriesItem",
     "ListCorrectionPassesInput",
     "ListCorrectionPassesOutput",
     "ListCorrectionPassesOutputPassesItem",
@@ -706,14 +792,26 @@ __all__ = [
     "ListDatabasesOutputDatabasesItem",
     "ListDatabasesOutputDatabasesItemCompaction",
     "ListDatabasesOutputDatabasesItemCreatedBy",
+    "ListDatabasesOutputDatabasesItemIdlePause",
     "ListDatabasesOutputDatabasesItemSize",
     "ListDevicesInput",
     "ListDevicesOutput",
     "ListDevicesOutputDevicesItem",
+    "ListEndUserGroupMembersInput",
+    "ListEndUserGroupMembersOutput",
+    "ListEndUserGroupsInput",
+    "ListEndUserGroupsOutput",
+    "ListEndUserGroupsOutputGroupsItem",
+    "ListEndUserOrganizationsInput",
+    "ListEndUserOrganizationsOutput",
+    "ListEndUserOrganizationsOutputOrganizationsItem",
     "ListEndUsersInput",
     "ListEndUsersOutput",
+    "ListEndUsersOutputEndUsersItem",
     "ListFileGrantsInput",
     "ListFileGrantsOutput",
+    "ListFileGrantsOutputGrantsItemOption1",
+    "ListFileGrantsOutputGrantsItemOption2",
     "ListFileVersionsInput",
     "ListFileVersionsOutput",
     "ListFileVersionsOutputVersionsItem",
@@ -749,13 +847,16 @@ __all__ = [
     "ListIndexesOutput",
     "ListIndexesOutputIndexesItem",
     "ListIndexesOutputIndexesItemCreatedBy",
+    "ListIndexesOutputIndexesItemIdlePause",
     "ListInvitationsInput",
     "ListInvitationsOutput",
     "ListInvitationsOutputInvitationsItem",
     "ListKnowledgeBasesInput",
     "ListKnowledgeBasesOutput",
     "ListKnowledgeBasesOutputKnowledgeBasesItem",
+    "ListKnowledgeBasesOutputKnowledgeBasesItemBillingHold",
     "ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy",
+    "ListKnowledgeBasesOutputKnowledgeBasesItemIdlePause",
     "ListLearnedChangesInput",
     "ListLearnedChangesOutput",
     "ListLearnedChangesOutputLearnedChangesItem",
@@ -811,6 +912,9 @@ __all__ = [
     "ListOperationsOutput",
     "ListOperationsOutputOperationsItem",
     "ListOperationsOutputOperationsItemKeyPermissionsItem",
+    "ListOrganizationsInput",
+    "ListOrganizationsOutput",
+    "ListOrganizationsOutputOrganizationsItem",
     "ListProjectsInput",
     "ListProjectsOutput",
     "ListProjectsOutputProjectsItem",
@@ -891,6 +995,9 @@ __all__ = [
     "ListScorecardsOutputScorecardsItemConfigurationSettingsSynonymsItemOption2",
     "ListScorecardsOutputScorecardsItemHeldBack",
     "ListScorecardsOutputScorecardsItemTuning",
+    "ListSourceEndUserIdentitiesInput",
+    "ListSourceEndUserIdentitiesOutput",
+    "ListSourceEndUserIdentitiesOutputIdentitiesItem",
     "ListSourceItemsInput",
     "ListSourceItemsOutput",
     "ListSourceItemsOutputItemsItem",
@@ -930,6 +1037,8 @@ __all__ = [
     "ListVersionBlocksOutputBlocksItemPlace",
     "MintDeviceTokenInput",
     "MintDeviceTokenOutput",
+    "MoveProjectInput",
+    "MoveProjectOutput",
     "PreviewCreateTableInput",
     "PreviewCreateTableInputColumnsItem",
     "PreviewCreateTableInputColumnsItemDefaultCurrentDate",
@@ -1019,6 +1128,8 @@ __all__ = [
     "RecallMemoriesOutputMemoriesItemReplacedBy",
     "RecallMemoriesOutputMemoriesItemReplacesItem",
     "RecallMemoriesOutputMemoriesItemSourcesItem",
+    "ReceiveBillingWebhookInput",
+    "ReceiveBillingWebhookOutput",
     "RecordAnswerEventsInput",
     "RecordAnswerEventsInputEventsItem",
     "RecordAnswerEventsOutput",
@@ -1031,6 +1142,8 @@ __all__ = [
     "RegenerateBackupCodesOutput",
     "RemoveAccountPhotoInput",
     "RemoveAccountPhotoOutput",
+    "RemoveBillingWebhookInput",
+    "RemoveBillingWebhookOutput",
     "RemoveMemberInput",
     "RemoveMemberOutput",
     "RemoveMemoryWebhookInput",
@@ -1039,10 +1152,30 @@ __all__ = [
     "RemoveProjectCustomerKeyOutput",
     "RemoveProjectCustomerKeyOutputCustomerKey",
     "RemoveProjectCustomerKeyOutputRotation",
+    "RemoveUnitCapInput",
+    "RemoveUnitCapOutput",
+    "RemoveUnitCapOutputBilling",
+    "RemoveUnitCapOutputBillingAllowancesItem",
+    "RemoveUnitCapOutputBillingEntitlements",
+    "RemoveUnitCapOutputBillingFeeWaiver",
+    "RemoveUnitCapOutputBillingHeldWorkItem",
+    "RemoveUnitCapOutputBillingIdleResourcesItem",
+    "RemoveUnitCapOutputBillingSandboxOveragesItem",
+    "RemoveUnitCapOutputBillingSelfServePrices",
+    "RemoveUnitCapOutputBillingSelfServePricesPro",
+    "RemoveUnitCapOutputBillingSelfServePricesTeam",
+    "RemoveUnitCapOutputBillingUnitCapsItem",
+    "RenameEndUserGroupInput",
+    "RenameEndUserGroupOutput",
+    "RenameEndUserOrganizationInput",
+    "RenameEndUserOrganizationOutput",
+    "RenameOrganizationInput",
+    "RenameOrganizationOutput",
     "RestoreDatabaseInput",
     "RestoreDatabaseOutput",
     "RestoreDatabaseOutputCompaction",
     "RestoreDatabaseOutputCreatedBy",
+    "RestoreDatabaseOutputIdlePause",
     "RestoreDatabaseOutputSize",
     "RestoreFileInput",
     "RestoreFileOutput",
@@ -1052,18 +1185,24 @@ __all__ = [
     "RestoreIndexInput",
     "RestoreIndexOutput",
     "RestoreIndexOutputCreatedBy",
+    "RestoreIndexOutputIdlePause",
     "RestoreIndexSnapshotInput",
     "RestoreIndexSnapshotOutput",
     "RestoreIndexSnapshotOutputIndex",
     "RestoreIndexSnapshotOutputIndexCreatedBy",
+    "RestoreIndexSnapshotOutputIndexIdlePause",
     "RestoreKnowledgeBaseInput",
     "RestoreKnowledgeBaseOutput",
+    "RestoreKnowledgeBaseOutputBillingHold",
     "RestoreKnowledgeBaseOutputCreatedBy",
+    "RestoreKnowledgeBaseOutputIdlePause",
     "RestoreMemoryInput",
     "RestoreMemoryOutput",
+    "RestoreMemoryOutputBillingHold",
     "RestoreMemoryOutputCheckedKnowledgeBases",
     "RestoreMemoryOutputCheckedKnowledgeBasesLeftOutItem",
     "RestoreMemoryOutputCreatedBy",
+    "RestoreMemoryOutputIdlePause",
     "RestoreMemoryOutputSettings",
     "RestoreMemoryOutputSettingsAgentPermissions",
     "RestoreMemoryOutputSettingsCueWeights",
@@ -1072,6 +1211,19 @@ __all__ = [
     "RestoreMemoryOutputSettingsSubjectsItem",
     "RestoreProjectInput",
     "RestoreProjectOutput",
+    "ResumeIdleResourceInput",
+    "ResumeIdleResourceOutput",
+    "ResumeIdleResourceOutputBilling",
+    "ResumeIdleResourceOutputBillingAllowancesItem",
+    "ResumeIdleResourceOutputBillingEntitlements",
+    "ResumeIdleResourceOutputBillingFeeWaiver",
+    "ResumeIdleResourceOutputBillingHeldWorkItem",
+    "ResumeIdleResourceOutputBillingIdleResourcesItem",
+    "ResumeIdleResourceOutputBillingSandboxOveragesItem",
+    "ResumeIdleResourceOutputBillingSelfServePrices",
+    "ResumeIdleResourceOutputBillingSelfServePricesPro",
+    "ResumeIdleResourceOutputBillingSelfServePricesTeam",
+    "ResumeIdleResourceOutputBillingUnitCapsItem",
     "ReviewFlaggedQuestionsInput",
     "ReviewFlaggedQuestionsOutput",
     "RevokeApiKeyInput",
@@ -1179,20 +1331,56 @@ __all__ = [
     "SendMemoryFeedbackOutput",
     "SetAccountPhotoInput",
     "SetAccountPhotoOutput",
+    "SetBillingWebhookInput",
+    "SetBillingWebhookOutput",
     "SetDatabaseSyncAccessInput",
     "SetDatabaseSyncAccessOutput",
     "SetDatabaseSyncInput",
     "SetDatabaseSyncOutput",
+    "SetEndUserGroupChildInput",
+    "SetEndUserGroupChildOutput",
+    "SetEndUserGroupMemberInput",
+    "SetEndUserGroupMemberOutput",
     "SetFileGrantInput",
     "SetFileGrantOutput",
     "SetIndexSyncInput",
     "SetIndexSyncOutput",
     "SetMemoryWebhookInput",
     "SetMemoryWebhookOutput",
+    "SetOrganizationMemberRoleInput",
+    "SetOrganizationMemberRoleOutput",
     "SetProjectCustomerKeyInput",
     "SetProjectCustomerKeyOutput",
     "SetProjectCustomerKeyOutputCustomerKey",
     "SetProjectCustomerKeyOutputRotation",
+    "SetSourceEndUserIdentityInput",
+    "SetSourceEndUserIdentityOutput",
+    "SetSpendBudgetInput",
+    "SetSpendBudgetOutput",
+    "SetSpendBudgetOutputBilling",
+    "SetSpendBudgetOutputBillingAllowancesItem",
+    "SetSpendBudgetOutputBillingEntitlements",
+    "SetSpendBudgetOutputBillingFeeWaiver",
+    "SetSpendBudgetOutputBillingHeldWorkItem",
+    "SetSpendBudgetOutputBillingIdleResourcesItem",
+    "SetSpendBudgetOutputBillingSandboxOveragesItem",
+    "SetSpendBudgetOutputBillingSelfServePrices",
+    "SetSpendBudgetOutputBillingSelfServePricesPro",
+    "SetSpendBudgetOutputBillingSelfServePricesTeam",
+    "SetSpendBudgetOutputBillingUnitCapsItem",
+    "SetUnitCapInput",
+    "SetUnitCapOutput",
+    "SetUnitCapOutputBilling",
+    "SetUnitCapOutputBillingAllowancesItem",
+    "SetUnitCapOutputBillingEntitlements",
+    "SetUnitCapOutputBillingFeeWaiver",
+    "SetUnitCapOutputBillingHeldWorkItem",
+    "SetUnitCapOutputBillingIdleResourcesItem",
+    "SetUnitCapOutputBillingSandboxOveragesItem",
+    "SetUnitCapOutputBillingSelfServePrices",
+    "SetUnitCapOutputBillingSelfServePricesPro",
+    "SetUnitCapOutputBillingSelfServePricesTeam",
+    "SetUnitCapOutputBillingUnitCapsItem",
     "SettleFlaggedQuestionInput",
     "SettleFlaggedQuestionOutput",
     "SettleFlaggedQuestionOutputAnswer",
@@ -1250,6 +1438,8 @@ __all__ = [
     "SortMessageOutputMemoriesItemPlan",
     "StartMemorySourceSignInInput",
     "StartMemorySourceSignInOutput",
+    "StartPaymentSetupInput",
+    "StartPaymentSetupOutput",
     "StartSourceSignInInput",
     "StartSourceSignInOutput",
     "SuggestIndexTermsInput",
@@ -1296,6 +1486,7 @@ __all__ = [
     "UpdateDatabaseOutput",
     "UpdateDatabaseOutputCompaction",
     "UpdateDatabaseOutputCreatedBy",
+    "UpdateDatabaseOutputIdlePause",
     "UpdateDatabaseOutputSize",
     "UpdateIndexInput",
     "UpdateIndexInputBm25",
@@ -1304,9 +1495,12 @@ __all__ = [
     "UpdateIndexInputSynonymsItemOption2",
     "UpdateIndexOutput",
     "UpdateIndexOutputCreatedBy",
+    "UpdateIndexOutputIdlePause",
     "UpdateKnowledgeBaseInput",
     "UpdateKnowledgeBaseOutput",
+    "UpdateKnowledgeBaseOutputBillingHold",
     "UpdateKnowledgeBaseOutputCreatedBy",
+    "UpdateKnowledgeBaseOutputIdlePause",
     "UpdateMemoryInput",
     "UpdateMemoryInputAgentPermissions",
     "UpdateMemoryInputCueWeights",
@@ -1314,9 +1508,11 @@ __all__ = [
     "UpdateMemoryInputCueWeightsStatementKind",
     "UpdateMemoryInputSubjectsItem",
     "UpdateMemoryOutput",
+    "UpdateMemoryOutputBillingHold",
     "UpdateMemoryOutputCheckedKnowledgeBases",
     "UpdateMemoryOutputCheckedKnowledgeBasesLeftOutItem",
     "UpdateMemoryOutputCreatedBy",
+    "UpdateMemoryOutputIdlePause",
     "UpdateMemoryOutputSettings",
     "UpdateMemoryOutputSettingsAgentPermissions",
     "UpdateMemoryOutputSettingsCueWeights",
@@ -1380,13 +1576,11 @@ class AcceptInvitationInput(TypedDict):
 class AcceptInvitationOutput(TypedDict):
     id: str
     name: str
-    region: str
     role: Literal["owner", "member"] | str | None
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
     deleted_at: str | None
-    purge_after: str | None
-    sirannon_url: str
-    narsil_url: str
 
 
 class _AddDatabaseMigrationInputRequired(TypedDict):
@@ -1405,6 +1599,16 @@ class AddDatabaseMigrationOutput(TypedDict):
     name: str
     sql: str
     added_at: str
+
+
+class AddMessagesInputItemsItemConversationAccessListItemOption1(TypedDict):
+    principal_type: Literal["everyone"]
+    principal_id: None
+
+
+class AddMessagesInputItemsItemConversationAccessListItemOption2(TypedDict):
+    principal_type: Literal["end_user", "group", "end_user_organization"]
+    principal_id: str
 
 
 class _AddMessagesInputItemsItemConversationTurnsItemRequired(TypedDict):
@@ -1431,12 +1635,28 @@ class _AddMessagesInputItemsItemConversationRequired(TypedDict):
 class AddMessagesInputItemsItemConversation(
     _AddMessagesInputItemsItemConversationRequired, total=False
 ):
+    access_list: Sequence[
+        AddMessagesInputItemsItemConversationAccessListItemOption1
+        | AddMessagesInputItemsItemConversationAccessListItemOption2
+    ]
+    source_external_access_ids: Sequence[str]
     title: str
     address: str
     occurred_at: str
     end_user_id: str
-    team_id: str
+    end_user_organization_id: str
+    group_id: str
     private: bool
+
+
+class AddMessagesInputItemsItemMessageAccessListItemOption1(TypedDict):
+    principal_type: Literal["everyone"]
+    principal_id: None
+
+
+class AddMessagesInputItemsItemMessageAccessListItemOption2(TypedDict):
+    principal_type: Literal["end_user", "group", "end_user_organization"]
+    principal_id: str
 
 
 class _AddMessagesInputItemsItemMessageRequired(TypedDict):
@@ -1450,14 +1670,30 @@ class _AddMessagesInputItemsItemMessageRequired(TypedDict):
 
 
 class AddMessagesInputItemsItemMessage(_AddMessagesInputItemsItemMessageRequired, total=False):
+    access_list: Sequence[
+        AddMessagesInputItemsItemMessageAccessListItemOption1
+        | AddMessagesInputItemsItemMessageAccessListItemOption2
+    ]
+    source_external_access_ids: Sequence[str]
     conversation_title: str
     address: str
     author_kind: Literal["staff", "agent", "end_user", "outsider"]
     reply_to: str
     reactions: int
     end_user_id: str
-    team_id: str
+    end_user_organization_id: str
+    group_id: str
     private: bool
+
+
+class AddMessagesInputItemsItemRecordAccessListItemOption1(TypedDict):
+    principal_type: Literal["everyone"]
+    principal_id: None
+
+
+class AddMessagesInputItemsItemRecordAccessListItemOption2(TypedDict):
+    principal_type: Literal["end_user", "group", "end_user_organization"]
+    principal_id: str
 
 
 class _AddMessagesInputItemsItemRecordRequired(TypedDict):
@@ -1468,9 +1704,15 @@ class _AddMessagesInputItemsItemRecordRequired(TypedDict):
 
 
 class AddMessagesInputItemsItemRecord(_AddMessagesInputItemsItemRecordRequired, total=False):
+    access_list: Sequence[
+        AddMessagesInputItemsItemRecordAccessListItemOption1
+        | AddMessagesInputItemsItemRecordAccessListItemOption2
+    ]
+    source_external_access_ids: Sequence[str]
     title: str
     address: str
     end_user_id: str
+    end_user_organization_id: str
 
 
 class AddMessagesInputItemsItemDeletion(TypedDict):
@@ -1512,6 +1754,7 @@ class AnswerQuestionInput(_AnswerQuestionInputRequired, total=False):
     folder: str
     metadata: Mapping[str, str | Sequence[str]]
     end_user_id: str
+    end_user_organization_id: str
     call_id: str
 
 
@@ -1862,7 +2105,7 @@ class CancelUploadOutputFile(TypedDict):
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"] | str
+    status: Literal["queued", "processing", "indexing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -1907,6 +2150,184 @@ class ChangeAccountPasswordInput(TypedDict):
 
 class ChangeAccountPasswordOutput(TypedDict):
     saved: Literal[True]
+
+
+class _ChangePricingTierInputRequired(TypedDict):
+    organization_id: str
+    pricing_tier: Literal["sandbox", "pro", "team"]
+
+
+class ChangePricingTierInput(_ChangePricingTierInputRequired, total=False):
+    billing_interval: Literal["month", "year"]
+
+
+class ChangePricingTierOutputBillingSelfServePricesPro(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class ChangePricingTierOutputBillingSelfServePricesTeam(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class ChangePricingTierOutputBillingSelfServePrices(TypedDict):
+    pro: ChangePricingTierOutputBillingSelfServePricesPro
+    team: ChangePricingTierOutputBillingSelfServePricesTeam
+
+
+class ChangePricingTierOutputBillingFeeWaiver(TypedDict):
+    months: float
+    starts_at: str
+    ends_at: str
+
+
+class ChangePricingTierOutputBillingUnitCapsItem(TypedDict):
+    unit: (
+        Literal[
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    monthly_limit: float
+    action: Literal["stop", "alert"] | str
+    used: float
+    alerted_percent: float
+
+
+class ChangePricingTierOutputBillingSandboxOveragesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    measure: Literal["count", "bytes", "documents"] | str
+    used: float
+    limit: float
+    project_id: str | None
+    resource_id: str | None
+    name: str | None
+
+
+class ChangePricingTierOutputBillingAllowancesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    count: float
+    bytes: float | None
+    used: float
+
+
+class ChangePricingTierOutputBillingHeldWorkItem(TypedDict):
+    knowledge_base_id: str
+    project_id: str
+    product: Literal["knowledge_base", "memory"] | str
+    name: str
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class ChangePricingTierOutputBillingIdleResourcesItem(TypedDict):
+    resource_id: str
+    kind: Literal["database", "index", "knowledge_base", "memory"] | str
+    project_id: str
+    name: str
+    paused_at: str
+    deletes_at: str
+
+
+class ChangePricingTierOutputBillingEntitlements(TypedDict):
+    regions: Literal["us_only", "every_region"] | str
+    replicas: bool
+    pauses_idle_resources: bool
+    support: Literal["community", "email", "priority_email", "around_the_clock"] | str
+    member_limit: float | None
+    project_limit: float | None
+
+
+class _ChangePricingTierOutputBillingRequired(TypedDict):
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
+    has_payment_method: bool
+    period: str
+    spend_budget_usd: float
+    spent_usd: float
+    held_usd: float
+    monthly_minimum_usd: float
+    annual_fee_usd: float | None
+    self_serve_prices: ChangePricingTierOutputBillingSelfServePrices
+    paid_usd: float
+    credit_usd: float
+    mid_month_threshold_usd: float | None
+    unit_caps: list[ChangePricingTierOutputBillingUnitCapsItem]
+    allowances: list[ChangePricingTierOutputBillingAllowancesItem]
+    held_work: list[ChangePricingTierOutputBillingHeldWorkItem]
+    idle_resources: list[ChangePricingTierOutputBillingIdleResourcesItem]
+    entitlements: ChangePricingTierOutputBillingEntitlements
+
+
+class ChangePricingTierOutputBilling(_ChangePricingTierOutputBillingRequired, total=False):
+    fee_waiver: ChangePricingTierOutputBillingFeeWaiver | None
+    sandbox_monthly_units: dict[str, int]
+    sandbox_overages: list[ChangePricingTierOutputBillingSandboxOveragesItem]
+
+
+class ChangePricingTierOutput(TypedDict):
+    billing: ChangePricingTierOutputBilling
 
 
 class ChangeTableColumnsInputChangesItemAddDefaultValue(TypedDict):
@@ -2170,6 +2591,11 @@ class CompactDatabaseInput(TypedDict):
     database_id: str
 
 
+class CompactDatabaseOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
 class CompactDatabaseOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
@@ -2193,7 +2619,9 @@ class CompactDatabaseOutputCompaction(TypedDict):
     failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
-class CompactDatabaseOutput(TypedDict):
+class _CompactDatabaseOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -2210,6 +2638,10 @@ class CompactDatabaseOutput(TypedDict):
     compaction: CompactDatabaseOutputCompaction | None
     sql_write_preview: bool
     sql_changed_rows_limit: float | None
+
+
+class CompactDatabaseOutput(_CompactDatabaseOutputRequired, total=False):
+    idle_pause: CompactDatabaseOutputIdlePause | None
 
 
 class CompareIndexSearchInputBm25(TypedDict, total=False):
@@ -2544,7 +2976,7 @@ class CompleteUploadOutputFile(TypedDict):
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"] | str
+    status: Literal["queued", "processing", "indexing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -2613,6 +3045,7 @@ class ConfirmSecondFactorSetupOutputSessionAccount(TypedDict):
     email: str
     name: str
     status: Literal["pending", "approved", "rejected"] | str
+    organization_creation_status: Literal["unrequested", "pending", "approved", "rejected"] | str
     created_at: str
     decided_at: str | None
     is_operator: bool
@@ -3273,12 +3706,19 @@ class _CreateDatabaseInputRequired(TypedDict):
 
 
 class CreateDatabaseInput(_CreateDatabaseInputRequired, total=False):
+    group_id: str
+    end_user_organization_id: str
     end_user_id: str
     device_sync: bool
     sync_limit_bytes: int
     migrations: Sequence[CreateDatabaseInputMigrationsItem]
     sql_write_preview: bool
     sql_changed_rows_limit: int | str | None
+
+
+class CreateDatabaseOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
 
 
 class CreateDatabaseOutputCreatedBy(TypedDict):
@@ -3304,7 +3744,9 @@ class CreateDatabaseOutputCompaction(TypedDict):
     failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
-class CreateDatabaseOutput(TypedDict):
+class _CreateDatabaseOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -3321,6 +3763,50 @@ class CreateDatabaseOutput(TypedDict):
     compaction: CreateDatabaseOutputCompaction | None
     sql_write_preview: bool
     sql_changed_rows_limit: float | None
+
+
+class CreateDatabaseOutput(_CreateDatabaseOutputRequired, total=False):
+    idle_pause: CreateDatabaseOutputIdlePause | None
+
+
+class _CreateEndUserInputRequired(TypedDict):
+    project_id: str
+    end_user_id: str
+
+
+class CreateEndUserInput(_CreateEndUserInputRequired, total=False):
+    end_user_organization_id: str
+
+
+class CreateEndUserOutput(TypedDict):
+    end_user_id: str
+    end_user_organization_id: str
+
+
+class CreateEndUserGroupInput(TypedDict):
+    project_id: str
+    end_user_organization_id: str
+    group_id: str
+    name: str
+
+
+class CreateEndUserGroupOutput(TypedDict):
+    id: str
+    name: str
+    deleting_at: str | None
+    end_user_organization_id: str
+
+
+class CreateEndUserOrganizationInput(TypedDict):
+    project_id: str
+    end_user_organization_id: str
+    name: str
+
+
+class CreateEndUserOrganizationOutput(TypedDict):
+    id: str
+    name: str
+    deleting_at: str | None
 
 
 class _CreateIndexInputConfigEmbeddingRequired(TypedDict):
@@ -3478,9 +3964,16 @@ class _CreateIndexInputRequired(TypedDict):
 
 
 class CreateIndexInput(_CreateIndexInputRequired, total=False):
+    group_id: str
+    end_user_organization_id: str
     end_user_id: str
     device_sync: bool
     sync_limit_bytes: int
+
+
+class CreateIndexOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
 
 
 class CreateIndexOutputCreatedBy(TypedDict):
@@ -3489,7 +3982,9 @@ class CreateIndexOutputCreatedBy(TypedDict):
     name: str
 
 
-class CreateIndexOutput(TypedDict):
+class _CreateIndexOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -3504,12 +3999,18 @@ class CreateIndexOutput(TypedDict):
     narsil_url: str
 
 
+class CreateIndexOutput(_CreateIndexOutputRequired, total=False):
+    idle_pause: CreateIndexOutputIdlePause | None
+
+
 class _CreateKnowledgeBaseInputRequired(TypedDict):
     project_id: str
     name: str
 
 
 class CreateKnowledgeBaseInput(_CreateKnowledgeBaseInputRequired, total=False):
+    group_id: str
+    end_user_organization_id: str
     end_user_id: str
     device_sync: bool
     sync_limit_bytes: int
@@ -3633,7 +4134,50 @@ class CreateKnowledgeBaseOutputCreatedBy(TypedDict):
     name: str
 
 
-class CreateKnowledgeBaseOutput(TypedDict):
+class CreateKnowledgeBaseOutputBillingHold(TypedDict):
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class CreateKnowledgeBaseOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
+class _CreateKnowledgeBaseOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -3651,6 +4195,11 @@ class CreateKnowledgeBaseOutput(TypedDict):
     live_index_id: str
     sirannon_url: str
     search_pending_since: str | None
+    billing_hold: CreateKnowledgeBaseOutputBillingHold | None
+
+
+class CreateKnowledgeBaseOutput(_CreateKnowledgeBaseOutputRequired, total=False):
+    idle_pause: CreateKnowledgeBaseOutputIdlePause | None
 
 
 class _CreateMemorySourceInputRequired(TypedDict):
@@ -3735,11 +4284,28 @@ class CreateMemorySourceOutput(TypedDict):
     webhook_secret: str | None
 
 
+class CreateOrganizationInput(TypedDict):
+    name: str
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"]
+
+
+class CreateOrganizationOutput(TypedDict):
+    id: str
+    name: str
+    role: Literal["owner", "member"] | str | None
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
+    created_at: str
+    deleted_at: str | None
+
+
 class CreateProjectInput(TypedDict):
+    organization_id: str
     name: str
 
 
 class CreateProjectOutput(TypedDict):
+    organization_id: str
     id: str
     name: str
     region: str
@@ -3948,7 +4514,7 @@ class CreateUploadOutputUploadFile(TypedDict):
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"] | str
+    status: Literal["queued", "processing", "indexing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -4004,6 +4570,11 @@ class DeleteDatabaseInput(TypedDict):
     database_id: str
 
 
+class DeleteDatabaseOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
 class DeleteDatabaseOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
@@ -4027,7 +4598,9 @@ class DeleteDatabaseOutputCompaction(TypedDict):
     failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
-class DeleteDatabaseOutput(TypedDict):
+class _DeleteDatabaseOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -4044,6 +4617,28 @@ class DeleteDatabaseOutput(TypedDict):
     compaction: DeleteDatabaseOutputCompaction | None
     sql_write_preview: bool
     sql_changed_rows_limit: float | None
+
+
+class DeleteDatabaseOutput(_DeleteDatabaseOutputRequired, total=False):
+    idle_pause: DeleteDatabaseOutputIdlePause | None
+
+
+class DeleteEndUserGroupInput(TypedDict):
+    project_id: str
+    group_id: str
+
+
+class DeleteEndUserGroupOutput(TypedDict):
+    deleted: bool
+
+
+class DeleteEndUserOrganizationInput(TypedDict):
+    project_id: str
+    end_user_organization_id: str
+
+
+class DeleteEndUserOrganizationOutput(TypedDict):
+    deleted: bool
 
 
 class DeleteFileInput(TypedDict):
@@ -4078,7 +4673,7 @@ class DeleteFileOutput(TypedDict):
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"] | str
+    status: Literal["queued", "processing", "indexing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -4097,13 +4692,20 @@ class DeleteIndexInput(TypedDict):
     index_id: str
 
 
+class DeleteIndexOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
 class DeleteIndexOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
 
 
-class DeleteIndexOutput(TypedDict):
+class _DeleteIndexOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -4116,6 +4718,10 @@ class DeleteIndexOutput(TypedDict):
     purge_after: str | None
     config: dict[str, object]
     narsil_url: str
+
+
+class DeleteIndexOutput(_DeleteIndexOutputRequired, total=False):
+    idle_pause: DeleteIndexOutputIdlePause | None
 
 
 class DeleteIndexRecordInput(TypedDict):
@@ -4139,7 +4745,50 @@ class DeleteKnowledgeBaseOutputCreatedBy(TypedDict):
     name: str
 
 
-class DeleteKnowledgeBaseOutput(TypedDict):
+class DeleteKnowledgeBaseOutputBillingHold(TypedDict):
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class DeleteKnowledgeBaseOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
+class _DeleteKnowledgeBaseOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -4157,6 +4806,11 @@ class DeleteKnowledgeBaseOutput(TypedDict):
     live_index_id: str
     sirannon_url: str
     search_pending_since: str | None
+    billing_hold: DeleteKnowledgeBaseOutputBillingHold | None
+
+
+class DeleteKnowledgeBaseOutput(_DeleteKnowledgeBaseOutputRequired, total=False):
+    idle_pause: DeleteKnowledgeBaseOutputIdlePause | None
 
 
 class DeleteMemoryInput(TypedDict):
@@ -4241,7 +4895,48 @@ class DeleteMemoryOutputCreatedBy(TypedDict):
     name: str
 
 
-class DeleteMemoryOutput(TypedDict):
+class DeleteMemoryOutputBillingHold(TypedDict):
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class DeleteMemoryOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
+class _DeleteMemoryOutputRequired(TypedDict):
     id: str
     project_id: str
     language: str
@@ -4252,6 +4947,11 @@ class DeleteMemoryOutput(TypedDict):
     deleted_at: str | None
     purge_after: str | None
     sorting_pending_since: str | None
+    billing_hold: DeleteMemoryOutputBillingHold | None
+
+
+class DeleteMemoryOutput(_DeleteMemoryOutputRequired, total=False):
+    idle_pause: DeleteMemoryOutputIdlePause | None
 
 
 class DeleteMemorySavedQuestionInput(TypedDict):
@@ -4266,7 +4966,8 @@ class DeleteMemorySavedQuestionOutput(TypedDict):
     stored_memory_id: str
     memory_text: str | None
     end_user_id: str | None
-    team_id: str | None
+    end_user_organization_id: str | None
+    group_id: str | None
     rank: float | None
     flag: Literal["memory_replaced", "memory_forgotten"] | str | None
     replaced_by: str | None
@@ -4333,11 +5034,26 @@ class DeleteMemorySourceOutput(TypedDict):
     last_error: DeleteMemorySourceOutputLastError | None
 
 
+class DeleteOrganizationInput(TypedDict):
+    organization_id: str
+
+
+class DeleteOrganizationOutput(TypedDict):
+    id: str
+    name: str
+    role: Literal["owner", "member"] | str | None
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
+    created_at: str
+    deleted_at: str | None
+
+
 class DeleteProjectInput(TypedDict):
     project_id: str
 
 
 class DeleteProjectOutput(TypedDict):
+    organization_id: str
     id: str
     name: str
     region: str
@@ -5185,7 +5901,48 @@ class EnableMemoryOutputCreatedBy(TypedDict):
     name: str
 
 
-class EnableMemoryOutput(TypedDict):
+class EnableMemoryOutputBillingHold(TypedDict):
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class EnableMemoryOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
+class _EnableMemoryOutputRequired(TypedDict):
     id: str
     project_id: str
     language: str
@@ -5196,6 +5953,11 @@ class EnableMemoryOutput(TypedDict):
     deleted_at: str | None
     purge_after: str | None
     sorting_pending_since: str | None
+    billing_hold: EnableMemoryOutputBillingHold | None
+
+
+class EnableMemoryOutput(_EnableMemoryOutputRequired, total=False):
+    idle_pause: EnableMemoryOutputIdlePause | None
 
 
 class EraseEndUserInput(TypedDict):
@@ -5204,6 +5966,8 @@ class EraseEndUserInput(TypedDict):
 
 
 class EraseEndUserOutput(TypedDict):
+    erasure_id: str
+    status: Literal["pending", "completed"] | str
     end_user_id: str
     erased_questions: float
     knowledge_bases: float
@@ -5374,7 +6138,7 @@ class ForgetMemoryOutput(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
@@ -5405,6 +6169,193 @@ class GetAccountPhotoInput(TypedDict):
 
 class GetAccountPhotoOutput(TypedDict):
     jpeg: str | None
+
+
+class _GetBillingInputRequired(TypedDict):
+    organization_id: str
+
+
+class GetBillingInput(_GetBillingInputRequired, total=False):
+    preview_tier: Literal["sandbox"]
+
+
+class GetBillingOutputBillingSelfServePricesPro(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class GetBillingOutputBillingSelfServePricesTeam(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class GetBillingOutputBillingSelfServePrices(TypedDict):
+    pro: GetBillingOutputBillingSelfServePricesPro
+    team: GetBillingOutputBillingSelfServePricesTeam
+
+
+class GetBillingOutputBillingFeeWaiver(TypedDict):
+    months: float
+    starts_at: str
+    ends_at: str
+
+
+class GetBillingOutputBillingUnitCapsItem(TypedDict):
+    unit: (
+        Literal[
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    monthly_limit: float
+    action: Literal["stop", "alert"] | str
+    used: float
+    alerted_percent: float
+
+
+class GetBillingOutputBillingSandboxOveragesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    measure: Literal["count", "bytes", "documents"] | str
+    used: float
+    limit: float
+    project_id: str | None
+    resource_id: str | None
+    name: str | None
+
+
+class GetBillingOutputBillingAllowancesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    count: float
+    bytes: float | None
+    used: float
+
+
+class GetBillingOutputBillingHeldWorkItem(TypedDict):
+    knowledge_base_id: str
+    project_id: str
+    product: Literal["knowledge_base", "memory"] | str
+    name: str
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class GetBillingOutputBillingIdleResourcesItem(TypedDict):
+    resource_id: str
+    kind: Literal["database", "index", "knowledge_base", "memory"] | str
+    project_id: str
+    name: str
+    paused_at: str
+    deletes_at: str
+
+
+class GetBillingOutputBillingEntitlements(TypedDict):
+    regions: Literal["us_only", "every_region"] | str
+    replicas: bool
+    pauses_idle_resources: bool
+    support: Literal["community", "email", "priority_email", "around_the_clock"] | str
+    member_limit: float | None
+    project_limit: float | None
+
+
+class _GetBillingOutputBillingRequired(TypedDict):
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
+    has_payment_method: bool
+    period: str
+    spend_budget_usd: float
+    spent_usd: float
+    held_usd: float
+    monthly_minimum_usd: float
+    annual_fee_usd: float | None
+    self_serve_prices: GetBillingOutputBillingSelfServePrices
+    paid_usd: float
+    credit_usd: float
+    mid_month_threshold_usd: float | None
+    unit_caps: list[GetBillingOutputBillingUnitCapsItem]
+    allowances: list[GetBillingOutputBillingAllowancesItem]
+    held_work: list[GetBillingOutputBillingHeldWorkItem]
+    idle_resources: list[GetBillingOutputBillingIdleResourcesItem]
+    entitlements: GetBillingOutputBillingEntitlements
+
+
+class GetBillingOutputBilling(_GetBillingOutputBillingRequired, total=False):
+    fee_waiver: GetBillingOutputBillingFeeWaiver | None
+    sandbox_monthly_units: dict[str, int]
+    sandbox_overages: list[GetBillingOutputBillingSandboxOveragesItem]
+
+
+class GetBillingOutput(TypedDict):
+    billing: GetBillingOutputBilling
+
+
+class GetBillingWebhookInput(TypedDict):
+    organization_id: str
+
+
+class GetBillingWebhookOutput(TypedDict):
+    url: str
+    created_at: str
+    updated_at: str
 
 
 class GetCorrectionInput(TypedDict):
@@ -5745,6 +6696,11 @@ class GetDatabaseInput(TypedDict):
     database_id: str
 
 
+class GetDatabaseOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
 class GetDatabaseOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
@@ -5768,7 +6724,9 @@ class GetDatabaseOutputCompaction(TypedDict):
     failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
-class GetDatabaseOutput(TypedDict):
+class _GetDatabaseOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -5787,10 +6745,18 @@ class GetDatabaseOutput(TypedDict):
     sql_changed_rows_limit: float | None
 
 
-class GetDatabaseSyncAccessInput(TypedDict):
+class GetDatabaseOutput(_GetDatabaseOutputRequired, total=False):
+    idle_pause: GetDatabaseOutputIdlePause | None
+
+
+class _GetDatabaseSyncAccessInputRequired(TypedDict):
     project_id: str
     database_id: str
     end_user_id: str
+
+
+class GetDatabaseSyncAccessInput(_GetDatabaseSyncAccessInputRequired, total=False):
+    end_user_organization_id: str
 
 
 class GetDatabaseSyncAccessOutput(TypedDict):
@@ -5806,6 +6772,7 @@ class _GetDownloadLinkInputRequired(TypedDict):
 
 class GetDownloadLinkInput(_GetDownloadLinkInputRequired, total=False):
     end_user_id: str
+    end_user_organization_id: str
     rendition: Literal["pdf"]
     disposition: Literal["inline", "attachment"]
 
@@ -5818,6 +6785,54 @@ class GetDownloadLinkOutput(TypedDict):
     disposition: Literal["inline", "attachment"] | str
     size_bytes: float
     entity_tag: str
+
+
+class GetEndUserInput(TypedDict):
+    project_id: str
+    end_user_id: str
+
+
+class GetEndUserOutput(TypedDict):
+    end_user_id: str
+    end_user_organization_id: str
+
+
+class GetEndUserErasureInput(TypedDict):
+    project_id: str
+    erasure_id: str
+
+
+class GetEndUserErasureOutput(TypedDict):
+    erasure_id: str
+    status: Literal["pending", "completed"] | str
+    end_user_id: str
+    erased_questions: float
+    knowledge_bases: float
+    erased_memories: float
+    erased_messages: float
+
+
+class GetEndUserGroupInput(TypedDict):
+    project_id: str
+    group_id: str
+
+
+class GetEndUserGroupOutput(TypedDict):
+    id: str
+    name: str
+    deleting_at: str | None
+    end_user_organization_id: str
+
+
+class GetEndUserOrganizationInput(TypedDict):
+    project_id: str
+    end_user_organization_id: str
+
+
+class GetEndUserOrganizationOutput(TypedDict):
+    id: str
+    name: str
+    deleting_at: str | None
 
 
 class GetFileInput(TypedDict):
@@ -5866,7 +6881,7 @@ class GetFileOutputVersionsItem(TypedDict):
     version: float
     content_sha256: str
     size_bytes: float
-    status: Literal["queued", "processing", "ready", "failed", "superseded"] | str
+    status: Literal["queued", "processing", "indexing", "ready", "failed", "superseded"] | str
     failure: GetFileOutputVersionsItemFailure | None
     received_at: str
     processed_at: str | None
@@ -5887,7 +6902,7 @@ class GetFileOutput(TypedDict):
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"] | str
+    status: Literal["queued", "processing", "indexing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -6156,13 +7171,20 @@ class GetIndexInput(TypedDict):
     index_id: str
 
 
+class GetIndexOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
 class GetIndexOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
 
 
-class GetIndexOutput(TypedDict):
+class _GetIndexOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -6175,6 +7197,10 @@ class GetIndexOutput(TypedDict):
     purge_after: str | None
     config: dict[str, object]
     narsil_url: str
+
+
+class GetIndexOutput(_GetIndexOutputRequired, total=False):
+    idle_pause: GetIndexOutputIdlePause | None
 
 
 class GetIndexRecordInput(TypedDict):
@@ -6226,16 +7252,60 @@ class GetKnowledgeBaseOutputCreatedBy(TypedDict):
     name: str
 
 
+class GetKnowledgeBaseOutputBillingHold(TypedDict):
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class GetKnowledgeBaseOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
 class GetKnowledgeBaseOutputFileProgress(TypedDict):
     file_count: float
     queued_count: float
     processing_count: float
+    indexing_count: float
     ready_count: float
     failed_count: float
     last_read_at: str | None
 
 
-class GetKnowledgeBaseOutput(TypedDict):
+class _GetKnowledgeBaseOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -6253,7 +7323,12 @@ class GetKnowledgeBaseOutput(TypedDict):
     live_index_id: str
     sirannon_url: str
     search_pending_since: str | None
+    billing_hold: GetKnowledgeBaseOutputBillingHold | None
     file_progress: GetKnowledgeBaseOutputFileProgress | None
+
+
+class GetKnowledgeBaseOutput(_GetKnowledgeBaseOutputRequired, total=False):
+    idle_pause: GetKnowledgeBaseOutputIdlePause | None
 
 
 class _GetMemoryInputRequired(TypedDict):
@@ -6341,6 +7416,47 @@ class GetMemoryOutputCreatedBy(TypedDict):
     name: str
 
 
+class GetMemoryOutputBillingHold(TypedDict):
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class GetMemoryOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
 class GetMemoryOutputProgress(TypedDict):
     waiting_count: float
     sorted_count: float
@@ -6349,7 +7465,7 @@ class GetMemoryOutputProgress(TypedDict):
     open_review_count: float
 
 
-class GetMemoryOutput(TypedDict):
+class _GetMemoryOutputRequired(TypedDict):
     id: str
     project_id: str
     language: str
@@ -6360,7 +7476,12 @@ class GetMemoryOutput(TypedDict):
     deleted_at: str | None
     purge_after: str | None
     sorting_pending_since: str | None
+    billing_hold: GetMemoryOutputBillingHold | None
     progress: GetMemoryOutputProgress | None
+
+
+class GetMemoryOutput(_GetMemoryOutputRequired, total=False):
+    idle_pause: GetMemoryOutputIdlePause | None
 
 
 class _GetMemoryContextInputRequired(TypedDict):
@@ -6370,7 +7491,8 @@ class _GetMemoryContextInputRequired(TypedDict):
 
 class GetMemoryContextInput(_GetMemoryContextInputRequired, total=False):
     end_user_id: str
-    team_id: str
+    end_user_organization_id: str
+    group_id: str
     agent_id: str
     as_of: str
 
@@ -6466,7 +7588,7 @@ class GetMemoryContextOutputMemoriesItem(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     subject: str
@@ -6681,10 +7803,25 @@ class GetMessageOutput(TypedDict):
     title: str | None
     turns: list[GetMessageOutputTurnsItem]
     end_user_id: str | None
-    team_id: str | None
+    end_user_organization_id: str | None
+    group_id: str | None
     private: bool
     memories: list[GetMessageOutputMemoriesItem]
     memory_count: float
+
+
+class GetOrganizationInput(TypedDict):
+    organization_id: str
+
+
+class GetOrganizationOutput(TypedDict):
+    id: str
+    name: str
+    role: Literal["owner", "member"] | str | None
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
+    created_at: str
+    deleted_at: str | None
 
 
 class GetProjectInput(TypedDict):
@@ -6692,6 +7829,7 @@ class GetProjectInput(TypedDict):
 
 
 class GetProjectOutput(TypedDict):
+    organization_id: str
     id: str
     name: str
     region: str
@@ -7161,6 +8299,7 @@ class GetSessionOutputAccount(TypedDict):
     email: str
     name: str
     status: Literal["pending", "approved", "rejected"] | str
+    organization_creation_status: Literal["unrequested", "pending", "approved", "rejected"] | str
     created_at: str
     decided_at: str | None
     is_operator: bool
@@ -7320,7 +8459,7 @@ class GetUploadOutputFile(TypedDict):
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"] | str
+    status: Literal["queued", "processing", "indexing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -7538,6 +8677,16 @@ class ImportSavedQuestionsOutput(TypedDict):
     saved_questions: list[ImportSavedQuestionsOutputSavedQuestionsItem]
 
 
+class IngestItemsInputItemsItemConversationAccessListItemOption1(TypedDict):
+    principal_type: Literal["everyone"]
+    principal_id: None
+
+
+class IngestItemsInputItemsItemConversationAccessListItemOption2(TypedDict):
+    principal_type: Literal["end_user", "group", "end_user_organization"]
+    principal_id: str
+
+
 class _IngestItemsInputItemsItemConversationTurnsItemRequired(TypedDict):
     speaker: str
     text: str
@@ -7562,12 +8711,28 @@ class _IngestItemsInputItemsItemConversationRequired(TypedDict):
 class IngestItemsInputItemsItemConversation(
     _IngestItemsInputItemsItemConversationRequired, total=False
 ):
+    access_list: Sequence[
+        IngestItemsInputItemsItemConversationAccessListItemOption1
+        | IngestItemsInputItemsItemConversationAccessListItemOption2
+    ]
+    source_external_access_ids: Sequence[str]
     title: str
     address: str
     occurred_at: str
     end_user_id: str
-    team_id: str
+    end_user_organization_id: str
+    group_id: str
     private: bool
+
+
+class IngestItemsInputItemsItemMessageAccessListItemOption1(TypedDict):
+    principal_type: Literal["everyone"]
+    principal_id: None
+
+
+class IngestItemsInputItemsItemMessageAccessListItemOption2(TypedDict):
+    principal_type: Literal["end_user", "group", "end_user_organization"]
+    principal_id: str
 
 
 class _IngestItemsInputItemsItemMessageRequired(TypedDict):
@@ -7581,14 +8746,30 @@ class _IngestItemsInputItemsItemMessageRequired(TypedDict):
 
 
 class IngestItemsInputItemsItemMessage(_IngestItemsInputItemsItemMessageRequired, total=False):
+    access_list: Sequence[
+        IngestItemsInputItemsItemMessageAccessListItemOption1
+        | IngestItemsInputItemsItemMessageAccessListItemOption2
+    ]
+    source_external_access_ids: Sequence[str]
     conversation_title: str
     address: str
     author_kind: Literal["staff", "agent", "end_user", "outsider"]
     reply_to: str
     reactions: int
     end_user_id: str
-    team_id: str
+    end_user_organization_id: str
+    group_id: str
     private: bool
+
+
+class IngestItemsInputItemsItemRecordAccessListItemOption1(TypedDict):
+    principal_type: Literal["everyone"]
+    principal_id: None
+
+
+class IngestItemsInputItemsItemRecordAccessListItemOption2(TypedDict):
+    principal_type: Literal["end_user", "group", "end_user_organization"]
+    principal_id: str
 
 
 class _IngestItemsInputItemsItemRecordRequired(TypedDict):
@@ -7599,9 +8780,15 @@ class _IngestItemsInputItemsItemRecordRequired(TypedDict):
 
 
 class IngestItemsInputItemsItemRecord(_IngestItemsInputItemsItemRecordRequired, total=False):
+    access_list: Sequence[
+        IngestItemsInputItemsItemRecordAccessListItemOption1
+        | IngestItemsInputItemsItemRecordAccessListItemOption2
+    ]
+    source_external_access_ids: Sequence[str]
     title: str
     address: str
     end_user_id: str
+    end_user_organization_id: str
 
 
 class IngestItemsInputItemsItemDeletion(TypedDict):
@@ -7788,7 +8975,7 @@ class InspectMemoryOutput(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
@@ -7818,7 +9005,7 @@ class InspectMemoryOutput(TypedDict):
 
 
 class _InviteMemberInputRequired(TypedDict):
-    project_id: str
+    organization_id: str
     email: str
 
 
@@ -7828,8 +9015,8 @@ class InviteMemberInput(_InviteMemberInputRequired, total=False):
 
 class InviteMemberOutputInvitation(TypedDict):
     id: str
-    project_id: str
-    project_name: str
+    organization_id: str
+    organization_name: str
     email: str
     role: Literal["owner", "member"] | str
     created_at: str
@@ -8019,6 +9206,25 @@ class ListApiKeysOutput(TypedDict):
     total_count: float
     limit: float
     offset: float
+
+
+class ListBillingWebhookDeliveriesInput(TypedDict):
+    organization_id: str
+
+
+class ListBillingWebhookDeliveriesOutputDeliveriesItem(TypedDict):
+    id: str
+    type: str | None
+    state: Literal["waiting", "delivered", "failed"] | str
+    attempts: float
+    last_status: float | None
+    last_failure: str | None
+    created_at: str
+    finished_at: str | None
+
+
+class ListBillingWebhookDeliveriesOutput(TypedDict):
+    deliveries: list[ListBillingWebhookDeliveriesOutputDeliveriesItem]
 
 
 class _ListCorrectionPassesInputRequired(TypedDict):
@@ -8455,6 +9661,11 @@ class ListDatabasesInput(_ListDatabasesInputRequired, total=False):
     offset: str
 
 
+class ListDatabasesOutputDatabasesItemIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
 class ListDatabasesOutputDatabasesItemCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
@@ -8478,7 +9689,9 @@ class ListDatabasesOutputDatabasesItemCompaction(TypedDict):
     failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
-class ListDatabasesOutputDatabasesItem(TypedDict):
+class _ListDatabasesOutputDatabasesItemRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -8495,6 +9708,10 @@ class ListDatabasesOutputDatabasesItem(TypedDict):
     compaction: ListDatabasesOutputDatabasesItemCompaction | None
     sql_write_preview: bool
     sql_changed_rows_limit: float | None
+
+
+class ListDatabasesOutputDatabasesItem(_ListDatabasesOutputDatabasesItemRequired, total=False):
+    idle_pause: ListDatabasesOutputDatabasesItemIdlePause | None
 
 
 class ListDatabasesOutput(TypedDict):
@@ -8526,19 +9743,91 @@ class ListDevicesOutput(TypedDict):
     devices: list[ListDevicesOutputDevicesItem]
 
 
+class _ListEndUserGroupMembersInputRequired(TypedDict):
+    project_id: str
+    group_id: str
+
+
+class ListEndUserGroupMembersInput(_ListEndUserGroupMembersInputRequired, total=False):
+    limit: str
+    offset: str
+
+
+class ListEndUserGroupMembersOutput(TypedDict):
+    end_user_ids: list[str]
+    child_group_ids: list[str]
+
+
+class _ListEndUserGroupsInputRequired(TypedDict):
+    project_id: str
+
+
+class ListEndUserGroupsInput(_ListEndUserGroupsInputRequired, total=False):
+    end_user_organization_id: str
+    limit: str
+    offset: str
+
+
+class ListEndUserGroupsOutputGroupsItem(TypedDict):
+    id: str
+    name: str
+    deleting_at: str | None
+    end_user_organization_id: str
+
+
+class ListEndUserGroupsOutput(TypedDict):
+    groups: list[ListEndUserGroupsOutputGroupsItem]
+    total_count: float
+    limit: float
+    offset: float
+
+
+class _ListEndUserOrganizationsInputRequired(TypedDict):
+    project_id: str
+
+
+class ListEndUserOrganizationsInput(_ListEndUserOrganizationsInputRequired, total=False):
+    limit: str
+    offset: str
+
+
+class ListEndUserOrganizationsOutputOrganizationsItem(TypedDict):
+    id: str
+    name: str
+    deleting_at: str | None
+
+
+class ListEndUserOrganizationsOutput(TypedDict):
+    organizations: list[ListEndUserOrganizationsOutputOrganizationsItem]
+    total_count: float
+    limit: float
+    offset: float
+
+
 class _ListEndUsersInputRequired(TypedDict):
     project_id: str
 
 
 class ListEndUsersInput(_ListEndUsersInputRequired, total=False):
+    end_user_organization_id: str
+    offset: str
     database_id: str
     search: str
     after: str
     limit: str
 
 
+class ListEndUsersOutputEndUsersItem(TypedDict):
+    end_user_id: str
+    end_user_organization_id: str
+
+
 class ListEndUsersOutput(TypedDict):
     end_user_ids: list[str]
+    end_users: list[ListEndUsersOutputEndUsersItem]
+    total_count: float
+    limit: float
+    offset: float
 
 
 class _ListFileGrantsInputRequired(TypedDict):
@@ -8548,12 +9837,22 @@ class _ListFileGrantsInputRequired(TypedDict):
 
 
 class ListFileGrantsInput(_ListFileGrantsInputRequired, total=False):
-    after: str
+    offset: str
     limit: str
 
 
+class ListFileGrantsOutputGrantsItemOption1(TypedDict):
+    principal_type: Literal["everyone"]
+    principal_id: None
+
+
+class ListFileGrantsOutputGrantsItemOption2(TypedDict):
+    principal_type: Literal["end_user", "group", "end_user_organization"] | str
+    principal_id: str
+
+
 class ListFileGrantsOutput(TypedDict):
-    end_user_ids: list[str]
+    grants: list[ListFileGrantsOutputGrantsItemOption1 | ListFileGrantsOutputGrantsItemOption2]
 
 
 class _ListFileVersionsInputRequired(TypedDict):
@@ -8590,7 +9889,7 @@ class ListFileVersionsOutputVersionsItem(TypedDict):
     version: float
     content_sha256: str
     size_bytes: float
-    status: Literal["queued", "processing", "ready", "failed", "superseded"] | str
+    status: Literal["queued", "processing", "indexing", "ready", "failed", "superseded"] | str
     failure: ListFileVersionsOutputVersionsItemFailure | None
     received_at: str
     processed_at: str | None
@@ -8652,7 +9951,7 @@ class ListFilesOutputFilesItem(TypedDict):
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"] | str
+    status: Literal["queued", "processing", "indexing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -8738,6 +10037,7 @@ class ListFolderOutputEntriesItemFolder(TypedDict):
     file_count: float
     queued_count: float
     processing_count: float
+    indexing_count: float
     ready_count: float
     failed_count: float
     size_bytes: float
@@ -8770,7 +10070,7 @@ class ListFolderOutputEntriesItemFileFile(TypedDict):
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"] | str
+    status: Literal["queued", "processing", "indexing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -8831,7 +10131,7 @@ class ListForgettingSuggestionsOutputMemoriesItem(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
@@ -8904,13 +10204,20 @@ class ListIndexesInput(_ListIndexesInputRequired, total=False):
     offset: str
 
 
+class ListIndexesOutputIndexesItemIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
 class ListIndexesOutputIndexesItemCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
 
 
-class ListIndexesOutputIndexesItem(TypedDict):
+class _ListIndexesOutputIndexesItemRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -8925,6 +10232,10 @@ class ListIndexesOutputIndexesItem(TypedDict):
     narsil_url: str
 
 
+class ListIndexesOutputIndexesItem(_ListIndexesOutputIndexesItemRequired, total=False):
+    idle_pause: ListIndexesOutputIndexesItemIdlePause | None
+
+
 class ListIndexesOutput(TypedDict):
     indexes: list[ListIndexesOutputIndexesItem]
     total_count: float
@@ -8933,7 +10244,7 @@ class ListIndexesOutput(TypedDict):
 
 
 class _ListInvitationsInputRequired(TypedDict):
-    project_id: str
+    organization_id: str
 
 
 class ListInvitationsInput(_ListInvitationsInputRequired, total=False):
@@ -8950,8 +10261,8 @@ class ListInvitationsInput(_ListInvitationsInputRequired, total=False):
 
 class ListInvitationsOutputInvitationsItem(TypedDict):
     id: str
-    project_id: str
-    project_name: str
+    organization_id: str
+    organization_name: str
     email: str
     role: Literal["owner", "member"] | str
     created_at: str
@@ -8989,7 +10300,50 @@ class ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy(TypedDict):
     name: str
 
 
-class ListKnowledgeBasesOutputKnowledgeBasesItem(TypedDict):
+class ListKnowledgeBasesOutputKnowledgeBasesItemBillingHold(TypedDict):
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class ListKnowledgeBasesOutputKnowledgeBasesItemIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
+class _ListKnowledgeBasesOutputKnowledgeBasesItemRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -9007,6 +10361,13 @@ class ListKnowledgeBasesOutputKnowledgeBasesItem(TypedDict):
     live_index_id: str
     sirannon_url: str
     search_pending_since: str | None
+    billing_hold: ListKnowledgeBasesOutputKnowledgeBasesItemBillingHold | None
+
+
+class ListKnowledgeBasesOutputKnowledgeBasesItem(
+    _ListKnowledgeBasesOutputKnowledgeBasesItemRequired, total=False
+):
+    idle_pause: ListKnowledgeBasesOutputKnowledgeBasesItemIdlePause | None
 
 
 class ListKnowledgeBasesOutput(TypedDict):
@@ -9047,7 +10408,7 @@ class ListLearnedChangesOutput(TypedDict):
 
 
 class _ListMembersInputRequired(TypedDict):
-    project_id: str
+    organization_id: str
 
 
 class ListMembersInput(_ListMembersInputRequired, total=False):
@@ -9084,7 +10445,8 @@ class _ListMemoriesInputRequired(TypedDict):
 class ListMemoriesInput(_ListMemoriesInputRequired, total=False):
     query: str
     end_user_id: str
-    team_id: str
+    end_user_organization_id: str
+    group_id: str
     owner_id: str
     scope: str
     type: str
@@ -9115,7 +10477,7 @@ class ListMemoriesOutputMemoriesItem(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
@@ -9180,7 +10542,7 @@ class ListMemoryDecisionsOutputDecisionsItemMemory(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
@@ -9274,7 +10636,7 @@ class ListMemoryOwnersInput(_ListMemoryOwnersInputRequired, total=False):
 
 
 class ListMemoryOwnersOutputOwnersItem(TypedDict):
-    scope: Literal["end_user", "team"] | str
+    scope: Literal["end_user", "group", "end_user_organization"] | str
     owner_id: str
     memory_count: float
     last_occurred_at: str
@@ -9333,7 +10695,7 @@ class ListMemoryReviewsOutputReviewsItemMemory(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
@@ -9408,7 +10770,8 @@ class ListMemorySavedQuestionsOutputSavedQuestionsItem(TypedDict):
     stored_memory_id: str
     memory_text: str | None
     end_user_id: str | None
-    team_id: str | None
+    end_user_organization_id: str | None
+    group_id: str | None
     rank: float | None
     flag: Literal["memory_replaced", "memory_forgotten"] | str | None
     replaced_by: str | None
@@ -9636,7 +10999,30 @@ class ListOperationsOutput(TypedDict):
     operations: list[ListOperationsOutputOperationsItem]
 
 
+class ListOrganizationsInput(TypedDict, total=False):
+    limit: str
+    offset: str
+
+
+class ListOrganizationsOutputOrganizationsItem(TypedDict):
+    id: str
+    name: str
+    role: Literal["owner", "member"] | str | None
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
+    created_at: str
+    deleted_at: str | None
+
+
+class ListOrganizationsOutput(TypedDict):
+    organizations: list[ListOrganizationsOutputOrganizationsItem]
+    total_count: float
+    limit: float
+    offset: float
+
+
 class ListProjectsInput(TypedDict, total=False):
+    organization_id: str
     state: Literal["live", "deleted"]
     role: str
     created_from: str
@@ -9649,6 +11035,7 @@ class ListProjectsInput(TypedDict, total=False):
 
 
 class ListProjectsOutputProjectsItem(TypedDict):
+    organization_id: str
     id: str
     name: str
     region: str
@@ -10335,6 +11722,26 @@ class ListScorecardsOutput(TypedDict):
     offset: float
 
 
+class _ListSourceEndUserIdentitiesInputRequired(TypedDict):
+    project_id: str
+    source_id: str
+
+
+class ListSourceEndUserIdentitiesInput(_ListSourceEndUserIdentitiesInputRequired, total=False):
+    limit: str
+    offset: str
+
+
+class ListSourceEndUserIdentitiesOutputIdentitiesItem(TypedDict):
+    source_id: str
+    external_id: str
+    end_user_id: str
+
+
+class ListSourceEndUserIdentitiesOutput(TypedDict):
+    identities: list[ListSourceEndUserIdentitiesOutputIdentitiesItem]
+
+
 class _ListSourceItemsInputRequired(TypedDict):
     project_id: str
     knowledge_base_id: str
@@ -10386,6 +11793,7 @@ class ListSourceSyncsOutputSyncsItem(TypedDict):
     status: Literal["syncing", "finished", "failed"] | str
     started_at: str
     finished_at: str | None
+    skipped_access_count: float
     files_added: float
     files_changed: float
     files_removed: float
@@ -10698,12 +12106,31 @@ class _MintDeviceTokenInputRequired(TypedDict):
 
 
 class MintDeviceTokenInput(_MintDeviceTokenInputRequired, total=False):
+    end_user_organization_id: str
     read_only_database_ids: Sequence[str]
 
 
 class MintDeviceTokenOutput(TypedDict):
     token: str
     expires_at: str
+
+
+class MoveProjectInput(TypedDict):
+    project_id: str
+    destination_organization_id: str
+
+
+class MoveProjectOutput(TypedDict):
+    organization_id: str
+    id: str
+    name: str
+    region: str
+    role: Literal["owner", "member"] | str | None
+    created_at: str
+    deleted_at: str | None
+    purge_after: str | None
+    sirannon_url: str
+    narsil_url: str
 
 
 class PreviewCreateTableInputColumnsItemDefaultValue(TypedDict):
@@ -11430,11 +12857,12 @@ class _PromoteMemoryInputRequired(TypedDict):
     project_id: str
     memory_id: str
     stored_memory_id: str
-    scope: Literal["team", "company"]
+    scope: Literal["group", "end_user_organization", "company"]
 
 
 class PromoteMemoryInput(_PromoteMemoryInputRequired, total=False):
-    team_id: str
+    end_user_organization_id: str
+    group_id: str
 
 
 class PromoteMemoryOutputPlan(TypedDict):
@@ -11456,7 +12884,7 @@ class PromoteMemoryOutput(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
@@ -11536,7 +12964,8 @@ class _RecallMemoriesInputRequired(TypedDict):
 
 class RecallMemoriesInput(_RecallMemoriesInputRequired, total=False):
     end_user_id: str
-    team_id: str
+    end_user_organization_id: str
+    group_id: str
     agent_id: str
     as_of: str
     type: str | Sequence[str]
@@ -11634,7 +13063,7 @@ class RecallMemoriesOutputMemoriesItem(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     subject: str
@@ -11690,6 +13119,14 @@ class RecallMemoriesOutput(TypedDict):
     recall_id: str | None
     duration_ms: float
     memories: list[RecallMemoriesOutputMemoriesItem]
+
+
+class ReceiveBillingWebhookInput(TypedDict):
+    content: FileContent
+
+
+class ReceiveBillingWebhookOutput(TypedDict):
+    received: bool
 
 
 class _RecordAnswerEventsInputEventsItemRequired(TypedDict):
@@ -11752,7 +13189,7 @@ class RecoverMemoryOutput(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
@@ -11794,8 +13231,18 @@ class RemoveAccountPhotoOutput(TypedDict):
     saved: Literal[True]
 
 
+class RemoveBillingWebhookInput(TypedDict):
+    organization_id: str
+
+
+class RemoveBillingWebhookOutput(TypedDict):
+    url: str
+    created_at: str
+    updated_at: str
+
+
 class RemoveMemberInput(TypedDict):
-    project_id: str
+    organization_id: str
     account_id: str
 
 
@@ -11842,9 +13289,253 @@ class RemoveProjectCustomerKeyOutput(TypedDict):
     encryption_context_key: str
 
 
+class RemoveUnitCapInput(TypedDict):
+    organization_id: str
+    unit: Literal[
+        "database_rows_read",
+        "database_rows_written",
+        "database_open_hours",
+        "database_storage_byte_months",
+        "database_internet_bytes",
+        "database_change_proposals",
+        "search_searches",
+        "search_documents_written",
+        "search_open_hours",
+        "search_storage_byte_months",
+        "search_document_micromonths",
+        "knowledge_base_pages_parsed",
+        "knowledge_base_recording_minutes",
+        "knowledge_base_searches",
+        "knowledge_base_written_answers",
+        "knowledge_base_scoring_runs",
+        "knowledge_base_storage_byte_months",
+        "knowledge_base_original_file_byte_months",
+        "knowledge_base_chunks_embedded",
+        "memory_messages_sorted",
+        "memory_memories_stored",
+        "memory_recalls",
+        "memory_raw_messages",
+        "memory_memories_embedded",
+    ]
+
+
+class RemoveUnitCapOutputBillingSelfServePricesPro(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class RemoveUnitCapOutputBillingSelfServePricesTeam(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class RemoveUnitCapOutputBillingSelfServePrices(TypedDict):
+    pro: RemoveUnitCapOutputBillingSelfServePricesPro
+    team: RemoveUnitCapOutputBillingSelfServePricesTeam
+
+
+class RemoveUnitCapOutputBillingFeeWaiver(TypedDict):
+    months: float
+    starts_at: str
+    ends_at: str
+
+
+class RemoveUnitCapOutputBillingUnitCapsItem(TypedDict):
+    unit: (
+        Literal[
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    monthly_limit: float
+    action: Literal["stop", "alert"] | str
+    used: float
+    alerted_percent: float
+
+
+class RemoveUnitCapOutputBillingSandboxOveragesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    measure: Literal["count", "bytes", "documents"] | str
+    used: float
+    limit: float
+    project_id: str | None
+    resource_id: str | None
+    name: str | None
+
+
+class RemoveUnitCapOutputBillingAllowancesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    count: float
+    bytes: float | None
+    used: float
+
+
+class RemoveUnitCapOutputBillingHeldWorkItem(TypedDict):
+    knowledge_base_id: str
+    project_id: str
+    product: Literal["knowledge_base", "memory"] | str
+    name: str
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class RemoveUnitCapOutputBillingIdleResourcesItem(TypedDict):
+    resource_id: str
+    kind: Literal["database", "index", "knowledge_base", "memory"] | str
+    project_id: str
+    name: str
+    paused_at: str
+    deletes_at: str
+
+
+class RemoveUnitCapOutputBillingEntitlements(TypedDict):
+    regions: Literal["us_only", "every_region"] | str
+    replicas: bool
+    pauses_idle_resources: bool
+    support: Literal["community", "email", "priority_email", "around_the_clock"] | str
+    member_limit: float | None
+    project_limit: float | None
+
+
+class _RemoveUnitCapOutputBillingRequired(TypedDict):
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
+    has_payment_method: bool
+    period: str
+    spend_budget_usd: float
+    spent_usd: float
+    held_usd: float
+    monthly_minimum_usd: float
+    annual_fee_usd: float | None
+    self_serve_prices: RemoveUnitCapOutputBillingSelfServePrices
+    paid_usd: float
+    credit_usd: float
+    mid_month_threshold_usd: float | None
+    unit_caps: list[RemoveUnitCapOutputBillingUnitCapsItem]
+    allowances: list[RemoveUnitCapOutputBillingAllowancesItem]
+    held_work: list[RemoveUnitCapOutputBillingHeldWorkItem]
+    idle_resources: list[RemoveUnitCapOutputBillingIdleResourcesItem]
+    entitlements: RemoveUnitCapOutputBillingEntitlements
+
+
+class RemoveUnitCapOutputBilling(_RemoveUnitCapOutputBillingRequired, total=False):
+    fee_waiver: RemoveUnitCapOutputBillingFeeWaiver | None
+    sandbox_monthly_units: dict[str, int]
+    sandbox_overages: list[RemoveUnitCapOutputBillingSandboxOveragesItem]
+
+
+class RemoveUnitCapOutput(TypedDict):
+    billing: RemoveUnitCapOutputBilling
+
+
+class RenameEndUserGroupInput(TypedDict):
+    project_id: str
+    group_id: str
+    name: str
+
+
+class RenameEndUserGroupOutput(TypedDict):
+    id: str
+    name: str
+    deleting_at: str | None
+    end_user_organization_id: str
+
+
+class RenameEndUserOrganizationInput(TypedDict):
+    project_id: str
+    end_user_organization_id: str
+    name: str
+
+
+class RenameEndUserOrganizationOutput(TypedDict):
+    id: str
+    name: str
+    deleting_at: str | None
+
+
+class RenameOrganizationInput(TypedDict):
+    organization_id: str
+    name: str
+
+
+class RenameOrganizationOutput(TypedDict):
+    id: str
+    name: str
+    role: Literal["owner", "member"] | str | None
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
+    created_at: str
+    deleted_at: str | None
+
+
 class RestoreDatabaseInput(TypedDict):
     project_id: str
     database_id: str
+
+
+class RestoreDatabaseOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
 
 
 class RestoreDatabaseOutputCreatedBy(TypedDict):
@@ -11870,7 +13561,9 @@ class RestoreDatabaseOutputCompaction(TypedDict):
     failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
-class RestoreDatabaseOutput(TypedDict):
+class _RestoreDatabaseOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -11887,6 +13580,10 @@ class RestoreDatabaseOutput(TypedDict):
     compaction: RestoreDatabaseOutputCompaction | None
     sql_write_preview: bool
     sql_changed_rows_limit: float | None
+
+
+class RestoreDatabaseOutput(_RestoreDatabaseOutputRequired, total=False):
+    idle_pause: RestoreDatabaseOutputIdlePause | None
 
 
 class RestoreFileInput(TypedDict):
@@ -11921,7 +13618,7 @@ class RestoreFileOutput(TypedDict):
         Literal["pdf", "word", "slides", "spreadsheet", "web_page", "image", "audio", "video"] | str
     )
     address: str | None
-    status: Literal["queued", "processing", "ready", "failed"] | str
+    status: Literal["queued", "processing", "indexing", "ready", "failed"] | str
     current_version: float | None
     latest_version: float
     size_bytes: float
@@ -11940,13 +13637,20 @@ class RestoreIndexInput(TypedDict):
     index_id: str
 
 
+class RestoreIndexOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
 class RestoreIndexOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
 
 
-class RestoreIndexOutput(TypedDict):
+class _RestoreIndexOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -11961,10 +13665,19 @@ class RestoreIndexOutput(TypedDict):
     narsil_url: str
 
 
+class RestoreIndexOutput(_RestoreIndexOutputRequired, total=False):
+    idle_pause: RestoreIndexOutputIdlePause | None
+
+
 class RestoreIndexSnapshotInput(TypedDict):
     project_id: str
     index_id: str
     content: FileContent
+
+
+class RestoreIndexSnapshotOutputIndexIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
 
 
 class RestoreIndexSnapshotOutputIndexCreatedBy(TypedDict):
@@ -11973,7 +13686,9 @@ class RestoreIndexSnapshotOutputIndexCreatedBy(TypedDict):
     name: str
 
 
-class RestoreIndexSnapshotOutputIndex(TypedDict):
+class _RestoreIndexSnapshotOutputIndexRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -11986,6 +13701,10 @@ class RestoreIndexSnapshotOutputIndex(TypedDict):
     purge_after: str | None
     config: dict[str, object]
     narsil_url: str
+
+
+class RestoreIndexSnapshotOutputIndex(_RestoreIndexSnapshotOutputIndexRequired, total=False):
+    idle_pause: RestoreIndexSnapshotOutputIndexIdlePause | None
 
 
 class RestoreIndexSnapshotOutput(TypedDict):
@@ -12004,7 +13723,50 @@ class RestoreKnowledgeBaseOutputCreatedBy(TypedDict):
     name: str
 
 
-class RestoreKnowledgeBaseOutput(TypedDict):
+class RestoreKnowledgeBaseOutputBillingHold(TypedDict):
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class RestoreKnowledgeBaseOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
+class _RestoreKnowledgeBaseOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -12022,6 +13784,11 @@ class RestoreKnowledgeBaseOutput(TypedDict):
     live_index_id: str
     sirannon_url: str
     search_pending_since: str | None
+    billing_hold: RestoreKnowledgeBaseOutputBillingHold | None
+
+
+class RestoreKnowledgeBaseOutput(_RestoreKnowledgeBaseOutputRequired, total=False):
+    idle_pause: RestoreKnowledgeBaseOutputIdlePause | None
 
 
 class RestoreMemoryInput(TypedDict):
@@ -12106,7 +13873,48 @@ class RestoreMemoryOutputCreatedBy(TypedDict):
     name: str
 
 
-class RestoreMemoryOutput(TypedDict):
+class RestoreMemoryOutputBillingHold(TypedDict):
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class RestoreMemoryOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
+class _RestoreMemoryOutputRequired(TypedDict):
     id: str
     project_id: str
     language: str
@@ -12117,6 +13925,11 @@ class RestoreMemoryOutput(TypedDict):
     deleted_at: str | None
     purge_after: str | None
     sorting_pending_since: str | None
+    billing_hold: RestoreMemoryOutputBillingHold | None
+
+
+class RestoreMemoryOutput(_RestoreMemoryOutputRequired, total=False):
+    idle_pause: RestoreMemoryOutputIdlePause | None
 
 
 class RestoreProjectInput(TypedDict):
@@ -12124,6 +13937,7 @@ class RestoreProjectInput(TypedDict):
 
 
 class RestoreProjectOutput(TypedDict):
+    organization_id: str
     id: str
     name: str
     region: str
@@ -12133,6 +13947,180 @@ class RestoreProjectOutput(TypedDict):
     purge_after: str | None
     sirannon_url: str
     narsil_url: str
+
+
+class ResumeIdleResourceInput(TypedDict):
+    organization_id: str
+    resource_id: str
+
+
+class ResumeIdleResourceOutputBillingSelfServePricesPro(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class ResumeIdleResourceOutputBillingSelfServePricesTeam(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class ResumeIdleResourceOutputBillingSelfServePrices(TypedDict):
+    pro: ResumeIdleResourceOutputBillingSelfServePricesPro
+    team: ResumeIdleResourceOutputBillingSelfServePricesTeam
+
+
+class ResumeIdleResourceOutputBillingFeeWaiver(TypedDict):
+    months: float
+    starts_at: str
+    ends_at: str
+
+
+class ResumeIdleResourceOutputBillingUnitCapsItem(TypedDict):
+    unit: (
+        Literal[
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    monthly_limit: float
+    action: Literal["stop", "alert"] | str
+    used: float
+    alerted_percent: float
+
+
+class ResumeIdleResourceOutputBillingSandboxOveragesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    measure: Literal["count", "bytes", "documents"] | str
+    used: float
+    limit: float
+    project_id: str | None
+    resource_id: str | None
+    name: str | None
+
+
+class ResumeIdleResourceOutputBillingAllowancesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    count: float
+    bytes: float | None
+    used: float
+
+
+class ResumeIdleResourceOutputBillingHeldWorkItem(TypedDict):
+    knowledge_base_id: str
+    project_id: str
+    product: Literal["knowledge_base", "memory"] | str
+    name: str
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class ResumeIdleResourceOutputBillingIdleResourcesItem(TypedDict):
+    resource_id: str
+    kind: Literal["database", "index", "knowledge_base", "memory"] | str
+    project_id: str
+    name: str
+    paused_at: str
+    deletes_at: str
+
+
+class ResumeIdleResourceOutputBillingEntitlements(TypedDict):
+    regions: Literal["us_only", "every_region"] | str
+    replicas: bool
+    pauses_idle_resources: bool
+    support: Literal["community", "email", "priority_email", "around_the_clock"] | str
+    member_limit: float | None
+    project_limit: float | None
+
+
+class _ResumeIdleResourceOutputBillingRequired(TypedDict):
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
+    has_payment_method: bool
+    period: str
+    spend_budget_usd: float
+    spent_usd: float
+    held_usd: float
+    monthly_minimum_usd: float
+    annual_fee_usd: float | None
+    self_serve_prices: ResumeIdleResourceOutputBillingSelfServePrices
+    paid_usd: float
+    credit_usd: float
+    mid_month_threshold_usd: float | None
+    unit_caps: list[ResumeIdleResourceOutputBillingUnitCapsItem]
+    allowances: list[ResumeIdleResourceOutputBillingAllowancesItem]
+    held_work: list[ResumeIdleResourceOutputBillingHeldWorkItem]
+    idle_resources: list[ResumeIdleResourceOutputBillingIdleResourcesItem]
+    entitlements: ResumeIdleResourceOutputBillingEntitlements
+
+
+class ResumeIdleResourceOutputBilling(_ResumeIdleResourceOutputBillingRequired, total=False):
+    fee_waiver: ResumeIdleResourceOutputBillingFeeWaiver | None
+    sandbox_monthly_units: dict[str, int]
+    sandbox_overages: list[ResumeIdleResourceOutputBillingSandboxOveragesItem]
+
+
+class ResumeIdleResourceOutput(TypedDict):
+    billing: ResumeIdleResourceOutputBilling
 
 
 class ReviewFlaggedQuestionsInput(TypedDict):
@@ -12227,14 +14215,14 @@ class RevokeDeviceOutput(TypedDict):
 
 
 class RevokeInvitationInput(TypedDict):
-    project_id: str
+    organization_id: str
     invitation_id: str
 
 
 class RevokeInvitationOutput(TypedDict):
     id: str
-    project_id: str
-    project_name: str
+    organization_id: str
+    organization_name: str
     email: str
     role: Literal["owner", "member"] | str
     created_at: str
@@ -12348,7 +14336,8 @@ class _SaveMemoryQuestionInputRequired(TypedDict):
 
 class SaveMemoryQuestionInput(_SaveMemoryQuestionInputRequired, total=False):
     end_user_id: str
-    team_id: str
+    end_user_organization_id: str
+    group_id: str
 
 
 class SaveMemoryQuestionOutput(TypedDict):
@@ -12357,7 +14346,8 @@ class SaveMemoryQuestionOutput(TypedDict):
     stored_memory_id: str
     memory_text: str | None
     end_user_id: str | None
-    team_id: str | None
+    end_user_organization_id: str | None
+    group_id: str | None
     rank: float | None
     flag: Literal["memory_replaced", "memory_forgotten"] | str | None
     replaced_by: str | None
@@ -12408,6 +14398,7 @@ class SaveQuestionInput(_SaveQuestionInputRequired, total=False):
     last_position: int | str
     question_log_id: str
     end_user_id: str
+    end_user_organization_id: str
 
 
 class SaveQuestionOutputPassageCitationDocumentAreasItem(TypedDict):
@@ -12660,7 +14651,8 @@ class SearchKnowledgeBaseInput(_SearchKnowledgeBaseInputRequired, total=False):
     end_user_id: str
     call_id: str
     with_memories: bool
-    team_id: str
+    end_user_organization_id: str
+    group_id: str
     agent_id: str
 
 
@@ -12935,7 +14927,7 @@ class SearchKnowledgeBaseOutputMemoriesItem(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     subject: str
@@ -13021,6 +15013,18 @@ class SetAccountPhotoOutput(TypedDict):
     saved: Literal[True]
 
 
+class SetBillingWebhookInput(TypedDict):
+    organization_id: str
+    url: str
+
+
+class SetBillingWebhookOutput(TypedDict):
+    url: str
+    created_at: str
+    updated_at: str
+    signing_secret: str
+
+
 class _SetDatabaseSyncInputRequired(TypedDict):
     project_id: str
     database_id: str
@@ -13036,23 +15040,58 @@ class SetDatabaseSyncOutput(TypedDict):
     sync_limit_bytes: float | None
 
 
-class SetDatabaseSyncAccessInput(TypedDict):
+class _SetDatabaseSyncAccessInputRequired(TypedDict):
     project_id: str
     database_id: str
     end_user_id: str
     access: Literal["read_only", "read_write"]
 
 
+class SetDatabaseSyncAccessInput(_SetDatabaseSyncAccessInputRequired, total=False):
+    end_user_organization_id: str
+
+
 class SetDatabaseSyncAccessOutput(TypedDict):
     access: Literal["read_only", "read_write"] | str
 
 
-class SetFileGrantInput(TypedDict):
+class SetEndUserGroupChildInput(TypedDict):
+    project_id: str
+    group_id: str
+    child_group_id: str
+    member: bool
+
+
+class SetEndUserGroupChildOutput(TypedDict):
+    member: bool
+
+
+class _SetEndUserGroupMemberInputRequired(TypedDict):
+    project_id: str
+    group_id: str
+    end_user_id: str
+    member: bool
+
+
+class SetEndUserGroupMemberInput(_SetEndUserGroupMemberInputRequired, total=False):
+    end_user_organization_id: str
+
+
+class SetEndUserGroupMemberOutput(TypedDict):
+    member: bool
+
+
+class _SetFileGrantInputRequired(TypedDict):
     project_id: str
     knowledge_base_id: str
     file_id: str
-    end_user_id: str
+    principal_type: Literal["end_user", "group", "end_user_organization", "everyone"]
+    principal_id: str | None
     granted: bool
+
+
+class SetFileGrantInput(_SetFileGrantInputRequired, total=False):
+    end_user_organization_id: str
 
 
 class SetFileGrantOutput(TypedDict):
@@ -13087,6 +15126,20 @@ class SetMemoryWebhookOutput(TypedDict):
     signing_secret: str
 
 
+class SetOrganizationMemberRoleInput(TypedDict):
+    organization_id: str
+    account_id: str
+    role: Literal["owner", "member"]
+
+
+class SetOrganizationMemberRoleOutput(TypedDict):
+    account_id: str
+    email: str
+    name: str
+    role: Literal["owner", "member"] | str
+    added_at: str
+
+
 class SetProjectCustomerKeyInput(TypedDict):
     project_id: str
     key_arn: str
@@ -13114,6 +15167,398 @@ class SetProjectCustomerKeyOutput(TypedDict):
     rotation: SetProjectCustomerKeyOutputRotation | None
     himring_principal_arn: str | None
     encryption_context_key: str
+
+
+class _SetSourceEndUserIdentityInputRequired(TypedDict):
+    project_id: str
+    source_id: str
+    external_id: str
+    end_user_id: str
+
+
+class SetSourceEndUserIdentityInput(_SetSourceEndUserIdentityInputRequired, total=False):
+    end_user_organization_id: str
+
+
+class SetSourceEndUserIdentityOutput(TypedDict):
+    source_id: str
+    external_id: str
+    end_user_id: str
+
+
+class SetSpendBudgetInput(TypedDict):
+    organization_id: str
+    spend_budget_usd: float
+
+
+class SetSpendBudgetOutputBillingSelfServePricesPro(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class SetSpendBudgetOutputBillingSelfServePricesTeam(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class SetSpendBudgetOutputBillingSelfServePrices(TypedDict):
+    pro: SetSpendBudgetOutputBillingSelfServePricesPro
+    team: SetSpendBudgetOutputBillingSelfServePricesTeam
+
+
+class SetSpendBudgetOutputBillingFeeWaiver(TypedDict):
+    months: float
+    starts_at: str
+    ends_at: str
+
+
+class SetSpendBudgetOutputBillingUnitCapsItem(TypedDict):
+    unit: (
+        Literal[
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    monthly_limit: float
+    action: Literal["stop", "alert"] | str
+    used: float
+    alerted_percent: float
+
+
+class SetSpendBudgetOutputBillingSandboxOveragesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    measure: Literal["count", "bytes", "documents"] | str
+    used: float
+    limit: float
+    project_id: str | None
+    resource_id: str | None
+    name: str | None
+
+
+class SetSpendBudgetOutputBillingAllowancesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    count: float
+    bytes: float | None
+    used: float
+
+
+class SetSpendBudgetOutputBillingHeldWorkItem(TypedDict):
+    knowledge_base_id: str
+    project_id: str
+    product: Literal["knowledge_base", "memory"] | str
+    name: str
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class SetSpendBudgetOutputBillingIdleResourcesItem(TypedDict):
+    resource_id: str
+    kind: Literal["database", "index", "knowledge_base", "memory"] | str
+    project_id: str
+    name: str
+    paused_at: str
+    deletes_at: str
+
+
+class SetSpendBudgetOutputBillingEntitlements(TypedDict):
+    regions: Literal["us_only", "every_region"] | str
+    replicas: bool
+    pauses_idle_resources: bool
+    support: Literal["community", "email", "priority_email", "around_the_clock"] | str
+    member_limit: float | None
+    project_limit: float | None
+
+
+class _SetSpendBudgetOutputBillingRequired(TypedDict):
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
+    has_payment_method: bool
+    period: str
+    spend_budget_usd: float
+    spent_usd: float
+    held_usd: float
+    monthly_minimum_usd: float
+    annual_fee_usd: float | None
+    self_serve_prices: SetSpendBudgetOutputBillingSelfServePrices
+    paid_usd: float
+    credit_usd: float
+    mid_month_threshold_usd: float | None
+    unit_caps: list[SetSpendBudgetOutputBillingUnitCapsItem]
+    allowances: list[SetSpendBudgetOutputBillingAllowancesItem]
+    held_work: list[SetSpendBudgetOutputBillingHeldWorkItem]
+    idle_resources: list[SetSpendBudgetOutputBillingIdleResourcesItem]
+    entitlements: SetSpendBudgetOutputBillingEntitlements
+
+
+class SetSpendBudgetOutputBilling(_SetSpendBudgetOutputBillingRequired, total=False):
+    fee_waiver: SetSpendBudgetOutputBillingFeeWaiver | None
+    sandbox_monthly_units: dict[str, int]
+    sandbox_overages: list[SetSpendBudgetOutputBillingSandboxOveragesItem]
+
+
+class SetSpendBudgetOutput(TypedDict):
+    billing: SetSpendBudgetOutputBilling
+
+
+class SetUnitCapInput(TypedDict):
+    organization_id: str
+    unit: Literal[
+        "database_rows_read",
+        "database_rows_written",
+        "database_open_hours",
+        "database_storage_byte_months",
+        "database_internet_bytes",
+        "database_change_proposals",
+        "search_searches",
+        "search_documents_written",
+        "search_open_hours",
+        "search_storage_byte_months",
+        "search_document_micromonths",
+        "knowledge_base_pages_parsed",
+        "knowledge_base_recording_minutes",
+        "knowledge_base_searches",
+        "knowledge_base_written_answers",
+        "knowledge_base_scoring_runs",
+        "knowledge_base_storage_byte_months",
+        "knowledge_base_original_file_byte_months",
+        "knowledge_base_chunks_embedded",
+        "memory_messages_sorted",
+        "memory_memories_stored",
+        "memory_recalls",
+        "memory_raw_messages",
+        "memory_memories_embedded",
+    ]
+    monthly_limit: int
+    action: Literal["stop", "alert"]
+
+
+class SetUnitCapOutputBillingSelfServePricesPro(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class SetUnitCapOutputBillingSelfServePricesTeam(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class SetUnitCapOutputBillingSelfServePrices(TypedDict):
+    pro: SetUnitCapOutputBillingSelfServePricesPro
+    team: SetUnitCapOutputBillingSelfServePricesTeam
+
+
+class SetUnitCapOutputBillingFeeWaiver(TypedDict):
+    months: float
+    starts_at: str
+    ends_at: str
+
+
+class SetUnitCapOutputBillingUnitCapsItem(TypedDict):
+    unit: (
+        Literal[
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    monthly_limit: float
+    action: Literal["stop", "alert"] | str
+    used: float
+    alerted_percent: float
+
+
+class SetUnitCapOutputBillingSandboxOveragesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    measure: Literal["count", "bytes", "documents"] | str
+    used: float
+    limit: float
+    project_id: str | None
+    resource_id: str | None
+    name: str | None
+
+
+class SetUnitCapOutputBillingAllowancesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    count: float
+    bytes: float | None
+    used: float
+
+
+class SetUnitCapOutputBillingHeldWorkItem(TypedDict):
+    knowledge_base_id: str
+    project_id: str
+    product: Literal["knowledge_base", "memory"] | str
+    name: str
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class SetUnitCapOutputBillingIdleResourcesItem(TypedDict):
+    resource_id: str
+    kind: Literal["database", "index", "knowledge_base", "memory"] | str
+    project_id: str
+    name: str
+    paused_at: str
+    deletes_at: str
+
+
+class SetUnitCapOutputBillingEntitlements(TypedDict):
+    regions: Literal["us_only", "every_region"] | str
+    replicas: bool
+    pauses_idle_resources: bool
+    support: Literal["community", "email", "priority_email", "around_the_clock"] | str
+    member_limit: float | None
+    project_limit: float | None
+
+
+class _SetUnitCapOutputBillingRequired(TypedDict):
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
+    has_payment_method: bool
+    period: str
+    spend_budget_usd: float
+    spent_usd: float
+    held_usd: float
+    monthly_minimum_usd: float
+    annual_fee_usd: float | None
+    self_serve_prices: SetUnitCapOutputBillingSelfServePrices
+    paid_usd: float
+    credit_usd: float
+    mid_month_threshold_usd: float | None
+    unit_caps: list[SetUnitCapOutputBillingUnitCapsItem]
+    allowances: list[SetUnitCapOutputBillingAllowancesItem]
+    held_work: list[SetUnitCapOutputBillingHeldWorkItem]
+    idle_resources: list[SetUnitCapOutputBillingIdleResourcesItem]
+    entitlements: SetUnitCapOutputBillingEntitlements
+
+
+class SetUnitCapOutputBilling(_SetUnitCapOutputBillingRequired, total=False):
+    fee_waiver: SetUnitCapOutputBillingFeeWaiver | None
+    sandbox_monthly_units: dict[str, int]
+    sandbox_overages: list[SetUnitCapOutputBillingSandboxOveragesItem]
+
+
+class SetUnitCapOutput(TypedDict):
+    billing: SetUnitCapOutputBilling
 
 
 class _SettleFlaggedQuestionInputRequired(TypedDict):
@@ -13381,7 +15826,7 @@ class _SettleMemoryInputRequired(TypedDict):
 
 class SettleMemoryInput(_SettleMemoryInputRequired, total=False):
     type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    scope: Literal["end_user", "group", "end_user_organization", "company"]
     owner_id: str
     expires_at: str | None
     over_file: bool
@@ -13406,7 +15851,7 @@ class SettleMemoryOutput(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
@@ -13440,7 +15885,7 @@ class _SettleMemoryReviewInputRequired(TypedDict):
 
 class SettleMemoryReviewInput(_SettleMemoryReviewInputRequired, total=False):
     type: Literal["event", "fact", "plan", "procedure"]
-    scope: Literal["end_user", "team", "company"]
+    scope: Literal["end_user", "group", "end_user_organization", "company"]
     owner_id: str
 
 
@@ -13478,7 +15923,7 @@ class SettleMemoryReviewOutputMemory(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
@@ -13570,10 +16015,14 @@ class SignOutOtherSessionsOutput(TypedDict):
     saved: Literal[True]
 
 
-class SignUpInput(TypedDict):
+class _SignUpInputRequired(TypedDict):
     email: str
     password: str
     name: str
+
+
+class SignUpInput(_SignUpInputRequired, total=False):
+    organization_invitation: str
 
 
 class SignUpOutput(TypedDict):
@@ -13618,7 +16067,8 @@ class SortMessageInput(_SortMessageInputRequired, total=False):
     sent_at: str
     conversation_id: str
     end_user_id: str
-    team_id: str
+    end_user_organization_id: str
+    group_id: str
     private: bool
     sorting: Literal["full", "rules_only", "as_given"]
 
@@ -13630,7 +16080,7 @@ class SortMessageOutputMemoriesItemPlan(TypedDict):
 
 class SortMessageOutputMemoriesItem(TypedDict):
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "team", "company"] | str
+    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
     owner_id: str | None
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
@@ -13671,6 +16121,15 @@ class StartMemorySourceSignInInput(TypedDict):
 class StartMemorySourceSignInOutput(TypedDict):
     sign_in_url: str
     expires_at: str
+
+
+class StartPaymentSetupInput(TypedDict):
+    organization_id: str
+    pricing_tier: Literal["pro", "team", "enterprise"]
+
+
+class StartPaymentSetupOutput(TypedDict):
+    url: str
 
 
 class StartSourceSignInInput(TypedDict):
@@ -14045,6 +16504,11 @@ class UpdateDatabaseInput(_UpdateDatabaseInputRequired, total=False):
     sql_changed_rows_limit: int | str | None
 
 
+class UpdateDatabaseOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
 class UpdateDatabaseOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
@@ -14068,7 +16532,9 @@ class UpdateDatabaseOutputCompaction(TypedDict):
     failure_code: Literal["interrupted", "disk_full", "failed"] | str | None
 
 
-class UpdateDatabaseOutput(TypedDict):
+class _UpdateDatabaseOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -14085,6 +16551,10 @@ class UpdateDatabaseOutput(TypedDict):
     compaction: UpdateDatabaseOutputCompaction | None
     sql_write_preview: bool
     sql_changed_rows_limit: float | None
+
+
+class UpdateDatabaseOutput(_UpdateDatabaseOutputRequired, total=False):
+    idle_pause: UpdateDatabaseOutputIdlePause | None
 
 
 class UpdateIndexInputBm25(TypedDict, total=False):
@@ -14239,13 +16709,20 @@ class UpdateIndexInput(_UpdateIndexInputRequired, total=False):
     search_defaults: UpdateIndexInputSearchDefaults | None
 
 
+class UpdateIndexOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
 class UpdateIndexOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
 
 
-class UpdateIndexOutput(TypedDict):
+class _UpdateIndexOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -14258,6 +16735,10 @@ class UpdateIndexOutput(TypedDict):
     purge_after: str | None
     config: dict[str, object]
     narsil_url: str
+
+
+class UpdateIndexOutput(_UpdateIndexOutputRequired, total=False):
+    idle_pause: UpdateIndexOutputIdlePause | None
 
 
 class _UpdateKnowledgeBaseInputRequired(TypedDict):
@@ -14279,7 +16760,50 @@ class UpdateKnowledgeBaseOutputCreatedBy(TypedDict):
     name: str
 
 
-class UpdateKnowledgeBaseOutput(TypedDict):
+class UpdateKnowledgeBaseOutputBillingHold(TypedDict):
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class UpdateKnowledgeBaseOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
+class _UpdateKnowledgeBaseOutputRequired(TypedDict):
+    group_id: str | None
+    end_user_organization_id: str | None
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
@@ -14297,6 +16821,11 @@ class UpdateKnowledgeBaseOutput(TypedDict):
     live_index_id: str
     sirannon_url: str
     search_pending_since: str | None
+    billing_hold: UpdateKnowledgeBaseOutputBillingHold | None
+
+
+class UpdateKnowledgeBaseOutput(_UpdateKnowledgeBaseOutputRequired, total=False):
+    idle_pause: UpdateKnowledgeBaseOutputIdlePause | None
 
 
 class _UpdateMemoryInputSubjectsItemRequired(TypedDict):
@@ -14442,7 +16971,48 @@ class UpdateMemoryOutputCreatedBy(TypedDict):
     name: str
 
 
-class UpdateMemoryOutput(TypedDict):
+class UpdateMemoryOutputBillingHold(TypedDict):
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class UpdateMemoryOutputIdlePause(TypedDict):
+    paused_at: str
+    deletes_at: str
+
+
+class _UpdateMemoryOutputRequired(TypedDict):
     id: str
     project_id: str
     language: str
@@ -14453,6 +17023,11 @@ class UpdateMemoryOutput(TypedDict):
     deleted_at: str | None
     purge_after: str | None
     sorting_pending_since: str | None
+    billing_hold: UpdateMemoryOutputBillingHold | None
+
+
+class UpdateMemoryOutput(_UpdateMemoryOutputRequired, total=False):
+    idle_pause: UpdateMemoryOutputIdlePause | None
 
 
 class _UpdateMemorySourceInputRequired(TypedDict):
@@ -14881,6 +17456,7 @@ class VerifySecondFactorOutputSessionAccount(TypedDict):
     email: str
     name: str
     status: Literal["pending", "approved", "rejected"] | str
+    organization_creation_status: Literal["unrequested", "pending", "approved", "rejected"] | str
     created_at: str
     decided_at: str | None
     is_operator: bool
