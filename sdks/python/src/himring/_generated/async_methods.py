@@ -99,6 +99,7 @@ from himring._generated.types import (
     ExportTableRowsInputSortsItem,
     FinishSourceSignInOutput,
     ForgetMemoryOutput,
+    ForgetOwnerMemoriesOutput,
     GetAccountPhotoOutput,
     GetBillingOutput,
     GetBillingWebhookOutput,
@@ -1904,6 +1905,7 @@ class AsyncOperationMethods(ABC):
         project_id: str,
         memory_id: str,
         stored_memory_id: str,
+        delete_now: Literal["true", "false"] | None = None,
         timeout_seconds: float | None = None,
     ) -> ForgetMemoryOutput:
         return cast(
@@ -1914,6 +1916,34 @@ class AsyncOperationMethods(ABC):
                     "project_id": project_id,
                     "memory_id": memory_id,
                     "stored_memory_id": stored_memory_id,
+                    "delete_now": delete_now,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    async def forget_owner_memories(
+        self,
+        *,
+        project_id: str,
+        memory_id: str,
+        scope: Literal["end_user", "group", "end_user_organization"],
+        owner_id: str,
+        delete_now: Literal["true", "false"] | None = None,
+        delete_messages: Literal["true", "false"] | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ForgetOwnerMemoriesOutput:
+        return cast(
+            "ForgetOwnerMemoriesOutput",
+            await self._call_operation(
+                "forget_owner_memories",
+                {
+                    "project_id": project_id,
+                    "memory_id": memory_id,
+                    "scope": scope,
+                    "owner_id": owner_id,
+                    "delete_now": delete_now,
+                    "delete_messages": delete_messages,
                 },
                 timeout_seconds,
             ),

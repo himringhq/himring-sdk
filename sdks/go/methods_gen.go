@@ -466,6 +466,14 @@ func (c *Client) ForgetMemory(ctx context.Context, input ForgetMemoryInput, opti
 	return &output, nil
 }
 
+func (c *Client) ForgetOwnerMemories(ctx context.Context, input ForgetOwnerMemoriesInput, options ...RequestOption) (*ForgetOwnerMemoriesOutput, error) {
+	var output ForgetOwnerMemoriesOutput
+	if err := c.callOperation(ctx, "forget_owner_memories", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) GetAccountPhoto(ctx context.Context, input GetAccountPhotoInput, options ...RequestOption) (*GetAccountPhotoOutput, error) {
 	var output GetAccountPhotoOutput
 	if err := c.callOperation(ctx, "get_account_photo", input, nil, &output, options); err != nil {

@@ -243,6 +243,10 @@ export type ForgetMemoryInput = OperationInput<ApiOperations["forget_memory"]>
 
 export type ForgetMemoryOutput = OperationOutput<ApiOperations["forget_memory"], 200>
 
+export type ForgetOwnerMemoriesInput = OperationInput<ApiOperations["forget_owner_memories"]>
+
+export type ForgetOwnerMemoriesOutput = OperationOutput<ApiOperations["forget_owner_memories"], 200>
+
 export type GetAccountPhotoInput = OperationInput<SessionOperations["get_account_photo"]>
 
 export type GetAccountPhotoOutput = OperationOutput<SessionOperations["get_account_photo"], 200>
@@ -1024,6 +1028,7 @@ export interface HimringOperationInputs {
   export_table_rows: ExportTableRowsInput
   finish_source_sign_in: FinishSourceSignInInput
   forget_memory: ForgetMemoryInput
+  forget_owner_memories: ForgetOwnerMemoriesInput
   get_account_photo: GetAccountPhotoInput
   get_billing: GetBillingInput
   get_billing_webhook: GetBillingWebhookInput
@@ -1267,6 +1272,7 @@ export interface HimringOperationOutputs {
   export_table_rows: ExportTableRowsOutput
   finish_source_sign_in: FinishSourceSignInOutput
   forget_memory: ForgetMemoryOutput
+  forget_owner_memories: ForgetOwnerMemoriesOutput
   get_account_photo: GetAccountPhotoOutput
   get_billing: GetBillingOutput
   get_billing_webhook: GetBillingWebhookOutput

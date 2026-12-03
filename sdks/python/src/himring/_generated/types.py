@@ -429,6 +429,8 @@ __all__ = [
     "ForgetMemoryOutput",
     "ForgetMemoryOutputPlan",
     "ForgetMemoryOutputSourcesItem",
+    "ForgetOwnerMemoriesInput",
+    "ForgetOwnerMemoriesOutput",
     "GetAccountPhotoInput",
     "GetAccountPhotoOutput",
     "GetBillingInput",
@@ -6113,10 +6115,14 @@ class FinishSourceSignInOutput(TypedDict):
     last_error: FinishSourceSignInOutputLastError | None
 
 
-class ForgetMemoryInput(TypedDict):
+class _ForgetMemoryInputRequired(TypedDict):
     project_id: str
     memory_id: str
     stored_memory_id: str
+
+
+class ForgetMemoryInput(_ForgetMemoryInputRequired, total=False):
+    delete_now: Literal["true", "false"]
 
 
 class ForgetMemoryOutputPlan(TypedDict):
@@ -6161,6 +6167,26 @@ class ForgetMemoryOutput(TypedDict):
     occurred_at: str
     created_at: str
     updated_at: str
+    forgotten_count: float
+    deleted_count: float
+
+
+class _ForgetOwnerMemoriesInputRequired(TypedDict):
+    project_id: str
+    memory_id: str
+    scope: Literal["end_user", "group", "end_user_organization"]
+    owner_id: str
+
+
+class ForgetOwnerMemoriesInput(_ForgetOwnerMemoriesInputRequired, total=False):
+    delete_now: Literal["true", "false"]
+    delete_messages: Literal["true", "false"]
+
+
+class ForgetOwnerMemoriesOutput(TypedDict):
+    forgotten_count: float
+    deleted_count: float
+    deleted_message_count: float
 
 
 class GetAccountPhotoInput(TypedDict):

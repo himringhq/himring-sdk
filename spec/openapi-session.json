@@ -12493,6 +12493,7 @@
           "recall_reader_missing",
           "recall_date_in_future",
           "memory_scope_invalid",
+          "memory_message_owner_invalid",
           "memory_owner_scope_missing",
           "memory_export_record_too_large",
           "source_kind_memory_only",
@@ -13328,6 +13329,10 @@
           "memory_scope_invalid": {
             "status": 422,
             "message": "Send the group or end-user organization ID for that scope. Omit the owner ID for company memory."
+          },
+          "memory_message_owner_invalid": {
+            "status": 422,
+            "message": "Choose the end_user scope to delete raw messages."
           },
           "memory_owner_scope_missing": {
             "status": 422,
