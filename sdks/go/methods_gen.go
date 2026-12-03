@@ -82,6 +82,14 @@ func (c *Client) ChangeAccountPassword(ctx context.Context, input ChangeAccountP
 	return &output, nil
 }
 
+func (c *Client) ChangePricingTier(ctx context.Context, input ChangePricingTierInput, options ...RequestOption) (*ChangePricingTierOutput, error) {
+	var output ChangePricingTierOutput
+	if err := c.callOperation(ctx, "change_pricing_tier", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) ChangeTableColumns(ctx context.Context, input ChangeTableColumnsInput, options ...RequestOption) (*ChangeTableColumnsOutput, error) {
 	var output ChangeTableColumnsOutput
 	if err := c.callOperation(ctx, "change_table_columns", input, nil, &output, options); err != nil {
@@ -170,6 +178,30 @@ func (c *Client) CreateDatabase(ctx context.Context, input CreateDatabaseInput, 
 	return &output, nil
 }
 
+func (c *Client) CreateEndUser(ctx context.Context, input CreateEndUserInput, options ...RequestOption) (*CreateEndUserOutput, error) {
+	var output CreateEndUserOutput
+	if err := c.callOperation(ctx, "create_end_user", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) CreateEndUserGroup(ctx context.Context, input CreateEndUserGroupInput, options ...RequestOption) (*CreateEndUserGroupOutput, error) {
+	var output CreateEndUserGroupOutput
+	if err := c.callOperation(ctx, "create_end_user_group", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) CreateEndUserOrganization(ctx context.Context, input CreateEndUserOrganizationInput, options ...RequestOption) (*CreateEndUserOrganizationOutput, error) {
+	var output CreateEndUserOrganizationOutput
+	if err := c.callOperation(ctx, "create_end_user_organization", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) CreateIndex(ctx context.Context, input CreateIndexInput, options ...RequestOption) (*CreateIndexOutput, error) {
 	var output CreateIndexOutput
 	if err := c.callOperation(ctx, "create_index", input, nil, &output, options); err != nil {
@@ -189,6 +221,14 @@ func (c *Client) CreateKnowledgeBase(ctx context.Context, input CreateKnowledgeB
 func (c *Client) CreateMemorySource(ctx context.Context, input CreateMemorySourceInput, options ...RequestOption) (*CreateMemorySourceOutput, error) {
 	var output CreateMemorySourceOutput
 	if err := c.callOperation(ctx, "create_memory_source", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) CreateOrganization(ctx context.Context, input CreateOrganizationInput, options ...RequestOption) (*CreateOrganizationOutput, error) {
+	var output CreateOrganizationOutput
+	if err := c.callOperation(ctx, "create_organization", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
@@ -229,6 +269,22 @@ func (c *Client) CreateUpload(ctx context.Context, input CreateUploadInput, opti
 func (c *Client) DeleteDatabase(ctx context.Context, input DeleteDatabaseInput, options ...RequestOption) (*DeleteDatabaseOutput, error) {
 	var output DeleteDatabaseOutput
 	if err := c.callOperation(ctx, "delete_database", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) DeleteEndUserGroup(ctx context.Context, input DeleteEndUserGroupInput, options ...RequestOption) (*DeleteEndUserGroupOutput, error) {
+	var output DeleteEndUserGroupOutput
+	if err := c.callOperation(ctx, "delete_end_user_group", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) DeleteEndUserOrganization(ctx context.Context, input DeleteEndUserOrganizationInput, options ...RequestOption) (*DeleteEndUserOrganizationOutput, error) {
+	var output DeleteEndUserOrganizationOutput
+	if err := c.callOperation(ctx, "delete_end_user_organization", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
@@ -285,6 +341,14 @@ func (c *Client) DeleteMemorySavedQuestion(ctx context.Context, input DeleteMemo
 func (c *Client) DeleteMemorySource(ctx context.Context, input DeleteMemorySourceInput, options ...RequestOption) (*DeleteMemorySourceOutput, error) {
 	var output DeleteMemorySourceOutput
 	if err := c.callOperation(ctx, "delete_memory_source", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) DeleteOrganization(ctx context.Context, input DeleteOrganizationInput, options ...RequestOption) (*DeleteOrganizationOutput, error) {
+	var output DeleteOrganizationOutput
+	if err := c.callOperation(ctx, "delete_organization", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
@@ -410,6 +474,22 @@ func (c *Client) GetAccountPhoto(ctx context.Context, input GetAccountPhotoInput
 	return &output, nil
 }
 
+func (c *Client) GetBilling(ctx context.Context, input GetBillingInput, options ...RequestOption) (*GetBillingOutput, error) {
+	var output GetBillingOutput
+	if err := c.callOperation(ctx, "get_billing", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) GetBillingWebhook(ctx context.Context, input GetBillingWebhookInput, options ...RequestOption) (*GetBillingWebhookOutput, error) {
+	var output GetBillingWebhookOutput
+	if err := c.callOperation(ctx, "get_billing_webhook", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) GetCorrection(ctx context.Context, input GetCorrectionInput, options ...RequestOption) (*GetCorrectionOutput, error) {
 	var output GetCorrectionOutput
 	if err := c.callOperation(ctx, "get_correction", input, nil, &output, options); err != nil {
@@ -445,6 +525,38 @@ func (c *Client) GetDatabaseSyncAccess(ctx context.Context, input GetDatabaseSyn
 func (c *Client) GetDownloadLink(ctx context.Context, input GetDownloadLinkInput, options ...RequestOption) (*GetDownloadLinkOutput, error) {
 	var output GetDownloadLinkOutput
 	if err := c.callOperation(ctx, "get_download_link", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) GetEndUser(ctx context.Context, input GetEndUserInput, options ...RequestOption) (*GetEndUserOutput, error) {
+	var output GetEndUserOutput
+	if err := c.callOperation(ctx, "get_end_user", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) GetEndUserErasure(ctx context.Context, input GetEndUserErasureInput, options ...RequestOption) (*GetEndUserErasureOutput, error) {
+	var output GetEndUserErasureOutput
+	if err := c.callOperation(ctx, "get_end_user_erasure", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) GetEndUserGroup(ctx context.Context, input GetEndUserGroupInput, options ...RequestOption) (*GetEndUserGroupOutput, error) {
+	var output GetEndUserGroupOutput
+	if err := c.callOperation(ctx, "get_end_user_group", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) GetEndUserOrganization(ctx context.Context, input GetEndUserOrganizationInput, options ...RequestOption) (*GetEndUserOrganizationOutput, error) {
+	var output GetEndUserOrganizationOutput
+	if err := c.callOperation(ctx, "get_end_user_organization", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
@@ -541,6 +653,14 @@ func (c *Client) GetMemoryWebhook(ctx context.Context, input GetMemoryWebhookInp
 func (c *Client) GetMessage(ctx context.Context, input GetMessageInput, options ...RequestOption) (*GetMessageOutput, error) {
 	var output GetMessageOutput
 	if err := c.callOperation(ctx, "get_message", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) GetOrganization(ctx context.Context, input GetOrganizationInput, options ...RequestOption) (*GetOrganizationOutput, error) {
+	var output GetOrganizationOutput
+	if err := c.callOperation(ctx, "get_organization", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
@@ -690,6 +810,14 @@ func (c *Client) ListAPIKeys(ctx context.Context, input ListAPIKeysInput, option
 	return &output, nil
 }
 
+func (c *Client) ListBillingWebhookDeliveries(ctx context.Context, input ListBillingWebhookDeliveriesInput, options ...RequestOption) (*ListBillingWebhookDeliveriesOutput, error) {
+	var output ListBillingWebhookDeliveriesOutput
+	if err := c.callOperation(ctx, "list_billing_webhook_deliveries", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) ListCorrectionPasses(ctx context.Context, input ListCorrectionPassesInput, options ...RequestOption) (*ListCorrectionPassesOutput, error) {
 	var output ListCorrectionPassesOutput
 	if err := c.callOperation(ctx, "list_correction_passes", input, nil, &output, options); err != nil {
@@ -733,6 +861,30 @@ func (c *Client) ListDatabases(ctx context.Context, input ListDatabasesInput, op
 func (c *Client) ListDevices(ctx context.Context, input ListDevicesInput, options ...RequestOption) (*ListDevicesOutput, error) {
 	var output ListDevicesOutput
 	if err := c.callOperation(ctx, "list_devices", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) ListEndUserGroupMembers(ctx context.Context, input ListEndUserGroupMembersInput, options ...RequestOption) (*ListEndUserGroupMembersOutput, error) {
+	var output ListEndUserGroupMembersOutput
+	if err := c.callOperation(ctx, "list_end_user_group_members", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) ListEndUserGroups(ctx context.Context, input ListEndUserGroupsInput, options ...RequestOption) (*ListEndUserGroupsOutput, error) {
+	var output ListEndUserGroupsOutput
+	if err := c.callOperation(ctx, "list_end_user_groups", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) ListEndUserOrganizations(ctx context.Context, input ListEndUserOrganizationsInput, options ...RequestOption) (*ListEndUserOrganizationsOutput, error) {
+	var output ListEndUserOrganizationsOutput
+	if err := c.callOperation(ctx, "list_end_user_organizations", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
@@ -930,6 +1082,14 @@ func (c *Client) ListOperations(ctx context.Context, input ListOperationsInput, 
 	return &output, nil
 }
 
+func (c *Client) ListOrganizations(ctx context.Context, input ListOrganizationsInput, options ...RequestOption) (*ListOrganizationsOutput, error) {
+	var output ListOrganizationsOutput
+	if err := c.callOperation(ctx, "list_organizations", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) ListProjects(ctx context.Context, input ListProjectsInput, options ...RequestOption) (*ListProjectsOutput, error) {
 	var output ListProjectsOutput
 	if err := c.callOperation(ctx, "list_projects", input, nil, &output, options); err != nil {
@@ -978,6 +1138,14 @@ func (c *Client) ListScorecards(ctx context.Context, input ListScorecardsInput, 
 	return &output, nil
 }
 
+func (c *Client) ListSourceEndUserIdentities(ctx context.Context, input ListSourceEndUserIdentitiesInput, options ...RequestOption) (*ListSourceEndUserIdentitiesOutput, error) {
+	var output ListSourceEndUserIdentitiesOutput
+	if err := c.callOperation(ctx, "list_source_end_user_identities", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) ListSourceItems(ctx context.Context, input ListSourceItemsInput, options ...RequestOption) (*ListSourceItemsOutput, error) {
 	var output ListSourceItemsOutput
 	if err := c.callOperation(ctx, "list_source_items", input, nil, &output, options); err != nil {
@@ -1021,6 +1189,14 @@ func (c *Client) ListVersionBlocks(ctx context.Context, input ListVersionBlocksI
 func (c *Client) MintDeviceToken(ctx context.Context, input MintDeviceTokenInput, options ...RequestOption) (*MintDeviceTokenOutput, error) {
 	var output MintDeviceTokenOutput
 	if err := c.callOperation(ctx, "mint_device_token", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) MoveProject(ctx context.Context, input MoveProjectInput, options ...RequestOption) (*MoveProjectOutput, error) {
+	var output MoveProjectOutput
+	if err := c.callOperation(ctx, "move_project", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
@@ -1090,6 +1266,14 @@ func (c *Client) RecallMemories(ctx context.Context, input RecallMemoriesInput, 
 	return &output, nil
 }
 
+func (c *Client) ReceiveBillingWebhook(ctx context.Context, input ReceiveBillingWebhookInput, options ...RequestOption) (*ReceiveBillingWebhookOutput, error) {
+	var output ReceiveBillingWebhookOutput
+	if err := c.callOperation(ctx, "receive_billing_webhook", input, input.Content, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) RecordAnswerEvents(ctx context.Context, input RecordAnswerEventsInput, options ...RequestOption) (*RecordAnswerEventsOutput, error) {
 	var output RecordAnswerEventsOutput
 	if err := c.callOperation(ctx, "record_answer_events", input, nil, &output, options); err != nil {
@@ -1122,6 +1306,14 @@ func (c *Client) RemoveAccountPhoto(ctx context.Context, input RemoveAccountPhot
 	return &output, nil
 }
 
+func (c *Client) RemoveBillingWebhook(ctx context.Context, input RemoveBillingWebhookInput, options ...RequestOption) (*RemoveBillingWebhookOutput, error) {
+	var output RemoveBillingWebhookOutput
+	if err := c.callOperation(ctx, "remove_billing_webhook", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) RemoveMember(ctx context.Context, input RemoveMemberInput, options ...RequestOption) (*RemoveMemberOutput, error) {
 	var output RemoveMemberOutput
 	if err := c.callOperation(ctx, "remove_member", input, nil, &output, options); err != nil {
@@ -1141,6 +1333,38 @@ func (c *Client) RemoveMemoryWebhook(ctx context.Context, input RemoveMemoryWebh
 func (c *Client) RemoveProjectCustomerKey(ctx context.Context, input RemoveProjectCustomerKeyInput, options ...RequestOption) (*RemoveProjectCustomerKeyOutput, error) {
 	var output RemoveProjectCustomerKeyOutput
 	if err := c.callOperation(ctx, "remove_project_customer_key", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) RemoveUnitCap(ctx context.Context, input RemoveUnitCapInput, options ...RequestOption) (*RemoveUnitCapOutput, error) {
+	var output RemoveUnitCapOutput
+	if err := c.callOperation(ctx, "remove_unit_cap", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) RenameEndUserGroup(ctx context.Context, input RenameEndUserGroupInput, options ...RequestOption) (*RenameEndUserGroupOutput, error) {
+	var output RenameEndUserGroupOutput
+	if err := c.callOperation(ctx, "rename_end_user_group", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) RenameEndUserOrganization(ctx context.Context, input RenameEndUserOrganizationInput, options ...RequestOption) (*RenameEndUserOrganizationOutput, error) {
+	var output RenameEndUserOrganizationOutput
+	if err := c.callOperation(ctx, "rename_end_user_organization", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) RenameOrganization(ctx context.Context, input RenameOrganizationInput, options ...RequestOption) (*RenameOrganizationOutput, error) {
+	var output RenameOrganizationOutput
+	if err := c.callOperation(ctx, "rename_organization", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
@@ -1197,6 +1421,14 @@ func (c *Client) RestoreMemory(ctx context.Context, input RestoreMemoryInput, op
 func (c *Client) RestoreProject(ctx context.Context, input RestoreProjectInput, options ...RequestOption) (*RestoreProjectOutput, error) {
 	var output RestoreProjectOutput
 	if err := c.callOperation(ctx, "restore_project", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) ResumeIdleResource(ctx context.Context, input ResumeIdleResourceInput, options ...RequestOption) (*ResumeIdleResourceOutput, error) {
+	var output ResumeIdleResourceOutput
+	if err := c.callOperation(ctx, "resume_idle_resource", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
@@ -1330,6 +1562,14 @@ func (c *Client) SetAccountPhoto(ctx context.Context, input SetAccountPhotoInput
 	return &output, nil
 }
 
+func (c *Client) SetBillingWebhook(ctx context.Context, input SetBillingWebhookInput, options ...RequestOption) (*SetBillingWebhookOutput, error) {
+	var output SetBillingWebhookOutput
+	if err := c.callOperation(ctx, "set_billing_webhook", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) SetDatabaseSync(ctx context.Context, input SetDatabaseSyncInput, options ...RequestOption) (*SetDatabaseSyncOutput, error) {
 	var output SetDatabaseSyncOutput
 	if err := c.callOperation(ctx, "set_database_sync", input, nil, &output, options); err != nil {
@@ -1341,6 +1581,22 @@ func (c *Client) SetDatabaseSync(ctx context.Context, input SetDatabaseSyncInput
 func (c *Client) SetDatabaseSyncAccess(ctx context.Context, input SetDatabaseSyncAccessInput, options ...RequestOption) (*SetDatabaseSyncAccessOutput, error) {
 	var output SetDatabaseSyncAccessOutput
 	if err := c.callOperation(ctx, "set_database_sync_access", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) SetEndUserGroupChild(ctx context.Context, input SetEndUserGroupChildInput, options ...RequestOption) (*SetEndUserGroupChildOutput, error) {
+	var output SetEndUserGroupChildOutput
+	if err := c.callOperation(ctx, "set_end_user_group_child", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) SetEndUserGroupMember(ctx context.Context, input SetEndUserGroupMemberInput, options ...RequestOption) (*SetEndUserGroupMemberOutput, error) {
+	var output SetEndUserGroupMemberOutput
+	if err := c.callOperation(ctx, "set_end_user_group_member", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
@@ -1370,9 +1626,41 @@ func (c *Client) SetMemoryWebhook(ctx context.Context, input SetMemoryWebhookInp
 	return &output, nil
 }
 
+func (c *Client) SetOrganizationMemberRole(ctx context.Context, input SetOrganizationMemberRoleInput, options ...RequestOption) (*SetOrganizationMemberRoleOutput, error) {
+	var output SetOrganizationMemberRoleOutput
+	if err := c.callOperation(ctx, "set_organization_member_role", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) SetProjectCustomerKey(ctx context.Context, input SetProjectCustomerKeyInput, options ...RequestOption) (*SetProjectCustomerKeyOutput, error) {
 	var output SetProjectCustomerKeyOutput
 	if err := c.callOperation(ctx, "set_project_customer_key", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) SetSourceEndUserIdentity(ctx context.Context, input SetSourceEndUserIdentityInput, options ...RequestOption) (*SetSourceEndUserIdentityOutput, error) {
+	var output SetSourceEndUserIdentityOutput
+	if err := c.callOperation(ctx, "set_source_end_user_identity", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) SetSpendBudget(ctx context.Context, input SetSpendBudgetInput, options ...RequestOption) (*SetSpendBudgetOutput, error) {
+	var output SetSpendBudgetOutput
+	if err := c.callOperation(ctx, "set_spend_budget", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) SetUnitCap(ctx context.Context, input SetUnitCapInput, options ...RequestOption) (*SetUnitCapOutput, error) {
+	var output SetUnitCapOutput
+	if err := c.callOperation(ctx, "set_unit_cap", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
@@ -1453,6 +1741,14 @@ func (c *Client) SortMessage(ctx context.Context, input SortMessageInput, option
 func (c *Client) StartMemorySourceSignIn(ctx context.Context, input StartMemorySourceSignInInput, options ...RequestOption) (*StartMemorySourceSignInOutput, error) {
 	var output StartMemorySourceSignInOutput
 	if err := c.callOperation(ctx, "start_memory_source_sign_in", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) StartPaymentSetup(ctx context.Context, input StartPaymentSetupInput, options ...RequestOption) (*StartPaymentSetupOutput, error) {
+	var output StartPaymentSetupOutput
+	if err := c.callOperation(ctx, "start_payment_setup", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
