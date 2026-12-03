@@ -141,6 +141,7 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "folder",
             "metadata",
             "end_user_id",
+            "end_user_organization_id",
             "call_id",
         ),
         maximum_body_bytes=None,
@@ -251,6 +252,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "password",
             "code",
             "new_password",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "change_pricing_tier": OperationDescription(
+        operation_id="change_pricing_tier",
+        method="POST",
+        path="/v1/organizations/{organization_id}/billing/tier",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "pricing_tier",
+            "billing_interval",
         ),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
@@ -473,6 +491,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         body_kind="json",
         body_fields=(
             "name",
+            "group_id",
+            "end_user_organization_id",
             "end_user_id",
             "device_sync",
             "sync_limit_bytes",
@@ -482,6 +502,58 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         ),
         maximum_body_bytes=None,
         nullable_fields=frozenset({"sql_changed_rows_limit"}),
+        response=ResponseDescription(
+            kind="json", status=201, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "create_end_user": OperationDescription(
+        operation_id="create_end_user",
+        method="POST",
+        path="/v1/projects/{project_id}/end-users",
+        path_parameters=("project_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "end_user_id",
+            "end_user_organization_id",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=201, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "create_end_user_group": OperationDescription(
+        operation_id="create_end_user_group",
+        method="POST",
+        path="/v1/projects/{project_id}/groups",
+        path_parameters=("project_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "end_user_organization_id",
+            "group_id",
+            "name",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=201, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "create_end_user_organization": OperationDescription(
+        operation_id="create_end_user_organization",
+        method="POST",
+        path="/v1/projects/{project_id}/end-user-organizations",
+        path_parameters=("project_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "end_user_organization_id",
+            "name",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
         response=ResponseDescription(
             kind="json", status=201, content_types=("application/json",), file_extension=None
         ),
@@ -496,6 +568,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         body_fields=(
             "name",
             "config",
+            "group_id",
+            "end_user_organization_id",
             "end_user_id",
             "device_sync",
             "sync_limit_bytes",
@@ -515,6 +589,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         body_kind="json",
         body_fields=(
             "name",
+            "group_id",
+            "end_user_organization_id",
             "end_user_id",
             "device_sync",
             "sync_limit_bytes",
@@ -552,6 +628,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=201, content_types=("application/json",), file_extension=None
         ),
     ),
+    "create_organization": OperationDescription(
+        operation_id="create_organization",
+        method="POST",
+        path="/v1/organizations",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "name",
+            "pricing_tier",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=201, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "create_project": OperationDescription(
         operation_id="create_project",
         method="POST",
@@ -559,7 +652,10 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         path_parameters=(),
         query_parameters=(),
         body_kind="json",
-        body_fields=("name",),
+        body_fields=(
+            "organization_id",
+            "name",
+        ),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
         response=ResponseDescription(
@@ -639,6 +735,40 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         path_parameters=(
             "project_id",
             "database_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "delete_end_user_group": OperationDescription(
+        operation_id="delete_end_user_group",
+        method="DELETE",
+        path="/v1/projects/{project_id}/groups/{group_id}",
+        path_parameters=(
+            "project_id",
+            "group_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "delete_end_user_organization": OperationDescription(
+        operation_id="delete_end_user_organization",
+        method="DELETE",
+        path="/v1/projects/{project_id}/end-user-organizations/{end_user_organization_id}",
+        path_parameters=(
+            "project_id",
+            "end_user_organization_id",
         ),
         query_parameters=(),
         body_kind="none",
@@ -763,6 +893,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "memory_id",
             "source_id",
         ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "delete_organization": OperationDescription(
+        operation_id="delete_organization",
+        method="DELETE",
+        path="/v1/organizations/{organization_id}",
+        path_parameters=("organization_id",),
         query_parameters=(),
         body_kind="none",
         body_fields=(),
@@ -928,7 +1072,10 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         response=ResponseDescription(
             kind="download",
             status=200,
-            content_types=("application/octet-stream",),
+            content_types=(
+                "application/octet-stream",
+                "application/vnd.himring.index+ndjson",
+            ),
             file_extension=".nrsl",
         ),
     ),
@@ -1106,6 +1253,34 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "get_billing": OperationDescription(
+        operation_id="get_billing",
+        method="GET",
+        path="/v1/organizations/{organization_id}/billing",
+        path_parameters=("organization_id",),
+        query_parameters=("preview_tier",),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "get_billing_webhook": OperationDescription(
+        operation_id="get_billing_webhook",
+        method="GET",
+        path="/v1/organizations/{organization_id}/billing/webhook-endpoint",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "get_correction": OperationDescription(
         operation_id="get_correction",
         method="GET",
@@ -1167,7 +1342,10 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "project_id",
             "database_id",
         ),
-        query_parameters=("end_user_id",),
+        query_parameters=(
+            "end_user_id",
+            "end_user_organization_id",
+        ),
         body_kind="none",
         body_fields=(),
         maximum_body_bytes=None,
@@ -1188,9 +1366,78 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         ),
         query_parameters=(
             "end_user_id",
+            "end_user_organization_id",
             "rendition",
             "disposition",
         ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "get_end_user": OperationDescription(
+        operation_id="get_end_user",
+        method="GET",
+        path="/v1/projects/{project_id}/end-users/{end_user_id}",
+        path_parameters=(
+            "project_id",
+            "end_user_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "get_end_user_erasure": OperationDescription(
+        operation_id="get_end_user_erasure",
+        method="GET",
+        path="/v1/projects/{project_id}/end-users/erasures/{erasure_id}",
+        path_parameters=(
+            "project_id",
+            "erasure_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "get_end_user_group": OperationDescription(
+        operation_id="get_end_user_group",
+        method="GET",
+        path="/v1/projects/{project_id}/groups/{group_id}",
+        path_parameters=(
+            "project_id",
+            "group_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "get_end_user_organization": OperationDescription(
+        operation_id="get_end_user_organization",
+        method="GET",
+        path="/v1/projects/{project_id}/end-user-organizations/{end_user_organization_id}",
+        path_parameters=(
+            "project_id",
+            "end_user_organization_id",
+        ),
+        query_parameters=(),
         body_kind="none",
         body_fields=(),
         maximum_body_bytes=None,
@@ -1330,7 +1577,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         body_kind="json",
         body_fields=(
             "end_user_id",
-            "team_id",
+            "end_user_organization_id",
+            "group_id",
             "agent_id",
             "as_of",
         ),
@@ -1405,6 +1653,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "external_id",
             "version",
         ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "get_organization": OperationDescription(
+        operation_id="get_organization",
+        method="GET",
+        path="/v1/organizations/{organization_id}",
+        path_parameters=("organization_id",),
+        query_parameters=(),
         body_kind="none",
         body_fields=(),
         maximum_body_bytes=None,
@@ -1670,8 +1932,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
     "invite_member": OperationDescription(
         operation_id="invite_member",
         method="POST",
-        path="/v1/projects/{project_id}/invitations",
-        path_parameters=("project_id",),
+        path="/v1/organizations/{organization_id}/invitations",
+        path_parameters=("organization_id",),
         query_parameters=(),
         body_kind="json",
         body_fields=(
@@ -1719,6 +1981,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "limit",
             "offset",
         ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "list_billing_webhook_deliveries": OperationDescription(
+        operation_id="list_billing_webhook_deliveries",
+        method="GET",
+        path="/v1/organizations/{organization_id}/billing/webhook-endpoint/deliveries",
+        path_parameters=("organization_id",),
+        query_parameters=(),
         body_kind="none",
         body_fields=(),
         maximum_body_bytes=None,
@@ -1850,12 +2126,69 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "list_end_user_group_members": OperationDescription(
+        operation_id="list_end_user_group_members",
+        method="GET",
+        path="/v1/projects/{project_id}/groups/{group_id}/members",
+        path_parameters=(
+            "project_id",
+            "group_id",
+        ),
+        query_parameters=(
+            "limit",
+            "offset",
+        ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "list_end_user_groups": OperationDescription(
+        operation_id="list_end_user_groups",
+        method="GET",
+        path="/v1/projects/{project_id}/groups",
+        path_parameters=("project_id",),
+        query_parameters=(
+            "end_user_organization_id",
+            "limit",
+            "offset",
+        ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "list_end_user_organizations": OperationDescription(
+        operation_id="list_end_user_organizations",
+        method="GET",
+        path="/v1/projects/{project_id}/end-user-organizations",
+        path_parameters=("project_id",),
+        query_parameters=(
+            "limit",
+            "offset",
+        ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "list_end_users": OperationDescription(
         operation_id="list_end_users",
         method="GET",
         path="/v1/projects/{project_id}/end-users",
         path_parameters=("project_id",),
         query_parameters=(
+            "end_user_organization_id",
+            "offset",
             "database_id",
             "search",
             "after",
@@ -1879,7 +2212,7 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "file_id",
         ),
         query_parameters=(
-            "after",
+            "offset",
             "limit",
         ),
         body_kind="none",
@@ -2053,8 +2386,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
     "list_invitations": OperationDescription(
         operation_id="list_invitations",
         method="GET",
-        path="/v1/projects/{project_id}/invitations",
-        path_parameters=("project_id",),
+        path="/v1/organizations/{organization_id}/invitations",
+        path_parameters=("organization_id",),
         query_parameters=(
             "role",
             "status",
@@ -2121,8 +2454,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
     "list_members": OperationDescription(
         operation_id="list_members",
         method="GET",
-        path="/v1/projects/{project_id}/members",
-        path_parameters=("project_id",),
+        path="/v1/organizations/{organization_id}/members",
+        path_parameters=("organization_id",),
         query_parameters=(
             "role",
             "added_from",
@@ -2152,7 +2485,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         query_parameters=(
             "query",
             "end_user_id",
-            "team_id",
+            "end_user_organization_id",
+            "group_id",
             "owner_id",
             "scope",
             "type",
@@ -2382,12 +2716,30 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "list_organizations": OperationDescription(
+        operation_id="list_organizations",
+        method="GET",
+        path="/v1/organizations",
+        path_parameters=(),
+        query_parameters=(
+            "limit",
+            "offset",
+        ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "list_projects": OperationDescription(
         operation_id="list_projects",
         method="GET",
         path="/v1/projects",
         path_parameters=(),
         query_parameters=(
+            "organization_id",
             "state",
             "role",
             "created_from",
@@ -2508,6 +2860,26 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         ),
         query_parameters=(
             "direction",
+            "limit",
+            "offset",
+        ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "list_source_end_user_identities": OperationDescription(
+        operation_id="list_source_end_user_identities",
+        method="GET",
+        path="/v1/projects/{project_id}/sources/{source_id}/identities",
+        path_parameters=(
+            "project_id",
+            "source_id",
+        ),
+        query_parameters=(
             "limit",
             "offset",
         ),
@@ -2644,6 +3016,7 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         body_fields=(
             "device_id",
             "end_user_id",
+            "end_user_organization_id",
             "resource_ids",
             "read_only_database_ids",
         ),
@@ -2651,6 +3024,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         nullable_fields=frozenset(),
         response=ResponseDescription(
             kind="json", status=201, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "move_project": OperationDescription(
+        operation_id="move_project",
+        method="POST",
+        path="/v1/projects/{project_id}/move",
+        path_parameters=("project_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("destination_organization_id",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
     "preview_create_table": OperationDescription(
@@ -2769,7 +3156,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         body_kind="json",
         body_fields=(
             "scope",
-            "team_id",
+            "end_user_organization_id",
+            "group_id",
         ),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
@@ -2824,7 +3212,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         body_fields=(
             "query",
             "end_user_id",
-            "team_id",
+            "end_user_organization_id",
+            "group_id",
             "agent_id",
             "as_of",
             "type",
@@ -2832,6 +3221,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "trial",
         ),
         maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "receive_billing_webhook": OperationDescription(
+        operation_id="receive_billing_webhook",
+        method="POST",
+        path="/v1/billing/webhook",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="file",
+        body_fields=(),
+        maximum_body_bytes=262144,
         nullable_fields=frozenset(),
         response=ResponseDescription(
             kind="json", status=200, content_types=("application/json",), file_extension=None
@@ -2906,12 +3309,26 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "remove_billing_webhook": OperationDescription(
+        operation_id="remove_billing_webhook",
+        method="DELETE",
+        path="/v1/organizations/{organization_id}/billing/webhook-endpoint",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "remove_member": OperationDescription(
         operation_id="remove_member",
         method="DELETE",
-        path="/v1/projects/{project_id}/members/{account_id}",
+        path="/v1/organizations/{organization_id}/members/{account_id}",
         path_parameters=(
-            "project_id",
+            "organization_id",
             "account_id",
         ),
         query_parameters=(),
@@ -2948,6 +3365,71 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         query_parameters=(),
         body_kind="none",
         body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "remove_unit_cap": OperationDescription(
+        operation_id="remove_unit_cap",
+        method="DELETE",
+        path="/v1/organizations/{organization_id}/billing/caps/{unit}",
+        path_parameters=(
+            "organization_id",
+            "unit",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "rename_end_user_group": OperationDescription(
+        operation_id="rename_end_user_group",
+        method="POST",
+        path="/v1/projects/{project_id}/groups/{group_id}",
+        path_parameters=(
+            "project_id",
+            "group_id",
+        ),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("name",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "rename_end_user_organization": OperationDescription(
+        operation_id="rename_end_user_organization",
+        method="POST",
+        path="/v1/projects/{project_id}/end-user-organizations/{end_user_organization_id}",
+        path_parameters=(
+            "project_id",
+            "end_user_organization_id",
+        ),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("name",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "rename_organization": OperationDescription(
+        operation_id="rename_organization",
+        method="POST",
+        path="/v1/organizations/{organization_id}",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("name",),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
         response=ResponseDescription(
@@ -3071,6 +3553,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "resume_idle_resource": OperationDescription(
+        operation_id="resume_idle_resource",
+        method="POST",
+        path="/v1/organizations/{organization_id}/billing/idle-resources/{resource_id}/resume",
+        path_parameters=(
+            "organization_id",
+            "resource_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "review_flagged_questions": OperationDescription(
         operation_id="review_flagged_questions",
         method="POST",
@@ -3142,9 +3641,9 @@ OPERATIONS: Mapping[str, OperationDescription] = {
     "revoke_invitation": OperationDescription(
         operation_id="revoke_invitation",
         method="DELETE",
-        path="/v1/projects/{project_id}/invitations/{invitation_id}",
+        path="/v1/organizations/{organization_id}/invitations/{invitation_id}",
         path_parameters=(
-            "project_id",
+            "organization_id",
             "invitation_id",
         ),
         query_parameters=(),
@@ -3222,7 +3721,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "question",
             "stored_memory_id",
             "end_user_id",
-            "team_id",
+            "end_user_organization_id",
+            "group_id",
         ),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
@@ -3270,6 +3770,7 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "last_position",
             "question_log_id",
             "end_user_id",
+            "end_user_organization_id",
         ),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
@@ -3333,7 +3834,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "end_user_id",
             "call_id",
             "with_memories",
-            "team_id",
+            "end_user_organization_id",
+            "group_id",
             "agent_id",
         ),
         maximum_body_bytes=None,
@@ -3377,6 +3879,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "set_billing_webhook": OperationDescription(
+        operation_id="set_billing_webhook",
+        method="POST",
+        path="/v1/organizations/{organization_id}/billing/webhook-endpoint",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("url",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=201, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "set_database_sync": OperationDescription(
         operation_id="set_database_sync",
         method="POST",
@@ -3409,7 +3925,49 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         body_kind="json",
         body_fields=(
             "end_user_id",
+            "end_user_organization_id",
             "access",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "set_end_user_group_child": OperationDescription(
+        operation_id="set_end_user_group_child",
+        method="POST",
+        path="/v1/projects/{project_id}/groups/{group_id}/children",
+        path_parameters=(
+            "project_id",
+            "group_id",
+        ),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "child_group_id",
+            "member",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "set_end_user_group_member": OperationDescription(
+        operation_id="set_end_user_group_member",
+        method="POST",
+        path="/v1/projects/{project_id}/groups/{group_id}/members",
+        path_parameters=(
+            "project_id",
+            "group_id",
+        ),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "end_user_id",
+            "end_user_organization_id",
+            "member",
         ),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
@@ -3429,11 +3987,13 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         query_parameters=(),
         body_kind="json",
         body_fields=(
-            "end_user_id",
+            "end_user_organization_id",
+            "principal_type",
+            "principal_id",
             "granted",
         ),
         maximum_body_bytes=None,
-        nullable_fields=frozenset(),
+        nullable_fields=frozenset({"principal_id"}),
         response=ResponseDescription(
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
@@ -3475,6 +4035,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=201, content_types=("application/json",), file_extension=None
         ),
     ),
+    "set_organization_member_role": OperationDescription(
+        operation_id="set_organization_member_role",
+        method="POST",
+        path="/v1/organizations/{organization_id}/members/{account_id}/role",
+        path_parameters=(
+            "organization_id",
+            "account_id",
+        ),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("role",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "set_project_customer_key": OperationDescription(
         operation_id="set_project_customer_key",
         method="POST",
@@ -3483,6 +4060,59 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         query_parameters=(),
         body_kind="json",
         body_fields=("key_arn",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "set_source_end_user_identity": OperationDescription(
+        operation_id="set_source_end_user_identity",
+        method="POST",
+        path="/v1/projects/{project_id}/sources/{source_id}/identities",
+        path_parameters=(
+            "project_id",
+            "source_id",
+        ),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "external_id",
+            "end_user_id",
+            "end_user_organization_id",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "set_spend_budget": OperationDescription(
+        operation_id="set_spend_budget",
+        method="POST",
+        path="/v1/organizations/{organization_id}/billing/budget",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("spend_budget_usd",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "set_unit_cap": OperationDescription(
+        operation_id="set_unit_cap",
+        method="POST",
+        path="/v1/organizations/{organization_id}/billing/caps",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "unit",
+            "monthly_limit",
+            "action",
+        ),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
         response=ResponseDescription(
@@ -3621,6 +4251,7 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "email",
             "password",
             "name",
+            "organization_invitation",
         ),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
@@ -3663,7 +4294,8 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "sent_at",
             "conversation_id",
             "end_user_id",
-            "team_id",
+            "end_user_organization_id",
+            "group_id",
             "private",
             "sorting",
         ),
@@ -3689,6 +4321,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         nullable_fields=frozenset(),
         response=ResponseDescription(
             kind="json", status=201, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "start_payment_setup": OperationDescription(
+        operation_id="start_payment_setup",
+        method="POST",
+        path="/v1/organizations/{organization_id}/billing/payment-setup",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("pricing_tier",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
     "start_source_sign_in": OperationDescription(
@@ -4102,15 +4748,23 @@ ERROR_STATUSES: Mapping[str, int] = {
     "account_not_found": 404,
     "account_pending_approval": 403,
     "account_rejected": 403,
+    "allowance_reached": 402,
     "already_a_member": 409,
+    "annual_billing_not_in_tier": 422,
     "answer_log_invalid": 422,
     "api_key_already_revoked": 409,
     "api_key_expired": 401,
     "api_key_not_found": 404,
     "api_key_permission_missing": 403,
+    "billing_provider_unavailable": 503,
+    "billing_unavailable": 503,
+    "billing_webhook_not_set": 404,
+    "billing_webhook_refused": 400,
+    "billing_webhook_url_refused": 422,
     "cell_mismatch": 409,
     "cell_unavailable": 503,
     "challenge_invalid": 401,
+    "change_proposal_too_large_for_tier": 403,
     "checked_knowledge_bases_over_limit": 422,
     "column_change_invalid": 400,
     "column_change_refused": 409,
@@ -4166,7 +4820,13 @@ ERROR_STATUSES: Mapping[str, int] = {
     "device_sync_revocation_pending": 503,
     "email_unavailable": 409,
     "embedding_unavailable": 503,
-    "erasure_unfinished": 503,
+    "end_user_group_not_found": 404,
+    "end_user_not_found": 404,
+    "end_user_organization_mismatch": 409,
+    "end_user_organization_not_found": 404,
+    "erasure_not_found": 404,
+    "fee_waiver_needs_paid_tier": 422,
+    "fee_waiver_not_found": 404,
     "file_deleted": 409,
     "file_empty": 422,
     "file_not_found": 404,
@@ -4175,9 +4835,11 @@ ERROR_STATUSES: Mapping[str, int] = {
     "file_rendition_missing": 404,
     "file_too_large": 413,
     "file_version_not_found": 404,
+    "first_payment_pending": 402,
     "flagged_question_not_found": 404,
     "flagged_question_saved": 409,
     "handler_timeout": 503,
+    "idle_resource_not_found": 404,
     "index_config_invalid": 422,
     "index_cursor_invalid": 400,
     "index_deleted": 409,
@@ -4241,13 +4903,24 @@ ERROR_STATUSES: Mapping[str, int] = {
     "no_held_back_questions": 409,
     "not_a_project_owner": 403,
     "not_an_operator": 403,
+    "not_an_organization_owner": 403,
     "not_found": 404,
+    "organization_deleted": 409,
+    "organization_not_found": 404,
+    "paid_tier_required": 409,
     "passage_already_confirmed": 409,
     "passage_choice_invalid": 422,
     "passage_not_found": 422,
     "password_wrong": 401,
     "payload_too_large": 413,
+    "payment_declined": 402,
+    "payment_method_not_in_tier": 422,
+    "payment_method_required": 409,
+    "payment_overdue": 402,
+    "payment_suspended": 402,
     "photo_invalid": 400,
+    "pricing_tier_change_in_progress": 409,
+    "pricing_tier_change_needs_payment": 409,
     "project_deleted": 409,
     "project_key_changed": 409,
     "project_key_rotating": 409,
@@ -4255,12 +4928,15 @@ ERROR_STATUSES: Mapping[str, int] = {
     "purge_not_due": 409,
     "question_already_saved": 409,
     "question_file_invalid": 422,
+    "question_log_not_found": 404,
     "question_set_empty": 409,
     "question_set_full": 409,
     "rate_limited": 429,
     "recall_date_in_future": 422,
     "recall_reader_missing": 422,
     "record_fixed": 409,
+    "region_not_in_tier": 403,
+    "sandbox_allowances_exceeded": 409,
     "saved_queries_full": 409,
     "saved_query_not_found": 404,
     "saved_question_not_found": 404,
@@ -4295,6 +4971,8 @@ ERROR_STATUSES: Mapping[str, int] = {
     "source_table_unreadable": 422,
     "source_unreachable": 503,
     "source_workspace_in_another_project": 409,
+    "spend_budget_below_minimum": 422,
+    "spend_budget_reached": 402,
     "storage_event_not_understood": 422,
     "storage_event_signature_invalid": 401,
     "storage_event_timestamp_invalid": 401,
@@ -4322,6 +5000,7 @@ ERROR_STATUSES: Mapping[str, int] = {
     "table_row_invalid": 400,
     "table_row_not_found": 404,
     "table_too_large_to_rebuild": 409,
+    "unit_cap_reached": 402,
     "unsupported_media_type": 415,
     "upload_cancelled": 409,
     "upload_checksum_mismatch": 422,
@@ -4351,15 +5030,23 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "account_not_found": "No account has this ID. Check the ID in the list of accounts.",
     "account_pending_approval": "Your account is waiting for approval. Himring lets you in once an operator approves it.",
     "account_rejected": "An operator rejected your account. Contact Himring if you think that this is a mistake.",
+    "allowance_reached": "This work would take the pricing tier past one of its allowances. The details name the allowance and the pricing tier that has a higher limit.",
     "already_a_member": "This person is already a member of the project. Open the project from their list of projects.",
+    "annual_billing_not_in_tier": "Pro and Team can be paid annually. Choose billing_interval month for Sandbox and Enterprise.",
     "answer_log_invalid": "Himring could not read the log of answers. The place where reading failed is in details. Correct it, then send it again.",
     "api_key_already_revoked": "The API key is already revoked. Create a new API key if you need one.",
     "api_key_expired": "The API key passed its expiry date. Create a new API key in Himring, or ask a member of the project for one.",
     "api_key_not_found": "No API key of this project has this ID. Check the ID.",
     "api_key_permission_missing": "The permissions of this API key leave out what this request needs. The missing permission is in missing_permission. Ask a member of the project to give the key that permission, or use another key.",
+    "billing_provider_unavailable": "Himring could not reach the billing provider. Try again after 10 seconds.",
+    "billing_unavailable": "Himring could not read the spend counter, so it refused the paid work. Try again after 2 seconds.",
+    "billing_webhook_not_set": "The organization sends its billing alerts to no webhook. Set one with set_billing_webhook.",
+    "billing_webhook_refused": "Himring refused the billing webhook because its signature, timestamp, or size failed the check.",
+    "billing_webhook_url_refused": "Himring sends webhooks to public https addresses alone, and this URL leads to a private, local, or reserved one, or uses http. Send the public https URL of your endpoint.",
     "cell_mismatch": "The record is in another region from its project. Create it again inside the project.",
     "cell_unavailable": "The database server or the search server of this region did not answer. Try again after 10 seconds.",
     "challenge_invalid": "The sign-in challenge is unknown or expired. Sign in with your password again.",
+    "change_proposal_too_large_for_tier": "Sandbox writes a change proposal from one model try of a limited size, and this schema and request are larger. Move to Pro with change_pricing_tier to propose changes to larger schemas.",
     "checked_knowledge_bases_over_limit": "A Memory checks at most 10 knowledge bases while it sorts. Shorten checked_knowledge_base_ids to the ones whose files matter most.",
     "column_change_invalid": "The changes contradict each other or the table, such as two changes to one column. The contradiction is in details. Correct the changes and send them again.",
     "column_change_refused": "The change would lose data or break an index, view, trigger, constraint, or key that uses the column. That object is in details. Change or remove that object first, or write the migration yourself.",
@@ -4415,7 +5102,13 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "device_sync_revocation_pending": "Himring withdrew the grants and is waiting for the open feeds to close. Retry the revocation to confirm.",
     "email_unavailable": "Choose a different email address.",
     "embedding_unavailable": "The embedding service did not turn the question into a vector. Try again after 10 seconds.",
-    "erasure_unfinished": "Himring could not reach every knowledge base of the project, so the erasure is unfinished. Send the same request again after 10 seconds to finish it.",
+    "end_user_group_not_found": "The project has no end-user group with this ID.",
+    "end_user_not_found": "The project has no end user with this ID.",
+    "end_user_organization_mismatch": "The end user or group belongs to another end-user organization.",
+    "end_user_organization_not_found": "The project has no end-user organization with this ID.",
+    "erasure_not_found": "This project has no erasure request with that ID.",
+    "fee_waiver_needs_paid_tier": "Sandbox has no monthly minimum to waive. Move the organization to a paid pricing tier with the fee waiver.",
+    "fee_waiver_not_found": "The organization holds no fee waiver that is still running.",
     "file_deleted": "The file is deleted. Restore it first, or send it again under its path.",
     "file_empty": "The file has no content. Send a file with content.",
     "file_not_found": "No file of this knowledge base has this ID. Check the ID in the list of files.",
@@ -4424,9 +5117,11 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "file_rendition_missing": "Himring keeps a PDF only of a Word file or a slide deck that it has read. Download the original of this version instead.",
     "file_too_large": "The file is larger than Himring accepts. Split the file, or send a smaller one.",
     "file_version_not_found": "The file has no version with this number. Check the versions on the page of the file.",
+    "first_payment_pending": "The first payment for this subscription is still being collected, so Himring holds paid work beyond the monthly minimum that the payment covers. Paid work resumes in full once the payment clears.",
     "flagged_question_not_found": "No flagged question of this knowledge base has this ID. Check the ID in the list of flagged questions.",
     "flagged_question_saved": "This flagged question is already a saved question. Update the saved question to change its passage.",
     "handler_timeout": "The API took too long to answer. Try the request again.",
+    "idle_resource_not_found": "The organization has no paused Sandbox resource with this ID. Read idle_resources in get_billing for the resources that wait.",
     "index_config_invalid": "The search server refused the index config. Its reason is in details. Correct the config, then send it again.",
     "index_cursor_invalid": "The cursor belongs to another search or other filters. Start again from the first page.",
     "index_deleted": "The index is deleted. Restore it first.",
@@ -4474,13 +5169,13 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "memory_not_found": "This project has no Memory with this ID. Read the ID of the Memory with get_memory.",
     "memory_not_personal": "This memory came from a source that is not private, so it already has the scope that its source gave.",
     "memory_not_ready": "Himring is still creating this Memory. Try again after 10 seconds.",
-    "memory_owner_scope_missing": "Send owner_id with one scope, end_user or team, and without end_user_id or team_id.",
+    "memory_owner_scope_missing": "Send owner_id with one scope, end_user or group, and without end_user_id or group_id.",
     "memory_replaced": "A newer memory replaced this one. Read replaced_by with inspect_memory and act on that memory.",
     "memory_review_not_found": "The Memory has no review with this ID. Check the ID with list_memory_reviews.",
     "memory_review_settled": "Someone has settled this review already. Read the memory with inspect_memory to see the outcome.",
     "memory_saved_question_not_found": "The Memory has no saved question with this ID. Check the ID with list_memory_saved_questions.",
     "memory_saved_questions_over_limit": "A Memory keeps at most 2,000 saved questions. Delete one with delete_memory_saved_question first.",
-    "memory_scope_invalid": "Send team_id with the scope team, and leave owner_id out for the scope company.",
+    "memory_scope_invalid": "Send the group or end-user organization ID for that scope. Omit the owner ID for company memory.",
     "memory_tuning_has_no_new_input": "A tuning run would use nothing new, since no labelled decision, saved question, or memory changed since the last run. Read tuning in get_memory_scores to see when Himring tunes again by itself.",
     "memory_webhook_not_set": "The Memory sends its decisions to no webhook. Set one with set_memory_webhook.",
     "memory_webhook_url_refused": "Himring sends webhooks to public https addresses alone, and this URL leads to a private, local, or reserved one, or uses http. Send the public https URL of your endpoint.",
@@ -4490,13 +5185,24 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "no_held_back_questions": "Himring checks a correction on held-back questions, and none passed through it. Save more questions first.",
     "not_a_project_owner": "Only an owner of the project can do this. Ask an owner to do it.",
     "not_an_operator": "Only a Himring operator can do this. Ask an operator to do it.",
+    "not_an_organization_owner": "This operation requires an organization owner.",
     "not_found": "The API has no route for this path. Read GET /v1/operations for the routes.",
+    "organization_deleted": "The organization has been deleted.",
+    "organization_not_found": "This account cannot access the requested organization.",
+    "paid_tier_required": "Choose a paid pricing tier for this organization.",
     "passage_already_confirmed": "The passage of this saved question waits for no confirmation. Give a new passage to change it.",
     "passage_choice_invalid": "Give one passage, either by chunk_id or by file_id with first_position and last_position. To keep the passage that a saved question already holds, send confirm with no passage.",
     "passage_not_found": "Himring found no passage at that place in a current version of a live file. Give a chunk that search returned, or a block range of the current version.",
     "password_wrong": "The password is wrong. Send the password of your account.",
     "payload_too_large": "The request body is larger than this operation accepts. Send a smaller body.",
+    "payment_declined": "The bank declined the saved payment method. Add another one with start_payment_setup, then send the request again.",
+    "payment_method_not_in_tier": "The pricing tier accepts other payment methods. Read payment_methods in get_billing for the methods of each tier.",
+    "payment_method_required": "Add a payment method with start_payment_setup before you move to a paid pricing tier.",
+    "payment_overdue": "A charge for this subscription failed, so Himring holds paid work beyond what the subscription has paid for. Update the payment method in the billing page to resume.",
+    "payment_suspended": "A charge for this subscription stayed unpaid past the retry period, so Himring stopped all paid work and keeps the data. Pay the open invoice in the billing page to resume at once.",
     "photo_invalid": "Choose a valid square profile photo.",
+    "pricing_tier_change_in_progress": "Another change to the pricing tier of this organization is still finishing. Try again after 1 minute. Himring finishes or undoes an interrupted change within 15 minutes.",
+    "pricing_tier_change_needs_payment": "The monthly minimum of this billing period is unpaid, so the organization can move to a lower pricing tier or to Sandbox alone. Pay the open invoice in the billing page, then send the request again.",
     "project_deleted": "The project is deleted. Restore the project first.",
     "project_key_changed": "The key of this project changed while Himring worked on it. Try again.",
     "project_key_rotating": "Himring is still moving the databases of this project to its last new key. Wait until the rotation in the encryption of the project ends.",
@@ -4504,12 +5210,15 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "purge_not_due": "The record is still recoverable, so Himring keeps it. Wait until its purge time passes.",
     "question_already_saved": "The knowledge base already holds a saved question with this text. Update that question instead.",
     "question_file_invalid": "Himring could not read the file of questions. The place where reading failed is in details. Correct it, then send it again.",
+    "question_log_not_found": "The question log for this knowledge base has no entry with that ID.",
     "question_set_empty": "The knowledge base holds no saved question to score. Save a question with the passage that answers it.",
     "question_set_full": "The knowledge base holds as many saved questions as Himring keeps. Delete some before you save more.",
     "rate_limited": "Too many requests came from this client. Wait for the seconds in Retry-After, then try again.",
     "recall_date_in_future": "Send as_of as a time in the past, or leave it out for the current memories.",
-    "recall_reader_missing": "Send end_user_id or team_id, since the context belongs to one end user or team.",
+    "recall_reader_missing": "Send end_user_id or group_id, since the context belongs to one end user or group.",
     "record_fixed": "Himring keeps this part of the record as it was first written. Create a new record.",
+    "region_not_in_tier": "Sandbox offers the US region alone. Move to Pro to use every region that Himring operates.",
+    "sandbox_allowances_exceeded": "Reduce the listed resources to the Sandbox limits before changing tiers.",
     "saved_queries_full": "A database keeps at most 200 saved queries. Delete one with delete_saved_query first.",
     "saved_query_not_found": "The database has no saved query with this ID. Read the IDs with list_saved_queries.",
     "saved_question_not_found": "No saved question of this knowledge base has this ID. Check the ID in the list of saved questions.",
@@ -4544,6 +5253,8 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "source_table_unreadable": "Himring cannot read the table, or the table lacks the ID column or another column in the settings. Check the names against the migrations of the database.",
     "source_unreachable": "Himring could not reach the platform to check the credentials. Try again after 30 seconds.",
     "source_workspace_in_another_project": "A source in another project reads this Slack workspace already, and one workspace feeds one project only. Sign in to another workspace, or add the source to the project that reads this one.",
+    "spend_budget_below_minimum": "Set a spend budget at or above the monthly minimum of the pricing tier.",
+    "spend_budget_reached": "This work would take the subscription past its spend budget, so Himring stopped it. Raise the budget with set_spend_budget to resume paid work at once.",
     "storage_event_not_understood": "The storage event holds no records of a created object that Himring can read. Send the object-created records of the bucket in the S3 event format.",
     "storage_event_signature_invalid": "The signature of the storage event is missing or does not match the storage events secret. Sign the event with the secret in STORAGE_EVENTS_SECRET.",
     "storage_event_timestamp_invalid": "The timestamp of the storage event is missing or more than five minutes from the time now. Send the event with the time of sending in webhook-timestamp.",
@@ -4571,6 +5282,7 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "table_row_invalid": "SQLite refused the row. Its reason, such as a broken NOT NULL, UNIQUE, CHECK, or foreign key rule, is in details. Correct the values and send them again.",
     "table_row_not_found": "The table has no row with this key. Read the keys again with list_table_rows.",
     "table_too_large_to_rebuild": "The change copies the table into a new one, and Himring copies at most 100000 rows this way. Rename, add at the end, and drop are available on this table.",
+    "unit_cap_reached": "This work would take a unit past the monthly cap that you set, so Himring stopped it. The details name the cap. Raise or remove it with set_unit_cap or remove_unit_cap.",
     "unsupported_media_type": "The request body is not uncompressed JSON. Send it with the content type application/json.",
     "upload_cancelled": "The upload was cancelled. Start a new upload with create_upload.",
     "upload_checksum_mismatch": "The bytes in storage do not match the SHA-256 of the upload, so Himring deleted them. Hash the file again, then start a new upload.",

@@ -12,6 +12,7 @@ export interface HimringOperationMethods {
   beginSecondFactorSetup(input: Types.BeginSecondFactorSetupInput, options?: RequestOptions): Promise<Types.BeginSecondFactorSetupOutput>
   cancelUpload(input: Types.CancelUploadInput, options?: RequestOptions): Promise<Types.CancelUploadOutput>
   changeAccountPassword(input: Types.ChangeAccountPasswordInput, options?: RequestOptions): Promise<Types.ChangeAccountPasswordOutput>
+  changePricingTier(input: Types.ChangePricingTierInput, options?: RequestOptions): Promise<Types.ChangePricingTierOutput>
   changeTableColumns(input: Types.ChangeTableColumnsInput, options?: RequestOptions): Promise<Types.ChangeTableColumnsOutput>
   checkTableImport(input: Types.CheckTableImportInput, options?: RequestOptions): Promise<Types.CheckTableImportOutput>
   compactDatabase(input: Types.CompactDatabaseInput, options?: RequestOptions): Promise<Types.CompactDatabaseOutput>
@@ -23,14 +24,20 @@ export interface HimringOperationMethods {
   createApiKey(input: Types.CreateApiKeyInput, options?: RequestOptions): Promise<Types.CreateApiKeyOutput>
   createCorrection(input: Types.CreateCorrectionInput, options?: RequestOptions): Promise<Types.CreateCorrectionOutput>
   createDatabase(input: Types.CreateDatabaseInput, options?: RequestOptions): Promise<Types.CreateDatabaseOutput>
+  createEndUser(input: Types.CreateEndUserInput, options?: RequestOptions): Promise<Types.CreateEndUserOutput>
+  createEndUserGroup(input: Types.CreateEndUserGroupInput, options?: RequestOptions): Promise<Types.CreateEndUserGroupOutput>
+  createEndUserOrganization(input: Types.CreateEndUserOrganizationInput, options?: RequestOptions): Promise<Types.CreateEndUserOrganizationOutput>
   createIndex(input: Types.CreateIndexInput, options?: RequestOptions): Promise<Types.CreateIndexOutput>
   createKnowledgeBase(input: Types.CreateKnowledgeBaseInput, options?: RequestOptions): Promise<Types.CreateKnowledgeBaseOutput>
   createMemorySource(input: Types.CreateMemorySourceInput, options?: RequestOptions): Promise<Types.CreateMemorySourceOutput>
+  createOrganization(input: Types.CreateOrganizationInput, options?: RequestOptions): Promise<Types.CreateOrganizationOutput>
   createProject(input: Types.CreateProjectInput, options?: RequestOptions): Promise<Types.CreateProjectOutput>
   createSource(input: Types.CreateSourceInput, options?: RequestOptions): Promise<Types.CreateSourceOutput>
   createTable(input: Types.CreateTableInput, options?: RequestOptions): Promise<Types.CreateTableOutput>
   createUpload(input: Types.CreateUploadInput, options?: RequestOptions): Promise<Types.CreateUploadOutput>
   deleteDatabase(input: Types.DeleteDatabaseInput, options?: RequestOptions): Promise<Types.DeleteDatabaseOutput>
+  deleteEndUserGroup(input: Types.DeleteEndUserGroupInput, options?: RequestOptions): Promise<Types.DeleteEndUserGroupOutput>
+  deleteEndUserOrganization(input: Types.DeleteEndUserOrganizationInput, options?: RequestOptions): Promise<Types.DeleteEndUserOrganizationOutput>
   deleteFile(input: Types.DeleteFileInput, options?: RequestOptions): Promise<Types.DeleteFileOutput>
   deleteIndex(input: Types.DeleteIndexInput, options?: RequestOptions): Promise<Types.DeleteIndexOutput>
   deleteIndexRecord(input: Types.DeleteIndexRecordInput, options?: RequestOptions): Promise<Types.DeleteIndexRecordOutput>
@@ -38,6 +45,7 @@ export interface HimringOperationMethods {
   deleteMemory(input: Types.DeleteMemoryInput, options?: RequestOptions): Promise<Types.DeleteMemoryOutput>
   deleteMemorySavedQuestion(input: Types.DeleteMemorySavedQuestionInput, options?: RequestOptions): Promise<Types.DeleteMemorySavedQuestionOutput>
   deleteMemorySource(input: Types.DeleteMemorySourceInput, options?: RequestOptions): Promise<Types.DeleteMemorySourceOutput>
+  deleteOrganization(input: Types.DeleteOrganizationInput, options?: RequestOptions): Promise<Types.DeleteOrganizationOutput>
   deleteProject(input: Types.DeleteProjectInput, options?: RequestOptions): Promise<Types.DeleteProjectOutput>
   deleteSavedQuery(input: Types.DeleteSavedQueryInput, options?: RequestOptions): Promise<Types.DeleteSavedQueryOutput>
   deleteSavedQuestion(input: Types.DeleteSavedQuestionInput, options?: RequestOptions): Promise<Types.DeleteSavedQuestionOutput>
@@ -55,11 +63,17 @@ export interface HimringOperationMethods {
   finishSourceSignIn(input: Types.FinishSourceSignInInput, options?: RequestOptions): Promise<Types.FinishSourceSignInOutput>
   forgetMemory(input: Types.ForgetMemoryInput, options?: RequestOptions): Promise<Types.ForgetMemoryOutput>
   getAccountPhoto(input?: Types.GetAccountPhotoInput, options?: RequestOptions): Promise<Types.GetAccountPhotoOutput>
+  getBilling(input: Types.GetBillingInput, options?: RequestOptions): Promise<Types.GetBillingOutput>
+  getBillingWebhook(input: Types.GetBillingWebhookInput, options?: RequestOptions): Promise<Types.GetBillingWebhookOutput>
   getCorrection(input: Types.GetCorrectionInput, options?: RequestOptions): Promise<Types.GetCorrectionOutput>
   getCorrectionPass(input: Types.GetCorrectionPassInput, options?: RequestOptions): Promise<Types.GetCorrectionPassOutput>
   getDatabase(input: Types.GetDatabaseInput, options?: RequestOptions): Promise<Types.GetDatabaseOutput>
   getDatabaseSyncAccess(input: Types.GetDatabaseSyncAccessInput, options?: RequestOptions): Promise<Types.GetDatabaseSyncAccessOutput>
   getDownloadLink(input: Types.GetDownloadLinkInput, options?: RequestOptions): Promise<Types.GetDownloadLinkOutput>
+  getEndUser(input: Types.GetEndUserInput, options?: RequestOptions): Promise<Types.GetEndUserOutput>
+  getEndUserErasure(input: Types.GetEndUserErasureInput, options?: RequestOptions): Promise<Types.GetEndUserErasureOutput>
+  getEndUserGroup(input: Types.GetEndUserGroupInput, options?: RequestOptions): Promise<Types.GetEndUserGroupOutput>
+  getEndUserOrganization(input: Types.GetEndUserOrganizationInput, options?: RequestOptions): Promise<Types.GetEndUserOrganizationOutput>
   getFile(input: Types.GetFileInput, options?: RequestOptions): Promise<Types.GetFileOutput>
   getFlaggedQuestion(input: Types.GetFlaggedQuestionInput, options?: RequestOptions): Promise<Types.GetFlaggedQuestionOutput>
   getIndex(input: Types.GetIndexInput, options?: RequestOptions): Promise<Types.GetIndexOutput>
@@ -72,6 +86,7 @@ export interface HimringOperationMethods {
   getMemorySource(input: Types.GetMemorySourceInput, options?: RequestOptions): Promise<Types.GetMemorySourceOutput>
   getMemoryWebhook(input: Types.GetMemoryWebhookInput, options?: RequestOptions): Promise<Types.GetMemoryWebhookOutput>
   getMessage(input: Types.GetMessageInput, options?: RequestOptions): Promise<Types.GetMessageOutput>
+  getOrganization(input: Types.GetOrganizationInput, options?: RequestOptions): Promise<Types.GetOrganizationOutput>
   getProject(input: Types.GetProjectInput, options?: RequestOptions): Promise<Types.GetProjectOutput>
   getProjectEncryption(input: Types.GetProjectEncryptionInput, options?: RequestOptions): Promise<Types.GetProjectEncryptionOutput>
   getQuestionSet(input: Types.GetQuestionSetInput, options?: RequestOptions): Promise<Types.GetQuestionSetOutput>
@@ -90,12 +105,16 @@ export interface HimringOperationMethods {
   inviteMember(input: Types.InviteMemberInput, options?: RequestOptions): Promise<Types.InviteMemberOutput>
   listApiKeyPermissionChanges(input: Types.ListApiKeyPermissionChangesInput, options?: RequestOptions): Promise<Types.ListApiKeyPermissionChangesOutput>
   listApiKeys(input: Types.ListApiKeysInput, options?: RequestOptions): Promise<Types.ListApiKeysOutput>
+  listBillingWebhookDeliveries(input: Types.ListBillingWebhookDeliveriesInput, options?: RequestOptions): Promise<Types.ListBillingWebhookDeliveriesOutput>
   listCorrectionPasses(input: Types.ListCorrectionPassesInput, options?: RequestOptions): Promise<Types.ListCorrectionPassesOutput>
   listCorrections(input: Types.ListCorrectionsInput, options?: RequestOptions): Promise<Types.ListCorrectionsOutput>
   listDatabaseMigrations(input: Types.ListDatabaseMigrationsInput, options?: RequestOptions): Promise<Types.ListDatabaseMigrationsOutput>
   listDatabaseTables(input: Types.ListDatabaseTablesInput, options?: RequestOptions): Promise<Types.ListDatabaseTablesOutput>
   listDatabases(input: Types.ListDatabasesInput, options?: RequestOptions): Promise<Types.ListDatabasesOutput>
   listDevices(input: Types.ListDevicesInput, options?: RequestOptions): Promise<Types.ListDevicesOutput>
+  listEndUserGroupMembers(input: Types.ListEndUserGroupMembersInput, options?: RequestOptions): Promise<Types.ListEndUserGroupMembersOutput>
+  listEndUserGroups(input: Types.ListEndUserGroupsInput, options?: RequestOptions): Promise<Types.ListEndUserGroupsOutput>
+  listEndUserOrganizations(input: Types.ListEndUserOrganizationsInput, options?: RequestOptions): Promise<Types.ListEndUserOrganizationsOutput>
   listEndUsers(input: Types.ListEndUsersInput, options?: RequestOptions): Promise<Types.ListEndUsersOutput>
   listFileGrants(input: Types.ListFileGrantsInput, options?: RequestOptions): Promise<Types.ListFileGrantsOutput>
   listFileVersions(input: Types.ListFileVersionsInput, options?: RequestOptions): Promise<Types.ListFileVersionsOutput>
@@ -120,18 +139,21 @@ export interface HimringOperationMethods {
   listMetadataKeys(input: Types.ListMetadataKeysInput, options?: RequestOptions): Promise<Types.ListMetadataKeysOutput>
   listMetadataValues(input: Types.ListMetadataValuesInput, options?: RequestOptions): Promise<Types.ListMetadataValuesOutput>
   listOperations(input?: Types.ListOperationsInput, options?: RequestOptions): Promise<Types.ListOperationsOutput>
+  listOrganizations(input?: Types.ListOrganizationsInput, options?: RequestOptions): Promise<Types.ListOrganizationsOutput>
   listProjects(input?: Types.ListProjectsInput, options?: RequestOptions): Promise<Types.ListProjectsOutput>
   listQuestions(input: Types.ListQuestionsInput, options?: RequestOptions): Promise<Types.ListQuestionsOutput>
   listSavedQueries(input: Types.ListSavedQueriesInput, options?: RequestOptions): Promise<Types.ListSavedQueriesOutput>
   listSavedQuestions(input: Types.ListSavedQuestionsInput, options?: RequestOptions): Promise<Types.ListSavedQuestionsOutput>
   listScorecardResults(input: Types.ListScorecardResultsInput, options?: RequestOptions): Promise<Types.ListScorecardResultsOutput>
   listScorecards(input: Types.ListScorecardsInput, options?: RequestOptions): Promise<Types.ListScorecardsOutput>
+  listSourceEndUserIdentities(input: Types.ListSourceEndUserIdentitiesInput, options?: RequestOptions): Promise<Types.ListSourceEndUserIdentitiesOutput>
   listSourceItems(input: Types.ListSourceItemsInput, options?: RequestOptions): Promise<Types.ListSourceItemsOutput>
   listSourceSyncs(input: Types.ListSourceSyncsInput, options?: RequestOptions): Promise<Types.ListSourceSyncsOutput>
   listSources(input: Types.ListSourcesInput, options?: RequestOptions): Promise<Types.ListSourcesOutput>
   listTableRows(input: Types.ListTableRowsInput, options?: RequestOptions): Promise<Types.ListTableRowsOutput>
   listVersionBlocks(input: Types.ListVersionBlocksInput, options?: RequestOptions): Promise<Types.ListVersionBlocksOutput>
   mintDeviceToken(input: Types.MintDeviceTokenInput, options?: RequestOptions): Promise<Types.MintDeviceTokenOutput>
+  moveProject(input: Types.MoveProjectInput, options?: RequestOptions): Promise<Types.MoveProjectOutput>
   previewCreateTable(input: Types.PreviewCreateTableInput, options?: RequestOptions): Promise<Types.PreviewCreateTableOutput>
   previewIndexSearch(input: Types.PreviewIndexSearchInput, options?: RequestOptions): Promise<Types.PreviewIndexSearchOutput>
   previewTableColumnChanges(input: Types.PreviewTableColumnChangesInput, options?: RequestOptions): Promise<Types.PreviewTableColumnChangesOutput>
@@ -140,13 +162,19 @@ export interface HimringOperationMethods {
   proposeCorrections(input: Types.ProposeCorrectionsInput, options?: RequestOptions): Promise<Types.ProposeCorrectionsOutput>
   proposeDatabaseChange(input: Types.ProposeDatabaseChangeInput, options?: RequestOptions): Promise<Types.ProposeDatabaseChangeOutput>
   recallMemories(input: Types.RecallMemoriesInput, options?: RequestOptions): Promise<Types.RecallMemoriesOutput>
+  receiveBillingWebhook(input: Types.ReceiveBillingWebhookInput, options?: RequestOptions): Promise<Types.ReceiveBillingWebhookOutput>
   recordAnswerEvents(input: Types.RecordAnswerEventsInput, options?: RequestOptions): Promise<Types.RecordAnswerEventsOutput>
   recoverMemory(input: Types.RecoverMemoryInput, options?: RequestOptions): Promise<Types.RecoverMemoryOutput>
   regenerateBackupCodes(input: Types.RegenerateBackupCodesInput, options?: RequestOptions): Promise<Types.RegenerateBackupCodesOutput>
   removeAccountPhoto(input?: Types.RemoveAccountPhotoInput, options?: RequestOptions): Promise<Types.RemoveAccountPhotoOutput>
+  removeBillingWebhook(input: Types.RemoveBillingWebhookInput, options?: RequestOptions): Promise<Types.RemoveBillingWebhookOutput>
   removeMember(input: Types.RemoveMemberInput, options?: RequestOptions): Promise<Types.RemoveMemberOutput>
   removeMemoryWebhook(input: Types.RemoveMemoryWebhookInput, options?: RequestOptions): Promise<Types.RemoveMemoryWebhookOutput>
   removeProjectCustomerKey(input: Types.RemoveProjectCustomerKeyInput, options?: RequestOptions): Promise<Types.RemoveProjectCustomerKeyOutput>
+  removeUnitCap(input: Types.RemoveUnitCapInput, options?: RequestOptions): Promise<Types.RemoveUnitCapOutput>
+  renameEndUserGroup(input: Types.RenameEndUserGroupInput, options?: RequestOptions): Promise<Types.RenameEndUserGroupOutput>
+  renameEndUserOrganization(input: Types.RenameEndUserOrganizationInput, options?: RequestOptions): Promise<Types.RenameEndUserOrganizationOutput>
+  renameOrganization(input: Types.RenameOrganizationInput, options?: RequestOptions): Promise<Types.RenameOrganizationOutput>
   restoreDatabase(input: Types.RestoreDatabaseInput, options?: RequestOptions): Promise<Types.RestoreDatabaseOutput>
   restoreFile(input: Types.RestoreFileInput, options?: RequestOptions): Promise<Types.RestoreFileOutput>
   restoreIndex(input: Types.RestoreIndexInput, options?: RequestOptions): Promise<Types.RestoreIndexOutput>
@@ -154,6 +182,7 @@ export interface HimringOperationMethods {
   restoreKnowledgeBase(input: Types.RestoreKnowledgeBaseInput, options?: RequestOptions): Promise<Types.RestoreKnowledgeBaseOutput>
   restoreMemory(input: Types.RestoreMemoryInput, options?: RequestOptions): Promise<Types.RestoreMemoryOutput>
   restoreProject(input: Types.RestoreProjectInput, options?: RequestOptions): Promise<Types.RestoreProjectOutput>
+  resumeIdleResource(input: Types.ResumeIdleResourceInput, options?: RequestOptions): Promise<Types.ResumeIdleResourceOutput>
   reviewFlaggedQuestions(input: Types.ReviewFlaggedQuestionsInput, options?: RequestOptions): Promise<Types.ReviewFlaggedQuestionsOutput>
   revokeApiKey(input: Types.RevokeApiKeyInput, options?: RequestOptions): Promise<Types.RevokeApiKeyOutput>
   revokeDatabaseSyncAccess(input: Types.RevokeDatabaseSyncAccessInput, options?: RequestOptions): Promise<Types.RevokeDatabaseSyncAccessOutput>
@@ -170,12 +199,19 @@ export interface HimringOperationMethods {
   searchKnowledgeBase(input: Types.SearchKnowledgeBaseInput, options?: RequestOptions): Promise<Types.SearchKnowledgeBaseOutput>
   sendMemoryFeedback(input: Types.SendMemoryFeedbackInput, options?: RequestOptions): Promise<Types.SendMemoryFeedbackOutput>
   setAccountPhoto(input: Types.SetAccountPhotoInput, options?: RequestOptions): Promise<Types.SetAccountPhotoOutput>
+  setBillingWebhook(input: Types.SetBillingWebhookInput, options?: RequestOptions): Promise<Types.SetBillingWebhookOutput>
   setDatabaseSync(input: Types.SetDatabaseSyncInput, options?: RequestOptions): Promise<Types.SetDatabaseSyncOutput>
   setDatabaseSyncAccess(input: Types.SetDatabaseSyncAccessInput, options?: RequestOptions): Promise<Types.SetDatabaseSyncAccessOutput>
+  setEndUserGroupChild(input: Types.SetEndUserGroupChildInput, options?: RequestOptions): Promise<Types.SetEndUserGroupChildOutput>
+  setEndUserGroupMember(input: Types.SetEndUserGroupMemberInput, options?: RequestOptions): Promise<Types.SetEndUserGroupMemberOutput>
   setFileGrant(input: Types.SetFileGrantInput, options?: RequestOptions): Promise<Types.SetFileGrantOutput>
   setIndexSync(input: Types.SetIndexSyncInput, options?: RequestOptions): Promise<Types.SetIndexSyncOutput>
   setMemoryWebhook(input: Types.SetMemoryWebhookInput, options?: RequestOptions): Promise<Types.SetMemoryWebhookOutput>
+  setOrganizationMemberRole(input: Types.SetOrganizationMemberRoleInput, options?: RequestOptions): Promise<Types.SetOrganizationMemberRoleOutput>
   setProjectCustomerKey(input: Types.SetProjectCustomerKeyInput, options?: RequestOptions): Promise<Types.SetProjectCustomerKeyOutput>
+  setSourceEndUserIdentity(input: Types.SetSourceEndUserIdentityInput, options?: RequestOptions): Promise<Types.SetSourceEndUserIdentityOutput>
+  setSpendBudget(input: Types.SetSpendBudgetInput, options?: RequestOptions): Promise<Types.SetSpendBudgetOutput>
+  setUnitCap(input: Types.SetUnitCapInput, options?: RequestOptions): Promise<Types.SetUnitCapOutput>
   settleFlaggedQuestion(input: Types.SettleFlaggedQuestionInput, options?: RequestOptions): Promise<Types.SettleFlaggedQuestionOutput>
   settleMemory(input: Types.SettleMemoryInput, options?: RequestOptions): Promise<Types.SettleMemoryOutput>
   settleMemoryReview(input: Types.SettleMemoryReviewInput, options?: RequestOptions): Promise<Types.SettleMemoryReviewOutput>
@@ -186,6 +222,7 @@ export interface HimringOperationMethods {
   signUploadParts(input: Types.SignUploadPartsInput, options?: RequestOptions): Promise<Types.SignUploadPartsOutput>
   sortMessage(input: Types.SortMessageInput, options?: RequestOptions): Promise<Types.SortMessageOutput>
   startMemorySourceSignIn(input: Types.StartMemorySourceSignInInput, options?: RequestOptions): Promise<Types.StartMemorySourceSignInOutput>
+  startPaymentSetup(input: Types.StartPaymentSetupInput, options?: RequestOptions): Promise<Types.StartPaymentSetupOutput>
   startSourceSignIn(input: Types.StartSourceSignInInput, options?: RequestOptions): Promise<Types.StartSourceSignInOutput>
   suggestIndexTerms(input: Types.SuggestIndexTermsInput, options?: RequestOptions): Promise<Types.SuggestIndexTermsOutput>
   syncMemorySource(input: Types.SyncMemorySourceInput, options?: RequestOptions): Promise<Types.SyncMemorySourceOutput>
@@ -219,6 +256,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     beginSecondFactorSetup: (input, options) => call('begin_second_factor_setup', input, options),
     cancelUpload: (input, options) => call('cancel_upload', input, options),
     changeAccountPassword: (input, options) => call('change_account_password', input, options),
+    changePricingTier: (input, options) => call('change_pricing_tier', input, options),
     changeTableColumns: (input, options) => call('change_table_columns', input, options),
     checkTableImport: (input, options) => call('check_table_import', input, options),
     compactDatabase: (input, options) => call('compact_database', input, options),
@@ -230,14 +268,20 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     createApiKey: (input, options) => call('create_api_key', input, options),
     createCorrection: (input, options) => call('create_correction', input, options),
     createDatabase: (input, options) => call('create_database', input, options),
+    createEndUser: (input, options) => call('create_end_user', input, options),
+    createEndUserGroup: (input, options) => call('create_end_user_group', input, options),
+    createEndUserOrganization: (input, options) => call('create_end_user_organization', input, options),
     createIndex: (input, options) => call('create_index', input, options),
     createKnowledgeBase: (input, options) => call('create_knowledge_base', input, options),
     createMemorySource: (input, options) => call('create_memory_source', input, options),
+    createOrganization: (input, options) => call('create_organization', input, options),
     createProject: (input, options) => call('create_project', input, options),
     createSource: (input, options) => call('create_source', input, options),
     createTable: (input, options) => call('create_table', input, options),
     createUpload: (input, options) => call('create_upload', input, options),
     deleteDatabase: (input, options) => call('delete_database', input, options),
+    deleteEndUserGroup: (input, options) => call('delete_end_user_group', input, options),
+    deleteEndUserOrganization: (input, options) => call('delete_end_user_organization', input, options),
     deleteFile: (input, options) => call('delete_file', input, options),
     deleteIndex: (input, options) => call('delete_index', input, options),
     deleteIndexRecord: (input, options) => call('delete_index_record', input, options),
@@ -245,6 +289,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     deleteMemory: (input, options) => call('delete_memory', input, options),
     deleteMemorySavedQuestion: (input, options) => call('delete_memory_saved_question', input, options),
     deleteMemorySource: (input, options) => call('delete_memory_source', input, options),
+    deleteOrganization: (input, options) => call('delete_organization', input, options),
     deleteProject: (input, options) => call('delete_project', input, options),
     deleteSavedQuery: (input, options) => call('delete_saved_query', input, options),
     deleteSavedQuestion: (input, options) => call('delete_saved_question', input, options),
@@ -262,11 +307,17 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     finishSourceSignIn: (input, options) => call('finish_source_sign_in', input, options),
     forgetMemory: (input, options) => call('forget_memory', input, options),
     getAccountPhoto: (input, options) => call('get_account_photo', input, options),
+    getBilling: (input, options) => call('get_billing', input, options),
+    getBillingWebhook: (input, options) => call('get_billing_webhook', input, options),
     getCorrection: (input, options) => call('get_correction', input, options),
     getCorrectionPass: (input, options) => call('get_correction_pass', input, options),
     getDatabase: (input, options) => call('get_database', input, options),
     getDatabaseSyncAccess: (input, options) => call('get_database_sync_access', input, options),
     getDownloadLink: (input, options) => call('get_download_link', input, options),
+    getEndUser: (input, options) => call('get_end_user', input, options),
+    getEndUserErasure: (input, options) => call('get_end_user_erasure', input, options),
+    getEndUserGroup: (input, options) => call('get_end_user_group', input, options),
+    getEndUserOrganization: (input, options) => call('get_end_user_organization', input, options),
     getFile: (input, options) => call('get_file', input, options),
     getFlaggedQuestion: (input, options) => call('get_flagged_question', input, options),
     getIndex: (input, options) => call('get_index', input, options),
@@ -279,6 +330,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     getMemorySource: (input, options) => call('get_memory_source', input, options),
     getMemoryWebhook: (input, options) => call('get_memory_webhook', input, options),
     getMessage: (input, options) => call('get_message', input, options),
+    getOrganization: (input, options) => call('get_organization', input, options),
     getProject: (input, options) => call('get_project', input, options),
     getProjectEncryption: (input, options) => call('get_project_encryption', input, options),
     getQuestionSet: (input, options) => call('get_question_set', input, options),
@@ -297,12 +349,16 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     inviteMember: (input, options) => call('invite_member', input, options),
     listApiKeyPermissionChanges: (input, options) => call('list_api_key_permission_changes', input, options),
     listApiKeys: (input, options) => call('list_api_keys', input, options),
+    listBillingWebhookDeliveries: (input, options) => call('list_billing_webhook_deliveries', input, options),
     listCorrectionPasses: (input, options) => call('list_correction_passes', input, options),
     listCorrections: (input, options) => call('list_corrections', input, options),
     listDatabaseMigrations: (input, options) => call('list_database_migrations', input, options),
     listDatabaseTables: (input, options) => call('list_database_tables', input, options),
     listDatabases: (input, options) => call('list_databases', input, options),
     listDevices: (input, options) => call('list_devices', input, options),
+    listEndUserGroupMembers: (input, options) => call('list_end_user_group_members', input, options),
+    listEndUserGroups: (input, options) => call('list_end_user_groups', input, options),
+    listEndUserOrganizations: (input, options) => call('list_end_user_organizations', input, options),
     listEndUsers: (input, options) => call('list_end_users', input, options),
     listFileGrants: (input, options) => call('list_file_grants', input, options),
     listFileVersions: (input, options) => call('list_file_versions', input, options),
@@ -327,18 +383,21 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     listMetadataKeys: (input, options) => call('list_metadata_keys', input, options),
     listMetadataValues: (input, options) => call('list_metadata_values', input, options),
     listOperations: (input, options) => call('list_operations', input, options),
+    listOrganizations: (input, options) => call('list_organizations', input, options),
     listProjects: (input, options) => call('list_projects', input, options),
     listQuestions: (input, options) => call('list_questions', input, options),
     listSavedQueries: (input, options) => call('list_saved_queries', input, options),
     listSavedQuestions: (input, options) => call('list_saved_questions', input, options),
     listScorecardResults: (input, options) => call('list_scorecard_results', input, options),
     listScorecards: (input, options) => call('list_scorecards', input, options),
+    listSourceEndUserIdentities: (input, options) => call('list_source_end_user_identities', input, options),
     listSourceItems: (input, options) => call('list_source_items', input, options),
     listSourceSyncs: (input, options) => call('list_source_syncs', input, options),
     listSources: (input, options) => call('list_sources', input, options),
     listTableRows: (input, options) => call('list_table_rows', input, options),
     listVersionBlocks: (input, options) => call('list_version_blocks', input, options),
     mintDeviceToken: (input, options) => call('mint_device_token', input, options),
+    moveProject: (input, options) => call('move_project', input, options),
     previewCreateTable: (input, options) => call('preview_create_table', input, options),
     previewIndexSearch: (input, options) => call('preview_index_search', input, options),
     previewTableColumnChanges: (input, options) => call('preview_table_column_changes', input, options),
@@ -347,13 +406,19 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     proposeCorrections: (input, options) => call('propose_corrections', input, options),
     proposeDatabaseChange: (input, options) => call('propose_database_change', input, options),
     recallMemories: (input, options) => call('recall_memories', input, options),
+    receiveBillingWebhook: (input, options) => call('receive_billing_webhook', input, options),
     recordAnswerEvents: (input, options) => call('record_answer_events', input, options),
     recoverMemory: (input, options) => call('recover_memory', input, options),
     regenerateBackupCodes: (input, options) => call('regenerate_backup_codes', input, options),
     removeAccountPhoto: (input, options) => call('remove_account_photo', input, options),
+    removeBillingWebhook: (input, options) => call('remove_billing_webhook', input, options),
     removeMember: (input, options) => call('remove_member', input, options),
     removeMemoryWebhook: (input, options) => call('remove_memory_webhook', input, options),
     removeProjectCustomerKey: (input, options) => call('remove_project_customer_key', input, options),
+    removeUnitCap: (input, options) => call('remove_unit_cap', input, options),
+    renameEndUserGroup: (input, options) => call('rename_end_user_group', input, options),
+    renameEndUserOrganization: (input, options) => call('rename_end_user_organization', input, options),
+    renameOrganization: (input, options) => call('rename_organization', input, options),
     restoreDatabase: (input, options) => call('restore_database', input, options),
     restoreFile: (input, options) => call('restore_file', input, options),
     restoreIndex: (input, options) => call('restore_index', input, options),
@@ -361,6 +426,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     restoreKnowledgeBase: (input, options) => call('restore_knowledge_base', input, options),
     restoreMemory: (input, options) => call('restore_memory', input, options),
     restoreProject: (input, options) => call('restore_project', input, options),
+    resumeIdleResource: (input, options) => call('resume_idle_resource', input, options),
     reviewFlaggedQuestions: (input, options) => call('review_flagged_questions', input, options),
     revokeApiKey: (input, options) => call('revoke_api_key', input, options),
     revokeDatabaseSyncAccess: (input, options) => call('revoke_database_sync_access', input, options),
@@ -377,12 +443,19 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     searchKnowledgeBase: (input, options) => call('search_knowledge_base', input, options),
     sendMemoryFeedback: (input, options) => call('send_memory_feedback', input, options),
     setAccountPhoto: (input, options) => call('set_account_photo', input, options),
+    setBillingWebhook: (input, options) => call('set_billing_webhook', input, options),
     setDatabaseSync: (input, options) => call('set_database_sync', input, options),
     setDatabaseSyncAccess: (input, options) => call('set_database_sync_access', input, options),
+    setEndUserGroupChild: (input, options) => call('set_end_user_group_child', input, options),
+    setEndUserGroupMember: (input, options) => call('set_end_user_group_member', input, options),
     setFileGrant: (input, options) => call('set_file_grant', input, options),
     setIndexSync: (input, options) => call('set_index_sync', input, options),
     setMemoryWebhook: (input, options) => call('set_memory_webhook', input, options),
+    setOrganizationMemberRole: (input, options) => call('set_organization_member_role', input, options),
     setProjectCustomerKey: (input, options) => call('set_project_customer_key', input, options),
+    setSourceEndUserIdentity: (input, options) => call('set_source_end_user_identity', input, options),
+    setSpendBudget: (input, options) => call('set_spend_budget', input, options),
+    setUnitCap: (input, options) => call('set_unit_cap', input, options),
     settleFlaggedQuestion: (input, options) => call('settle_flagged_question', input, options),
     settleMemory: (input, options) => call('settle_memory', input, options),
     settleMemoryReview: (input, options) => call('settle_memory_review', input, options),
@@ -393,6 +466,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     signUploadParts: (input, options) => call('sign_upload_parts', input, options),
     sortMessage: (input, options) => call('sort_message', input, options),
     startMemorySourceSignIn: (input, options) => call('start_memory_source_sign_in', input, options),
+    startPaymentSetup: (input, options) => call('start_payment_setup', input, options),
     startSourceSignIn: (input, options) => call('start_source_sign_in', input, options),
     suggestIndexTerms: (input, options) => call('suggest_index_terms', input, options),
     syncMemorySource: (input, options) => call('sync_memory_source', input, options),

@@ -43,6 +43,10 @@ export type ChangeAccountPasswordInput = OperationInput<SessionOperations["chang
 
 export type ChangeAccountPasswordOutput = OperationOutput<SessionOperations["change_account_password"], 200>
 
+export type ChangePricingTierInput = OperationInput<SessionOperations["change_pricing_tier"]>
+
+export type ChangePricingTierOutput = OperationOutput<SessionOperations["change_pricing_tier"], 200>
+
 export type ChangeTableColumnsInput = OperationInput<ApiOperations["change_table_columns"]>
 
 export type ChangeTableColumnsOutput = OperationOutput<ApiOperations["change_table_columns"], 201>
@@ -87,6 +91,18 @@ export type CreateDatabaseInput = OperationInput<ApiOperations["create_database"
 
 export type CreateDatabaseOutput = OperationOutput<ApiOperations["create_database"], 201>
 
+export type CreateEndUserInput = OperationInput<ApiOperations["create_end_user"]>
+
+export type CreateEndUserOutput = OperationOutput<ApiOperations["create_end_user"], 201>
+
+export type CreateEndUserGroupInput = OperationInput<ApiOperations["create_end_user_group"]>
+
+export type CreateEndUserGroupOutput = OperationOutput<ApiOperations["create_end_user_group"], 201>
+
+export type CreateEndUserOrganizationInput = OperationInput<ApiOperations["create_end_user_organization"]>
+
+export type CreateEndUserOrganizationOutput = OperationOutput<ApiOperations["create_end_user_organization"], 201>
+
 export type CreateIndexInput = OperationInput<ApiOperations["create_index"]>
 
 export type CreateIndexOutput = OperationOutput<ApiOperations["create_index"], 201>
@@ -98,6 +114,10 @@ export type CreateKnowledgeBaseOutput = OperationOutput<ApiOperations["create_kn
 export type CreateMemorySourceInput = OperationInput<ApiOperations["create_memory_source"]>
 
 export type CreateMemorySourceOutput = OperationOutput<ApiOperations["create_memory_source"], 201>
+
+export type CreateOrganizationInput = OperationInput<SessionOperations["create_organization"]>
+
+export type CreateOrganizationOutput = OperationOutput<SessionOperations["create_organization"], 201>
 
 export type CreateProjectInput = OperationInput<SessionOperations["create_project"]>
 
@@ -118,6 +138,14 @@ export type CreateUploadOutput = OperationOutput<ApiOperations["create_upload"],
 export type DeleteDatabaseInput = OperationInput<ApiOperations["delete_database"]>
 
 export type DeleteDatabaseOutput = OperationOutput<ApiOperations["delete_database"], 200>
+
+export type DeleteEndUserGroupInput = OperationInput<ApiOperations["delete_end_user_group"]>
+
+export type DeleteEndUserGroupOutput = OperationOutput<ApiOperations["delete_end_user_group"], 200>
+
+export type DeleteEndUserOrganizationInput = OperationInput<ApiOperations["delete_end_user_organization"]>
+
+export type DeleteEndUserOrganizationOutput = OperationOutput<ApiOperations["delete_end_user_organization"], 200>
 
 export type DeleteFileInput = OperationInput<ApiOperations["delete_file"]>
 
@@ -146,6 +174,10 @@ export type DeleteMemorySavedQuestionOutput = OperationOutput<ApiOperations["del
 export type DeleteMemorySourceInput = OperationInput<ApiOperations["delete_memory_source"]>
 
 export type DeleteMemorySourceOutput = OperationOutput<ApiOperations["delete_memory_source"], 200>
+
+export type DeleteOrganizationInput = OperationInput<SessionOperations["delete_organization"]>
+
+export type DeleteOrganizationOutput = OperationOutput<SessionOperations["delete_organization"], 200>
 
 export type DeleteProjectInput = OperationInput<SessionOperations["delete_project"]>
 
@@ -215,6 +247,14 @@ export type GetAccountPhotoInput = OperationInput<SessionOperations["get_account
 
 export type GetAccountPhotoOutput = OperationOutput<SessionOperations["get_account_photo"], 200>
 
+export type GetBillingInput = OperationInput<SessionOperations["get_billing"]>
+
+export type GetBillingOutput = OperationOutput<SessionOperations["get_billing"], 200>
+
+export type GetBillingWebhookInput = OperationInput<SessionOperations["get_billing_webhook"]>
+
+export type GetBillingWebhookOutput = OperationOutput<SessionOperations["get_billing_webhook"], 200>
+
 export type GetCorrectionInput = OperationInput<ApiOperations["get_correction"]>
 
 export type GetCorrectionOutput = OperationOutput<ApiOperations["get_correction"], 200>
@@ -234,6 +274,22 @@ export type GetDatabaseSyncAccessOutput = OperationOutput<ApiOperations["get_dat
 export type GetDownloadLinkInput = OperationInput<ApiOperations["get_download_link"]>
 
 export type GetDownloadLinkOutput = OperationOutput<ApiOperations["get_download_link"], 200>
+
+export type GetEndUserInput = OperationInput<ApiOperations["get_end_user"]>
+
+export type GetEndUserOutput = OperationOutput<ApiOperations["get_end_user"], 200>
+
+export type GetEndUserErasureInput = OperationInput<ApiOperations["get_end_user_erasure"]>
+
+export type GetEndUserErasureOutput = OperationOutput<ApiOperations["get_end_user_erasure"], 200>
+
+export type GetEndUserGroupInput = OperationInput<ApiOperations["get_end_user_group"]>
+
+export type GetEndUserGroupOutput = OperationOutput<ApiOperations["get_end_user_group"], 200>
+
+export type GetEndUserOrganizationInput = OperationInput<ApiOperations["get_end_user_organization"]>
+
+export type GetEndUserOrganizationOutput = OperationOutput<ApiOperations["get_end_user_organization"], 200>
 
 export type GetFileInput = OperationInput<ApiOperations["get_file"]>
 
@@ -282,6 +338,10 @@ export type GetMemoryWebhookOutput = OperationOutput<ApiOperations["get_memory_w
 export type GetMessageInput = OperationInput<ApiOperations["get_message"]>
 
 export type GetMessageOutput = OperationOutput<ApiOperations["get_message"], 200>
+
+export type GetOrganizationInput = OperationInput<SessionOperations["get_organization"]>
+
+export type GetOrganizationOutput = OperationOutput<SessionOperations["get_organization"], 200>
 
 export type GetProjectInput = OperationInput<ApiOperations["get_project"]>
 
@@ -355,6 +415,10 @@ export type ListApiKeysInput = OperationInput<SessionOperations["list_api_keys"]
 
 export type ListApiKeysOutput = OperationOutput<SessionOperations["list_api_keys"], 200>
 
+export type ListBillingWebhookDeliveriesInput = OperationInput<SessionOperations["list_billing_webhook_deliveries"]>
+
+export type ListBillingWebhookDeliveriesOutput = OperationOutput<SessionOperations["list_billing_webhook_deliveries"], 200>
+
 export type ListCorrectionPassesInput = OperationInput<ApiOperations["list_correction_passes"]>
 
 export type ListCorrectionPassesOutput = OperationOutput<ApiOperations["list_correction_passes"], 200>
@@ -379,9 +443,21 @@ export type ListDevicesInput = OperationInput<ApiOperations["list_devices"]>
 
 export type ListDevicesOutput = OperationOutput<ApiOperations["list_devices"], 200>
 
-export type ListEndUsersInput = OperationInput<SessionOperations["list_end_users"]>
+export type ListEndUserGroupMembersInput = OperationInput<ApiOperations["list_end_user_group_members"]>
 
-export type ListEndUsersOutput = OperationOutput<SessionOperations["list_end_users"], 200>
+export type ListEndUserGroupMembersOutput = OperationOutput<ApiOperations["list_end_user_group_members"], 200>
+
+export type ListEndUserGroupsInput = OperationInput<ApiOperations["list_end_user_groups"]>
+
+export type ListEndUserGroupsOutput = OperationOutput<ApiOperations["list_end_user_groups"], 200>
+
+export type ListEndUserOrganizationsInput = OperationInput<ApiOperations["list_end_user_organizations"]>
+
+export type ListEndUserOrganizationsOutput = OperationOutput<ApiOperations["list_end_user_organizations"], 200>
+
+export type ListEndUsersInput = OperationInput<ApiOperations["list_end_users"]>
+
+export type ListEndUsersOutput = OperationOutput<ApiOperations["list_end_users"], 200>
 
 export type ListFileGrantsInput = OperationInput<ApiOperations["list_file_grants"]>
 
@@ -475,6 +551,10 @@ export type ListOperationsInput = OperationInput<ApiOperations["list_operations"
 
 export type ListOperationsOutput = OperationOutput<ApiOperations["list_operations"], 200>
 
+export type ListOrganizationsInput = OperationInput<SessionOperations["list_organizations"]>
+
+export type ListOrganizationsOutput = OperationOutput<SessionOperations["list_organizations"], 200>
+
 export type ListProjectsInput = OperationInput<SessionOperations["list_projects"]>
 
 export type ListProjectsOutput = OperationOutput<SessionOperations["list_projects"], 200>
@@ -499,6 +579,10 @@ export type ListScorecardsInput = OperationInput<ApiOperations["list_scorecards"
 
 export type ListScorecardsOutput = OperationOutput<ApiOperations["list_scorecards"], 200>
 
+export type ListSourceEndUserIdentitiesInput = OperationInput<ApiOperations["list_source_end_user_identities"]>
+
+export type ListSourceEndUserIdentitiesOutput = OperationOutput<ApiOperations["list_source_end_user_identities"], 200>
+
 export type ListSourceItemsInput = OperationInput<ApiOperations["list_source_items"]>
 
 export type ListSourceItemsOutput = OperationOutput<ApiOperations["list_source_items"], 200>
@@ -522,6 +606,10 @@ export type ListVersionBlocksOutput = OperationOutput<ApiOperations["list_versio
 export type MintDeviceTokenInput = OperationInput<ApiOperations["mint_device_token"]>
 
 export type MintDeviceTokenOutput = OperationOutput<ApiOperations["mint_device_token"], 201>
+
+export type MoveProjectInput = OperationInput<SessionOperations["move_project"]>
+
+export type MoveProjectOutput = OperationOutput<SessionOperations["move_project"], 200>
 
 export type PreviewCreateTableInput = OperationInput<ApiOperations["preview_create_table"]>
 
@@ -555,6 +643,10 @@ export type RecallMemoriesInput = OperationInput<ApiOperations["recall_memories"
 
 export type RecallMemoriesOutput = OperationOutput<ApiOperations["recall_memories"], 200>
 
+export type ReceiveBillingWebhookInput = OperationInput<ApiOperations["receive_billing_webhook"]> & { content: FileContent }
+
+export type ReceiveBillingWebhookOutput = OperationOutput<ApiOperations["receive_billing_webhook"], 200>
+
 export type RecordAnswerEventsInput = OperationInput<ApiOperations["record_answer_events"]>
 
 export type RecordAnswerEventsOutput = OperationOutput<ApiOperations["record_answer_events"], 200>
@@ -571,6 +663,10 @@ export type RemoveAccountPhotoInput = OperationInput<SessionOperations["remove_a
 
 export type RemoveAccountPhotoOutput = OperationOutput<SessionOperations["remove_account_photo"], 200>
 
+export type RemoveBillingWebhookInput = OperationInput<SessionOperations["remove_billing_webhook"]>
+
+export type RemoveBillingWebhookOutput = OperationOutput<SessionOperations["remove_billing_webhook"], 200>
+
 export type RemoveMemberInput = OperationInput<SessionOperations["remove_member"]>
 
 export type RemoveMemberOutput = OperationOutput<SessionOperations["remove_member"], 200>
@@ -582,6 +678,22 @@ export type RemoveMemoryWebhookOutput = OperationOutput<ApiOperations["remove_me
 export type RemoveProjectCustomerKeyInput = OperationInput<SessionOperations["remove_project_customer_key"]>
 
 export type RemoveProjectCustomerKeyOutput = OperationOutput<SessionOperations["remove_project_customer_key"], 200>
+
+export type RemoveUnitCapInput = OperationInput<SessionOperations["remove_unit_cap"]>
+
+export type RemoveUnitCapOutput = OperationOutput<SessionOperations["remove_unit_cap"], 200>
+
+export type RenameEndUserGroupInput = OperationInput<ApiOperations["rename_end_user_group"]>
+
+export type RenameEndUserGroupOutput = OperationOutput<ApiOperations["rename_end_user_group"], 200>
+
+export type RenameEndUserOrganizationInput = OperationInput<ApiOperations["rename_end_user_organization"]>
+
+export type RenameEndUserOrganizationOutput = OperationOutput<ApiOperations["rename_end_user_organization"], 200>
+
+export type RenameOrganizationInput = OperationInput<SessionOperations["rename_organization"]>
+
+export type RenameOrganizationOutput = OperationOutput<SessionOperations["rename_organization"], 200>
 
 export type RestoreDatabaseInput = OperationInput<ApiOperations["restore_database"]>
 
@@ -610,6 +722,10 @@ export type RestoreMemoryOutput = OperationOutput<ApiOperations["restore_memory"
 export type RestoreProjectInput = OperationInput<SessionOperations["restore_project"]>
 
 export type RestoreProjectOutput = OperationOutput<SessionOperations["restore_project"], 200>
+
+export type ResumeIdleResourceInput = OperationInput<SessionOperations["resume_idle_resource"]>
+
+export type ResumeIdleResourceOutput = OperationOutput<SessionOperations["resume_idle_resource"], 200>
 
 export type ReviewFlaggedQuestionsInput = OperationInput<ApiOperations["review_flagged_questions"]>
 
@@ -675,6 +791,10 @@ export type SetAccountPhotoInput = OperationInput<SessionOperations["set_account
 
 export type SetAccountPhotoOutput = OperationOutput<SessionOperations["set_account_photo"], 200>
 
+export type SetBillingWebhookInput = OperationInput<SessionOperations["set_billing_webhook"]>
+
+export type SetBillingWebhookOutput = OperationOutput<SessionOperations["set_billing_webhook"], 201>
+
 export type SetDatabaseSyncInput = OperationInput<ApiOperations["set_database_sync"]>
 
 export type SetDatabaseSyncOutput = OperationOutput<ApiOperations["set_database_sync"], 200>
@@ -682,6 +802,14 @@ export type SetDatabaseSyncOutput = OperationOutput<ApiOperations["set_database_
 export type SetDatabaseSyncAccessInput = OperationInput<ApiOperations["set_database_sync_access"]>
 
 export type SetDatabaseSyncAccessOutput = OperationOutput<ApiOperations["set_database_sync_access"], 200>
+
+export type SetEndUserGroupChildInput = OperationInput<ApiOperations["set_end_user_group_child"]>
+
+export type SetEndUserGroupChildOutput = OperationOutput<ApiOperations["set_end_user_group_child"], 200>
+
+export type SetEndUserGroupMemberInput = OperationInput<ApiOperations["set_end_user_group_member"]>
+
+export type SetEndUserGroupMemberOutput = OperationOutput<ApiOperations["set_end_user_group_member"], 200>
 
 export type SetFileGrantInput = OperationInput<ApiOperations["set_file_grant"]>
 
@@ -695,9 +823,25 @@ export type SetMemoryWebhookInput = OperationInput<ApiOperations["set_memory_web
 
 export type SetMemoryWebhookOutput = OperationOutput<ApiOperations["set_memory_webhook"], 201>
 
+export type SetOrganizationMemberRoleInput = OperationInput<SessionOperations["set_organization_member_role"]>
+
+export type SetOrganizationMemberRoleOutput = OperationOutput<SessionOperations["set_organization_member_role"], 200>
+
 export type SetProjectCustomerKeyInput = OperationInput<SessionOperations["set_project_customer_key"]>
 
 export type SetProjectCustomerKeyOutput = OperationOutput<SessionOperations["set_project_customer_key"], 200>
+
+export type SetSourceEndUserIdentityInput = OperationInput<ApiOperations["set_source_end_user_identity"]>
+
+export type SetSourceEndUserIdentityOutput = OperationOutput<ApiOperations["set_source_end_user_identity"], 200>
+
+export type SetSpendBudgetInput = OperationInput<SessionOperations["set_spend_budget"]>
+
+export type SetSpendBudgetOutput = OperationOutput<SessionOperations["set_spend_budget"], 200>
+
+export type SetUnitCapInput = OperationInput<SessionOperations["set_unit_cap"]>
+
+export type SetUnitCapOutput = OperationOutput<SessionOperations["set_unit_cap"], 200>
 
 export type SettleFlaggedQuestionInput = OperationInput<ApiOperations["settle_flagged_question"]>
 
@@ -738,6 +882,10 @@ export type SortMessageOutput = OperationOutput<ApiOperations["sort_message"], 2
 export type StartMemorySourceSignInInput = OperationInput<ApiOperations["start_memory_source_sign_in"]>
 
 export type StartMemorySourceSignInOutput = OperationOutput<ApiOperations["start_memory_source_sign_in"], 201>
+
+export type StartPaymentSetupInput = OperationInput<SessionOperations["start_payment_setup"]>
+
+export type StartPaymentSetupOutput = OperationOutput<SessionOperations["start_payment_setup"], 200>
 
 export type StartSourceSignInInput = OperationInput<ApiOperations["start_source_sign_in"]>
 
@@ -826,6 +974,7 @@ export interface HimringOperationInputs {
   begin_second_factor_setup: BeginSecondFactorSetupInput
   cancel_upload: CancelUploadInput
   change_account_password: ChangeAccountPasswordInput
+  change_pricing_tier: ChangePricingTierInput
   change_table_columns: ChangeTableColumnsInput
   check_table_import: CheckTableImportInput
   compact_database: CompactDatabaseInput
@@ -837,14 +986,20 @@ export interface HimringOperationInputs {
   create_api_key: CreateApiKeyInput
   create_correction: CreateCorrectionInput
   create_database: CreateDatabaseInput
+  create_end_user: CreateEndUserInput
+  create_end_user_group: CreateEndUserGroupInput
+  create_end_user_organization: CreateEndUserOrganizationInput
   create_index: CreateIndexInput
   create_knowledge_base: CreateKnowledgeBaseInput
   create_memory_source: CreateMemorySourceInput
+  create_organization: CreateOrganizationInput
   create_project: CreateProjectInput
   create_source: CreateSourceInput
   create_table: CreateTableInput
   create_upload: CreateUploadInput
   delete_database: DeleteDatabaseInput
+  delete_end_user_group: DeleteEndUserGroupInput
+  delete_end_user_organization: DeleteEndUserOrganizationInput
   delete_file: DeleteFileInput
   delete_index: DeleteIndexInput
   delete_index_record: DeleteIndexRecordInput
@@ -852,6 +1007,7 @@ export interface HimringOperationInputs {
   delete_memory: DeleteMemoryInput
   delete_memory_saved_question: DeleteMemorySavedQuestionInput
   delete_memory_source: DeleteMemorySourceInput
+  delete_organization: DeleteOrganizationInput
   delete_project: DeleteProjectInput
   delete_saved_query: DeleteSavedQueryInput
   delete_saved_question: DeleteSavedQuestionInput
@@ -869,11 +1025,17 @@ export interface HimringOperationInputs {
   finish_source_sign_in: FinishSourceSignInInput
   forget_memory: ForgetMemoryInput
   get_account_photo: GetAccountPhotoInput
+  get_billing: GetBillingInput
+  get_billing_webhook: GetBillingWebhookInput
   get_correction: GetCorrectionInput
   get_correction_pass: GetCorrectionPassInput
   get_database: GetDatabaseInput
   get_database_sync_access: GetDatabaseSyncAccessInput
   get_download_link: GetDownloadLinkInput
+  get_end_user: GetEndUserInput
+  get_end_user_erasure: GetEndUserErasureInput
+  get_end_user_group: GetEndUserGroupInput
+  get_end_user_organization: GetEndUserOrganizationInput
   get_file: GetFileInput
   get_flagged_question: GetFlaggedQuestionInput
   get_index: GetIndexInput
@@ -886,6 +1048,7 @@ export interface HimringOperationInputs {
   get_memory_source: GetMemorySourceInput
   get_memory_webhook: GetMemoryWebhookInput
   get_message: GetMessageInput
+  get_organization: GetOrganizationInput
   get_project: GetProjectInput
   get_project_encryption: GetProjectEncryptionInput
   get_question_set: GetQuestionSetInput
@@ -904,12 +1067,16 @@ export interface HimringOperationInputs {
   invite_member: InviteMemberInput
   list_api_key_permission_changes: ListApiKeyPermissionChangesInput
   list_api_keys: ListApiKeysInput
+  list_billing_webhook_deliveries: ListBillingWebhookDeliveriesInput
   list_correction_passes: ListCorrectionPassesInput
   list_corrections: ListCorrectionsInput
   list_database_migrations: ListDatabaseMigrationsInput
   list_database_tables: ListDatabaseTablesInput
   list_databases: ListDatabasesInput
   list_devices: ListDevicesInput
+  list_end_user_group_members: ListEndUserGroupMembersInput
+  list_end_user_groups: ListEndUserGroupsInput
+  list_end_user_organizations: ListEndUserOrganizationsInput
   list_end_users: ListEndUsersInput
   list_file_grants: ListFileGrantsInput
   list_file_versions: ListFileVersionsInput
@@ -934,18 +1101,21 @@ export interface HimringOperationInputs {
   list_metadata_keys: ListMetadataKeysInput
   list_metadata_values: ListMetadataValuesInput
   list_operations: ListOperationsInput
+  list_organizations: ListOrganizationsInput
   list_projects: ListProjectsInput
   list_questions: ListQuestionsInput
   list_saved_queries: ListSavedQueriesInput
   list_saved_questions: ListSavedQuestionsInput
   list_scorecard_results: ListScorecardResultsInput
   list_scorecards: ListScorecardsInput
+  list_source_end_user_identities: ListSourceEndUserIdentitiesInput
   list_source_items: ListSourceItemsInput
   list_source_syncs: ListSourceSyncsInput
   list_sources: ListSourcesInput
   list_table_rows: ListTableRowsInput
   list_version_blocks: ListVersionBlocksInput
   mint_device_token: MintDeviceTokenInput
+  move_project: MoveProjectInput
   preview_create_table: PreviewCreateTableInput
   preview_index_search: PreviewIndexSearchInput
   preview_table_column_changes: PreviewTableColumnChangesInput
@@ -954,13 +1124,19 @@ export interface HimringOperationInputs {
   propose_corrections: ProposeCorrectionsInput
   propose_database_change: ProposeDatabaseChangeInput
   recall_memories: RecallMemoriesInput
+  receive_billing_webhook: ReceiveBillingWebhookInput
   record_answer_events: RecordAnswerEventsInput
   recover_memory: RecoverMemoryInput
   regenerate_backup_codes: RegenerateBackupCodesInput
   remove_account_photo: RemoveAccountPhotoInput
+  remove_billing_webhook: RemoveBillingWebhookInput
   remove_member: RemoveMemberInput
   remove_memory_webhook: RemoveMemoryWebhookInput
   remove_project_customer_key: RemoveProjectCustomerKeyInput
+  remove_unit_cap: RemoveUnitCapInput
+  rename_end_user_group: RenameEndUserGroupInput
+  rename_end_user_organization: RenameEndUserOrganizationInput
+  rename_organization: RenameOrganizationInput
   restore_database: RestoreDatabaseInput
   restore_file: RestoreFileInput
   restore_index: RestoreIndexInput
@@ -968,6 +1144,7 @@ export interface HimringOperationInputs {
   restore_knowledge_base: RestoreKnowledgeBaseInput
   restore_memory: RestoreMemoryInput
   restore_project: RestoreProjectInput
+  resume_idle_resource: ResumeIdleResourceInput
   review_flagged_questions: ReviewFlaggedQuestionsInput
   revoke_api_key: RevokeApiKeyInput
   revoke_database_sync_access: RevokeDatabaseSyncAccessInput
@@ -984,12 +1161,19 @@ export interface HimringOperationInputs {
   search_knowledge_base: SearchKnowledgeBaseInput
   send_memory_feedback: SendMemoryFeedbackInput
   set_account_photo: SetAccountPhotoInput
+  set_billing_webhook: SetBillingWebhookInput
   set_database_sync: SetDatabaseSyncInput
   set_database_sync_access: SetDatabaseSyncAccessInput
+  set_end_user_group_child: SetEndUserGroupChildInput
+  set_end_user_group_member: SetEndUserGroupMemberInput
   set_file_grant: SetFileGrantInput
   set_index_sync: SetIndexSyncInput
   set_memory_webhook: SetMemoryWebhookInput
+  set_organization_member_role: SetOrganizationMemberRoleInput
   set_project_customer_key: SetProjectCustomerKeyInput
+  set_source_end_user_identity: SetSourceEndUserIdentityInput
+  set_spend_budget: SetSpendBudgetInput
+  set_unit_cap: SetUnitCapInput
   settle_flagged_question: SettleFlaggedQuestionInput
   settle_memory: SettleMemoryInput
   settle_memory_review: SettleMemoryReviewInput
@@ -1000,6 +1184,7 @@ export interface HimringOperationInputs {
   sign_upload_parts: SignUploadPartsInput
   sort_message: SortMessageInput
   start_memory_source_sign_in: StartMemorySourceSignInInput
+  start_payment_setup: StartPaymentSetupInput
   start_source_sign_in: StartSourceSignInInput
   suggest_index_terms: SuggestIndexTermsInput
   sync_memory_source: SyncMemorySourceInput
@@ -1032,6 +1217,7 @@ export interface HimringOperationOutputs {
   begin_second_factor_setup: BeginSecondFactorSetupOutput
   cancel_upload: CancelUploadOutput
   change_account_password: ChangeAccountPasswordOutput
+  change_pricing_tier: ChangePricingTierOutput
   change_table_columns: ChangeTableColumnsOutput
   check_table_import: CheckTableImportOutput
   compact_database: CompactDatabaseOutput
@@ -1043,14 +1229,20 @@ export interface HimringOperationOutputs {
   create_api_key: CreateApiKeyOutput
   create_correction: CreateCorrectionOutput
   create_database: CreateDatabaseOutput
+  create_end_user: CreateEndUserOutput
+  create_end_user_group: CreateEndUserGroupOutput
+  create_end_user_organization: CreateEndUserOrganizationOutput
   create_index: CreateIndexOutput
   create_knowledge_base: CreateKnowledgeBaseOutput
   create_memory_source: CreateMemorySourceOutput
+  create_organization: CreateOrganizationOutput
   create_project: CreateProjectOutput
   create_source: CreateSourceOutput
   create_table: CreateTableOutput
   create_upload: CreateUploadOutput
   delete_database: DeleteDatabaseOutput
+  delete_end_user_group: DeleteEndUserGroupOutput
+  delete_end_user_organization: DeleteEndUserOrganizationOutput
   delete_file: DeleteFileOutput
   delete_index: DeleteIndexOutput
   delete_index_record: DeleteIndexRecordOutput
@@ -1058,6 +1250,7 @@ export interface HimringOperationOutputs {
   delete_memory: DeleteMemoryOutput
   delete_memory_saved_question: DeleteMemorySavedQuestionOutput
   delete_memory_source: DeleteMemorySourceOutput
+  delete_organization: DeleteOrganizationOutput
   delete_project: DeleteProjectOutput
   delete_saved_query: DeleteSavedQueryOutput
   delete_saved_question: DeleteSavedQuestionOutput
@@ -1075,11 +1268,17 @@ export interface HimringOperationOutputs {
   finish_source_sign_in: FinishSourceSignInOutput
   forget_memory: ForgetMemoryOutput
   get_account_photo: GetAccountPhotoOutput
+  get_billing: GetBillingOutput
+  get_billing_webhook: GetBillingWebhookOutput
   get_correction: GetCorrectionOutput
   get_correction_pass: GetCorrectionPassOutput
   get_database: GetDatabaseOutput
   get_database_sync_access: GetDatabaseSyncAccessOutput
   get_download_link: GetDownloadLinkOutput
+  get_end_user: GetEndUserOutput
+  get_end_user_erasure: GetEndUserErasureOutput
+  get_end_user_group: GetEndUserGroupOutput
+  get_end_user_organization: GetEndUserOrganizationOutput
   get_file: GetFileOutput
   get_flagged_question: GetFlaggedQuestionOutput
   get_index: GetIndexOutput
@@ -1092,6 +1291,7 @@ export interface HimringOperationOutputs {
   get_memory_source: GetMemorySourceOutput
   get_memory_webhook: GetMemoryWebhookOutput
   get_message: GetMessageOutput
+  get_organization: GetOrganizationOutput
   get_project: GetProjectOutput
   get_project_encryption: GetProjectEncryptionOutput
   get_question_set: GetQuestionSetOutput
@@ -1110,12 +1310,16 @@ export interface HimringOperationOutputs {
   invite_member: InviteMemberOutput
   list_api_key_permission_changes: ListApiKeyPermissionChangesOutput
   list_api_keys: ListApiKeysOutput
+  list_billing_webhook_deliveries: ListBillingWebhookDeliveriesOutput
   list_correction_passes: ListCorrectionPassesOutput
   list_corrections: ListCorrectionsOutput
   list_database_migrations: ListDatabaseMigrationsOutput
   list_database_tables: ListDatabaseTablesOutput
   list_databases: ListDatabasesOutput
   list_devices: ListDevicesOutput
+  list_end_user_group_members: ListEndUserGroupMembersOutput
+  list_end_user_groups: ListEndUserGroupsOutput
+  list_end_user_organizations: ListEndUserOrganizationsOutput
   list_end_users: ListEndUsersOutput
   list_file_grants: ListFileGrantsOutput
   list_file_versions: ListFileVersionsOutput
@@ -1140,18 +1344,21 @@ export interface HimringOperationOutputs {
   list_metadata_keys: ListMetadataKeysOutput
   list_metadata_values: ListMetadataValuesOutput
   list_operations: ListOperationsOutput
+  list_organizations: ListOrganizationsOutput
   list_projects: ListProjectsOutput
   list_questions: ListQuestionsOutput
   list_saved_queries: ListSavedQueriesOutput
   list_saved_questions: ListSavedQuestionsOutput
   list_scorecard_results: ListScorecardResultsOutput
   list_scorecards: ListScorecardsOutput
+  list_source_end_user_identities: ListSourceEndUserIdentitiesOutput
   list_source_items: ListSourceItemsOutput
   list_source_syncs: ListSourceSyncsOutput
   list_sources: ListSourcesOutput
   list_table_rows: ListTableRowsOutput
   list_version_blocks: ListVersionBlocksOutput
   mint_device_token: MintDeviceTokenOutput
+  move_project: MoveProjectOutput
   preview_create_table: PreviewCreateTableOutput
   preview_index_search: PreviewIndexSearchOutput
   preview_table_column_changes: PreviewTableColumnChangesOutput
@@ -1160,13 +1367,19 @@ export interface HimringOperationOutputs {
   propose_corrections: ProposeCorrectionsOutput
   propose_database_change: ProposeDatabaseChangeOutput
   recall_memories: RecallMemoriesOutput
+  receive_billing_webhook: ReceiveBillingWebhookOutput
   record_answer_events: RecordAnswerEventsOutput
   recover_memory: RecoverMemoryOutput
   regenerate_backup_codes: RegenerateBackupCodesOutput
   remove_account_photo: RemoveAccountPhotoOutput
+  remove_billing_webhook: RemoveBillingWebhookOutput
   remove_member: RemoveMemberOutput
   remove_memory_webhook: RemoveMemoryWebhookOutput
   remove_project_customer_key: RemoveProjectCustomerKeyOutput
+  remove_unit_cap: RemoveUnitCapOutput
+  rename_end_user_group: RenameEndUserGroupOutput
+  rename_end_user_organization: RenameEndUserOrganizationOutput
+  rename_organization: RenameOrganizationOutput
   restore_database: RestoreDatabaseOutput
   restore_file: RestoreFileOutput
   restore_index: RestoreIndexOutput
@@ -1174,6 +1387,7 @@ export interface HimringOperationOutputs {
   restore_knowledge_base: RestoreKnowledgeBaseOutput
   restore_memory: RestoreMemoryOutput
   restore_project: RestoreProjectOutput
+  resume_idle_resource: ResumeIdleResourceOutput
   review_flagged_questions: ReviewFlaggedQuestionsOutput
   revoke_api_key: RevokeApiKeyOutput
   revoke_database_sync_access: RevokeDatabaseSyncAccessOutput
@@ -1190,12 +1404,19 @@ export interface HimringOperationOutputs {
   search_knowledge_base: SearchKnowledgeBaseOutput
   send_memory_feedback: SendMemoryFeedbackOutput
   set_account_photo: SetAccountPhotoOutput
+  set_billing_webhook: SetBillingWebhookOutput
   set_database_sync: SetDatabaseSyncOutput
   set_database_sync_access: SetDatabaseSyncAccessOutput
+  set_end_user_group_child: SetEndUserGroupChildOutput
+  set_end_user_group_member: SetEndUserGroupMemberOutput
   set_file_grant: SetFileGrantOutput
   set_index_sync: SetIndexSyncOutput
   set_memory_webhook: SetMemoryWebhookOutput
+  set_organization_member_role: SetOrganizationMemberRoleOutput
   set_project_customer_key: SetProjectCustomerKeyOutput
+  set_source_end_user_identity: SetSourceEndUserIdentityOutput
+  set_spend_budget: SetSpendBudgetOutput
+  set_unit_cap: SetUnitCapOutput
   settle_flagged_question: SettleFlaggedQuestionOutput
   settle_memory: SettleMemoryOutput
   settle_memory_review: SettleMemoryReviewOutput
@@ -1206,6 +1427,7 @@ export interface HimringOperationOutputs {
   sign_upload_parts: SignUploadPartsOutput
   sort_message: SortMessageOutput
   start_memory_source_sign_in: StartMemorySourceSignInOutput
+  start_payment_setup: StartPaymentSetupOutput
   start_source_sign_in: StartSourceSignInOutput
   suggest_index_terms: SuggestIndexTermsOutput
   sync_memory_source: SyncMemorySourceOutput
