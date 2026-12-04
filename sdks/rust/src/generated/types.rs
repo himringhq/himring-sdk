@@ -4398,6 +4398,9 @@ pub struct CompactDatabaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub device_offline_limit_days: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub max_changes_held_per_device: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<CompactDatabaseOutputIdlePause>,
     pub id: String,
@@ -7971,6 +7974,9 @@ pub struct CreateDatabaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub device_offline_limit_days: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub max_changes_held_per_device: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<CreateDatabaseOutputIdlePause>,
     pub id: String,
@@ -8876,6 +8882,15 @@ impl CreateIndexInput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct CreateIndexOutputEmbed {
+    pub model: String,
+    pub dimensions: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub query_prefix: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CreateIndexOutputIdlePause {
     pub paused_at: String,
     pub deletes_at: String,
@@ -8909,6 +8924,8 @@ pub struct CreateIndexOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub embed: Option<CreateIndexOutputEmbed>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<CreateIndexOutputIdlePause>,
     pub id: String,
@@ -9399,6 +9416,15 @@ impl CreateKnowledgeBaseInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CreateKnowledgeBaseOutputEmbed {
+    pub model: String,
+    pub dimensions: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub query_prefix: Option<String>,
+}
+
 crate::response_enum::response_enum! {
     CreateKnowledgeBaseOutputCreatedByKind {
         Account => "account",
@@ -9474,6 +9500,7 @@ pub struct CreateKnowledgeBaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub embed: CreateKnowledgeBaseOutputEmbed,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -10838,6 +10865,9 @@ pub struct DeleteDatabaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub device_offline_limit_days: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub max_changes_held_per_device: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<DeleteDatabaseOutputIdlePause>,
     pub id: String,
@@ -11024,6 +11054,15 @@ impl DeleteIndexInput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct DeleteIndexOutputEmbed {
+    pub model: String,
+    pub dimensions: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub query_prefix: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DeleteIndexOutputIdlePause {
     pub paused_at: String,
     pub deletes_at: String,
@@ -11057,6 +11096,8 @@ pub struct DeleteIndexOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub embed: Option<DeleteIndexOutputEmbed>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<DeleteIndexOutputIdlePause>,
     pub id: String,
@@ -11114,6 +11155,15 @@ impl DeleteKnowledgeBaseInput {
             knowledge_base_id: knowledge_base_id.into(),
         }
     }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct DeleteKnowledgeBaseOutputEmbed {
+    pub model: String,
+    pub dimensions: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub query_prefix: Option<String>,
 }
 
 crate::response_enum::response_enum! {
@@ -11191,6 +11241,7 @@ pub struct DeleteKnowledgeBaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub embed: DeleteKnowledgeBaseOutputEmbed,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -16615,6 +16666,9 @@ pub struct GetDatabaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub device_offline_limit_days: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub max_changes_held_per_device: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<GetDatabaseOutputIdlePause>,
     pub id: String,
@@ -17786,6 +17840,15 @@ impl GetIndexInput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct GetIndexOutputEmbed {
+    pub model: String,
+    pub dimensions: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub query_prefix: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct GetIndexOutputIdlePause {
     pub paused_at: String,
     pub deletes_at: String,
@@ -17819,6 +17882,8 @@ pub struct GetIndexOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub embed: Option<GetIndexOutputEmbed>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<GetIndexOutputIdlePause>,
     pub id: String,
@@ -17926,6 +17991,15 @@ impl GetKnowledgeBaseInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetKnowledgeBaseOutputEmbed {
+    pub model: String,
+    pub dimensions: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub query_prefix: Option<String>,
+}
+
 crate::response_enum::response_enum! {
     GetKnowledgeBaseOutputCreatedByKind {
         Account => "account",
@@ -18014,6 +18088,7 @@ pub struct GetKnowledgeBaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub embed: GetKnowledgeBaseOutputEmbed,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -25124,6 +25199,9 @@ pub struct ListDatabasesOutputDatabasesItem {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub device_offline_limit_days: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub max_changes_held_per_device: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<ListDatabasesOutputDatabasesItemIdlePause>,
     pub id: String,
@@ -26933,6 +27011,15 @@ impl ListIndexesInput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct ListIndexesOutputIndexesItemEmbed {
+    pub model: String,
+    pub dimensions: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub query_prefix: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ListIndexesOutputIndexesItemIdlePause {
     pub paused_at: String,
     pub deletes_at: String,
@@ -26966,6 +27053,8 @@ pub struct ListIndexesOutputIndexesItem {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub embed: Option<ListIndexesOutputIndexesItemEmbed>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<ListIndexesOutputIndexesItemIdlePause>,
     pub id: String,
@@ -27363,6 +27452,15 @@ impl ListKnowledgeBasesInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListKnowledgeBasesOutputKnowledgeBasesItemEmbed {
+    pub model: String,
+    pub dimensions: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub query_prefix: Option<String>,
+}
+
 crate::response_enum::response_enum! {
     ListKnowledgeBasesOutputKnowledgeBasesItemCreatedByKind {
         Account => "account",
@@ -27438,6 +27536,7 @@ pub struct ListKnowledgeBasesOutputKnowledgeBasesItem {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub embed: ListKnowledgeBasesOutputKnowledgeBasesItemEmbed,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -38146,6 +38245,9 @@ pub struct RestoreDatabaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub device_offline_limit_days: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub max_changes_held_per_device: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<RestoreDatabaseOutputIdlePause>,
     pub id: String,
@@ -38288,6 +38390,15 @@ impl RestoreIndexInput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct RestoreIndexOutputEmbed {
+    pub model: String,
+    pub dimensions: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub query_prefix: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct RestoreIndexOutputIdlePause {
     pub paused_at: String,
     pub deletes_at: String,
@@ -38321,6 +38432,8 @@ pub struct RestoreIndexOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub embed: Option<RestoreIndexOutputEmbed>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<RestoreIndexOutputIdlePause>,
     pub id: String,
@@ -38350,6 +38463,15 @@ impl RestoreIndexSnapshotInput {
             index_id: index_id.into(),
         }
     }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreIndexSnapshotOutputIndexEmbed {
+    pub model: String,
+    pub dimensions: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub query_prefix: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -38387,6 +38509,8 @@ pub struct RestoreIndexSnapshotOutputIndex {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub embed: Option<RestoreIndexSnapshotOutputIndexEmbed>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<RestoreIndexSnapshotOutputIndexIdlePause>,
     pub id: String,
@@ -38423,6 +38547,15 @@ impl RestoreKnowledgeBaseInput {
             knowledge_base_id: knowledge_base_id.into(),
         }
     }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreKnowledgeBaseOutputEmbed {
+    pub model: String,
+    pub dimensions: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub query_prefix: Option<String>,
 }
 
 crate::response_enum::response_enum! {
@@ -38500,6 +38633,7 @@ pub struct RestoreKnowledgeBaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub embed: RestoreKnowledgeBaseOutputEmbed,
     pub id: String,
     pub project_id: String,
     pub name: String,
@@ -41825,31 +41959,61 @@ pub struct SetBillingWebhookOutput {
 pub struct SetDatabaseSyncInput {
     pub project_id: String,
     pub database_id: String,
-    pub device_sync: bool,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub device_sync: Option<bool>,
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::serde_fields::present"
     )]
     pub sync_limit_bytes: Option<i64>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub device_offline_limit_days: Option<i64>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::double_option"
+    )]
+    pub max_changes_held_per_device: Option<Option<i64>>,
 }
 impl SetDatabaseSyncInput {
     #[must_use]
-    pub fn new(
-        project_id: impl Into<String>,
-        database_id: impl Into<String>,
-        device_sync: bool,
-    ) -> Self {
+    pub fn new(project_id: impl Into<String>, database_id: impl Into<String>) -> Self {
         Self {
             project_id: project_id.into(),
             database_id: database_id.into(),
-            device_sync: device_sync,
+            device_sync: None,
             sync_limit_bytes: None,
+            device_offline_limit_days: None,
+            max_changes_held_per_device: None,
         }
+    }
+    #[must_use]
+    pub fn device_sync(mut self, value: bool) -> Self {
+        self.device_sync = Some(value);
+        self
     }
     #[must_use]
     pub fn sync_limit_bytes(mut self, value: i64) -> Self {
         self.sync_limit_bytes = Some(value);
+        self
+    }
+    #[must_use]
+    pub fn device_offline_limit_days(mut self, value: i64) -> Self {
+        self.device_offline_limit_days = Some(value);
+        self
+    }
+    #[must_use]
+    pub fn max_changes_held_per_device(mut self, value: Option<i64>) -> Self {
+        self.max_changes_held_per_device = Some(value);
         self
     }
 }
@@ -41860,6 +42024,9 @@ pub struct SetDatabaseSyncOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub device_offline_limit_days: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub max_changes_held_per_device: Option<i64>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -46233,6 +46400,9 @@ pub struct UpdateDatabaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub device_offline_limit_days: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub max_changes_held_per_device: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<UpdateDatabaseOutputIdlePause>,
     pub id: String,
@@ -46989,6 +47159,15 @@ impl UpdateIndexInput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct UpdateIndexOutputEmbed {
+    pub model: String,
+    pub dimensions: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub query_prefix: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct UpdateIndexOutputIdlePause {
     pub paused_at: String,
     pub deletes_at: String,
@@ -47022,6 +47201,8 @@ pub struct UpdateIndexOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub embed: Option<UpdateIndexOutputEmbed>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<UpdateIndexOutputIdlePause>,
     pub id: String,
@@ -47113,6 +47294,15 @@ impl UpdateKnowledgeBaseInput {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UpdateKnowledgeBaseOutputEmbed {
+    pub model: String,
+    pub dimensions: i64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub query_prefix: Option<String>,
+}
+
 crate::response_enum::response_enum! {
     UpdateKnowledgeBaseOutputCreatedByKind {
         Account => "account",
@@ -47188,6 +47378,7 @@ pub struct UpdateKnowledgeBaseOutput {
     pub device_sync: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sync_limit_bytes: Option<f64>,
+    pub embed: UpdateKnowledgeBaseOutputEmbed,
     pub id: String,
     pub project_id: String,
     pub name: String,

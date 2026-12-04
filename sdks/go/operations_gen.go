@@ -2424,9 +2424,9 @@ var operations = map[string]*OperationDescription{
 		PathParameters:   []string{"project_id", "database_id"},
 		QueryParameters:  []string{},
 		BodyKind:         BodyKindJSON,
-		BodyFields:       []string{"device_sync", "sync_limit_bytes"},
+		BodyFields:       []string{"device_sync", "sync_limit_bytes", "device_offline_limit_days", "max_changes_held_per_device"},
 		MaximumBodyBytes: 0,
-		NullableFields:   []string{},
+		NullableFields:   []string{"max_changes_held_per_device"},
 		Response:         ResponseDescription{Kind: ResponseKindJSON, Status: 200, ContentTypes: []string{"application/json"}, FileExtension: ""},
 	},
 	"set_database_sync_access": {

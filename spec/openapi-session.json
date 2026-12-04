@@ -11693,6 +11693,41 @@
                             }
                           ]
                         },
+                        "embed": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "model": {
+                                  "type": "string"
+                                },
+                                "dimensions": {
+                                  "type": "integer",
+                                  "minimum": 1
+                                },
+                                "query_prefix": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "The exact text to prepend to a question before embedding it. A null value means to embed the question as written."
+                                }
+                              },
+                              "required": [
+                                "model",
+                                "dimensions",
+                                "query_prefix"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "idle_pause": {
                           "anyOf": [
                             {
@@ -11790,6 +11825,7 @@
                         "end_user_id",
                         "device_sync",
                         "sync_limit_bytes",
+                        "embed",
                         "id",
                         "project_id",
                         "name",

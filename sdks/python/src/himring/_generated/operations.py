@@ -3928,9 +3928,11 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         body_fields=(
             "device_sync",
             "sync_limit_bytes",
+            "device_offline_limit_days",
+            "max_changes_held_per_device",
         ),
         maximum_body_bytes=None,
-        nullable_fields=frozenset(),
+        nullable_fields=frozenset({"max_changes_held_per_device"}),
         response=ResponseDescription(
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),

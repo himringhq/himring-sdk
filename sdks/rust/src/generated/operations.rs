@@ -3773,9 +3773,14 @@ pub static OPERATIONS: &[OperationDescription] = &[
         path_parameters: &["project_id", "database_id"],
         query_parameters: &[],
         body_kind: BodyKind::Json,
-        body_fields: &["device_sync", "sync_limit_bytes"],
+        body_fields: &[
+            "device_sync",
+            "sync_limit_bytes",
+            "device_offline_limit_days",
+            "max_changes_held_per_device",
+        ],
         maximum_body_bytes: None,
-        nullable_fields: &[],
+        nullable_fields: &["max_changes_held_per_device"],
         response: ResponseDescription {
             kind: ResponseKind::Json,
             status: 200,

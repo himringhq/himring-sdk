@@ -1336,25 +1336,27 @@ type CompactDatabaseOutputCompaction struct {
 }
 
 type CompactDatabaseOutput struct {
-	GroupID               *string                          `json:"group_id"`
-	EndUserOrganizationID *string                          `json:"end_user_organization_id"`
-	EndUserID             *string                          `json:"end_user_id"`
-	DeviceSync            bool                             `json:"device_sync"`
-	SyncLimitBytes        *float64                         `json:"sync_limit_bytes"`
-	IdlePause             *CompactDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
-	ID                    string                           `json:"id"`
-	ProjectID             string                           `json:"project_id"`
-	Name                  string                           `json:"name"`
-	CreatedAt             string                           `json:"created_at"`
-	CreatedBy             CompactDatabaseOutputCreatedBy   `json:"created_by"`
-	DeletedAt             *string                          `json:"deleted_at"`
-	PurgeAfter            *string                          `json:"purge_after"`
-	MigrationVersion      float64                          `json:"migration_version"`
-	SirannonURL           string                           `json:"sirannon_url"`
-	Size                  *CompactDatabaseOutputSize       `json:"size"`
-	Compaction            *CompactDatabaseOutputCompaction `json:"compaction"`
-	SQLWritePreview       bool                             `json:"sql_write_preview"`
-	SQLChangedRowsLimit   *float64                         `json:"sql_changed_rows_limit"`
+	GroupID                 *string                          `json:"group_id"`
+	EndUserOrganizationID   *string                          `json:"end_user_organization_id"`
+	EndUserID               *string                          `json:"end_user_id"`
+	DeviceSync              bool                             `json:"device_sync"`
+	SyncLimitBytes          *float64                         `json:"sync_limit_bytes"`
+	DeviceOfflineLimitDays  int64                            `json:"device_offline_limit_days"`
+	MaxChangesHeldPerDevice *int64                           `json:"max_changes_held_per_device"`
+	IdlePause               *CompactDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
+	ID                      string                           `json:"id"`
+	ProjectID               string                           `json:"project_id"`
+	Name                    string                           `json:"name"`
+	CreatedAt               string                           `json:"created_at"`
+	CreatedBy               CompactDatabaseOutputCreatedBy   `json:"created_by"`
+	DeletedAt               *string                          `json:"deleted_at"`
+	PurgeAfter              *string                          `json:"purge_after"`
+	MigrationVersion        float64                          `json:"migration_version"`
+	SirannonURL             string                           `json:"sirannon_url"`
+	Size                    *CompactDatabaseOutputSize       `json:"size"`
+	Compaction              *CompactDatabaseOutputCompaction `json:"compaction"`
+	SQLWritePreview         bool                             `json:"sql_write_preview"`
+	SQLChangedRowsLimit     *float64                         `json:"sql_changed_rows_limit"`
 }
 
 type CompareIndexSearchInputBm25 struct {
@@ -2495,25 +2497,27 @@ type CreateDatabaseOutputCompaction struct {
 }
 
 type CreateDatabaseOutput struct {
-	GroupID               *string                         `json:"group_id"`
-	EndUserOrganizationID *string                         `json:"end_user_organization_id"`
-	EndUserID             *string                         `json:"end_user_id"`
-	DeviceSync            bool                            `json:"device_sync"`
-	SyncLimitBytes        *float64                        `json:"sync_limit_bytes"`
-	IdlePause             *CreateDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
-	ID                    string                          `json:"id"`
-	ProjectID             string                          `json:"project_id"`
-	Name                  string                          `json:"name"`
-	CreatedAt             string                          `json:"created_at"`
-	CreatedBy             CreateDatabaseOutputCreatedBy   `json:"created_by"`
-	DeletedAt             *string                         `json:"deleted_at"`
-	PurgeAfter            *string                         `json:"purge_after"`
-	MigrationVersion      float64                         `json:"migration_version"`
-	SirannonURL           string                          `json:"sirannon_url"`
-	Size                  *CreateDatabaseOutputSize       `json:"size"`
-	Compaction            *CreateDatabaseOutputCompaction `json:"compaction"`
-	SQLWritePreview       bool                            `json:"sql_write_preview"`
-	SQLChangedRowsLimit   *float64                        `json:"sql_changed_rows_limit"`
+	GroupID                 *string                         `json:"group_id"`
+	EndUserOrganizationID   *string                         `json:"end_user_organization_id"`
+	EndUserID               *string                         `json:"end_user_id"`
+	DeviceSync              bool                            `json:"device_sync"`
+	SyncLimitBytes          *float64                        `json:"sync_limit_bytes"`
+	DeviceOfflineLimitDays  int64                           `json:"device_offline_limit_days"`
+	MaxChangesHeldPerDevice *int64                          `json:"max_changes_held_per_device"`
+	IdlePause               *CreateDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
+	ID                      string                          `json:"id"`
+	ProjectID               string                          `json:"project_id"`
+	Name                    string                          `json:"name"`
+	CreatedAt               string                          `json:"created_at"`
+	CreatedBy               CreateDatabaseOutputCreatedBy   `json:"created_by"`
+	DeletedAt               *string                         `json:"deleted_at"`
+	PurgeAfter              *string                         `json:"purge_after"`
+	MigrationVersion        float64                         `json:"migration_version"`
+	SirannonURL             string                          `json:"sirannon_url"`
+	Size                    *CreateDatabaseOutputSize       `json:"size"`
+	Compaction              *CreateDatabaseOutputCompaction `json:"compaction"`
+	SQLWritePreview         bool                            `json:"sql_write_preview"`
+	SQLChangedRowsLimit     *float64                        `json:"sql_changed_rows_limit"`
 }
 
 type CreateEndUserInput struct {
@@ -2686,6 +2690,12 @@ type CreateIndexInput struct {
 	SyncLimitBytes        *int64                 `json:"sync_limit_bytes,omitzero"`
 }
 
+type CreateIndexOutputEmbed struct {
+	Model       string  `json:"model"`
+	Dimensions  int64   `json:"dimensions"`
+	QueryPrefix *string `json:"query_prefix"`
+}
+
 type CreateIndexOutputIdlePause struct {
 	PausedAt  string `json:"paused_at"`
 	DeletesAt string `json:"deletes_at"`
@@ -2703,6 +2713,7 @@ type CreateIndexOutput struct {
 	EndUserID             *string                     `json:"end_user_id"`
 	DeviceSync            bool                        `json:"device_sync"`
 	SyncLimitBytes        *float64                    `json:"sync_limit_bytes"`
+	Embed                 *CreateIndexOutputEmbed     `json:"embed"`
 	IdlePause             *CreateIndexOutputIdlePause `json:"idle_pause,omitzero"`
 	ID                    string                      `json:"id"`
 	ProjectID             string                      `json:"project_id"`
@@ -2765,6 +2776,12 @@ type CreateKnowledgeBaseInput struct {
 	QuestionLogRetentionDays Nullable[CreateKnowledgeBaseInputQuestionLogRetentionDays] `json:"question_log_retention_days,omitzero"`
 }
 
+type CreateKnowledgeBaseOutputEmbed struct {
+	Model       string  `json:"model"`
+	Dimensions  int64   `json:"dimensions"`
+	QueryPrefix *string `json:"query_prefix"`
+}
+
 type CreateKnowledgeBaseOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -2787,6 +2804,7 @@ type CreateKnowledgeBaseOutput struct {
 	EndUserID                *string                               `json:"end_user_id"`
 	DeviceSync               bool                                  `json:"device_sync"`
 	SyncLimitBytes           *float64                              `json:"sync_limit_bytes"`
+	Embed                    CreateKnowledgeBaseOutputEmbed        `json:"embed"`
 	ID                       string                                `json:"id"`
 	ProjectID                string                                `json:"project_id"`
 	Name                     string                                `json:"name"`
@@ -3189,25 +3207,27 @@ type DeleteDatabaseOutputCompaction struct {
 }
 
 type DeleteDatabaseOutput struct {
-	GroupID               *string                         `json:"group_id"`
-	EndUserOrganizationID *string                         `json:"end_user_organization_id"`
-	EndUserID             *string                         `json:"end_user_id"`
-	DeviceSync            bool                            `json:"device_sync"`
-	SyncLimitBytes        *float64                        `json:"sync_limit_bytes"`
-	IdlePause             *DeleteDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
-	ID                    string                          `json:"id"`
-	ProjectID             string                          `json:"project_id"`
-	Name                  string                          `json:"name"`
-	CreatedAt             string                          `json:"created_at"`
-	CreatedBy             DeleteDatabaseOutputCreatedBy   `json:"created_by"`
-	DeletedAt             *string                         `json:"deleted_at"`
-	PurgeAfter            *string                         `json:"purge_after"`
-	MigrationVersion      float64                         `json:"migration_version"`
-	SirannonURL           string                          `json:"sirannon_url"`
-	Size                  *DeleteDatabaseOutputSize       `json:"size"`
-	Compaction            *DeleteDatabaseOutputCompaction `json:"compaction"`
-	SQLWritePreview       bool                            `json:"sql_write_preview"`
-	SQLChangedRowsLimit   *float64                        `json:"sql_changed_rows_limit"`
+	GroupID                 *string                         `json:"group_id"`
+	EndUserOrganizationID   *string                         `json:"end_user_organization_id"`
+	EndUserID               *string                         `json:"end_user_id"`
+	DeviceSync              bool                            `json:"device_sync"`
+	SyncLimitBytes          *float64                        `json:"sync_limit_bytes"`
+	DeviceOfflineLimitDays  int64                           `json:"device_offline_limit_days"`
+	MaxChangesHeldPerDevice *int64                          `json:"max_changes_held_per_device"`
+	IdlePause               *DeleteDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
+	ID                      string                          `json:"id"`
+	ProjectID               string                          `json:"project_id"`
+	Name                    string                          `json:"name"`
+	CreatedAt               string                          `json:"created_at"`
+	CreatedBy               DeleteDatabaseOutputCreatedBy   `json:"created_by"`
+	DeletedAt               *string                         `json:"deleted_at"`
+	PurgeAfter              *string                         `json:"purge_after"`
+	MigrationVersion        float64                         `json:"migration_version"`
+	SirannonURL             string                          `json:"sirannon_url"`
+	Size                    *DeleteDatabaseOutputSize       `json:"size"`
+	Compaction              *DeleteDatabaseOutputCompaction `json:"compaction"`
+	SQLWritePreview         bool                            `json:"sql_write_preview"`
+	SQLChangedRowsLimit     *float64                        `json:"sql_changed_rows_limit"`
 }
 
 type DeleteEndUserGroupInput struct {
@@ -3277,6 +3297,12 @@ type DeleteIndexInput struct {
 	IndexID   string `json:"index_id"`
 }
 
+type DeleteIndexOutputEmbed struct {
+	Model       string  `json:"model"`
+	Dimensions  int64   `json:"dimensions"`
+	QueryPrefix *string `json:"query_prefix"`
+}
+
 type DeleteIndexOutputIdlePause struct {
 	PausedAt  string `json:"paused_at"`
 	DeletesAt string `json:"deletes_at"`
@@ -3294,6 +3320,7 @@ type DeleteIndexOutput struct {
 	EndUserID             *string                     `json:"end_user_id"`
 	DeviceSync            bool                        `json:"device_sync"`
 	SyncLimitBytes        *float64                    `json:"sync_limit_bytes"`
+	Embed                 *DeleteIndexOutputEmbed     `json:"embed"`
 	IdlePause             *DeleteIndexOutputIdlePause `json:"idle_pause,omitzero"`
 	ID                    string                      `json:"id"`
 	ProjectID             string                      `json:"project_id"`
@@ -3321,6 +3348,12 @@ type DeleteKnowledgeBaseInput struct {
 	KnowledgeBaseID string `json:"knowledge_base_id"`
 }
 
+type DeleteKnowledgeBaseOutputEmbed struct {
+	Model       string  `json:"model"`
+	Dimensions  int64   `json:"dimensions"`
+	QueryPrefix *string `json:"query_prefix"`
+}
+
 type DeleteKnowledgeBaseOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -3343,6 +3376,7 @@ type DeleteKnowledgeBaseOutput struct {
 	EndUserID                *string                               `json:"end_user_id"`
 	DeviceSync               bool                                  `json:"device_sync"`
 	SyncLimitBytes           *float64                              `json:"sync_limit_bytes"`
+	Embed                    DeleteKnowledgeBaseOutputEmbed        `json:"embed"`
 	ID                       string                                `json:"id"`
 	ProjectID                string                                `json:"project_id"`
 	Name                     string                                `json:"name"`
@@ -5297,25 +5331,27 @@ type GetDatabaseOutputCompaction struct {
 }
 
 type GetDatabaseOutput struct {
-	GroupID               *string                      `json:"group_id"`
-	EndUserOrganizationID *string                      `json:"end_user_organization_id"`
-	EndUserID             *string                      `json:"end_user_id"`
-	DeviceSync            bool                         `json:"device_sync"`
-	SyncLimitBytes        *float64                     `json:"sync_limit_bytes"`
-	IdlePause             *GetDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
-	ID                    string                       `json:"id"`
-	ProjectID             string                       `json:"project_id"`
-	Name                  string                       `json:"name"`
-	CreatedAt             string                       `json:"created_at"`
-	CreatedBy             GetDatabaseOutputCreatedBy   `json:"created_by"`
-	DeletedAt             *string                      `json:"deleted_at"`
-	PurgeAfter            *string                      `json:"purge_after"`
-	MigrationVersion      float64                      `json:"migration_version"`
-	SirannonURL           string                       `json:"sirannon_url"`
-	Size                  *GetDatabaseOutputSize       `json:"size"`
-	Compaction            *GetDatabaseOutputCompaction `json:"compaction"`
-	SQLWritePreview       bool                         `json:"sql_write_preview"`
-	SQLChangedRowsLimit   *float64                     `json:"sql_changed_rows_limit"`
+	GroupID                 *string                      `json:"group_id"`
+	EndUserOrganizationID   *string                      `json:"end_user_organization_id"`
+	EndUserID               *string                      `json:"end_user_id"`
+	DeviceSync              bool                         `json:"device_sync"`
+	SyncLimitBytes          *float64                     `json:"sync_limit_bytes"`
+	DeviceOfflineLimitDays  int64                        `json:"device_offline_limit_days"`
+	MaxChangesHeldPerDevice *int64                       `json:"max_changes_held_per_device"`
+	IdlePause               *GetDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
+	ID                      string                       `json:"id"`
+	ProjectID               string                       `json:"project_id"`
+	Name                    string                       `json:"name"`
+	CreatedAt               string                       `json:"created_at"`
+	CreatedBy               GetDatabaseOutputCreatedBy   `json:"created_by"`
+	DeletedAt               *string                      `json:"deleted_at"`
+	PurgeAfter              *string                      `json:"purge_after"`
+	MigrationVersion        float64                      `json:"migration_version"`
+	SirannonURL             string                       `json:"sirannon_url"`
+	Size                    *GetDatabaseOutputSize       `json:"size"`
+	Compaction              *GetDatabaseOutputCompaction `json:"compaction"`
+	SQLWritePreview         bool                         `json:"sql_write_preview"`
+	SQLChangedRowsLimit     *float64                     `json:"sql_changed_rows_limit"`
 }
 
 type GetDatabaseSyncAccessInput struct {
@@ -5736,6 +5772,12 @@ type GetIndexInput struct {
 	IndexID   string `json:"index_id"`
 }
 
+type GetIndexOutputEmbed struct {
+	Model       string  `json:"model"`
+	Dimensions  int64   `json:"dimensions"`
+	QueryPrefix *string `json:"query_prefix"`
+}
+
 type GetIndexOutputIdlePause struct {
 	PausedAt  string `json:"paused_at"`
 	DeletesAt string `json:"deletes_at"`
@@ -5753,6 +5795,7 @@ type GetIndexOutput struct {
 	EndUserID             *string                  `json:"end_user_id"`
 	DeviceSync            bool                     `json:"device_sync"`
 	SyncLimitBytes        *float64                 `json:"sync_limit_bytes"`
+	Embed                 *GetIndexOutputEmbed     `json:"embed"`
 	IdlePause             *GetIndexOutputIdlePause `json:"idle_pause,omitzero"`
 	ID                    string                   `json:"id"`
 	ProjectID             string                   `json:"project_id"`
@@ -5808,6 +5851,12 @@ type GetKnowledgeBaseInput struct {
 	KnowledgeBaseID string `json:"knowledge_base_id"`
 }
 
+type GetKnowledgeBaseOutputEmbed struct {
+	Model       string  `json:"model"`
+	Dimensions  int64   `json:"dimensions"`
+	QueryPrefix *string `json:"query_prefix"`
+}
+
 type GetKnowledgeBaseOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -5840,6 +5889,7 @@ type GetKnowledgeBaseOutput struct {
 	EndUserID                *string                             `json:"end_user_id"`
 	DeviceSync               bool                                `json:"device_sync"`
 	SyncLimitBytes           *float64                            `json:"sync_limit_bytes"`
+	Embed                    GetKnowledgeBaseOutputEmbed         `json:"embed"`
 	ID                       string                              `json:"id"`
 	ProjectID                string                              `json:"project_id"`
 	Name                     string                              `json:"name"`
@@ -8296,25 +8346,27 @@ type ListDatabasesOutputDatabasesItemCompaction struct {
 }
 
 type ListDatabasesOutputDatabasesItem struct {
-	GroupID               *string                                     `json:"group_id"`
-	EndUserOrganizationID *string                                     `json:"end_user_organization_id"`
-	EndUserID             *string                                     `json:"end_user_id"`
-	DeviceSync            bool                                        `json:"device_sync"`
-	SyncLimitBytes        *float64                                    `json:"sync_limit_bytes"`
-	IdlePause             *ListDatabasesOutputDatabasesItemIdlePause  `json:"idle_pause,omitzero"`
-	ID                    string                                      `json:"id"`
-	ProjectID             string                                      `json:"project_id"`
-	Name                  string                                      `json:"name"`
-	CreatedAt             string                                      `json:"created_at"`
-	CreatedBy             ListDatabasesOutputDatabasesItemCreatedBy   `json:"created_by"`
-	DeletedAt             *string                                     `json:"deleted_at"`
-	PurgeAfter            *string                                     `json:"purge_after"`
-	MigrationVersion      float64                                     `json:"migration_version"`
-	SirannonURL           string                                      `json:"sirannon_url"`
-	Size                  *ListDatabasesOutputDatabasesItemSize       `json:"size"`
-	Compaction            *ListDatabasesOutputDatabasesItemCompaction `json:"compaction"`
-	SQLWritePreview       bool                                        `json:"sql_write_preview"`
-	SQLChangedRowsLimit   *float64                                    `json:"sql_changed_rows_limit"`
+	GroupID                 *string                                     `json:"group_id"`
+	EndUserOrganizationID   *string                                     `json:"end_user_organization_id"`
+	EndUserID               *string                                     `json:"end_user_id"`
+	DeviceSync              bool                                        `json:"device_sync"`
+	SyncLimitBytes          *float64                                    `json:"sync_limit_bytes"`
+	DeviceOfflineLimitDays  int64                                       `json:"device_offline_limit_days"`
+	MaxChangesHeldPerDevice *int64                                      `json:"max_changes_held_per_device"`
+	IdlePause               *ListDatabasesOutputDatabasesItemIdlePause  `json:"idle_pause,omitzero"`
+	ID                      string                                      `json:"id"`
+	ProjectID               string                                      `json:"project_id"`
+	Name                    string                                      `json:"name"`
+	CreatedAt               string                                      `json:"created_at"`
+	CreatedBy               ListDatabasesOutputDatabasesItemCreatedBy   `json:"created_by"`
+	DeletedAt               *string                                     `json:"deleted_at"`
+	PurgeAfter              *string                                     `json:"purge_after"`
+	MigrationVersion        float64                                     `json:"migration_version"`
+	SirannonURL             string                                      `json:"sirannon_url"`
+	Size                    *ListDatabasesOutputDatabasesItemSize       `json:"size"`
+	Compaction              *ListDatabasesOutputDatabasesItemCompaction `json:"compaction"`
+	SQLWritePreview         bool                                        `json:"sql_write_preview"`
+	SQLChangedRowsLimit     *float64                                    `json:"sql_changed_rows_limit"`
 }
 
 type ListDatabasesOutput struct {
@@ -8808,6 +8860,12 @@ type ListIndexesInput struct {
 	Offset      *string `json:"offset,omitzero"`
 }
 
+type ListIndexesOutputIndexesItemEmbed struct {
+	Model       string  `json:"model"`
+	Dimensions  int64   `json:"dimensions"`
+	QueryPrefix *string `json:"query_prefix"`
+}
+
 type ListIndexesOutputIndexesItemIdlePause struct {
 	PausedAt  string `json:"paused_at"`
 	DeletesAt string `json:"deletes_at"`
@@ -8825,6 +8883,7 @@ type ListIndexesOutputIndexesItem struct {
 	EndUserID             *string                                `json:"end_user_id"`
 	DeviceSync            bool                                   `json:"device_sync"`
 	SyncLimitBytes        *float64                               `json:"sync_limit_bytes"`
+	Embed                 *ListIndexesOutputIndexesItemEmbed     `json:"embed"`
 	IdlePause             *ListIndexesOutputIndexesItemIdlePause `json:"idle_pause,omitzero"`
 	ID                    string                                 `json:"id"`
 	ProjectID             string                                 `json:"project_id"`
@@ -8889,6 +8948,12 @@ type ListKnowledgeBasesInput struct {
 	Offset      *string `json:"offset,omitzero"`
 }
 
+type ListKnowledgeBasesOutputKnowledgeBasesItemEmbed struct {
+	Model       string  `json:"model"`
+	Dimensions  int64   `json:"dimensions"`
+	QueryPrefix *string `json:"query_prefix"`
+}
+
 type ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -8911,6 +8976,7 @@ type ListKnowledgeBasesOutputKnowledgeBasesItem struct {
 	EndUserID                *string                                                `json:"end_user_id"`
 	DeviceSync               bool                                                   `json:"device_sync"`
 	SyncLimitBytes           *float64                                               `json:"sync_limit_bytes"`
+	Embed                    ListKnowledgeBasesOutputKnowledgeBasesItemEmbed        `json:"embed"`
 	ID                       string                                                 `json:"id"`
 	ProjectID                string                                                 `json:"project_id"`
 	Name                     string                                                 `json:"name"`
@@ -12490,25 +12556,27 @@ type RestoreDatabaseOutputCompaction struct {
 }
 
 type RestoreDatabaseOutput struct {
-	GroupID               *string                          `json:"group_id"`
-	EndUserOrganizationID *string                          `json:"end_user_organization_id"`
-	EndUserID             *string                          `json:"end_user_id"`
-	DeviceSync            bool                             `json:"device_sync"`
-	SyncLimitBytes        *float64                         `json:"sync_limit_bytes"`
-	IdlePause             *RestoreDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
-	ID                    string                           `json:"id"`
-	ProjectID             string                           `json:"project_id"`
-	Name                  string                           `json:"name"`
-	CreatedAt             string                           `json:"created_at"`
-	CreatedBy             RestoreDatabaseOutputCreatedBy   `json:"created_by"`
-	DeletedAt             *string                          `json:"deleted_at"`
-	PurgeAfter            *string                          `json:"purge_after"`
-	MigrationVersion      float64                          `json:"migration_version"`
-	SirannonURL           string                           `json:"sirannon_url"`
-	Size                  *RestoreDatabaseOutputSize       `json:"size"`
-	Compaction            *RestoreDatabaseOutputCompaction `json:"compaction"`
-	SQLWritePreview       bool                             `json:"sql_write_preview"`
-	SQLChangedRowsLimit   *float64                         `json:"sql_changed_rows_limit"`
+	GroupID                 *string                          `json:"group_id"`
+	EndUserOrganizationID   *string                          `json:"end_user_organization_id"`
+	EndUserID               *string                          `json:"end_user_id"`
+	DeviceSync              bool                             `json:"device_sync"`
+	SyncLimitBytes          *float64                         `json:"sync_limit_bytes"`
+	DeviceOfflineLimitDays  int64                            `json:"device_offline_limit_days"`
+	MaxChangesHeldPerDevice *int64                           `json:"max_changes_held_per_device"`
+	IdlePause               *RestoreDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
+	ID                      string                           `json:"id"`
+	ProjectID               string                           `json:"project_id"`
+	Name                    string                           `json:"name"`
+	CreatedAt               string                           `json:"created_at"`
+	CreatedBy               RestoreDatabaseOutputCreatedBy   `json:"created_by"`
+	DeletedAt               *string                          `json:"deleted_at"`
+	PurgeAfter              *string                          `json:"purge_after"`
+	MigrationVersion        float64                          `json:"migration_version"`
+	SirannonURL             string                           `json:"sirannon_url"`
+	Size                    *RestoreDatabaseOutputSize       `json:"size"`
+	Compaction              *RestoreDatabaseOutputCompaction `json:"compaction"`
+	SQLWritePreview         bool                             `json:"sql_write_preview"`
+	SQLChangedRowsLimit     *float64                         `json:"sql_changed_rows_limit"`
 }
 
 type RestoreFileInput struct {
@@ -12560,6 +12628,12 @@ type RestoreIndexInput struct {
 	IndexID   string `json:"index_id"`
 }
 
+type RestoreIndexOutputEmbed struct {
+	Model       string  `json:"model"`
+	Dimensions  int64   `json:"dimensions"`
+	QueryPrefix *string `json:"query_prefix"`
+}
+
 type RestoreIndexOutputIdlePause struct {
 	PausedAt  string `json:"paused_at"`
 	DeletesAt string `json:"deletes_at"`
@@ -12577,6 +12651,7 @@ type RestoreIndexOutput struct {
 	EndUserID             *string                      `json:"end_user_id"`
 	DeviceSync            bool                         `json:"device_sync"`
 	SyncLimitBytes        *float64                     `json:"sync_limit_bytes"`
+	Embed                 *RestoreIndexOutputEmbed     `json:"embed"`
 	IdlePause             *RestoreIndexOutputIdlePause `json:"idle_pause,omitzero"`
 	ID                    string                       `json:"id"`
 	ProjectID             string                       `json:"project_id"`
@@ -12593,6 +12668,12 @@ type RestoreIndexSnapshotInput struct {
 	ProjectID string      `json:"project_id"`
 	IndexID   string      `json:"index_id"`
 	Content   FileContent `json:"-"`
+}
+
+type RestoreIndexSnapshotOutputIndexEmbed struct {
+	Model       string  `json:"model"`
+	Dimensions  int64   `json:"dimensions"`
+	QueryPrefix *string `json:"query_prefix"`
 }
 
 type RestoreIndexSnapshotOutputIndexIdlePause struct {
@@ -12612,6 +12693,7 @@ type RestoreIndexSnapshotOutputIndex struct {
 	EndUserID             *string                                   `json:"end_user_id"`
 	DeviceSync            bool                                      `json:"device_sync"`
 	SyncLimitBytes        *float64                                  `json:"sync_limit_bytes"`
+	Embed                 *RestoreIndexSnapshotOutputIndexEmbed     `json:"embed"`
 	IdlePause             *RestoreIndexSnapshotOutputIndexIdlePause `json:"idle_pause,omitzero"`
 	ID                    string                                    `json:"id"`
 	ProjectID             string                                    `json:"project_id"`
@@ -12632,6 +12714,12 @@ type RestoreIndexSnapshotOutput struct {
 type RestoreKnowledgeBaseInput struct {
 	ProjectID       string `json:"project_id"`
 	KnowledgeBaseID string `json:"knowledge_base_id"`
+}
+
+type RestoreKnowledgeBaseOutputEmbed struct {
+	Model       string  `json:"model"`
+	Dimensions  int64   `json:"dimensions"`
+	QueryPrefix *string `json:"query_prefix"`
 }
 
 type RestoreKnowledgeBaseOutputCreatedBy struct {
@@ -12656,6 +12744,7 @@ type RestoreKnowledgeBaseOutput struct {
 	EndUserID                *string                                `json:"end_user_id"`
 	DeviceSync               bool                                   `json:"device_sync"`
 	SyncLimitBytes           *float64                               `json:"sync_limit_bytes"`
+	Embed                    RestoreKnowledgeBaseOutputEmbed        `json:"embed"`
 	ID                       string                                 `json:"id"`
 	ProjectID                string                                 `json:"project_id"`
 	Name                     string                                 `json:"name"`
@@ -13988,15 +14077,19 @@ type SetBillingWebhookOutput struct {
 }
 
 type SetDatabaseSyncInput struct {
-	ProjectID      string `json:"project_id"`
-	DatabaseID     string `json:"database_id"`
-	DeviceSync     bool   `json:"device_sync"`
-	SyncLimitBytes *int64 `json:"sync_limit_bytes,omitzero"`
+	ProjectID               string          `json:"project_id"`
+	DatabaseID              string          `json:"database_id"`
+	DeviceSync              *bool           `json:"device_sync,omitzero"`
+	SyncLimitBytes          *int64          `json:"sync_limit_bytes,omitzero"`
+	DeviceOfflineLimitDays  *int64          `json:"device_offline_limit_days,omitzero"`
+	MaxChangesHeldPerDevice Nullable[int64] `json:"max_changes_held_per_device,omitzero"`
 }
 
 type SetDatabaseSyncOutput struct {
-	DeviceSync     bool     `json:"device_sync"`
-	SyncLimitBytes *float64 `json:"sync_limit_bytes"`
+	DeviceSync              bool     `json:"device_sync"`
+	SyncLimitBytes          *float64 `json:"sync_limit_bytes"`
+	DeviceOfflineLimitDays  int64    `json:"device_offline_limit_days"`
+	MaxChangesHeldPerDevice *int64   `json:"max_changes_held_per_device"`
 }
 
 type SetDatabaseSyncAccessInput struct {
@@ -15400,25 +15493,27 @@ type UpdateDatabaseOutputCompaction struct {
 }
 
 type UpdateDatabaseOutput struct {
-	GroupID               *string                         `json:"group_id"`
-	EndUserOrganizationID *string                         `json:"end_user_organization_id"`
-	EndUserID             *string                         `json:"end_user_id"`
-	DeviceSync            bool                            `json:"device_sync"`
-	SyncLimitBytes        *float64                        `json:"sync_limit_bytes"`
-	IdlePause             *UpdateDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
-	ID                    string                          `json:"id"`
-	ProjectID             string                          `json:"project_id"`
-	Name                  string                          `json:"name"`
-	CreatedAt             string                          `json:"created_at"`
-	CreatedBy             UpdateDatabaseOutputCreatedBy   `json:"created_by"`
-	DeletedAt             *string                         `json:"deleted_at"`
-	PurgeAfter            *string                         `json:"purge_after"`
-	MigrationVersion      float64                         `json:"migration_version"`
-	SirannonURL           string                          `json:"sirannon_url"`
-	Size                  *UpdateDatabaseOutputSize       `json:"size"`
-	Compaction            *UpdateDatabaseOutputCompaction `json:"compaction"`
-	SQLWritePreview       bool                            `json:"sql_write_preview"`
-	SQLChangedRowsLimit   *float64                        `json:"sql_changed_rows_limit"`
+	GroupID                 *string                         `json:"group_id"`
+	EndUserOrganizationID   *string                         `json:"end_user_organization_id"`
+	EndUserID               *string                         `json:"end_user_id"`
+	DeviceSync              bool                            `json:"device_sync"`
+	SyncLimitBytes          *float64                        `json:"sync_limit_bytes"`
+	DeviceOfflineLimitDays  int64                           `json:"device_offline_limit_days"`
+	MaxChangesHeldPerDevice *int64                          `json:"max_changes_held_per_device"`
+	IdlePause               *UpdateDatabaseOutputIdlePause  `json:"idle_pause,omitzero"`
+	ID                      string                          `json:"id"`
+	ProjectID               string                          `json:"project_id"`
+	Name                    string                          `json:"name"`
+	CreatedAt               string                          `json:"created_at"`
+	CreatedBy               UpdateDatabaseOutputCreatedBy   `json:"created_by"`
+	DeletedAt               *string                         `json:"deleted_at"`
+	PurgeAfter              *string                         `json:"purge_after"`
+	MigrationVersion        float64                         `json:"migration_version"`
+	SirannonURL             string                          `json:"sirannon_url"`
+	Size                    *UpdateDatabaseOutputSize       `json:"size"`
+	Compaction              *UpdateDatabaseOutputCompaction `json:"compaction"`
+	SQLWritePreview         bool                            `json:"sql_write_preview"`
+	SQLChangedRowsLimit     *float64                        `json:"sql_changed_rows_limit"`
 }
 
 type UpdateIndexInputBm25 struct {
@@ -15660,6 +15755,12 @@ type UpdateIndexInput struct {
 	SearchDefaults Nullable[UpdateIndexInputSearchDefaults] `json:"search_defaults,omitzero"`
 }
 
+type UpdateIndexOutputEmbed struct {
+	Model       string  `json:"model"`
+	Dimensions  int64   `json:"dimensions"`
+	QueryPrefix *string `json:"query_prefix"`
+}
+
 type UpdateIndexOutputIdlePause struct {
 	PausedAt  string `json:"paused_at"`
 	DeletesAt string `json:"deletes_at"`
@@ -15677,6 +15778,7 @@ type UpdateIndexOutput struct {
 	EndUserID             *string                     `json:"end_user_id"`
 	DeviceSync            bool                        `json:"device_sync"`
 	SyncLimitBytes        *float64                    `json:"sync_limit_bytes"`
+	Embed                 *UpdateIndexOutputEmbed     `json:"embed"`
 	IdlePause             *UpdateIndexOutputIdlePause `json:"idle_pause,omitzero"`
 	ID                    string                      `json:"id"`
 	ProjectID             string                      `json:"project_id"`
@@ -15771,6 +15873,12 @@ type UpdateKnowledgeBaseInput struct {
 	JudgeThreshold           *UpdateKnowledgeBaseInputJudgeThreshold                    `json:"judge_threshold,omitzero"`
 }
 
+type UpdateKnowledgeBaseOutputEmbed struct {
+	Model       string  `json:"model"`
+	Dimensions  int64   `json:"dimensions"`
+	QueryPrefix *string `json:"query_prefix"`
+}
+
 type UpdateKnowledgeBaseOutputCreatedBy struct {
 	Kind string `json:"kind"`
 	ID   string `json:"id"`
@@ -15793,6 +15901,7 @@ type UpdateKnowledgeBaseOutput struct {
 	EndUserID                *string                               `json:"end_user_id"`
 	DeviceSync               bool                                  `json:"device_sync"`
 	SyncLimitBytes           *float64                              `json:"sync_limit_bytes"`
+	Embed                    UpdateKnowledgeBaseOutputEmbed        `json:"embed"`
 	ID                       string                                `json:"id"`
 	ProjectID                string                                `json:"project_id"`
 	Name                     string                                `json:"name"`

@@ -2569,6 +2569,7 @@ export interface operations {
                                 name: string;
                             };
                             deleted_at: string | null;
+                            device_offline_limit_days: number;
                             device_sync: boolean;
                             end_user_id: string | null;
                             end_user_organization_id: string | null;
@@ -2578,6 +2579,7 @@ export interface operations {
                                 deletes_at: string;
                                 paused_at: string;
                             } | null;
+                            max_changes_held_per_device: number | null;
                             migration_version: number;
                             name: string;
                             project_id: string;
@@ -2654,6 +2656,7 @@ export interface operations {
                             name: string;
                         };
                         deleted_at: string | null;
+                        device_offline_limit_days: number;
                         device_sync: boolean;
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
@@ -2663,6 +2666,7 @@ export interface operations {
                             deletes_at: string;
                             paused_at: string;
                         } | null;
+                        max_changes_held_per_device: number | null;
                         migration_version: number;
                         name: string;
                         project_id: string;
@@ -2719,6 +2723,7 @@ export interface operations {
                             name: string;
                         };
                         deleted_at: string | null;
+                        device_offline_limit_days: number;
                         device_sync: boolean;
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
@@ -2728,6 +2733,7 @@ export interface operations {
                             deletes_at: string;
                             paused_at: string;
                         } | null;
+                        max_changes_held_per_device: number | null;
                         migration_version: number;
                         name: string;
                         project_id: string;
@@ -2791,6 +2797,7 @@ export interface operations {
                             name: string;
                         };
                         deleted_at: string | null;
+                        device_offline_limit_days: number;
                         device_sync: boolean;
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
@@ -2800,6 +2807,7 @@ export interface operations {
                             deletes_at: string;
                             paused_at: string;
                         } | null;
+                        max_changes_held_per_device: number | null;
                         migration_version: number;
                         name: string;
                         project_id: string;
@@ -2856,6 +2864,7 @@ export interface operations {
                             name: string;
                         };
                         deleted_at: string | null;
+                        device_offline_limit_days: number;
                         device_sync: boolean;
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
@@ -2865,6 +2874,7 @@ export interface operations {
                             deletes_at: string;
                             paused_at: string;
                         } | null;
+                        max_changes_held_per_device: number | null;
                         migration_version: number;
                         name: string;
                         project_id: string;
@@ -2967,6 +2977,7 @@ export interface operations {
                             name: string;
                         };
                         deleted_at: string | null;
+                        device_offline_limit_days: number;
                         device_sync: boolean;
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
@@ -2976,6 +2987,7 @@ export interface operations {
                             deletes_at: string;
                             paused_at: string;
                         } | null;
+                        max_changes_held_per_device: number | null;
                         migration_version: number;
                         name: string;
                         project_id: string;
@@ -3323,6 +3335,7 @@ export interface operations {
                             name: string;
                         };
                         deleted_at: string | null;
+                        device_offline_limit_days: number;
                         device_sync: boolean;
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
@@ -3332,6 +3345,7 @@ export interface operations {
                             deletes_at: string;
                             paused_at: string;
                         } | null;
+                        max_changes_held_per_device: number | null;
                         migration_version: number;
                         name: string;
                         project_id: string;
@@ -3537,7 +3551,9 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
-                    device_sync: boolean;
+                    device_offline_limit_days?: number;
+                    device_sync?: boolean;
+                    max_changes_held_per_device?: number | null;
                     sync_limit_bytes?: number;
                 };
             };
@@ -3552,7 +3568,9 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        device_offline_limit_days: number;
                         device_sync: boolean;
+                        max_changes_held_per_device: number | null;
                         sync_limit_bytes: number | null;
                     };
                 };
@@ -5246,6 +5264,11 @@ export interface operations {
                             };
                             deleted_at: string | null;
                             device_sync: boolean;
+                            embed: {
+                                dimensions: number;
+                                model: string;
+                                query_prefix: string | null;
+                            } | null;
                             end_user_id: string | null;
                             end_user_organization_id: string | null;
                             group_id: string | null;
@@ -5343,6 +5366,11 @@ export interface operations {
                         };
                         deleted_at: string | null;
                         device_sync: boolean;
+                        embed: {
+                            dimensions: number;
+                            model: string;
+                            query_prefix: string | null;
+                        } | null;
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
                         group_id: string | null;
@@ -5393,6 +5421,11 @@ export interface operations {
                         };
                         deleted_at: string | null;
                         device_sync: boolean;
+                        embed: {
+                            dimensions: number;
+                            model: string;
+                            query_prefix: string | null;
+                        } | null;
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
                         group_id: string | null;
@@ -5478,6 +5511,11 @@ export interface operations {
                         };
                         deleted_at: string | null;
                         device_sync: boolean;
+                        embed: {
+                            dimensions: number;
+                            model: string;
+                            query_prefix: string | null;
+                        } | null;
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
                         group_id: string | null;
@@ -5528,6 +5566,11 @@ export interface operations {
                         };
                         deleted_at: string | null;
                         device_sync: boolean;
+                        embed: {
+                            dimensions: number;
+                            model: string;
+                            query_prefix: string | null;
+                        } | null;
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
                         group_id: string | null;
@@ -5814,6 +5857,11 @@ export interface operations {
                         };
                         deleted_at: string | null;
                         device_sync: boolean;
+                        embed: {
+                            dimensions: number;
+                            model: string;
+                            query_prefix: string | null;
+                        } | null;
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
                         group_id: string | null;
@@ -6397,6 +6445,11 @@ export interface operations {
                             database_id: string;
                             deleted_at: string | null;
                             device_sync: boolean;
+                            embed: {
+                                dimensions: number;
+                                model: string;
+                                query_prefix: string | null;
+                            };
                             end_user_id: string | null;
                             end_user_organization_id: string | null;
                             group_id: string | null;
@@ -6472,6 +6525,11 @@ export interface operations {
                         database_id: string;
                         deleted_at: string | null;
                         device_sync: boolean;
+                        embed: {
+                            dimensions: number;
+                            model: string;
+                            query_prefix: string | null;
+                        };
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
                         group_id: string | null;
@@ -6529,6 +6587,11 @@ export interface operations {
                         database_id: string;
                         deleted_at: string | null;
                         device_sync: boolean;
+                        embed: {
+                            dimensions: number;
+                            model: string;
+                            query_prefix: string | null;
+                        };
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
                         file_progress: {
@@ -6605,6 +6668,11 @@ export interface operations {
                         database_id: string;
                         deleted_at: string | null;
                         device_sync: boolean;
+                        embed: {
+                            dimensions: number;
+                            model: string;
+                            query_prefix: string | null;
+                        };
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
                         group_id: string | null;
@@ -6662,6 +6730,11 @@ export interface operations {
                         database_id: string;
                         deleted_at: string | null;
                         device_sync: boolean;
+                        embed: {
+                            dimensions: number;
+                            model: string;
+                            query_prefix: string | null;
+                        };
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
                         group_id: string | null;
@@ -9367,6 +9440,11 @@ export interface operations {
                         database_id: string;
                         deleted_at: string | null;
                         device_sync: boolean;
+                        embed: {
+                            dimensions: number;
+                            model: string;
+                            query_prefix: string | null;
+                        };
                         end_user_id: string | null;
                         end_user_organization_id: string | null;
                         group_id: string | null;

@@ -249,11 +249,13 @@ __all__ = [
     "CreateIndexInputConfigSynonymsItemOption2",
     "CreateIndexOutput",
     "CreateIndexOutputCreatedBy",
+    "CreateIndexOutputEmbed",
     "CreateIndexOutputIdlePause",
     "CreateKnowledgeBaseInput",
     "CreateKnowledgeBaseOutput",
     "CreateKnowledgeBaseOutputBillingHold",
     "CreateKnowledgeBaseOutputCreatedBy",
+    "CreateKnowledgeBaseOutputEmbed",
     "CreateKnowledgeBaseOutputIdlePause",
     "CreateMemorySourceInput",
     "CreateMemorySourceOutput",
@@ -306,6 +308,7 @@ __all__ = [
     "DeleteIndexInput",
     "DeleteIndexOutput",
     "DeleteIndexOutputCreatedBy",
+    "DeleteIndexOutputEmbed",
     "DeleteIndexOutputIdlePause",
     "DeleteIndexRecordInput",
     "DeleteIndexRecordOutput",
@@ -313,6 +316,7 @@ __all__ = [
     "DeleteKnowledgeBaseOutput",
     "DeleteKnowledgeBaseOutputBillingHold",
     "DeleteKnowledgeBaseOutputCreatedBy",
+    "DeleteKnowledgeBaseOutputEmbed",
     "DeleteKnowledgeBaseOutputIdlePause",
     "DeleteMemoryInput",
     "DeleteMemoryOutput",
@@ -528,6 +532,7 @@ __all__ = [
     "GetIndexInput",
     "GetIndexOutput",
     "GetIndexOutputCreatedBy",
+    "GetIndexOutputEmbed",
     "GetIndexOutputIdlePause",
     "GetIndexRecordInput",
     "GetIndexRecordOutput",
@@ -539,6 +544,7 @@ __all__ = [
     "GetKnowledgeBaseOutput",
     "GetKnowledgeBaseOutputBillingHold",
     "GetKnowledgeBaseOutputCreatedBy",
+    "GetKnowledgeBaseOutputEmbed",
     "GetKnowledgeBaseOutputFileProgress",
     "GetKnowledgeBaseOutputIdlePause",
     "GetMemoryContextInput",
@@ -849,6 +855,7 @@ __all__ = [
     "ListIndexesOutput",
     "ListIndexesOutputIndexesItem",
     "ListIndexesOutputIndexesItemCreatedBy",
+    "ListIndexesOutputIndexesItemEmbed",
     "ListIndexesOutputIndexesItemIdlePause",
     "ListInvitationsInput",
     "ListInvitationsOutput",
@@ -858,6 +865,7 @@ __all__ = [
     "ListKnowledgeBasesOutputKnowledgeBasesItem",
     "ListKnowledgeBasesOutputKnowledgeBasesItemBillingHold",
     "ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy",
+    "ListKnowledgeBasesOutputKnowledgeBasesItemEmbed",
     "ListKnowledgeBasesOutputKnowledgeBasesItemIdlePause",
     "ListLearnedChangesInput",
     "ListLearnedChangesOutput",
@@ -1187,16 +1195,19 @@ __all__ = [
     "RestoreIndexInput",
     "RestoreIndexOutput",
     "RestoreIndexOutputCreatedBy",
+    "RestoreIndexOutputEmbed",
     "RestoreIndexOutputIdlePause",
     "RestoreIndexSnapshotInput",
     "RestoreIndexSnapshotOutput",
     "RestoreIndexSnapshotOutputIndex",
     "RestoreIndexSnapshotOutputIndexCreatedBy",
+    "RestoreIndexSnapshotOutputIndexEmbed",
     "RestoreIndexSnapshotOutputIndexIdlePause",
     "RestoreKnowledgeBaseInput",
     "RestoreKnowledgeBaseOutput",
     "RestoreKnowledgeBaseOutputBillingHold",
     "RestoreKnowledgeBaseOutputCreatedBy",
+    "RestoreKnowledgeBaseOutputEmbed",
     "RestoreKnowledgeBaseOutputIdlePause",
     "RestoreMemoryInput",
     "RestoreMemoryOutput",
@@ -1497,11 +1508,13 @@ __all__ = [
     "UpdateIndexInputSynonymsItemOption2",
     "UpdateIndexOutput",
     "UpdateIndexOutputCreatedBy",
+    "UpdateIndexOutputEmbed",
     "UpdateIndexOutputIdlePause",
     "UpdateKnowledgeBaseInput",
     "UpdateKnowledgeBaseOutput",
     "UpdateKnowledgeBaseOutputBillingHold",
     "UpdateKnowledgeBaseOutputCreatedBy",
+    "UpdateKnowledgeBaseOutputEmbed",
     "UpdateKnowledgeBaseOutputIdlePause",
     "UpdateMemoryInput",
     "UpdateMemoryInputAgentPermissions",
@@ -2627,6 +2640,8 @@ class _CompactDatabaseOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    device_offline_limit_days: int
+    max_changes_held_per_device: int | None
     id: str
     project_id: str
     name: str
@@ -3752,6 +3767,8 @@ class _CreateDatabaseOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    device_offline_limit_days: int
+    max_changes_held_per_device: int | None
     id: str
     project_id: str
     name: str
@@ -3973,6 +3990,12 @@ class CreateIndexInput(_CreateIndexInputRequired, total=False):
     sync_limit_bytes: int
 
 
+class CreateIndexOutputEmbed(TypedDict):
+    model: str
+    dimensions: int
+    query_prefix: str | None
+
+
 class CreateIndexOutputIdlePause(TypedDict):
     paused_at: str
     deletes_at: str
@@ -3990,6 +4013,7 @@ class _CreateIndexOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    embed: CreateIndexOutputEmbed | None
     id: str
     project_id: str
     name: str
@@ -4130,6 +4154,12 @@ class CreateKnowledgeBaseInput(_CreateKnowledgeBaseInputRequired, total=False):
     question_log_retention_days: int | str | None
 
 
+class CreateKnowledgeBaseOutputEmbed(TypedDict):
+    model: str
+    dimensions: int
+    query_prefix: str | None
+
+
 class CreateKnowledgeBaseOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
@@ -4183,6 +4213,7 @@ class _CreateKnowledgeBaseOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    embed: CreateKnowledgeBaseOutputEmbed
     id: str
     project_id: str
     name: str
@@ -4606,6 +4637,8 @@ class _DeleteDatabaseOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    device_offline_limit_days: int
+    max_changes_held_per_device: int | None
     id: str
     project_id: str
     name: str
@@ -4694,6 +4727,12 @@ class DeleteIndexInput(TypedDict):
     index_id: str
 
 
+class DeleteIndexOutputEmbed(TypedDict):
+    model: str
+    dimensions: int
+    query_prefix: str | None
+
+
 class DeleteIndexOutputIdlePause(TypedDict):
     paused_at: str
     deletes_at: str
@@ -4711,6 +4750,7 @@ class _DeleteIndexOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    embed: DeleteIndexOutputEmbed | None
     id: str
     project_id: str
     name: str
@@ -4739,6 +4779,12 @@ class DeleteIndexRecordOutput(TypedDict):
 class DeleteKnowledgeBaseInput(TypedDict):
     project_id: str
     knowledge_base_id: str
+
+
+class DeleteKnowledgeBaseOutputEmbed(TypedDict):
+    model: str
+    dimensions: int
+    query_prefix: str | None
 
 
 class DeleteKnowledgeBaseOutputCreatedBy(TypedDict):
@@ -4794,6 +4840,7 @@ class _DeleteKnowledgeBaseOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    embed: DeleteKnowledgeBaseOutputEmbed
     id: str
     project_id: str
     name: str
@@ -6756,6 +6803,8 @@ class _GetDatabaseOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    device_offline_limit_days: int
+    max_changes_held_per_device: int | None
     id: str
     project_id: str
     name: str
@@ -7197,6 +7246,12 @@ class GetIndexInput(TypedDict):
     index_id: str
 
 
+class GetIndexOutputEmbed(TypedDict):
+    model: str
+    dimensions: int
+    query_prefix: str | None
+
+
 class GetIndexOutputIdlePause(TypedDict):
     paused_at: str
     deletes_at: str
@@ -7214,6 +7269,7 @@ class _GetIndexOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    embed: GetIndexOutputEmbed | None
     id: str
     project_id: str
     name: str
@@ -7270,6 +7326,12 @@ class GetIndexStatsOutput(TypedDict):
 class GetKnowledgeBaseInput(TypedDict):
     project_id: str
     knowledge_base_id: str
+
+
+class GetKnowledgeBaseOutputEmbed(TypedDict):
+    model: str
+    dimensions: int
+    query_prefix: str | None
 
 
 class GetKnowledgeBaseOutputCreatedBy(TypedDict):
@@ -7335,6 +7397,7 @@ class _GetKnowledgeBaseOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    embed: GetKnowledgeBaseOutputEmbed
     id: str
     project_id: str
     name: str
@@ -9721,6 +9784,8 @@ class _ListDatabasesOutputDatabasesItemRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    device_offline_limit_days: int
+    max_changes_held_per_device: int | None
     id: str
     project_id: str
     name: str
@@ -10230,6 +10295,12 @@ class ListIndexesInput(_ListIndexesInputRequired, total=False):
     offset: str
 
 
+class ListIndexesOutputIndexesItemEmbed(TypedDict):
+    model: str
+    dimensions: int
+    query_prefix: str | None
+
+
 class ListIndexesOutputIndexesItemIdlePause(TypedDict):
     paused_at: str
     deletes_at: str
@@ -10247,6 +10318,7 @@ class _ListIndexesOutputIndexesItemRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    embed: ListIndexesOutputIndexesItemEmbed | None
     id: str
     project_id: str
     name: str
@@ -10320,6 +10392,12 @@ class ListKnowledgeBasesInput(_ListKnowledgeBasesInputRequired, total=False):
     offset: str
 
 
+class ListKnowledgeBasesOutputKnowledgeBasesItemEmbed(TypedDict):
+    model: str
+    dimensions: int
+    query_prefix: str | None
+
+
 class ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
@@ -10373,6 +10451,7 @@ class _ListKnowledgeBasesOutputKnowledgeBasesItemRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    embed: ListKnowledgeBasesOutputKnowledgeBasesItemEmbed
     id: str
     project_id: str
     name: str
@@ -13593,6 +13672,8 @@ class _RestoreDatabaseOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    device_offline_limit_days: int
+    max_changes_held_per_device: int | None
     id: str
     project_id: str
     name: str
@@ -13663,6 +13744,12 @@ class RestoreIndexInput(TypedDict):
     index_id: str
 
 
+class RestoreIndexOutputEmbed(TypedDict):
+    model: str
+    dimensions: int
+    query_prefix: str | None
+
+
 class RestoreIndexOutputIdlePause(TypedDict):
     paused_at: str
     deletes_at: str
@@ -13680,6 +13767,7 @@ class _RestoreIndexOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    embed: RestoreIndexOutputEmbed | None
     id: str
     project_id: str
     name: str
@@ -13701,6 +13789,12 @@ class RestoreIndexSnapshotInput(TypedDict):
     content: FileContent
 
 
+class RestoreIndexSnapshotOutputIndexEmbed(TypedDict):
+    model: str
+    dimensions: int
+    query_prefix: str | None
+
+
 class RestoreIndexSnapshotOutputIndexIdlePause(TypedDict):
     paused_at: str
     deletes_at: str
@@ -13718,6 +13812,7 @@ class _RestoreIndexSnapshotOutputIndexRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    embed: RestoreIndexSnapshotOutputIndexEmbed | None
     id: str
     project_id: str
     name: str
@@ -13741,6 +13836,12 @@ class RestoreIndexSnapshotOutput(TypedDict):
 class RestoreKnowledgeBaseInput(TypedDict):
     project_id: str
     knowledge_base_id: str
+
+
+class RestoreKnowledgeBaseOutputEmbed(TypedDict):
+    model: str
+    dimensions: int
+    query_prefix: str | None
 
 
 class RestoreKnowledgeBaseOutputCreatedBy(TypedDict):
@@ -13796,6 +13897,7 @@ class _RestoreKnowledgeBaseOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    embed: RestoreKnowledgeBaseOutputEmbed
     id: str
     project_id: str
     name: str
@@ -15054,16 +15156,20 @@ class SetBillingWebhookOutput(TypedDict):
 class _SetDatabaseSyncInputRequired(TypedDict):
     project_id: str
     database_id: str
-    device_sync: bool
 
 
 class SetDatabaseSyncInput(_SetDatabaseSyncInputRequired, total=False):
+    device_sync: bool
     sync_limit_bytes: int
+    device_offline_limit_days: int
+    max_changes_held_per_device: int | None
 
 
 class SetDatabaseSyncOutput(TypedDict):
     device_sync: bool
     sync_limit_bytes: float | None
+    device_offline_limit_days: int
+    max_changes_held_per_device: int | None
 
 
 class _SetDatabaseSyncAccessInputRequired(TypedDict):
@@ -16564,6 +16670,8 @@ class _UpdateDatabaseOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    device_offline_limit_days: int
+    max_changes_held_per_device: int | None
     id: str
     project_id: str
     name: str
@@ -16735,6 +16843,12 @@ class UpdateIndexInput(_UpdateIndexInputRequired, total=False):
     search_defaults: UpdateIndexInputSearchDefaults | None
 
 
+class UpdateIndexOutputEmbed(TypedDict):
+    model: str
+    dimensions: int
+    query_prefix: str | None
+
+
 class UpdateIndexOutputIdlePause(TypedDict):
     paused_at: str
     deletes_at: str
@@ -16752,6 +16866,7 @@ class _UpdateIndexOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    embed: UpdateIndexOutputEmbed | None
     id: str
     project_id: str
     name: str
@@ -16778,6 +16893,12 @@ class UpdateKnowledgeBaseInput(_UpdateKnowledgeBaseInputRequired, total=False):
     automatic_corrections: bool
     judge_passages: int | str
     judge_threshold: float | str
+
+
+class UpdateKnowledgeBaseOutputEmbed(TypedDict):
+    model: str
+    dimensions: int
+    query_prefix: str | None
 
 
 class UpdateKnowledgeBaseOutputCreatedBy(TypedDict):
@@ -16833,6 +16954,7 @@ class _UpdateKnowledgeBaseOutputRequired(TypedDict):
     end_user_id: str | None
     device_sync: bool
     sync_limit_bytes: float | None
+    embed: UpdateKnowledgeBaseOutputEmbed
     id: str
     project_id: str
     name: str

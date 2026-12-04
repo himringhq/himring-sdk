@@ -5071,8 +5071,10 @@ class AsyncOperationMethods(ABC):
         *,
         project_id: str,
         database_id: str,
-        device_sync: bool,
+        device_sync: bool | None = None,
         sync_limit_bytes: int | None = None,
+        device_offline_limit_days: int | None = None,
+        max_changes_held_per_device: int | Omitted | None = OMITTED,
         timeout_seconds: float | None = None,
     ) -> SetDatabaseSyncOutput:
         return cast(
@@ -5084,6 +5086,8 @@ class AsyncOperationMethods(ABC):
                     "database_id": database_id,
                     "device_sync": device_sync,
                     "sync_limit_bytes": sync_limit_bytes,
+                    "device_offline_limit_days": device_offline_limit_days,
+                    "max_changes_held_per_device": max_changes_held_per_device,
                 },
                 timeout_seconds,
             ),
