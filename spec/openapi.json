@@ -4536,6 +4536,25 @@
                         }
                       ]
                     },
+                    "device_offline_limit_days": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30,
+                      "description": "How many days a device can spend offline before it must download the database again. Defaults to 30."
+                    },
+                    "max_changes_held_per_device": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "How many changes the database can hold for one device before it must download a fresh copy. Defaults to null for no limit."
+                    },
                     "idle_pause": {
                       "anyOf": [
                         {
@@ -4756,6 +4775,8 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "device_offline_limit_days",
+                    "max_changes_held_per_device",
                     "id",
                     "project_id",
                     "name",
@@ -5074,6 +5095,25 @@
                               }
                             ]
                           },
+                          "device_offline_limit_days": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 30,
+                            "description": "How many days a device can spend offline before it must download the database again. Defaults to 30."
+                          },
+                          "max_changes_held_per_device": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "How many changes the database can hold for one device before it must download a fresh copy. Defaults to null for no limit."
+                          },
                           "idle_pause": {
                             "anyOf": [
                               {
@@ -5294,6 +5334,8 @@
                           "end_user_id",
                           "device_sync",
                           "sync_limit_bytes",
+                          "device_offline_limit_days",
+                          "max_changes_held_per_device",
                           "id",
                           "project_id",
                           "name",
@@ -5445,6 +5487,25 @@
                           "type": "null"
                         }
                       ]
+                    },
+                    "device_offline_limit_days": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30,
+                      "description": "How many days a device can spend offline before it must download the database again. Defaults to 30."
+                    },
+                    "max_changes_held_per_device": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "How many changes the database can hold for one device before it must download a fresh copy. Defaults to null for no limit."
                     },
                     "idle_pause": {
                       "anyOf": [
@@ -5666,6 +5727,8 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "device_offline_limit_days",
+                    "max_changes_held_per_device",
                     "id",
                     "project_id",
                     "name",
@@ -5853,6 +5916,25 @@
                         }
                       ]
                     },
+                    "device_offline_limit_days": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30,
+                      "description": "How many days a device can spend offline before it must download the database again. Defaults to 30."
+                    },
+                    "max_changes_held_per_device": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "How many changes the database can hold for one device before it must download a fresh copy. Defaults to null for no limit."
+                    },
                     "idle_pause": {
                       "anyOf": [
                         {
@@ -6073,6 +6155,8 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "device_offline_limit_days",
+                    "max_changes_held_per_device",
                     "id",
                     "project_id",
                     "name",
@@ -6206,6 +6290,25 @@
                         }
                       ]
                     },
+                    "device_offline_limit_days": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30,
+                      "description": "How many days a device can spend offline before it must download the database again. Defaults to 30."
+                    },
+                    "max_changes_held_per_device": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "How many changes the database can hold for one device before it must download a fresh copy. Defaults to null for no limit."
+                    },
                     "idle_pause": {
                       "anyOf": [
                         {
@@ -6426,6 +6529,8 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "device_offline_limit_days",
+                    "max_changes_held_per_device",
                     "id",
                     "project_id",
                     "name",
@@ -6561,6 +6666,25 @@
                         }
                       ]
                     },
+                    "device_offline_limit_days": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30,
+                      "description": "How many days a device can spend offline before it must download the database again. Defaults to 30."
+                    },
+                    "max_changes_held_per_device": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "How many changes the database can hold for one device before it must download a fresh copy. Defaults to null for no limit."
+                    },
                     "idle_pause": {
                       "anyOf": [
                         {
@@ -6781,6 +6905,8 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "device_offline_limit_days",
+                    "max_changes_held_per_device",
                     "id",
                     "project_id",
                     "name",
@@ -6915,6 +7041,25 @@
                         }
                       ]
                     },
+                    "device_offline_limit_days": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30,
+                      "description": "How many days a device can spend offline before it must download the database again. Defaults to 30."
+                    },
+                    "max_changes_held_per_device": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "How many changes the database can hold for one device before it must download a fresh copy. Defaults to null for no limit."
+                    },
                     "idle_pause": {
                       "anyOf": [
                         {
@@ -7135,6 +7280,8 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "device_offline_limit_days",
+                    "max_changes_held_per_device",
                     "id",
                     "project_id",
                     "name",
@@ -15510,6 +15657,41 @@
                         }
                       ]
                     },
+                    "embed": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "dimensions": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "query_prefix": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The exact text to prepend to a question before embedding it. A null value means to embed the question as written."
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "dimensions",
+                            "query_prefix"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "idle_pause": {
                       "anyOf": [
                         {
@@ -15607,6 +15789,7 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "embed",
                     "id",
                     "project_id",
                     "name",
@@ -15921,6 +16104,41 @@
                               }
                             ]
                           },
+                          "embed": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "model": {
+                                    "type": "string"
+                                  },
+                                  "dimensions": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                  },
+                                  "query_prefix": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "description": "The exact text to prepend to a question before embedding it. A null value means to embed the question as written."
+                                  }
+                                },
+                                "required": [
+                                  "model",
+                                  "dimensions",
+                                  "query_prefix"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "idle_pause": {
                             "anyOf": [
                               {
@@ -16018,6 +16236,7 @@
                           "end_user_id",
                           "device_sync",
                           "sync_limit_bytes",
+                          "embed",
                           "id",
                           "project_id",
                           "name",
@@ -16166,6 +16385,41 @@
                         }
                       ]
                     },
+                    "embed": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "dimensions": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "query_prefix": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The exact text to prepend to a question before embedding it. A null value means to embed the question as written."
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "dimensions",
+                            "query_prefix"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "idle_pause": {
                       "anyOf": [
                         {
@@ -16263,6 +16517,7 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "embed",
                     "id",
                     "project_id",
                     "name",
@@ -16391,6 +16646,41 @@
                         }
                       ]
                     },
+                    "embed": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "dimensions": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "query_prefix": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The exact text to prepend to a question before embedding it. A null value means to embed the question as written."
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "dimensions",
+                            "query_prefix"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "idle_pause": {
                       "anyOf": [
                         {
@@ -16488,6 +16778,7 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "embed",
                     "id",
                     "project_id",
                     "name",
@@ -17319,6 +17610,41 @@
                         }
                       ]
                     },
+                    "embed": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "dimensions": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "query_prefix": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The exact text to prepend to a question before embedding it. A null value means to embed the question as written."
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "dimensions",
+                            "query_prefix"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "idle_pause": {
                       "anyOf": [
                         {
@@ -17416,6 +17742,7 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "embed",
                     "id",
                     "project_id",
                     "name",
@@ -17546,6 +17873,41 @@
                         }
                       ]
                     },
+                    "embed": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "dimensions": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "query_prefix": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The exact text to prepend to a question before embedding it. A null value means to embed the question as written."
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "dimensions",
+                            "query_prefix"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
                     "idle_pause": {
                       "anyOf": [
                         {
@@ -17643,6 +18005,7 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "embed",
                     "id",
                     "project_id",
                     "name",
@@ -22841,6 +23204,34 @@
                         }
                       ]
                     },
+                    "embed": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string"
+                        },
+                        "dimensions": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "query_prefix": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The exact text to prepend to a question before embedding it. A null value means to embed the question as written."
+                        }
+                      },
+                      "required": [
+                        "model",
+                        "dimensions",
+                        "query_prefix"
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -23018,6 +23409,7 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "embed",
                     "id",
                     "project_id",
                     "name",
@@ -23338,6 +23730,34 @@
                               }
                             ]
                           },
+                          "embed": {
+                            "type": "object",
+                            "properties": {
+                              "model": {
+                                "type": "string"
+                              },
+                              "dimensions": {
+                                "type": "integer",
+                                "minimum": 1
+                              },
+                              "query_prefix": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "The exact text to prepend to a question before embedding it. A null value means to embed the question as written."
+                              }
+                            },
+                            "required": [
+                              "model",
+                              "dimensions",
+                              "query_prefix"
+                            ]
+                          },
                           "id": {
                             "type": "string"
                           },
@@ -23515,6 +23935,7 @@
                           "end_user_id",
                           "device_sync",
                           "sync_limit_bytes",
+                          "embed",
                           "id",
                           "project_id",
                           "name",
@@ -23667,6 +24088,34 @@
                         {
                           "type": "null"
                         }
+                      ]
+                    },
+                    "embed": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string"
+                        },
+                        "dimensions": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "query_prefix": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The exact text to prepend to a question before embedding it. A null value means to embed the question as written."
+                        }
+                      },
+                      "required": [
+                        "model",
+                        "dimensions",
+                        "query_prefix"
                       ]
                     },
                     "id": {
@@ -23903,6 +24352,7 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "embed",
                     "id",
                     "project_id",
                     "name",
@@ -24188,6 +24638,34 @@
                         }
                       ]
                     },
+                    "embed": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string"
+                        },
+                        "dimensions": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "query_prefix": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The exact text to prepend to a question before embedding it. A null value means to embed the question as written."
+                        }
+                      },
+                      "required": [
+                        "model",
+                        "dimensions",
+                        "query_prefix"
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -24365,6 +24843,7 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "embed",
                     "id",
                     "project_id",
                     "name",
@@ -24500,6 +24979,34 @@
                         }
                       ]
                     },
+                    "embed": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string"
+                        },
+                        "dimensions": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "query_prefix": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The exact text to prepend to a question before embedding it. A null value means to embed the question as written."
+                        }
+                      },
+                      "required": [
+                        "model",
+                        "dimensions",
+                        "query_prefix"
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -24677,6 +25184,7 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "embed",
                     "id",
                     "project_id",
                     "name",
@@ -24814,6 +25322,34 @@
                         }
                       ]
                     },
+                    "embed": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string"
+                        },
+                        "dimensions": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "query_prefix": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The exact text to prepend to a question before embedding it. A null value means to embed the question as written."
+                        }
+                      },
+                      "required": [
+                        "model",
+                        "dimensions",
+                        "query_prefix"
+                      ]
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -24991,6 +25527,7 @@
                     "end_user_id",
                     "device_sync",
                     "sync_limit_bytes",
+                    "embed",
                     "id",
                     "project_id",
                     "name",
@@ -28794,11 +29331,28 @@
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 9007199254740991
+                  },
+                  "device_offline_limit_days": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 30,
+                    "description": "How many days a device can spend offline before it must download the database again. Defaults to 30."
+                  },
+                  "max_changes_held_per_device": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Set a positive change count, or send null to remove the limit. In the CLI, use --input-file with {\"max_changes_held_per_device\":null} to remove it."
                   }
                 },
-                "required": [
-                  "device_sync"
-                ]
+                "required": []
               }
             }
           }
@@ -28828,11 +29382,32 @@
                           "type": "null"
                         }
                       ]
+                    },
+                    "device_offline_limit_days": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30,
+                      "description": "How many days a device can spend offline before it must download the database again. Defaults to 30."
+                    },
+                    "max_changes_held_per_device": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "How many changes the database can hold for one device before it must download a fresh copy. Defaults to null for no limit."
                     }
                   },
                   "required": [
                     "device_sync",
-                    "sync_limit_bytes"
+                    "sync_limit_bytes",
+                    "device_offline_limit_days",
+                    "max_changes_held_per_device"
                   ]
                 }
               }

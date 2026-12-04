@@ -1798,7 +1798,7 @@ export const HIMRING_OPERATIONS = {
     path: "/v1/projects/{project_id}/databases/{database_id}/sync",
     pathParameters: ["project_id","database_id"],
     queryParameters: [],
-    body: 'json', bodyFields: ["device_sync","sync_limit_bytes"],
+    body: 'json', bodyFields: ["device_sync","sync_limit_bytes","device_offline_limit_days","max_changes_held_per_device"],
     response: { kind: 'json', status: 200 },
   },
   set_database_sync_access: {

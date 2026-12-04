@@ -3174,6 +3174,11 @@ export interface operations {
                             };
                             deleted_at: string | null;
                             device_sync: boolean;
+                            embed: {
+                                dimensions: number;
+                                model: string;
+                                query_prefix: string | null;
+                            } | null;
                             end_user_id: string | null;
                             end_user_organization_id: string | null;
                             group_id: string | null;
