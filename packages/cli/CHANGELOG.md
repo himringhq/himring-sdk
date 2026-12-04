@@ -1,3 +1,9 @@
+## 0.5.0 (2026-12-04)
+
+### Other changes
+
+- **cli:** include embedding details in the index response fixture ([f39c00f](https://github.com/himringhq/himring-sdk/commit/f39c00fce38d5b4ef8dccf2a94543ec3cee71504))
+
 ## 0.4.0 (2026-12-03)
 
 This release records no changes to the package.
