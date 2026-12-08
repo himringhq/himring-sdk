@@ -6,13 +6,65 @@ import { tryRun } from './lib/run.ts'
 const SPEC_MANIFEST_PATH = 'spec/package.json'
 const SPEC_PACKAGE = '@himring/openapi'
 
-const RELEASE_ORDER = [
-  { project: 'sdk-typescript', directory: 'sdks/typescript' },
-  { project: 'cli', directory: 'packages/cli' },
-  { project: 'mcp-server', directory: 'packages/mcp-server' },
-] as const
+type ClientRelease = {
+  project: string
+  directory: string
+  tagPrefix: string
+  workflow: string
+  projectInput: boolean
+  registry: 'npm' | 'pypi' | 'crates' | 'go'
+}
 
-type ReleaseProject = (typeof RELEASE_ORDER)[number]
+const RELEASE_ORDER: readonly ClientRelease[] = [
+  {
+    project: 'sdk-typescript',
+    directory: 'sdks/typescript',
+    tagPrefix: 'sdk-typescript@v',
+    workflow: 'publish-typescript.yml',
+    projectInput: true,
+    registry: 'npm',
+  },
+  {
+    project: 'cli',
+    directory: 'packages/cli',
+    tagPrefix: 'cli@v',
+    workflow: 'publish-typescript.yml',
+    projectInput: true,
+    registry: 'npm',
+  },
+  {
+    project: 'mcp-server',
+    directory: 'packages/mcp-server',
+    tagPrefix: 'mcp-server@v',
+    workflow: 'publish-typescript.yml',
+    projectInput: true,
+    registry: 'npm',
+  },
+  {
+    project: 'sdk-python',
+    directory: 'sdks/python',
+    tagPrefix: 'sdk-python@v',
+    workflow: 'publish-python.yml',
+    projectInput: true,
+    registry: 'pypi',
+  },
+  {
+    project: 'sdk-rust',
+    directory: 'sdks/rust',
+    tagPrefix: 'sdk-rust@v',
+    workflow: 'publish-rust.yml',
+    projectInput: false,
+    registry: 'crates',
+  },
+  {
+    project: 'sdk-go',
+    directory: 'sdks/go',
+    tagPrefix: 'sdks/go/v',
+    workflow: 'publish-go.yml',
+    projectInput: false,
+    registry: 'go',
+  },
+]
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -27,19 +79,20 @@ function pinnedSpecVersionAt(revision: string): string | undefined {
   return typeof version === 'string' ? version : undefined
 }
 
-function releasedSpecVersionOf(project: string): string | undefined {
-  const tag = findLastTag(`${project}@v`)
+function releasedSpecVersionOf(release: ClientRelease): string | undefined {
+  const tag = findLastTag(release.tagPrefix)
   return tag === undefined ? undefined : pinnedSpecVersionAt(tag)
 }
 
-function waitingReasonOf(
-  release: ReleaseProject,
+function npmWaitingReasonOf(
+  release: ClientRelease,
   currentSpecVersion: string,
   releasedSpecVersions: ReadonlyMap<string, string | undefined>,
 ): string | undefined {
-  const projectOfPackage = new Map(RELEASE_ORDER.map(entry => [readNpmManifest(entry.directory).name, entry]))
+  const npmReleases = RELEASE_ORDER.filter(entry => entry.registry === 'npm')
+  const releaseOfPackage = new Map(npmReleases.map(entry => [readNpmManifest(entry.directory).name, entry]))
   for (const name of workspaceDependenciesOf(readNpmManifest(release.directory))) {
-    const dependency = projectOfPackage.get(name)
+    const dependency = releaseOfPackage.get(name)
     if (dependency === undefined) return `${name} is not a package that this workflow releases`
     if (releasedSpecVersions.get(dependency.project) !== currentSpecVersion) {
       return `${dependency.project} has no release for ${SPEC_PACKAGE} ${currentSpecVersion} yet`
@@ -53,8 +106,8 @@ function waitingReasonOf(
 function main(): void {
   const currentSpecVersion = pinnedSpecVersionAt('HEAD')
   if (currentSpecVersion === undefined) throw new Error(`${SPEC_MANIFEST_PATH} pins no version of ${SPEC_PACKAGE}.`)
-  const releasedSpecVersions = new Map(RELEASE_ORDER.map(({ project }) => [project, releasedSpecVersionOf(project)]))
-  const pending: string[] = []
+  const releasedSpecVersions = new Map(RELEASE_ORDER.map(release => [release.project, releasedSpecVersionOf(release)]))
+  const pending: { workflow: string; project: string }[] = []
   for (const release of RELEASE_ORDER) {
     const released = releasedSpecVersions.get(release.project)
     if (released === undefined) {
@@ -62,7 +115,8 @@ function main(): void {
       continue
     }
     if (released === currentSpecVersion) continue
-    const waiting = waitingReasonOf(release, currentSpecVersion, releasedSpecVersions)
+    const waiting =
+      release.registry === 'npm' ? npmWaitingReasonOf(release, currentSpecVersion, releasedSpecVersions) : undefined
     if (waiting !== undefined) {
       process.stdout.write(`${release.project} waits, because ${waiting}.\n`)
       continue
@@ -70,10 +124,10 @@ function main(): void {
     process.stdout.write(
       `${release.project} was released for ${released} and needs a release for ${currentSpecVersion}.\n`,
     )
-    pending.push(release.project)
+    pending.push({ workflow: release.workflow, project: release.projectInput ? release.project : '' })
   }
   const outputPath = process.env.GITHUB_OUTPUT
-  if (outputPath !== undefined) appendFileSync(outputPath, `projects=${JSON.stringify(pending)}\n`)
+  if (outputPath !== undefined) appendFileSync(outputPath, `releases=${JSON.stringify(pending)}\n`)
 }
 
 main()

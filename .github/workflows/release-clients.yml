@@ -1,4 +1,4 @@
-name: Release the npm clients for a new spec
+name: Release every client for a new spec
 
 on:
   push:
@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   release:
-    name: Start the npm releases that the pinned spec needs
+    name: Start the client releases that the pinned spec needs
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -38,30 +38,37 @@ jobs:
         with:
           node-version-file: .node-version
 
-      - name: Skip this run while an npm release is queued or running
+      - name: Skip this run while any client release is queued or running
         id: busy
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          active="$(gh run list --workflow publish-typescript.yml --json status --jq '[.[] | select(.status != "completed")] | length')"
-          if [[ "$active" != "0" ]]; then
-            echo "An npm release is queued or running, so the next run decides what to release."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
+          for workflow in publish-typescript.yml publish-python.yml publish-rust.yml publish-go.yml; do
+            active="$(gh run list --workflow "$workflow" --json status --jq '[.[] | select(.status != "completed")] | length')"
+            if [[ "$active" != "0" ]]; then
+              echo "A release through $workflow is queued or running, so the next run decides what to release."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "skip=false" >> "$GITHUB_OUTPUT"
 
-      - name: List the packages that need a release for the pinned spec
+      - name: List the clients that need a release for the pinned spec
         id: plan
         if: steps.busy.outputs.skip == 'false'
-        run: node tools/release/src/pending-typescript-releases.ts
+        run: node tools/release/src/pending-client-releases.ts
 
-      - name: Start a minor release of the first package, which stages it on npm for a maintainer to approve
-        if: steps.busy.outputs.skip == 'false' && steps.plan.outputs.projects != '[]'
+      - name: Start a minor release of the first client, which stages an npm package for a maintainer to approve
+        if: steps.busy.outputs.skip == 'false' && steps.plan.outputs.releases != '[]'
         env:
           GH_TOKEN: ${{ github.token }}
-          PROJECTS: ${{ steps.plan.outputs.projects }}
+          RELEASES: ${{ steps.plan.outputs.releases }}
         run: |
-          project="$(jq --raw-output '.[0]' <<< "$PROJECTS")"
-          gh workflow run publish-typescript.yml --ref main -f project="$project" -f version=minor -f dry-run=false
-          echo "Started the release of $project. The run after it starts the next package, because each release pushes a commit to main."
+          workflow="$(jq --raw-output '.[0].workflow' <<< "$RELEASES")"
+          project="$(jq --raw-output '.[0].project' <<< "$RELEASES")"
+          if [[ -n "$project" ]]; then
+            gh workflow run "$workflow" --ref main -f project="$project" -f version=minor -f dry-run=false
+          else
+            gh workflow run "$workflow" --ref main -f version=minor -f dry-run=false
+          fi
+          echo "Started $workflow ${project}. The run after it starts the next client, because each release pushes a commit to main."
