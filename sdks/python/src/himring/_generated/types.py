@@ -1635,6 +1635,7 @@ class AddMessagesInputItemsItemConversationTurnsItem(
     _AddMessagesInputItemsItemConversationTurnsItemRequired, total=False
 ):
     speaker_kind: Literal["staff", "agent", "end_user", "outsider"]
+    source_description: str
     at: str
     start_second: float
     end_second: float
@@ -1693,6 +1694,7 @@ class AddMessagesInputItemsItemMessage(_AddMessagesInputItemsItemMessageRequired
     conversation_title: str
     address: str
     author_kind: Literal["staff", "agent", "end_user", "outsider"]
+    source_description: str
     reply_to: str
     reactions: int
     end_user_id: str
@@ -6196,6 +6198,7 @@ class ForgetMemoryOutput(TypedDict):
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
+    owner_text: str | None
     subject: str
     values: dict[str, str | float | bool | None]
     plan: ForgetMemoryOutputPlan | None
@@ -8785,6 +8788,7 @@ class IngestItemsInputItemsItemConversationTurnsItem(
     _IngestItemsInputItemsItemConversationTurnsItemRequired, total=False
 ):
     speaker_kind: Literal["staff", "agent", "end_user", "outsider"]
+    source_description: str
     at: str
     start_second: float
     end_second: float
@@ -8843,6 +8847,7 @@ class IngestItemsInputItemsItemMessage(_IngestItemsInputItemsItemMessageRequired
     conversation_title: str
     address: str
     author_kind: Literal["staff", "agent", "end_user", "outsider"]
+    source_description: str
     reply_to: str
     reactions: int
     end_user_id: str
@@ -9069,6 +9074,7 @@ class InspectMemoryOutput(TypedDict):
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
+    owner_text: str | None
     subject: str
     values: dict[str, str | float | bool | None]
     plan: InspectMemoryOutputPlan | None
@@ -10227,6 +10233,7 @@ class ListForgettingSuggestionsOutputMemoriesItem(TypedDict):
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
+    owner_text: str | None
     subject: str
     values: dict[str, str | float | bool | None]
     plan: ListForgettingSuggestionsOutputMemoriesItemPlan | None
@@ -10587,6 +10594,7 @@ class ListMemoriesOutputMemoriesItem(TypedDict):
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
+    owner_text: str | None
     subject: str
     values: dict[str, str | float | bool | None]
     plan: ListMemoriesOutputMemoriesItemPlan | None
@@ -10652,6 +10660,7 @@ class ListMemoryDecisionsOutputDecisionsItemMemory(TypedDict):
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
+    owner_text: str | None
     subject: str
     values: dict[str, str | float | bool | None]
     plan: ListMemoryDecisionsOutputDecisionsItemMemoryPlan | None
@@ -10805,6 +10814,7 @@ class ListMemoryReviewsOutputReviewsItemMemory(TypedDict):
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
+    owner_text: str | None
     subject: str
     values: dict[str, str | float | bool | None]
     plan: ListMemoryReviewsOutputReviewsItemMemoryPlan | None
@@ -12994,6 +13004,7 @@ class PromoteMemoryOutput(TypedDict):
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
+    owner_text: str | None
     subject: str
     values: dict[str, str | float | bool | None]
     plan: PromoteMemoryOutputPlan | None
@@ -13299,6 +13310,7 @@ class RecoverMemoryOutput(TypedDict):
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
+    owner_text: str | None
     subject: str
     values: dict[str, str | float | bool | None]
     plan: RecoverMemoryOutputPlan | None
@@ -15988,6 +16000,7 @@ class SettleMemoryOutput(TypedDict):
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
+    owner_text: str | None
     subject: str
     values: dict[str, str | float | bool | None]
     plan: SettleMemoryOutputPlan | None
@@ -16060,6 +16073,7 @@ class SettleMemoryReviewOutputMemory(TypedDict):
     personal: bool
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
+    owner_text: str | None
     subject: str
     values: dict[str, str | float | bool | None]
     plan: SettleMemoryReviewOutputMemoryPlan | None

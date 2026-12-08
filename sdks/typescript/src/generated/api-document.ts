@@ -11130,6 +11130,7 @@ export interface operations {
                         turns: {
                             at?: string;
                             end_second?: number;
+                            source_description?: string;
                             speaker: string;
                             speaker_kind?: "staff" | "agent" | "end_user" | "outsider";
                             start_second?: number;
@@ -11158,6 +11159,7 @@ export interface operations {
                         reactions?: number;
                         reply_to?: string;
                         sent_at: string;
+                        source_description?: string;
                         source_external_access_ids?: string[];
                         text: string;
                         version: number;
@@ -12415,6 +12417,7 @@ export interface operations {
                                 memory_id: string;
                                 occurred_at: string;
                                 owner_id: string | null;
+                                owner_text: string | null;
                                 personal: boolean;
                                 plan: {
                                     due_at: string | null;
@@ -12534,6 +12537,7 @@ export interface operations {
                             memory_id: string;
                             occurred_at: string;
                             owner_id: string | null;
+                            owner_text: string | null;
                             personal: boolean;
                             plan: {
                                 due_at: string | null;
@@ -12699,6 +12703,7 @@ export interface operations {
                             memory_id: string;
                             occurred_at: string;
                             owner_id: string | null;
+                            owner_text: string | null;
                             personal: boolean;
                             plan: {
                                 due_at: string | null;
@@ -12826,6 +12831,7 @@ export interface operations {
                         mentions: string[];
                         occurred_at: string;
                         owner_id: string | null;
+                        owner_text: string | null;
                         personal: boolean;
                         plan: {
                             due_at: string | null;
@@ -12910,6 +12916,7 @@ export interface operations {
                         memory_id: string;
                         occurred_at: string;
                         owner_id: string | null;
+                        owner_text: string | null;
                         personal: boolean;
                         plan: {
                             due_at: string | null;
@@ -13022,6 +13029,7 @@ export interface operations {
                         memory_id: string;
                         occurred_at: string;
                         owner_id: string | null;
+                        owner_text: string | null;
                         personal: boolean;
                         plan: {
                             due_at: string | null;
@@ -13088,6 +13096,7 @@ export interface operations {
                         memory_id: string;
                         occurred_at: string;
                         owner_id: string | null;
+                        owner_text: string | null;
                         personal: boolean;
                         plan: {
                             due_at: string | null;
@@ -13165,6 +13174,7 @@ export interface operations {
                         memory_id: string;
                         occurred_at: string;
                         owner_id: string | null;
+                        owner_text: string | null;
                         personal: boolean;
                         plan: {
                             due_at: string | null;
@@ -13577,6 +13587,7 @@ export interface operations {
                                 memory_id: string;
                                 occurred_at: string;
                                 owner_id: string | null;
+                                owner_text: string | null;
                                 personal: boolean;
                                 plan: {
                                     due_at: string | null;
@@ -13681,6 +13692,7 @@ export interface operations {
                             memory_id: string;
                             occurred_at: string;
                             owner_id: string | null;
+                            owner_text: string | null;
                             personal: boolean;
                             plan: {
                                 due_at: string | null;
@@ -14389,6 +14401,7 @@ export interface operations {
                         turns: {
                             at?: string;
                             end_second?: number;
+                            source_description?: string;
                             speaker: string;
                             speaker_kind?: "staff" | "agent" | "end_user" | "outsider";
                             start_second?: number;
@@ -14417,6 +14430,7 @@ export interface operations {
                         reactions?: number;
                         reply_to?: string;
                         sent_at: string;
+                        source_description?: string;
                         source_external_access_ids?: string[];
                         text: string;
                         version: number;

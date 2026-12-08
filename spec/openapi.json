@@ -56311,6 +56311,27 @@
                                       }
                                     ]
                                   },
+                                  "source_description": {
+                                    "type": "string",
+                                    "description": "Where the text was written or sent, in plain words from the integration, such as \"Dictated into a coding assistant\". Himring sorts the text with it, so that an instruction to a tool becomes no memory.",
+                                    "x-himring-rules": [
+                                      {
+                                        "kind": "min_length",
+                                        "expects": ">=1",
+                                        "message": "Fill in the source description."
+                                      },
+                                      {
+                                        "kind": "max_length",
+                                        "expects": "<=200",
+                                        "message": "Shorten the source description to 200 characters or fewer."
+                                      },
+                                      {
+                                        "kind": "check",
+                                        "expects": null,
+                                        "message": "Remove the control characters from the source description."
+                                      }
+                                    ]
+                                  },
                                   "at": {
                                     "type": "string",
                                     "x-himring-rules": [
@@ -56610,6 +56631,27 @@
                                   "kind": "check",
                                   "expects": null,
                                   "message": "Remove the control characters other than line breaks and tabs from the text of the message."
+                                }
+                              ]
+                            },
+                            "source_description": {
+                              "type": "string",
+                              "description": "Where the text was written or sent, in plain words from the integration, such as \"Dictated into a coding assistant\". Himring sorts the text with it, so that an instruction to a tool becomes no memory.",
+                              "x-himring-rules": [
+                                {
+                                  "kind": "min_length",
+                                  "expects": ">=1",
+                                  "message": "Fill in the source description."
+                                },
+                                {
+                                  "kind": "max_length",
+                                  "expects": "<=200",
+                                  "message": "Shorten the source description to 200 characters or fewer."
+                                },
+                                {
+                                  "kind": "check",
+                                  "expects": null,
+                                  "message": "Remove the control characters from the source description."
                                 }
                               ]
                             },
@@ -63038,6 +63080,17 @@
                           "text": {
                             "type": "string"
                           },
+                          "owner_text": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The memory written to its owner as \"you\", in the language of text, for showing the memory to the end user whom it describes, or null when the end user did not say it or the writer did not write it. Agents read text."
+                          },
                           "subject": {
                             "type": "string"
                           },
@@ -63252,6 +63305,7 @@
                           "personal",
                           "trust_level",
                           "text",
+                          "owner_text",
                           "subject",
                           "values",
                           "plan",
@@ -63606,6 +63660,17 @@
                     },
                     "text": {
                       "type": "string"
+                    },
+                    "owner_text": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The memory written to its owner as \"you\", in the language of text, for showing the memory to the end user whom it describes, or null when the end user did not say it or the writer did not write it. Agents read text."
                     },
                     "subject": {
                       "type": "string"
@@ -64062,6 +64127,7 @@
                     "personal",
                     "trust_level",
                     "text",
+                    "owner_text",
                     "subject",
                     "values",
                     "plan",
@@ -64238,6 +64304,17 @@
                     },
                     "text": {
                       "type": "string"
+                    },
+                    "owner_text": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The memory written to its owner as \"you\", in the language of text, for showing the memory to the end user whom it describes, or null when the end user did not say it or the writer did not write it. Agents read text."
                     },
                     "subject": {
                       "type": "string"
@@ -64459,6 +64536,7 @@
                     "personal",
                     "trust_level",
                     "text",
+                    "owner_text",
                     "subject",
                     "values",
                     "plan",
@@ -64678,6 +64756,17 @@
                     "text": {
                       "type": "string"
                     },
+                    "owner_text": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The memory written to its owner as \"you\", in the language of text, for showing the memory to the end user whom it describes, or null when the end user did not say it or the writer did not write it. Agents read text."
+                    },
                     "subject": {
                       "type": "string"
                     },
@@ -64892,6 +64981,7 @@
                     "personal",
                     "trust_level",
                     "text",
+                    "owner_text",
                     "subject",
                     "values",
                     "plan",
@@ -65684,6 +65774,17 @@
                               "text": {
                                 "type": "string"
                               },
+                              "owner_text": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "The memory written to its owner as \"you\", in the language of text, for showing the memory to the end user whom it describes, or null when the end user did not say it or the writer did not write it. Agents read text."
+                              },
                               "subject": {
                                 "type": "string"
                               },
@@ -65898,6 +65999,7 @@
                               "personal",
                               "trust_level",
                               "text",
+                              "owner_text",
                               "subject",
                               "values",
                               "plan",
@@ -66330,6 +66432,17 @@
                         "text": {
                           "type": "string"
                         },
+                        "owner_text": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The memory written to its owner as \"you\", in the language of text, for showing the memory to the end user whom it describes, or null when the end user did not say it or the writer did not write it. Agents read text."
+                        },
                         "subject": {
                           "type": "string"
                         },
@@ -66544,6 +66657,7 @@
                         "personal",
                         "trust_level",
                         "text",
+                        "owner_text",
                         "subject",
                         "values",
                         "plan",
@@ -69648,6 +69762,27 @@
                                       }
                                     ]
                                   },
+                                  "source_description": {
+                                    "type": "string",
+                                    "description": "Where the text was written or sent, in plain words from the integration, such as \"Dictated into a coding assistant\". Himring sorts the text with it, so that an instruction to a tool becomes no memory.",
+                                    "x-himring-rules": [
+                                      {
+                                        "kind": "min_length",
+                                        "expects": ">=1",
+                                        "message": "Fill in the source description."
+                                      },
+                                      {
+                                        "kind": "max_length",
+                                        "expects": "<=200",
+                                        "message": "Shorten the source description to 200 characters or fewer."
+                                      },
+                                      {
+                                        "kind": "check",
+                                        "expects": null,
+                                        "message": "Remove the control characters from the source description."
+                                      }
+                                    ]
+                                  },
                                   "at": {
                                     "type": "string",
                                     "x-himring-rules": [
@@ -69947,6 +70082,27 @@
                                   "kind": "check",
                                   "expects": null,
                                   "message": "Remove the control characters other than line breaks and tabs from the text of the message."
+                                }
+                              ]
+                            },
+                            "source_description": {
+                              "type": "string",
+                              "description": "Where the text was written or sent, in plain words from the integration, such as \"Dictated into a coding assistant\". Himring sorts the text with it, so that an instruction to a tool becomes no memory.",
+                              "x-himring-rules": [
+                                {
+                                  "kind": "min_length",
+                                  "expects": ">=1",
+                                  "message": "Fill in the source description."
+                                },
+                                {
+                                  "kind": "max_length",
+                                  "expects": "<=200",
+                                  "message": "Shorten the source description to 200 characters or fewer."
+                                },
+                                {
+                                  "kind": "check",
+                                  "expects": null,
+                                  "message": "Remove the control characters from the source description."
                                 }
                               ]
                             },
@@ -71350,6 +71506,17 @@
                     "text": {
                       "type": "string"
                     },
+                    "owner_text": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The memory written to its owner as \"you\", in the language of text, for showing the memory to the end user whom it describes, or null when the end user did not say it or the writer did not write it. Agents read text."
+                    },
                     "subject": {
                       "type": "string"
                     },
@@ -71564,6 +71731,7 @@
                     "personal",
                     "trust_level",
                     "text",
+                    "owner_text",
                     "subject",
                     "values",
                     "plan",
@@ -71724,6 +71892,17 @@
                     "text": {
                       "type": "string"
                     },
+                    "owner_text": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The memory written to its owner as \"you\", in the language of text, for showing the memory to the end user whom it describes, or null when the end user did not say it or the writer did not write it. Agents read text."
+                    },
                     "subject": {
                       "type": "string"
                     },
@@ -71938,6 +72117,7 @@
                     "personal",
                     "trust_level",
                     "text",
+                    "owner_text",
                     "subject",
                     "values",
                     "plan",
@@ -72150,6 +72330,17 @@
                           },
                           "text": {
                             "type": "string"
+                          },
+                          "owner_text": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The memory written to its owner as \"you\", in the language of text, for showing the memory to the end user whom it describes, or null when the end user did not say it or the writer did not write it. Agents read text."
                           },
                           "subject": {
                             "type": "string"
@@ -72365,6 +72556,7 @@
                           "personal",
                           "trust_level",
                           "text",
+                          "owner_text",
                           "subject",
                           "values",
                           "plan",
@@ -72775,6 +72967,17 @@
                               "text": {
                                 "type": "string"
                               },
+                              "owner_text": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "The memory written to its owner as \"you\", in the language of text, for showing the memory to the end user whom it describes, or null when the end user did not say it or the writer did not write it. Agents read text."
+                              },
                               "subject": {
                                 "type": "string"
                               },
@@ -72989,6 +73192,7 @@
                               "personal",
                               "trust_level",
                               "text",
+                              "owner_text",
                               "subject",
                               "values",
                               "plan",

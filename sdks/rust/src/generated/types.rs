@@ -280,6 +280,12 @@ pub struct AddMessagesInputItemsItemConversationTurnsItem {
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::serde_fields::present"
     )]
+    pub source_description: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
     pub at: Option<String>,
     #[serde(
         default,
@@ -301,6 +307,7 @@ impl AddMessagesInputItemsItemConversationTurnsItem {
             speaker: speaker.into(),
             speaker_kind: None,
             text: text.into(),
+            source_description: None,
             at: None,
             start_second: None,
             end_second: None,
@@ -312,6 +319,11 @@ impl AddMessagesInputItemsItemConversationTurnsItem {
         value: AddMessagesInputItemsItemConversationTurnsItemSpeakerKind,
     ) -> Self {
         self.speaker_kind = Some(value);
+        self
+    }
+    #[must_use]
+    pub fn source_description(mut self, value: impl Into<String>) -> Self {
+        self.source_description = Some(value.into());
         self
     }
     #[must_use]
@@ -644,6 +656,12 @@ pub struct AddMessagesInputItemsItemMessage {
     )]
     pub author_kind: Option<AddMessagesInputItemsItemMessageAuthorKind>,
     pub text: String,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub source_description: Option<String>,
     pub sent_at: String,
     #[serde(
         default,
@@ -705,6 +723,7 @@ impl AddMessagesInputItemsItemMessage {
             author: author.into(),
             author_kind: None,
             text: text.into(),
+            source_description: None,
             sent_at: sent_at.into(),
             reply_to: None,
             reactions: None,
@@ -740,6 +759,11 @@ impl AddMessagesInputItemsItemMessage {
     #[must_use]
     pub fn author_kind(mut self, value: AddMessagesInputItemsItemMessageAuthorKind) -> Self {
         self.author_kind = Some(value);
+        self
+    }
+    #[must_use]
+    pub fn source_description(mut self, value: impl Into<String>) -> Self {
+        self.source_description = Some(value.into());
         self
     }
     #[must_use]
@@ -15246,6 +15270,8 @@ pub struct ForgetMemoryOutput {
     pub personal: bool,
     pub trust_level: ForgetMemoryOutputTrustLevel,
     pub text: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub owner_text: Option<String>,
     pub subject: String,
     pub values: BTreeMap<String, Option<NumberOrBooleanOrText>>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -21777,6 +21803,12 @@ pub struct IngestItemsInputItemsItemConversationTurnsItem {
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::serde_fields::present"
     )]
+    pub source_description: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
     pub at: Option<String>,
     #[serde(
         default,
@@ -21798,6 +21830,7 @@ impl IngestItemsInputItemsItemConversationTurnsItem {
             speaker: speaker.into(),
             speaker_kind: None,
             text: text.into(),
+            source_description: None,
             at: None,
             start_second: None,
             end_second: None,
@@ -21809,6 +21842,11 @@ impl IngestItemsInputItemsItemConversationTurnsItem {
         value: IngestItemsInputItemsItemConversationTurnsItemSpeakerKind,
     ) -> Self {
         self.speaker_kind = Some(value);
+        self
+    }
+    #[must_use]
+    pub fn source_description(mut self, value: impl Into<String>) -> Self {
+        self.source_description = Some(value.into());
         self
     }
     #[must_use]
@@ -22141,6 +22179,12 @@ pub struct IngestItemsInputItemsItemMessage {
     )]
     pub author_kind: Option<IngestItemsInputItemsItemMessageAuthorKind>,
     pub text: String,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub source_description: Option<String>,
     pub sent_at: String,
     #[serde(
         default,
@@ -22202,6 +22246,7 @@ impl IngestItemsInputItemsItemMessage {
             author: author.into(),
             author_kind: None,
             text: text.into(),
+            source_description: None,
             sent_at: sent_at.into(),
             reply_to: None,
             reactions: None,
@@ -22237,6 +22282,11 @@ impl IngestItemsInputItemsItemMessage {
     #[must_use]
     pub fn author_kind(mut self, value: IngestItemsInputItemsItemMessageAuthorKind) -> Self {
         self.author_kind = Some(value);
+        self
+    }
+    #[must_use]
+    pub fn source_description(mut self, value: impl Into<String>) -> Self {
+        self.source_description = Some(value.into());
         self
     }
     #[must_use]
@@ -23203,6 +23253,8 @@ pub struct InspectMemoryOutput {
     pub personal: bool,
     pub trust_level: InspectMemoryOutputTrustLevel,
     pub text: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub owner_text: Option<String>,
     pub subject: String,
     pub values: BTreeMap<String, Option<NumberOrBooleanOrText>>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -26701,6 +26753,8 @@ pub struct ListForgettingSuggestionsOutputMemoriesItem {
     pub personal: bool,
     pub trust_level: ListForgettingSuggestionsOutputMemoriesItemTrustLevel,
     pub text: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub owner_text: Option<String>,
     pub subject: String,
     pub values: BTreeMap<String, Option<NumberOrBooleanOrText>>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -28115,6 +28169,8 @@ pub struct ListMemoriesOutputMemoriesItem {
     pub personal: bool,
     pub trust_level: ListMemoriesOutputMemoriesItemTrustLevel,
     pub text: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub owner_text: Option<String>,
     pub subject: String,
     pub values: BTreeMap<String, Option<NumberOrBooleanOrText>>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -28388,6 +28444,8 @@ pub struct ListMemoryDecisionsOutputDecisionsItemMemory {
     pub personal: bool,
     pub trust_level: ListMemoryDecisionsOutputDecisionsItemMemoryTrustLevel,
     pub text: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub owner_text: Option<String>,
     pub subject: String,
     pub values: BTreeMap<String, Option<NumberOrBooleanOrText>>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -28812,6 +28870,8 @@ pub struct ListMemoryReviewsOutputReviewsItemMemory {
     pub personal: bool,
     pub trust_level: ListMemoryReviewsOutputReviewsItemMemoryTrustLevel,
     pub text: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub owner_text: Option<String>,
     pub subject: String,
     pub values: BTreeMap<String, Option<NumberOrBooleanOrText>>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -36425,6 +36485,8 @@ pub struct PromoteMemoryOutput {
     pub personal: bool,
     pub trust_level: PromoteMemoryOutputTrustLevel,
     pub text: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub owner_text: Option<String>,
     pub subject: String,
     pub values: BTreeMap<String, Option<NumberOrBooleanOrText>>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -37398,6 +37460,8 @@ pub struct RecoverMemoryOutput {
     pub personal: bool,
     pub trust_level: RecoverMemoryOutputTrustLevel,
     pub text: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub owner_text: Option<String>,
     pub subject: String,
     pub values: BTreeMap<String, Option<NumberOrBooleanOrText>>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -44266,6 +44330,8 @@ pub struct SettleMemoryOutput {
     pub personal: bool,
     pub trust_level: SettleMemoryOutputTrustLevel,
     pub text: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub owner_text: Option<String>,
     pub subject: String,
     pub values: BTreeMap<String, Option<NumberOrBooleanOrText>>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -44581,6 +44647,8 @@ pub struct SettleMemoryReviewOutputMemory {
     pub personal: bool,
     pub trust_level: SettleMemoryReviewOutputMemoryTrustLevel,
     pub text: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub owner_text: Option<String>,
     pub subject: String,
     pub values: BTreeMap<String, Option<NumberOrBooleanOrText>>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
