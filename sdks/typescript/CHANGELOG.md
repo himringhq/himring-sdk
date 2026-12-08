@@ -1,3 +1,9 @@
+## 0.6.0 (2026-12-08)
+
+### Other changes
+
+- **spec:** update @himring/openapi from 0\.2\.8 to 0\.2\.10 ([34e306b](https://github.com/himringhq/himring-sdk/commit/34e306bbe8bb520cbffada99e92ded387ae515a4))
+
 ## 0.5.0 (2026-12-04)
 
 ### Other changes
