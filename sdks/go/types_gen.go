@@ -76,12 +76,13 @@ func (union *AddMessagesInputItemsItemConversationAccessListItem) UnmarshalJSON(
 }
 
 type AddMessagesInputItemsItemConversationTurnsItem struct {
-	Speaker     string   `json:"speaker"`
-	SpeakerKind *string  `json:"speaker_kind,omitzero"`
-	Text        string   `json:"text"`
-	At          *string  `json:"at,omitzero"`
-	StartSecond *float64 `json:"start_second,omitzero"`
-	EndSecond   *float64 `json:"end_second,omitzero"`
+	Speaker           string   `json:"speaker"`
+	SpeakerKind       *string  `json:"speaker_kind,omitzero"`
+	Text              string   `json:"text"`
+	SourceDescription *string  `json:"source_description,omitzero"`
+	At                *string  `json:"at,omitzero"`
+	StartSecond       *float64 `json:"start_second,omitzero"`
+	EndSecond         *float64 `json:"end_second,omitzero"`
 }
 
 type AddMessagesInputItemsItemConversation struct {
@@ -140,6 +141,7 @@ type AddMessagesInputItemsItemMessage struct {
 	Author                  string                                           `json:"author"`
 	AuthorKind              *string                                          `json:"author_kind,omitzero"`
 	Text                    string                                           `json:"text"`
+	SourceDescription       *string                                          `json:"source_description,omitzero"`
 	SentAt                  string                                           `json:"sent_at"`
 	ReplyTo                 *string                                          `json:"reply_to,omitzero"`
 	Reactions               *int64                                           `json:"reactions,omitzero"`
@@ -225,7 +227,7 @@ type AddMessagesInputItemsItem struct {
 
 var addMessagesInputItemsItemMembers = []unionMember{
 	{kind: unionObject, required: []string{"kind", "external_id", "version", "turns"}, properties: []string{"kind", "external_id", "version", "access_list", "source_external_access_ids", "title", "address", "occurred_at", "end_user_id", "end_user_organization_id", "group_id", "private", "turns"}, constants: map[string]any{"kind": "conversation"}},
-	{kind: unionObject, required: []string{"kind", "external_id", "version", "conversation_id", "author", "text", "sent_at"}, properties: []string{"kind", "external_id", "version", "access_list", "source_external_access_ids", "conversation_id", "conversation_title", "address", "author", "author_kind", "text", "sent_at", "reply_to", "reactions", "end_user_id", "end_user_organization_id", "group_id", "private"}, constants: map[string]any{"kind": "message"}},
+	{kind: unionObject, required: []string{"kind", "external_id", "version", "conversation_id", "author", "text", "sent_at"}, properties: []string{"kind", "external_id", "version", "access_list", "source_external_access_ids", "conversation_id", "conversation_title", "address", "author", "author_kind", "text", "source_description", "sent_at", "reply_to", "reactions", "end_user_id", "end_user_organization_id", "group_id", "private"}, constants: map[string]any{"kind": "message"}},
 	{kind: unionObject, required: []string{"kind", "external_id", "version", "fields"}, properties: []string{"kind", "external_id", "version", "access_list", "source_external_access_ids", "title", "address", "end_user_id", "end_user_organization_id", "fields"}, constants: map[string]any{"kind": "record"}},
 	{kind: unionObject, required: []string{"kind", "external_id", "version"}, properties: []string{"kind", "external_id", "version"}, constants: map[string]any{"kind": "deletion"}},
 }
@@ -4917,6 +4919,7 @@ type ForgetMemoryOutput struct {
 	Personal           bool                                      `json:"personal"`
 	TrustLevel         string                                    `json:"trust_level"`
 	Text               string                                    `json:"text"`
+	OwnerText          *string                                   `json:"owner_text"`
 	Subject            string                                    `json:"subject"`
 	Values             map[string]*ForgetMemoryOutputValuesValue `json:"values"`
 	Plan               *ForgetMemoryOutputPlan                   `json:"plan"`
@@ -7372,12 +7375,13 @@ func (union *IngestItemsInputItemsItemConversationAccessListItem) UnmarshalJSON(
 }
 
 type IngestItemsInputItemsItemConversationTurnsItem struct {
-	Speaker     string   `json:"speaker"`
-	SpeakerKind *string  `json:"speaker_kind,omitzero"`
-	Text        string   `json:"text"`
-	At          *string  `json:"at,omitzero"`
-	StartSecond *float64 `json:"start_second,omitzero"`
-	EndSecond   *float64 `json:"end_second,omitzero"`
+	Speaker           string   `json:"speaker"`
+	SpeakerKind       *string  `json:"speaker_kind,omitzero"`
+	Text              string   `json:"text"`
+	SourceDescription *string  `json:"source_description,omitzero"`
+	At                *string  `json:"at,omitzero"`
+	StartSecond       *float64 `json:"start_second,omitzero"`
+	EndSecond         *float64 `json:"end_second,omitzero"`
 }
 
 type IngestItemsInputItemsItemConversation struct {
@@ -7436,6 +7440,7 @@ type IngestItemsInputItemsItemMessage struct {
 	Author                  string                                           `json:"author"`
 	AuthorKind              *string                                          `json:"author_kind,omitzero"`
 	Text                    string                                           `json:"text"`
+	SourceDescription       *string                                          `json:"source_description,omitzero"`
 	SentAt                  string                                           `json:"sent_at"`
 	ReplyTo                 *string                                          `json:"reply_to,omitzero"`
 	Reactions               *int64                                           `json:"reactions,omitzero"`
@@ -7521,7 +7526,7 @@ type IngestItemsInputItemsItem struct {
 
 var ingestItemsInputItemsItemMembers = []unionMember{
 	{kind: unionObject, required: []string{"kind", "external_id", "version", "turns"}, properties: []string{"kind", "external_id", "version", "access_list", "source_external_access_ids", "title", "address", "occurred_at", "end_user_id", "end_user_organization_id", "group_id", "private", "turns"}, constants: map[string]any{"kind": "conversation"}},
-	{kind: unionObject, required: []string{"kind", "external_id", "version", "conversation_id", "author", "text", "sent_at"}, properties: []string{"kind", "external_id", "version", "access_list", "source_external_access_ids", "conversation_id", "conversation_title", "address", "author", "author_kind", "text", "sent_at", "reply_to", "reactions", "end_user_id", "end_user_organization_id", "group_id", "private"}, constants: map[string]any{"kind": "message"}},
+	{kind: unionObject, required: []string{"kind", "external_id", "version", "conversation_id", "author", "text", "sent_at"}, properties: []string{"kind", "external_id", "version", "access_list", "source_external_access_ids", "conversation_id", "conversation_title", "address", "author", "author_kind", "text", "source_description", "sent_at", "reply_to", "reactions", "end_user_id", "end_user_organization_id", "group_id", "private"}, constants: map[string]any{"kind": "message"}},
 	{kind: unionObject, required: []string{"kind", "external_id", "version", "fields"}, properties: []string{"kind", "external_id", "version", "access_list", "source_external_access_ids", "title", "address", "end_user_id", "end_user_organization_id", "fields"}, constants: map[string]any{"kind": "record"}},
 	{kind: unionObject, required: []string{"kind", "external_id", "version"}, properties: []string{"kind", "external_id", "version"}, constants: map[string]any{"kind": "deletion"}},
 }
@@ -7783,6 +7788,7 @@ type InspectMemoryOutput struct {
 	Personal           bool                                       `json:"personal"`
 	TrustLevel         string                                     `json:"trust_level"`
 	Text               string                                     `json:"text"`
+	OwnerText          *string                                    `json:"owner_text"`
 	Subject            string                                     `json:"subject"`
 	Values             map[string]*InspectMemoryOutputValuesValue `json:"values"`
 	Plan               *InspectMemoryOutputPlan                   `json:"plan"`
@@ -8798,6 +8804,7 @@ type ListForgettingSuggestionsOutputMemoriesItem struct {
 	Personal           bool                                                               `json:"personal"`
 	TrustLevel         string                                                             `json:"trust_level"`
 	Text               string                                                             `json:"text"`
+	OwnerText          *string                                                            `json:"owner_text"`
 	Subject            string                                                             `json:"subject"`
 	Values             map[string]*ListForgettingSuggestionsOutputMemoriesItemValuesValue `json:"values"`
 	Plan               *ListForgettingSuggestionsOutputMemoriesItemPlan                   `json:"plan"`
@@ -9118,6 +9125,7 @@ type ListMemoriesOutputMemoriesItem struct {
 	Personal           bool                                                  `json:"personal"`
 	TrustLevel         string                                                `json:"trust_level"`
 	Text               string                                                `json:"text"`
+	OwnerText          *string                                               `json:"owner_text"`
 	Subject            string                                                `json:"subject"`
 	Values             map[string]*ListMemoriesOutputMemoriesItemValuesValue `json:"values"`
 	Plan               *ListMemoriesOutputMemoriesItemPlan                   `json:"plan"`
@@ -9200,6 +9208,7 @@ type ListMemoryDecisionsOutputDecisionsItemMemory struct {
 	Personal           bool                                                                `json:"personal"`
 	TrustLevel         string                                                              `json:"trust_level"`
 	Text               string                                                              `json:"text"`
+	OwnerText          *string                                                             `json:"owner_text"`
 	Subject            string                                                              `json:"subject"`
 	Values             map[string]*ListMemoryDecisionsOutputDecisionsItemMemoryValuesValue `json:"values"`
 	Plan               *ListMemoryDecisionsOutputDecisionsItemMemoryPlan                   `json:"plan"`
@@ -9352,6 +9361,7 @@ type ListMemoryReviewsOutputReviewsItemMemory struct {
 	Personal           bool                                                            `json:"personal"`
 	TrustLevel         string                                                          `json:"trust_level"`
 	Text               string                                                          `json:"text"`
+	OwnerText          *string                                                         `json:"owner_text"`
 	Subject            string                                                          `json:"subject"`
 	Values             map[string]*ListMemoryReviewsOutputReviewsItemMemoryValuesValue `json:"values"`
 	Plan               *ListMemoryReviewsOutputReviewsItemMemoryPlan                   `json:"plan"`
@@ -11929,6 +11939,7 @@ type PromoteMemoryOutput struct {
 	Personal           bool                                       `json:"personal"`
 	TrustLevel         string                                     `json:"trust_level"`
 	Text               string                                     `json:"text"`
+	OwnerText          *string                                    `json:"owner_text"`
 	Subject            string                                     `json:"subject"`
 	Values             map[string]*PromoteMemoryOutputValuesValue `json:"values"`
 	Plan               *PromoteMemoryOutputPlan                   `json:"plan"`
@@ -12281,6 +12292,7 @@ type RecoverMemoryOutput struct {
 	Personal           bool                                       `json:"personal"`
 	TrustLevel         string                                     `json:"trust_level"`
 	Text               string                                     `json:"text"`
+	OwnerText          *string                                    `json:"owner_text"`
 	Subject            string                                     `json:"subject"`
 	Values             map[string]*RecoverMemoryOutputValuesValue `json:"values"`
 	Plan               *RecoverMemoryOutputPlan                   `json:"plan"`
@@ -14808,6 +14820,7 @@ type SettleMemoryOutput struct {
 	Personal           bool                                      `json:"personal"`
 	TrustLevel         string                                    `json:"trust_level"`
 	Text               string                                    `json:"text"`
+	OwnerText          *string                                   `json:"owner_text"`
 	Subject            string                                    `json:"subject"`
 	Values             map[string]*SettleMemoryOutputValuesValue `json:"values"`
 	Plan               *SettleMemoryOutputPlan                   `json:"plan"`
@@ -14897,6 +14910,7 @@ type SettleMemoryReviewOutputMemory struct {
 	Personal           bool                                                  `json:"personal"`
 	TrustLevel         string                                                `json:"trust_level"`
 	Text               string                                                `json:"text"`
+	OwnerText          *string                                               `json:"owner_text"`
 	Subject            string                                                `json:"subject"`
 	Values             map[string]*SettleMemoryReviewOutputMemoryValuesValue `json:"values"`
 	Plan               *SettleMemoryReviewOutputMemoryPlan                   `json:"plan"`
