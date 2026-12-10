@@ -5,7 +5,8 @@ export const KNOWLEDGE_BASE_RESOURCE_DESCRIPTIONS: Readonly<Record<string, strin
   files: 'Send files and folders to a knowledge base, and list, read, delete, and restore its files.',
   metadata: 'List the metadata keys and values that the files of a knowledge base carry, to filter a search by.',
   questions: 'List the questions that a knowledge base answered, with the passages that it returned.',
-  'end-users': 'Erase every question that one end user asked.',
+  'end-users':
+    'Register, list, and read the end users of a project, and erase everything that Himring holds about one of them.',
 }
 
 const KB = '--knowledge-base kb_3f9a0c1e2d4b6a8c0e2f4a6b8c0d2e4f'

@@ -9,9 +9,17 @@ import { QUESTION_SET_EXAMPLES, QUESTION_SET_RESOURCE_DESCRIPTIONS } from './que
 import { SOURCE_EXAMPLES, SOURCE_RESOURCE_DESCRIPTIONS } from './source-specs.js'
 
 export const RESOURCE_DESCRIPTIONS: Readonly<Record<string, string>> = {
-  devices: 'Issue device credentials and manage access to synced resources.',
-  uploads: 'Manage multipart uploads and get signed URLs for their parts.',
+  devices: 'Issue device tokens for offline access, and list and revoke the devices of end users.',
+  uploads: 'Send one file straight to storage in one or more parts, and complete, read, or cancel the upload.',
   operations: 'List the operations of the Himring API.',
+  organizations: 'Create, list, read, rename, and delete the organizations that hold your projects and subscription.',
+  billing:
+    'Read the pricing tier and the spend, change the tier, set the spend budget and unit caps, add a payment method, and resume paused Sandbox resources.',
+  'billing-webhooks': 'Send billing alerts to your URL, read or remove that URL, and list the deliveries.',
+  'end-user-organizations':
+    'Register, list, read, and rename the end-user organizations of a project, and delete one, which erases its end users first.',
+  groups:
+    'Create, list, read, rename, and delete the groups of an end-user organization, and add or remove their end users and child groups.',
   auth: 'Sign up, sign in, set up your second factor, and sign out.',
   projects: 'Create, read, delete, and restore projects.',
   members: 'List and remove the members of a project.',
