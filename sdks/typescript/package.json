@@ -1,6 +1,6 @@
 {
   "name": "@himring/sdk",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "The TypeScript SDK of the Himring API, which lets AI agents answer from what a business knows.",
   "license": "MIT",
   "homepage": "https://himring.ai",
