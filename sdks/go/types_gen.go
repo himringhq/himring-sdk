@@ -886,29 +886,30 @@ type ChangePricingTierOutputBillingEntitlements struct {
 }
 
 type ChangePricingTierOutputBilling struct {
-	PricingTier          string                                              `json:"pricing_tier"`
-	BillingInterval      string                                              `json:"billing_interval"`
-	PaymentState         string                                              `json:"payment_state"`
-	PaymentMethods       []string                                            `json:"payment_methods"`
-	HasPaymentMethod     bool                                                `json:"has_payment_method"`
-	Period               string                                              `json:"period"`
-	SpendBudgetUsd       float64                                             `json:"spend_budget_usd"`
-	SpentUsd             float64                                             `json:"spent_usd"`
-	HeldUsd              float64                                             `json:"held_usd"`
-	MonthlyMinimumUsd    float64                                             `json:"monthly_minimum_usd"`
-	AnnualFeeUsd         *float64                                            `json:"annual_fee_usd"`
-	SelfServePrices      ChangePricingTierOutputBillingSelfServePrices       `json:"self_serve_prices"`
-	PaidUsd              float64                                             `json:"paid_usd"`
-	CreditUsd            float64                                             `json:"credit_usd"`
-	MidMonthThresholdUsd *float64                                            `json:"mid_month_threshold_usd"`
-	FeeWaiver            *ChangePricingTierOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
-	UnitCaps             []ChangePricingTierOutputBillingUnitCapsItem        `json:"unit_caps"`
-	SandboxMonthlyUnits  map[string]int64                                    `json:"sandbox_monthly_units,omitzero"`
-	SandboxOverages      []ChangePricingTierOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
-	Allowances           []ChangePricingTierOutputBillingAllowancesItem      `json:"allowances"`
-	HeldWork             []ChangePricingTierOutputBillingHeldWorkItem        `json:"held_work"`
-	IdleResources        []ChangePricingTierOutputBillingIdleResourcesItem   `json:"idle_resources"`
-	Entitlements         ChangePricingTierOutputBillingEntitlements          `json:"entitlements"`
+	PricingTier                    string                                              `json:"pricing_tier"`
+	BillingInterval                string                                              `json:"billing_interval"`
+	PaymentState                   string                                              `json:"payment_state"`
+	PaymentMethods                 []string                                            `json:"payment_methods"`
+	HasPaymentMethod               bool                                                `json:"has_payment_method"`
+	PaymentSetupStartsSubscription bool                                                `json:"payment_setup_starts_subscription"`
+	Period                         string                                              `json:"period"`
+	SpendBudgetUsd                 float64                                             `json:"spend_budget_usd"`
+	SpentUsd                       float64                                             `json:"spent_usd"`
+	HeldUsd                        float64                                             `json:"held_usd"`
+	MonthlyMinimumUsd              float64                                             `json:"monthly_minimum_usd"`
+	AnnualFeeUsd                   *float64                                            `json:"annual_fee_usd"`
+	SelfServePrices                ChangePricingTierOutputBillingSelfServePrices       `json:"self_serve_prices"`
+	PaidUsd                        float64                                             `json:"paid_usd"`
+	CreditUsd                      float64                                             `json:"credit_usd"`
+	MidMonthThresholdUsd           *float64                                            `json:"mid_month_threshold_usd"`
+	FeeWaiver                      *ChangePricingTierOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
+	UnitCaps                       []ChangePricingTierOutputBillingUnitCapsItem        `json:"unit_caps"`
+	SandboxMonthlyUnits            map[string]int64                                    `json:"sandbox_monthly_units,omitzero"`
+	SandboxOverages                []ChangePricingTierOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
+	Allowances                     []ChangePricingTierOutputBillingAllowancesItem      `json:"allowances"`
+	HeldWork                       []ChangePricingTierOutputBillingHeldWorkItem        `json:"held_work"`
+	IdleResources                  []ChangePricingTierOutputBillingIdleResourcesItem   `json:"idle_resources"`
+	Entitlements                   ChangePricingTierOutputBillingEntitlements          `json:"entitlements"`
 }
 
 type ChangePricingTierOutput struct {
@@ -1946,6 +1947,126 @@ type ConfirmAuthenticatorReplacementInput struct {
 
 type ConfirmAuthenticatorReplacementOutput struct {
 	Saved bool `json:"saved"`
+}
+
+type ConfirmCheckoutInput struct {
+	OrganizationID string `json:"organization_id"`
+	CheckoutID     string `json:"checkout_id"`
+}
+
+type ConfirmCheckoutOutputBillingSelfServePricesPro struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type ConfirmCheckoutOutputBillingSelfServePricesTeam struct {
+	MonthlyMinimumUsd float64 `json:"monthly_minimum_usd"`
+	AnnualFeeUsd      float64 `json:"annual_fee_usd"`
+}
+
+type ConfirmCheckoutOutputBillingSelfServePrices struct {
+	Pro  ConfirmCheckoutOutputBillingSelfServePricesPro  `json:"pro"`
+	Team ConfirmCheckoutOutputBillingSelfServePricesTeam `json:"team"`
+}
+
+type ConfirmCheckoutOutputBillingFeeWaiver struct {
+	Months   float64 `json:"months"`
+	StartsAt string  `json:"starts_at"`
+	EndsAt   string  `json:"ends_at"`
+}
+
+type ConfirmCheckoutOutputBillingUnitCapsItem struct {
+	Unit           string  `json:"unit"`
+	MonthlyLimit   float64 `json:"monthly_limit"`
+	Action         string  `json:"action"`
+	Used           float64 `json:"used"`
+	AlertedPercent float64 `json:"alerted_percent"`
+}
+
+type ConfirmCheckoutOutputBillingSandboxOveragesItem struct {
+	Allowance  string  `json:"allowance"`
+	Measure    string  `json:"measure"`
+	Used       float64 `json:"used"`
+	Limit      float64 `json:"limit"`
+	ProjectID  *string `json:"project_id"`
+	ResourceID *string `json:"resource_id"`
+	Name       *string `json:"name"`
+}
+
+type ConfirmCheckoutOutputBillingAllowancesItem struct {
+	Allowance string   `json:"allowance"`
+	Count     float64  `json:"count"`
+	Bytes     *float64 `json:"bytes"`
+	Used      float64  `json:"used"`
+}
+
+type ConfirmCheckoutOutputBillingHeldWorkItem struct {
+	KnowledgeBaseID string `json:"knowledge_base_id"`
+	ProjectID       string `json:"project_id"`
+	Product         string `json:"product"`
+	Name            string `json:"name"`
+	WaitsOn         string `json:"waits_on"`
+	HeldAt          string `json:"held_at"`
+}
+
+type ConfirmCheckoutOutputBillingIdleResourcesItem struct {
+	ResourceID string `json:"resource_id"`
+	Kind       string `json:"kind"`
+	ProjectID  string `json:"project_id"`
+	Name       string `json:"name"`
+	PausedAt   string `json:"paused_at"`
+	DeletesAt  string `json:"deletes_at"`
+}
+
+type ConfirmCheckoutOutputBillingEntitlements struct {
+	Regions             string   `json:"regions"`
+	Replicas            bool     `json:"replicas"`
+	PausesIdleResources bool     `json:"pauses_idle_resources"`
+	Support             string   `json:"support"`
+	MemberLimit         *float64 `json:"member_limit"`
+	ProjectLimit        *float64 `json:"project_limit"`
+}
+
+type ConfirmCheckoutOutputBilling struct {
+	PricingTier                    string                                            `json:"pricing_tier"`
+	BillingInterval                string                                            `json:"billing_interval"`
+	PaymentState                   string                                            `json:"payment_state"`
+	PaymentMethods                 []string                                          `json:"payment_methods"`
+	HasPaymentMethod               bool                                              `json:"has_payment_method"`
+	PaymentSetupStartsSubscription bool                                              `json:"payment_setup_starts_subscription"`
+	Period                         string                                            `json:"period"`
+	SpendBudgetUsd                 float64                                           `json:"spend_budget_usd"`
+	SpentUsd                       float64                                           `json:"spent_usd"`
+	HeldUsd                        float64                                           `json:"held_usd"`
+	MonthlyMinimumUsd              float64                                           `json:"monthly_minimum_usd"`
+	AnnualFeeUsd                   *float64                                          `json:"annual_fee_usd"`
+	SelfServePrices                ConfirmCheckoutOutputBillingSelfServePrices       `json:"self_serve_prices"`
+	PaidUsd                        float64                                           `json:"paid_usd"`
+	CreditUsd                      float64                                           `json:"credit_usd"`
+	MidMonthThresholdUsd           *float64                                          `json:"mid_month_threshold_usd"`
+	FeeWaiver                      *ConfirmCheckoutOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
+	UnitCaps                       []ConfirmCheckoutOutputBillingUnitCapsItem        `json:"unit_caps"`
+	SandboxMonthlyUnits            map[string]int64                                  `json:"sandbox_monthly_units,omitzero"`
+	SandboxOverages                []ConfirmCheckoutOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
+	Allowances                     []ConfirmCheckoutOutputBillingAllowancesItem      `json:"allowances"`
+	HeldWork                       []ConfirmCheckoutOutputBillingHeldWorkItem        `json:"held_work"`
+	IdleResources                  []ConfirmCheckoutOutputBillingIdleResourcesItem   `json:"idle_resources"`
+	Entitlements                   ConfirmCheckoutOutputBillingEntitlements          `json:"entitlements"`
+}
+
+type ConfirmCheckoutOutput struct {
+	Billing      ConfirmCheckoutOutputBilling `json:"billing"`
+	Confirmation string                       `json:"confirmation"`
+}
+
+type ConfirmEmailInput struct {
+	Token    string `json:"token"`
+	Password string `json:"password"`
+}
+
+type ConfirmEmailOutput struct {
+	Confirmed bool   `json:"confirmed"`
+	NextStep  string `json:"next_step"`
 }
 
 type ConfirmEmailChangeInput struct {
@@ -5042,29 +5163,30 @@ type GetBillingOutputBillingEntitlements struct {
 }
 
 type GetBillingOutputBilling struct {
-	PricingTier          string                                       `json:"pricing_tier"`
-	BillingInterval      string                                       `json:"billing_interval"`
-	PaymentState         string                                       `json:"payment_state"`
-	PaymentMethods       []string                                     `json:"payment_methods"`
-	HasPaymentMethod     bool                                         `json:"has_payment_method"`
-	Period               string                                       `json:"period"`
-	SpendBudgetUsd       float64                                      `json:"spend_budget_usd"`
-	SpentUsd             float64                                      `json:"spent_usd"`
-	HeldUsd              float64                                      `json:"held_usd"`
-	MonthlyMinimumUsd    float64                                      `json:"monthly_minimum_usd"`
-	AnnualFeeUsd         *float64                                     `json:"annual_fee_usd"`
-	SelfServePrices      GetBillingOutputBillingSelfServePrices       `json:"self_serve_prices"`
-	PaidUsd              float64                                      `json:"paid_usd"`
-	CreditUsd            float64                                      `json:"credit_usd"`
-	MidMonthThresholdUsd *float64                                     `json:"mid_month_threshold_usd"`
-	FeeWaiver            *GetBillingOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
-	UnitCaps             []GetBillingOutputBillingUnitCapsItem        `json:"unit_caps"`
-	SandboxMonthlyUnits  map[string]int64                             `json:"sandbox_monthly_units,omitzero"`
-	SandboxOverages      []GetBillingOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
-	Allowances           []GetBillingOutputBillingAllowancesItem      `json:"allowances"`
-	HeldWork             []GetBillingOutputBillingHeldWorkItem        `json:"held_work"`
-	IdleResources        []GetBillingOutputBillingIdleResourcesItem   `json:"idle_resources"`
-	Entitlements         GetBillingOutputBillingEntitlements          `json:"entitlements"`
+	PricingTier                    string                                       `json:"pricing_tier"`
+	BillingInterval                string                                       `json:"billing_interval"`
+	PaymentState                   string                                       `json:"payment_state"`
+	PaymentMethods                 []string                                     `json:"payment_methods"`
+	HasPaymentMethod               bool                                         `json:"has_payment_method"`
+	PaymentSetupStartsSubscription bool                                         `json:"payment_setup_starts_subscription"`
+	Period                         string                                       `json:"period"`
+	SpendBudgetUsd                 float64                                      `json:"spend_budget_usd"`
+	SpentUsd                       float64                                      `json:"spent_usd"`
+	HeldUsd                        float64                                      `json:"held_usd"`
+	MonthlyMinimumUsd              float64                                      `json:"monthly_minimum_usd"`
+	AnnualFeeUsd                   *float64                                     `json:"annual_fee_usd"`
+	SelfServePrices                GetBillingOutputBillingSelfServePrices       `json:"self_serve_prices"`
+	PaidUsd                        float64                                      `json:"paid_usd"`
+	CreditUsd                      float64                                      `json:"credit_usd"`
+	MidMonthThresholdUsd           *float64                                     `json:"mid_month_threshold_usd"`
+	FeeWaiver                      *GetBillingOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
+	UnitCaps                       []GetBillingOutputBillingUnitCapsItem        `json:"unit_caps"`
+	SandboxMonthlyUnits            map[string]int64                             `json:"sandbox_monthly_units,omitzero"`
+	SandboxOverages                []GetBillingOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
+	Allowances                     []GetBillingOutputBillingAllowancesItem      `json:"allowances"`
+	HeldWork                       []GetBillingOutputBillingHeldWorkItem        `json:"held_work"`
+	IdleResources                  []GetBillingOutputBillingIdleResourcesItem   `json:"idle_resources"`
+	Entitlements                   GetBillingOutputBillingEntitlements          `json:"entitlements"`
 }
 
 type GetBillingOutput struct {
@@ -12465,29 +12587,30 @@ type RemoveUnitCapOutputBillingEntitlements struct {
 }
 
 type RemoveUnitCapOutputBilling struct {
-	PricingTier          string                                          `json:"pricing_tier"`
-	BillingInterval      string                                          `json:"billing_interval"`
-	PaymentState         string                                          `json:"payment_state"`
-	PaymentMethods       []string                                        `json:"payment_methods"`
-	HasPaymentMethod     bool                                            `json:"has_payment_method"`
-	Period               string                                          `json:"period"`
-	SpendBudgetUsd       float64                                         `json:"spend_budget_usd"`
-	SpentUsd             float64                                         `json:"spent_usd"`
-	HeldUsd              float64                                         `json:"held_usd"`
-	MonthlyMinimumUsd    float64                                         `json:"monthly_minimum_usd"`
-	AnnualFeeUsd         *float64                                        `json:"annual_fee_usd"`
-	SelfServePrices      RemoveUnitCapOutputBillingSelfServePrices       `json:"self_serve_prices"`
-	PaidUsd              float64                                         `json:"paid_usd"`
-	CreditUsd            float64                                         `json:"credit_usd"`
-	MidMonthThresholdUsd *float64                                        `json:"mid_month_threshold_usd"`
-	FeeWaiver            *RemoveUnitCapOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
-	UnitCaps             []RemoveUnitCapOutputBillingUnitCapsItem        `json:"unit_caps"`
-	SandboxMonthlyUnits  map[string]int64                                `json:"sandbox_monthly_units,omitzero"`
-	SandboxOverages      []RemoveUnitCapOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
-	Allowances           []RemoveUnitCapOutputBillingAllowancesItem      `json:"allowances"`
-	HeldWork             []RemoveUnitCapOutputBillingHeldWorkItem        `json:"held_work"`
-	IdleResources        []RemoveUnitCapOutputBillingIdleResourcesItem   `json:"idle_resources"`
-	Entitlements         RemoveUnitCapOutputBillingEntitlements          `json:"entitlements"`
+	PricingTier                    string                                          `json:"pricing_tier"`
+	BillingInterval                string                                          `json:"billing_interval"`
+	PaymentState                   string                                          `json:"payment_state"`
+	PaymentMethods                 []string                                        `json:"payment_methods"`
+	HasPaymentMethod               bool                                            `json:"has_payment_method"`
+	PaymentSetupStartsSubscription bool                                            `json:"payment_setup_starts_subscription"`
+	Period                         string                                          `json:"period"`
+	SpendBudgetUsd                 float64                                         `json:"spend_budget_usd"`
+	SpentUsd                       float64                                         `json:"spent_usd"`
+	HeldUsd                        float64                                         `json:"held_usd"`
+	MonthlyMinimumUsd              float64                                         `json:"monthly_minimum_usd"`
+	AnnualFeeUsd                   *float64                                        `json:"annual_fee_usd"`
+	SelfServePrices                RemoveUnitCapOutputBillingSelfServePrices       `json:"self_serve_prices"`
+	PaidUsd                        float64                                         `json:"paid_usd"`
+	CreditUsd                      float64                                         `json:"credit_usd"`
+	MidMonthThresholdUsd           *float64                                        `json:"mid_month_threshold_usd"`
+	FeeWaiver                      *RemoveUnitCapOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
+	UnitCaps                       []RemoveUnitCapOutputBillingUnitCapsItem        `json:"unit_caps"`
+	SandboxMonthlyUnits            map[string]int64                                `json:"sandbox_monthly_units,omitzero"`
+	SandboxOverages                []RemoveUnitCapOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
+	Allowances                     []RemoveUnitCapOutputBillingAllowancesItem      `json:"allowances"`
+	HeldWork                       []RemoveUnitCapOutputBillingHeldWorkItem        `json:"held_work"`
+	IdleResources                  []RemoveUnitCapOutputBillingIdleResourcesItem   `json:"idle_resources"`
+	Entitlements                   RemoveUnitCapOutputBillingEntitlements          `json:"entitlements"`
 }
 
 type RemoveUnitCapOutput struct {
@@ -12532,6 +12655,26 @@ type RenameOrganizationOutput struct {
 	RequiredPricingTier *string `json:"required_pricing_tier"`
 	CreatedAt           string  `json:"created_at"`
 	DeletedAt           *string `json:"deleted_at"`
+}
+
+type RequestPasswordResetInput struct {
+	Email string `json:"email"`
+}
+
+type RequestPasswordResetOutput struct {
+	Requested bool   `json:"requested"`
+	NextStep  string `json:"next_step"`
+}
+
+type ResetPasswordInput struct {
+	Token       string  `json:"token"`
+	NewPassword string  `json:"new_password"`
+	Code        *string `json:"code,omitzero"`
+}
+
+type ResetPasswordOutput struct {
+	Reset    bool   `json:"reset"`
+	NextStep string `json:"next_step"`
 }
 
 type RestoreDatabaseInput struct {
@@ -12978,29 +13121,30 @@ type ResumeIdleResourceOutputBillingEntitlements struct {
 }
 
 type ResumeIdleResourceOutputBilling struct {
-	PricingTier          string                                               `json:"pricing_tier"`
-	BillingInterval      string                                               `json:"billing_interval"`
-	PaymentState         string                                               `json:"payment_state"`
-	PaymentMethods       []string                                             `json:"payment_methods"`
-	HasPaymentMethod     bool                                                 `json:"has_payment_method"`
-	Period               string                                               `json:"period"`
-	SpendBudgetUsd       float64                                              `json:"spend_budget_usd"`
-	SpentUsd             float64                                              `json:"spent_usd"`
-	HeldUsd              float64                                              `json:"held_usd"`
-	MonthlyMinimumUsd    float64                                              `json:"monthly_minimum_usd"`
-	AnnualFeeUsd         *float64                                             `json:"annual_fee_usd"`
-	SelfServePrices      ResumeIdleResourceOutputBillingSelfServePrices       `json:"self_serve_prices"`
-	PaidUsd              float64                                              `json:"paid_usd"`
-	CreditUsd            float64                                              `json:"credit_usd"`
-	MidMonthThresholdUsd *float64                                             `json:"mid_month_threshold_usd"`
-	FeeWaiver            *ResumeIdleResourceOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
-	UnitCaps             []ResumeIdleResourceOutputBillingUnitCapsItem        `json:"unit_caps"`
-	SandboxMonthlyUnits  map[string]int64                                     `json:"sandbox_monthly_units,omitzero"`
-	SandboxOverages      []ResumeIdleResourceOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
-	Allowances           []ResumeIdleResourceOutputBillingAllowancesItem      `json:"allowances"`
-	HeldWork             []ResumeIdleResourceOutputBillingHeldWorkItem        `json:"held_work"`
-	IdleResources        []ResumeIdleResourceOutputBillingIdleResourcesItem   `json:"idle_resources"`
-	Entitlements         ResumeIdleResourceOutputBillingEntitlements          `json:"entitlements"`
+	PricingTier                    string                                               `json:"pricing_tier"`
+	BillingInterval                string                                               `json:"billing_interval"`
+	PaymentState                   string                                               `json:"payment_state"`
+	PaymentMethods                 []string                                             `json:"payment_methods"`
+	HasPaymentMethod               bool                                                 `json:"has_payment_method"`
+	PaymentSetupStartsSubscription bool                                                 `json:"payment_setup_starts_subscription"`
+	Period                         string                                               `json:"period"`
+	SpendBudgetUsd                 float64                                              `json:"spend_budget_usd"`
+	SpentUsd                       float64                                              `json:"spent_usd"`
+	HeldUsd                        float64                                              `json:"held_usd"`
+	MonthlyMinimumUsd              float64                                              `json:"monthly_minimum_usd"`
+	AnnualFeeUsd                   *float64                                             `json:"annual_fee_usd"`
+	SelfServePrices                ResumeIdleResourceOutputBillingSelfServePrices       `json:"self_serve_prices"`
+	PaidUsd                        float64                                              `json:"paid_usd"`
+	CreditUsd                      float64                                              `json:"credit_usd"`
+	MidMonthThresholdUsd           *float64                                             `json:"mid_month_threshold_usd"`
+	FeeWaiver                      *ResumeIdleResourceOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
+	UnitCaps                       []ResumeIdleResourceOutputBillingUnitCapsItem        `json:"unit_caps"`
+	SandboxMonthlyUnits            map[string]int64                                     `json:"sandbox_monthly_units,omitzero"`
+	SandboxOverages                []ResumeIdleResourceOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
+	Allowances                     []ResumeIdleResourceOutputBillingAllowancesItem      `json:"allowances"`
+	HeldWork                       []ResumeIdleResourceOutputBillingHeldWorkItem        `json:"held_work"`
+	IdleResources                  []ResumeIdleResourceOutputBillingIdleResourcesItem   `json:"idle_resources"`
+	Entitlements                   ResumeIdleResourceOutputBillingEntitlements          `json:"entitlements"`
 }
 
 type ResumeIdleResourceOutput struct {
@@ -14314,29 +14458,30 @@ type SetSpendBudgetOutputBillingEntitlements struct {
 }
 
 type SetSpendBudgetOutputBilling struct {
-	PricingTier          string                                           `json:"pricing_tier"`
-	BillingInterval      string                                           `json:"billing_interval"`
-	PaymentState         string                                           `json:"payment_state"`
-	PaymentMethods       []string                                         `json:"payment_methods"`
-	HasPaymentMethod     bool                                             `json:"has_payment_method"`
-	Period               string                                           `json:"period"`
-	SpendBudgetUsd       float64                                          `json:"spend_budget_usd"`
-	SpentUsd             float64                                          `json:"spent_usd"`
-	HeldUsd              float64                                          `json:"held_usd"`
-	MonthlyMinimumUsd    float64                                          `json:"monthly_minimum_usd"`
-	AnnualFeeUsd         *float64                                         `json:"annual_fee_usd"`
-	SelfServePrices      SetSpendBudgetOutputBillingSelfServePrices       `json:"self_serve_prices"`
-	PaidUsd              float64                                          `json:"paid_usd"`
-	CreditUsd            float64                                          `json:"credit_usd"`
-	MidMonthThresholdUsd *float64                                         `json:"mid_month_threshold_usd"`
-	FeeWaiver            *SetSpendBudgetOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
-	UnitCaps             []SetSpendBudgetOutputBillingUnitCapsItem        `json:"unit_caps"`
-	SandboxMonthlyUnits  map[string]int64                                 `json:"sandbox_monthly_units,omitzero"`
-	SandboxOverages      []SetSpendBudgetOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
-	Allowances           []SetSpendBudgetOutputBillingAllowancesItem      `json:"allowances"`
-	HeldWork             []SetSpendBudgetOutputBillingHeldWorkItem        `json:"held_work"`
-	IdleResources        []SetSpendBudgetOutputBillingIdleResourcesItem   `json:"idle_resources"`
-	Entitlements         SetSpendBudgetOutputBillingEntitlements          `json:"entitlements"`
+	PricingTier                    string                                           `json:"pricing_tier"`
+	BillingInterval                string                                           `json:"billing_interval"`
+	PaymentState                   string                                           `json:"payment_state"`
+	PaymentMethods                 []string                                         `json:"payment_methods"`
+	HasPaymentMethod               bool                                             `json:"has_payment_method"`
+	PaymentSetupStartsSubscription bool                                             `json:"payment_setup_starts_subscription"`
+	Period                         string                                           `json:"period"`
+	SpendBudgetUsd                 float64                                          `json:"spend_budget_usd"`
+	SpentUsd                       float64                                          `json:"spent_usd"`
+	HeldUsd                        float64                                          `json:"held_usd"`
+	MonthlyMinimumUsd              float64                                          `json:"monthly_minimum_usd"`
+	AnnualFeeUsd                   *float64                                         `json:"annual_fee_usd"`
+	SelfServePrices                SetSpendBudgetOutputBillingSelfServePrices       `json:"self_serve_prices"`
+	PaidUsd                        float64                                          `json:"paid_usd"`
+	CreditUsd                      float64                                          `json:"credit_usd"`
+	MidMonthThresholdUsd           *float64                                         `json:"mid_month_threshold_usd"`
+	FeeWaiver                      *SetSpendBudgetOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
+	UnitCaps                       []SetSpendBudgetOutputBillingUnitCapsItem        `json:"unit_caps"`
+	SandboxMonthlyUnits            map[string]int64                                 `json:"sandbox_monthly_units,omitzero"`
+	SandboxOverages                []SetSpendBudgetOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
+	Allowances                     []SetSpendBudgetOutputBillingAllowancesItem      `json:"allowances"`
+	HeldWork                       []SetSpendBudgetOutputBillingHeldWorkItem        `json:"held_work"`
+	IdleResources                  []SetSpendBudgetOutputBillingIdleResourcesItem   `json:"idle_resources"`
+	Entitlements                   SetSpendBudgetOutputBillingEntitlements          `json:"entitlements"`
 }
 
 type SetSpendBudgetOutput struct {
@@ -14424,29 +14569,30 @@ type SetUnitCapOutputBillingEntitlements struct {
 }
 
 type SetUnitCapOutputBilling struct {
-	PricingTier          string                                       `json:"pricing_tier"`
-	BillingInterval      string                                       `json:"billing_interval"`
-	PaymentState         string                                       `json:"payment_state"`
-	PaymentMethods       []string                                     `json:"payment_methods"`
-	HasPaymentMethod     bool                                         `json:"has_payment_method"`
-	Period               string                                       `json:"period"`
-	SpendBudgetUsd       float64                                      `json:"spend_budget_usd"`
-	SpentUsd             float64                                      `json:"spent_usd"`
-	HeldUsd              float64                                      `json:"held_usd"`
-	MonthlyMinimumUsd    float64                                      `json:"monthly_minimum_usd"`
-	AnnualFeeUsd         *float64                                     `json:"annual_fee_usd"`
-	SelfServePrices      SetUnitCapOutputBillingSelfServePrices       `json:"self_serve_prices"`
-	PaidUsd              float64                                      `json:"paid_usd"`
-	CreditUsd            float64                                      `json:"credit_usd"`
-	MidMonthThresholdUsd *float64                                     `json:"mid_month_threshold_usd"`
-	FeeWaiver            *SetUnitCapOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
-	UnitCaps             []SetUnitCapOutputBillingUnitCapsItem        `json:"unit_caps"`
-	SandboxMonthlyUnits  map[string]int64                             `json:"sandbox_monthly_units,omitzero"`
-	SandboxOverages      []SetUnitCapOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
-	Allowances           []SetUnitCapOutputBillingAllowancesItem      `json:"allowances"`
-	HeldWork             []SetUnitCapOutputBillingHeldWorkItem        `json:"held_work"`
-	IdleResources        []SetUnitCapOutputBillingIdleResourcesItem   `json:"idle_resources"`
-	Entitlements         SetUnitCapOutputBillingEntitlements          `json:"entitlements"`
+	PricingTier                    string                                       `json:"pricing_tier"`
+	BillingInterval                string                                       `json:"billing_interval"`
+	PaymentState                   string                                       `json:"payment_state"`
+	PaymentMethods                 []string                                     `json:"payment_methods"`
+	HasPaymentMethod               bool                                         `json:"has_payment_method"`
+	PaymentSetupStartsSubscription bool                                         `json:"payment_setup_starts_subscription"`
+	Period                         string                                       `json:"period"`
+	SpendBudgetUsd                 float64                                      `json:"spend_budget_usd"`
+	SpentUsd                       float64                                      `json:"spent_usd"`
+	HeldUsd                        float64                                      `json:"held_usd"`
+	MonthlyMinimumUsd              float64                                      `json:"monthly_minimum_usd"`
+	AnnualFeeUsd                   *float64                                     `json:"annual_fee_usd"`
+	SelfServePrices                SetUnitCapOutputBillingSelfServePrices       `json:"self_serve_prices"`
+	PaidUsd                        float64                                      `json:"paid_usd"`
+	CreditUsd                      float64                                      `json:"credit_usd"`
+	MidMonthThresholdUsd           *float64                                     `json:"mid_month_threshold_usd"`
+	FeeWaiver                      *SetUnitCapOutputBillingFeeWaiver            `json:"fee_waiver,omitzero"`
+	UnitCaps                       []SetUnitCapOutputBillingUnitCapsItem        `json:"unit_caps"`
+	SandboxMonthlyUnits            map[string]int64                             `json:"sandbox_monthly_units,omitzero"`
+	SandboxOverages                []SetUnitCapOutputBillingSandboxOveragesItem `json:"sandbox_overages,omitzero"`
+	Allowances                     []SetUnitCapOutputBillingAllowancesItem      `json:"allowances"`
+	HeldWork                       []SetUnitCapOutputBillingHeldWorkItem        `json:"held_work"`
+	IdleResources                  []SetUnitCapOutputBillingIdleResourcesItem   `json:"idle_resources"`
+	Entitlements                   SetUnitCapOutputBillingEntitlements          `json:"entitlements"`
 }
 
 type SetUnitCapOutput struct {
@@ -15110,8 +15256,9 @@ type StartMemorySourceSignInOutput struct {
 }
 
 type StartPaymentSetupInput struct {
-	OrganizationID string `json:"organization_id"`
-	PricingTier    string `json:"pricing_tier"`
+	OrganizationID  string  `json:"organization_id"`
+	PricingTier     string  `json:"pricing_tier"`
+	BillingInterval *string `json:"billing_interval,omitzero"`
 }
 
 type StartPaymentSetupOutput struct {

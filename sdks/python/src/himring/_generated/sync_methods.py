@@ -38,7 +38,9 @@ from himring._generated.types import (
     CompareIndexSearchOutput,
     CompleteUploadOutput,
     ConfirmAuthenticatorReplacementOutput,
+    ConfirmCheckoutOutput,
     ConfirmEmailChangeOutput,
+    ConfirmEmailOutput,
     ConfirmSecondFactorSetupOutput,
     CreateApiKeyInputPermissionsFull,
     CreateApiKeyInputPermissionsRestricted,
@@ -236,6 +238,8 @@ from himring._generated.types import (
     RenameEndUserGroupOutput,
     RenameEndUserOrganizationOutput,
     RenameOrganizationOutput,
+    RequestPasswordResetOutput,
+    ResetPasswordOutput,
     RestoreDatabaseOutput,
     RestoreFileOutput,
     RestoreIndexOutput,
@@ -736,6 +740,36 @@ class SyncOperationMethods(ABC):
                 "confirm_authenticator_replacement",
                 {"challenge": challenge, "code": code},
                 timeout_seconds,
+            ),
+        )
+
+    def confirm_checkout(
+        self,
+        *,
+        organization_id: str,
+        checkout_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ConfirmCheckoutOutput:
+        return cast(
+            "ConfirmCheckoutOutput",
+            self._call_operation(
+                "confirm_checkout",
+                {"organization_id": organization_id, "checkout_id": checkout_id},
+                timeout_seconds,
+            ),
+        )
+
+    def confirm_email(
+        self,
+        *,
+        token: str,
+        password: str,
+        timeout_seconds: float | None = None,
+    ) -> ConfirmEmailOutput:
+        return cast(
+            "ConfirmEmailOutput",
+            self._call_operation(
+                "confirm_email", {"token": token, "password": password}, timeout_seconds
             ),
         )
 
@@ -4567,6 +4601,34 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def request_password_reset(
+        self,
+        *,
+        email: str,
+        timeout_seconds: float | None = None,
+    ) -> RequestPasswordResetOutput:
+        return cast(
+            "RequestPasswordResetOutput",
+            self._call_operation("request_password_reset", {"email": email}, timeout_seconds),
+        )
+
+    def reset_password(
+        self,
+        *,
+        token: str,
+        new_password: str,
+        code: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ResetPasswordOutput:
+        return cast(
+            "ResetPasswordOutput",
+            self._call_operation(
+                "reset_password",
+                {"token": token, "new_password": new_password, "code": code},
+                timeout_seconds,
+            ),
+        )
+
     def restore_database(
         self,
         *,
@@ -5583,13 +5645,18 @@ class SyncOperationMethods(ABC):
         *,
         organization_id: str,
         pricing_tier: Literal["pro", "team", "enterprise"],
+        billing_interval: Literal["month", "year"] | None = None,
         timeout_seconds: float | None = None,
     ) -> StartPaymentSetupOutput:
         return cast(
             "StartPaymentSetupOutput",
             self._call_operation(
                 "start_payment_setup",
-                {"organization_id": organization_id, "pricing_tier": pricing_tier},
+                {
+                    "organization_id": organization_id,
+                    "pricing_tier": pricing_tier,
+                    "billing_interval": billing_interval,
+                },
                 timeout_seconds,
             ),
         )

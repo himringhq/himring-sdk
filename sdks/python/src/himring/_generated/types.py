@@ -172,8 +172,23 @@ __all__ = [
     "CompleteUploadOutputFileUnreadPartsItemFailure",
     "ConfirmAuthenticatorReplacementInput",
     "ConfirmAuthenticatorReplacementOutput",
+    "ConfirmCheckoutInput",
+    "ConfirmCheckoutOutput",
+    "ConfirmCheckoutOutputBilling",
+    "ConfirmCheckoutOutputBillingAllowancesItem",
+    "ConfirmCheckoutOutputBillingEntitlements",
+    "ConfirmCheckoutOutputBillingFeeWaiver",
+    "ConfirmCheckoutOutputBillingHeldWorkItem",
+    "ConfirmCheckoutOutputBillingIdleResourcesItem",
+    "ConfirmCheckoutOutputBillingSandboxOveragesItem",
+    "ConfirmCheckoutOutputBillingSelfServePrices",
+    "ConfirmCheckoutOutputBillingSelfServePricesPro",
+    "ConfirmCheckoutOutputBillingSelfServePricesTeam",
+    "ConfirmCheckoutOutputBillingUnitCapsItem",
     "ConfirmEmailChangeInput",
     "ConfirmEmailChangeOutput",
+    "ConfirmEmailInput",
+    "ConfirmEmailOutput",
     "ConfirmSecondFactorSetupInput",
     "ConfirmSecondFactorSetupOutput",
     "ConfirmSecondFactorSetupOutputSession",
@@ -1181,6 +1196,10 @@ __all__ = [
     "RenameEndUserOrganizationOutput",
     "RenameOrganizationInput",
     "RenameOrganizationOutput",
+    "RequestPasswordResetInput",
+    "RequestPasswordResetOutput",
+    "ResetPasswordInput",
+    "ResetPasswordOutput",
     "RestoreDatabaseInput",
     "RestoreDatabaseOutput",
     "RestoreDatabaseOutputCompaction",
@@ -2320,6 +2339,7 @@ class _ChangePricingTierOutputBillingRequired(TypedDict):
     payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
     payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
     has_payment_method: bool
+    payment_setup_starts_subscription: bool
     period: str
     spend_budget_usd: float
     spent_usd: float
@@ -3039,6 +3059,192 @@ class ConfirmAuthenticatorReplacementInput(TypedDict):
 
 class ConfirmAuthenticatorReplacementOutput(TypedDict):
     saved: Literal[True]
+
+
+class ConfirmCheckoutInput(TypedDict):
+    organization_id: str
+    checkout_id: str
+
+
+class ConfirmCheckoutOutputBillingSelfServePricesPro(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class ConfirmCheckoutOutputBillingSelfServePricesTeam(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class ConfirmCheckoutOutputBillingSelfServePrices(TypedDict):
+    pro: ConfirmCheckoutOutputBillingSelfServePricesPro
+    team: ConfirmCheckoutOutputBillingSelfServePricesTeam
+
+
+class ConfirmCheckoutOutputBillingFeeWaiver(TypedDict):
+    months: float
+    starts_at: str
+    ends_at: str
+
+
+class ConfirmCheckoutOutputBillingUnitCapsItem(TypedDict):
+    unit: (
+        Literal[
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    monthly_limit: float
+    action: Literal["stop", "alert"] | str
+    used: float
+    alerted_percent: float
+
+
+class ConfirmCheckoutOutputBillingSandboxOveragesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    measure: Literal["count", "bytes", "documents"] | str
+    used: float
+    limit: float
+    project_id: str | None
+    resource_id: str | None
+    name: str | None
+
+
+class ConfirmCheckoutOutputBillingAllowancesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    count: float
+    bytes: float | None
+    used: float
+
+
+class ConfirmCheckoutOutputBillingHeldWorkItem(TypedDict):
+    knowledge_base_id: str
+    project_id: str
+    product: Literal["knowledge_base", "memory"] | str
+    name: str
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class ConfirmCheckoutOutputBillingIdleResourcesItem(TypedDict):
+    resource_id: str
+    kind: Literal["database", "index", "knowledge_base", "memory"] | str
+    project_id: str
+    name: str
+    paused_at: str
+    deletes_at: str
+
+
+class ConfirmCheckoutOutputBillingEntitlements(TypedDict):
+    regions: Literal["us_only", "every_region"] | str
+    replicas: bool
+    pauses_idle_resources: bool
+    support: Literal["community", "email", "priority_email", "around_the_clock"] | str
+    member_limit: float | None
+    project_limit: float | None
+
+
+class _ConfirmCheckoutOutputBillingRequired(TypedDict):
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
+    has_payment_method: bool
+    payment_setup_starts_subscription: bool
+    period: str
+    spend_budget_usd: float
+    spent_usd: float
+    held_usd: float
+    monthly_minimum_usd: float
+    annual_fee_usd: float | None
+    self_serve_prices: ConfirmCheckoutOutputBillingSelfServePrices
+    paid_usd: float
+    credit_usd: float
+    mid_month_threshold_usd: float | None
+    unit_caps: list[ConfirmCheckoutOutputBillingUnitCapsItem]
+    allowances: list[ConfirmCheckoutOutputBillingAllowancesItem]
+    held_work: list[ConfirmCheckoutOutputBillingHeldWorkItem]
+    idle_resources: list[ConfirmCheckoutOutputBillingIdleResourcesItem]
+    entitlements: ConfirmCheckoutOutputBillingEntitlements
+
+
+class ConfirmCheckoutOutputBilling(_ConfirmCheckoutOutputBillingRequired, total=False):
+    fee_waiver: ConfirmCheckoutOutputBillingFeeWaiver | None
+    sandbox_monthly_units: dict[str, int]
+    sandbox_overages: list[ConfirmCheckoutOutputBillingSandboxOveragesItem]
+
+
+class ConfirmCheckoutOutput(TypedDict):
+    billing: ConfirmCheckoutOutputBilling
+    confirmation: Literal["plan_active", "payment_received", "payment_not_received"] | str
+
+
+class ConfirmEmailInput(TypedDict):
+    token: str
+    password: str
+
+
+class ConfirmEmailOutput(TypedDict):
+    confirmed: Literal[True]
+    next_step: Literal["sign_in"]
 
 
 class ConfirmEmailChangeInput(TypedDict):
@@ -6397,6 +6603,7 @@ class _GetBillingOutputBillingRequired(TypedDict):
     payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
     payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
     has_payment_method: bool
+    payment_setup_starts_subscription: bool
     period: str
     spend_budget_usd: float
     spent_usd: float
@@ -13578,6 +13785,7 @@ class _RemoveUnitCapOutputBillingRequired(TypedDict):
     payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
     payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
     has_payment_method: bool
+    payment_setup_starts_subscription: bool
     period: str
     spend_budget_usd: float
     spent_usd: float
@@ -13643,6 +13851,29 @@ class RenameOrganizationOutput(TypedDict):
     required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
     deleted_at: str | None
+
+
+class RequestPasswordResetInput(TypedDict):
+    email: str
+
+
+class RequestPasswordResetOutput(TypedDict):
+    requested: Literal[True]
+    next_step: Literal["check_email"]
+
+
+class _ResetPasswordInputRequired(TypedDict):
+    token: str
+    new_password: str
+
+
+class ResetPasswordInput(_ResetPasswordInputRequired, total=False):
+    code: str
+
+
+class ResetPasswordOutput(TypedDict):
+    reset: Literal[True]
+    next_step: Literal["sign_in"]
 
 
 class RestoreDatabaseInput(TypedDict):
@@ -14236,6 +14467,7 @@ class _ResumeIdleResourceOutputBillingRequired(TypedDict):
     payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
     payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
     has_payment_method: bool
+    payment_setup_starts_subscription: bool
     period: str
     spend_budget_usd: float
     spent_usd: float
@@ -15477,6 +15709,7 @@ class _SetSpendBudgetOutputBillingRequired(TypedDict):
     payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
     payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
     has_payment_method: bool
+    payment_setup_starts_subscription: bool
     period: str
     spend_budget_usd: float
     spent_usd: float
@@ -15678,6 +15911,7 @@ class _SetUnitCapOutputBillingRequired(TypedDict):
     payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
     payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
     has_payment_method: bool
+    payment_setup_starts_subscription: bool
     period: str
     spend_budget_usd: float
     spent_usd: float
@@ -16269,9 +16503,13 @@ class StartMemorySourceSignInOutput(TypedDict):
     expires_at: str
 
 
-class StartPaymentSetupInput(TypedDict):
+class _StartPaymentSetupInputRequired(TypedDict):
     organization_id: str
     pricing_tier: Literal["pro", "team", "enterprise"]
+
+
+class StartPaymentSetupInput(_StartPaymentSetupInputRequired, total=False):
+    billing_interval: Literal["month", "year"]
 
 
 class StartPaymentSetupOutput(TypedDict):

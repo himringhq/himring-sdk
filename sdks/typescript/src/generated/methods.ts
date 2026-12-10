@@ -19,6 +19,8 @@ export interface HimringOperationMethods {
   compareIndexSearch(input: Types.CompareIndexSearchInput, options?: RequestOptions): Promise<Types.CompareIndexSearchOutput>
   completeUpload(input: Types.CompleteUploadInput, options?: RequestOptions): Promise<Types.CompleteUploadOutput>
   confirmAuthenticatorReplacement(input: Types.ConfirmAuthenticatorReplacementInput, options?: RequestOptions): Promise<Types.ConfirmAuthenticatorReplacementOutput>
+  confirmCheckout(input: Types.ConfirmCheckoutInput, options?: RequestOptions): Promise<Types.ConfirmCheckoutOutput>
+  confirmEmail(input: Types.ConfirmEmailInput, options?: RequestOptions): Promise<Types.ConfirmEmailOutput>
   confirmEmailChange(input: Types.ConfirmEmailChangeInput, options?: RequestOptions): Promise<Types.ConfirmEmailChangeOutput>
   confirmSecondFactorSetup(input: Types.ConfirmSecondFactorSetupInput, options?: RequestOptions): Promise<Types.ConfirmSecondFactorSetupOutput>
   createApiKey(input: Types.CreateApiKeyInput, options?: RequestOptions): Promise<Types.CreateApiKeyOutput>
@@ -176,6 +178,8 @@ export interface HimringOperationMethods {
   renameEndUserGroup(input: Types.RenameEndUserGroupInput, options?: RequestOptions): Promise<Types.RenameEndUserGroupOutput>
   renameEndUserOrganization(input: Types.RenameEndUserOrganizationInput, options?: RequestOptions): Promise<Types.RenameEndUserOrganizationOutput>
   renameOrganization(input: Types.RenameOrganizationInput, options?: RequestOptions): Promise<Types.RenameOrganizationOutput>
+  requestPasswordReset(input: Types.RequestPasswordResetInput, options?: RequestOptions): Promise<Types.RequestPasswordResetOutput>
+  resetPassword(input: Types.ResetPasswordInput, options?: RequestOptions): Promise<Types.ResetPasswordOutput>
   restoreDatabase(input: Types.RestoreDatabaseInput, options?: RequestOptions): Promise<Types.RestoreDatabaseOutput>
   restoreFile(input: Types.RestoreFileInput, options?: RequestOptions): Promise<Types.RestoreFileOutput>
   restoreIndex(input: Types.RestoreIndexInput, options?: RequestOptions): Promise<Types.RestoreIndexOutput>
@@ -264,6 +268,8 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     compareIndexSearch: (input, options) => call('compare_index_search', input, options),
     completeUpload: (input, options) => call('complete_upload', input, options),
     confirmAuthenticatorReplacement: (input, options) => call('confirm_authenticator_replacement', input, options),
+    confirmCheckout: (input, options) => call('confirm_checkout', input, options),
+    confirmEmail: (input, options) => call('confirm_email', input, options),
     confirmEmailChange: (input, options) => call('confirm_email_change', input, options),
     confirmSecondFactorSetup: (input, options) => call('confirm_second_factor_setup', input, options),
     createApiKey: (input, options) => call('create_api_key', input, options),
@@ -421,6 +427,8 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     renameEndUserGroup: (input, options) => call('rename_end_user_group', input, options),
     renameEndUserOrganization: (input, options) => call('rename_end_user_organization', input, options),
     renameOrganization: (input, options) => call('rename_organization', input, options),
+    requestPasswordReset: (input, options) => call('request_password_reset', input, options),
+    resetPassword: (input, options) => call('reset_password', input, options),
     restoreDatabase: (input, options) => call('restore_database', input, options),
     restoreFile: (input, options) => call('restore_file', input, options),
     restoreIndex: (input, options) => call('restore_index', input, options),

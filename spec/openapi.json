@@ -3585,8 +3585,8 @@
         "tags": [
           "auth"
         ],
-        "summary": "Create an account to join an organization by invitation or request approval to create one. The answer is the same when the email address already has an account.",
-        "description": "Create an account to join an organization by invitation or request approval to create one. The answer is the same when the email address already has an account.\n\nAnyone may call this operation without a credential.",
+        "summary": "Create an account to join an organization by invitation or request approval to create one, and email a confirmation link to the address. Sign-in works once the owner of the address opens the link and confirms it with the password, and Himring refuses disposable email addresses with email_disposable. The answer is the same when the email address already has an account.",
+        "description": "Create an account to join an organization by invitation or request approval to create one, and email a confirmation link to the address. Sign-in works once the owner of the address opens the link and confirms it with the password, and Himring refuses disposable email addresses with email_disposable. The answer is the same when the email address already has an account.\n\nAnyone may call this operation without a credential.",
         "security": [],
         "requestBody": {
           "required": true,
@@ -3605,8 +3605,8 @@
                       },
                       {
                         "kind": "regex",
-                        "expects": "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/",
-                        "message": "Send an email address such as someone@example.com."
+                        "expects": "/^(?:[a-z0-9_'+-]+\\.)*[a-z0-9_'+-]*[a-z0-9_+-]@(?:[a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$/u",
+                        "message": "Send an email address such as someone@example.com, with only English letters, digits, and . _ ' + - before the @."
                       }
                     ]
                   },
@@ -3713,6 +3713,278 @@
         "x-himring-changes-state": true
       }
     },
+    "/v1/auth/confirm-email": {
+      "post": {
+        "operationId": "confirm_email",
+        "tags": [
+          "auth"
+        ],
+        "summary": "Confirm the email address of a new account with the token from the confirmation link and the password of the account. Each link works once and expires after an hour.",
+        "description": "Confirm the email address of a new account with the token from the confirmation link and the password of the account. Each link works once and expires after an hour.\n\nAnyone may call this operation without a credential.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{43}$"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=128",
+                        "message": "Send a password of at most 128 characters."
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "token",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "confirmed": {
+                      "const": true
+                    },
+                    "next_step": {
+                      "const": "sign_in"
+                    }
+                  },
+                  "required": [
+                    "confirmed",
+                    "next_step"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "public",
+        "x-himring-changes-state": true
+      }
+    },
+    "/v1/auth/request-password-reset": {
+      "post": {
+        "operationId": "request_password_reset",
+        "tags": [
+          "auth"
+        ],
+        "summary": "Email a password reset link to an address. The answer is the same whether or not the address has an account, and each account receives one reset email a minute at most.",
+        "description": "Email a password reset link to an address. The answer is the same whether or not the address has an account, and each account receives one reset email a minute at most.\n\nAnyone may call this operation without a credential.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=254",
+                        "message": "Shorten the email address to 254 characters or fewer."
+                      },
+                      {
+                        "kind": "regex",
+                        "expects": "/^(?:[a-z0-9_'+-]+\\.)*[a-z0-9_'+-]*[a-z0-9_+-]@(?:[a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$/u",
+                        "message": "Send an email address such as someone@example.com, with only English letters, digits, and . _ ' + - before the @."
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "email"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "requested": {
+                      "const": true
+                    },
+                    "next_step": {
+                      "const": "check_email"
+                    }
+                  },
+                  "required": [
+                    "requested",
+                    "next_step"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "public",
+        "x-himring-changes-state": true
+      }
+    },
+    "/v1/auth/reset-password": {
+      "post": {
+        "operationId": "reset_password",
+        "tags": [
+          "auth"
+        ],
+        "summary": "Choose a new password with the token from the newest reset link. An account with a second factor also sends a code. The reset signs out every session, and the link works once and expires after an hour.",
+        "description": "Choose a new password with the token from the newest reset link. An account with a second factor also sends a code. The reset signs out every session, and the link works once and expires after an hour.\n\nAnyone may call this operation without a credential.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9]{24}$"
+                  },
+                  "new_password": {
+                    "type": "string",
+                    "maxLength": 128,
+                    "x-himring-rules": [
+                      {
+                        "kind": "min_length",
+                        "expects": ">=12",
+                        "message": "Choose a password of at least 12 characters."
+                      },
+                      {
+                        "kind": "max_length",
+                        "expects": "<=128",
+                        "message": "Choose a password of at most 128 characters."
+                      }
+                    ]
+                  },
+                  "code": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "x-himring-rules": [
+                          {
+                            "kind": "regex",
+                            "expects": "/^\\d{6}$/",
+                            "message": "Send the six digits that your authenticator app shows."
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "x-himring-rules": [
+                          {
+                            "kind": "regex",
+                            "expects": "/^[A-Za-z0-9-]{8,32}$/",
+                            "message": "Send one of the backup codes exactly as Himring showed it."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "token",
+                  "new_password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "reset": {
+                      "const": true
+                    },
+                    "next_step": {
+                      "const": "sign_in"
+                    }
+                  },
+                  "required": [
+                    "reset",
+                    "next_step"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "public",
+        "x-himring-changes-state": true
+      }
+    },
     "/v1/auth/sign-in": {
       "post": {
         "operationId": "sign_in",
@@ -3739,8 +4011,8 @@
                       },
                       {
                         "kind": "regex",
-                        "expects": "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/",
-                        "message": "Send an email address such as someone@example.com."
+                        "expects": "/^(?:[a-z0-9_'+-]+\\.)*[a-z0-9_'+-]*[a-z0-9_+-]@(?:[a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$/u",
+                        "message": "Send an email address such as someone@example.com, with only English letters, digits, and . _ ' + - before the @."
                       }
                     ]
                   },
@@ -6955,8 +7227,8 @@
         "tags": [
           "databases"
         ],
-        "summary": "Start a compaction of a database, which rebuilds its file without the space that deleted rows left behind. Writes to the database wait while it works, and the compaction field of the database shows its progress. Himring runs one compaction for each database in an hour.",
-        "description": "Start a compaction of a database, which rebuilds its file without the space that deleted rows left behind. Writes to the database wait while it works, and the compaction field of the database shows its progress. Himring runs one compaction for each database in an hour.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "summary": "Start a compaction of a database, which rebuilds its file without the space that deleted rows left behind and keeps every row. The database keeps answering reads and writes while it works, and the compaction field of the database shows its progress. Himring runs one compaction for each database in an hour.",
+        "description": "Start a compaction of a database, which rebuilds its file without the space that deleted rows left behind and keeps every row. The database keeps answering reads and writes while it works, and the compaction field of the database shows its progress. Himring runs one compaction for each database in an hour.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
         "security": [
           {
             "api_key": []
@@ -77618,6 +77890,13 @@
           "sign_in_failed",
           "account_email_failed",
           "account_change_invalid",
+          "email_disposable",
+          "email_not_confirmed",
+          "email_confirmation_expired",
+          "confirmation_email_failed",
+          "password_reset_invalid",
+          "second_factor_required",
+          "disposable_email_domain_not_found",
           "email_unavailable",
           "photo_invalid",
           "password_wrong",
@@ -77855,6 +78134,7 @@
           "billing_provider_unavailable",
           "payment_method_required",
           "payment_declined",
+          "checkout_in_progress",
           "pricing_tier_change_in_progress",
           "sandbox_allowances_exceeded",
           "pricing_tier_change_needs_payment",
@@ -77992,6 +78272,34 @@
           "account_change_invalid": {
             "status": 400,
             "message": "Check the confirmation codes or start the change again."
+          },
+          "email_disposable": {
+            "status": 422,
+            "message": "Himring accepts no disposable email address. Use an address that you keep, such as your work email."
+          },
+          "email_not_confirmed": {
+            "status": 403,
+            "message": "Confirm your email address before you sign in. Open the link in the newest confirmation email that Himring sent to this address."
+          },
+          "email_confirmation_expired": {
+            "status": 410,
+            "message": "The confirmation link has expired, was already used, or took five wrong passwords. Sign in to get a new link."
+          },
+          "confirmation_email_failed": {
+            "status": 503,
+            "message": "Himring could not send the confirmation email. Sign in again in a minute to get a new link."
+          },
+          "password_reset_invalid": {
+            "status": 410,
+            "message": "The reset link has expired, was already used, or a newer reset email replaced it. Ask for a new link from the sign-in page."
+          },
+          "second_factor_required": {
+            "status": 401,
+            "message": "This account has a second factor. Send a code from your authenticator app, or one of your backup codes."
+          },
+          "disposable_email_domain_not_found": {
+            "status": 404,
+            "message": "Himring holds no staff rule for this domain. List the rules to see the domains that have one."
           },
           "email_unavailable": {
             "status": 409,
@@ -78727,7 +79035,7 @@
           },
           "database_changed_since_proposal": {
             "status": 409,
-            "message": "Another migration reached the database after the proposal read its schema, so Himring left the database alone. Ask propose_database_change again."
+            "message": "Another migration reached the database after you read the expected_migration_version that this migration sent, so Himring left the database alone. Read the schema again, check that the migration fits it, and send the migration again with the new migration_version, or ask propose_database_change again for a proposed change."
           },
           "database_assistant_unavailable": {
             "status": 503,
@@ -78940,6 +79248,10 @@
           "payment_declined": {
             "status": 402,
             "message": "The bank declined the saved payment method. Add another one with start_payment_setup, then send the request again."
+          },
+          "checkout_in_progress": {
+            "status": 409,
+            "message": "A payment for this organization is still going through at the billing provider. Wait until the billing page shows the new plan, then change the pricing tier."
           },
           "pricing_tier_change_in_progress": {
             "status": 409,

@@ -138,6 +138,22 @@ func (c *Client) ConfirmAuthenticatorReplacement(ctx context.Context, input Conf
 	return &output, nil
 }
 
+func (c *Client) ConfirmCheckout(ctx context.Context, input ConfirmCheckoutInput, options ...RequestOption) (*ConfirmCheckoutOutput, error) {
+	var output ConfirmCheckoutOutput
+	if err := c.callOperation(ctx, "confirm_checkout", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) ConfirmEmail(ctx context.Context, input ConfirmEmailInput, options ...RequestOption) (*ConfirmEmailOutput, error) {
+	var output ConfirmEmailOutput
+	if err := c.callOperation(ctx, "confirm_email", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) ConfirmEmailChange(ctx context.Context, input ConfirmEmailChangeInput, options ...RequestOption) (*ConfirmEmailChangeOutput, error) {
 	var output ConfirmEmailChangeOutput
 	if err := c.callOperation(ctx, "confirm_email_change", input, nil, &output, options); err != nil {
@@ -1373,6 +1389,22 @@ func (c *Client) RenameEndUserOrganization(ctx context.Context, input RenameEndU
 func (c *Client) RenameOrganization(ctx context.Context, input RenameOrganizationInput, options ...RequestOption) (*RenameOrganizationOutput, error) {
 	var output RenameOrganizationOutput
 	if err := c.callOperation(ctx, "rename_organization", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) RequestPasswordReset(ctx context.Context, input RequestPasswordResetInput, options ...RequestOption) (*RequestPasswordResetOutput, error) {
+	var output RequestPasswordResetOutput
+	if err := c.callOperation(ctx, "request_password_reset", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) ResetPassword(ctx context.Context, input ResetPasswordInput, options ...RequestOption) (*ResetPasswordOutput, error) {
+	var output ResetPasswordOutput
+	if err := c.callOperation(ctx, "reset_password", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
