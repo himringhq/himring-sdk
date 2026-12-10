@@ -1,6 +1,6 @@
 [project]
 name = "himring"
-version = "0.2.0"
+version = "0.3.0"
 description = "The Python SDK of the Himring API, which lets AI agents answer from what a business knows."
 readme = "README.md"
 requires-python = ">=3.10"
