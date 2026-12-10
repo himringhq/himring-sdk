@@ -13,7 +13,8 @@ use crate::types::{
     ChangeTableColumnsOutput, CheckTableImportInput, CheckTableImportOutput, CompactDatabaseInput,
     CompactDatabaseOutput, CompareIndexSearchInput, CompareIndexSearchOutput, CompleteUploadInput,
     CompleteUploadOutput, ConfirmAuthenticatorReplacementInput,
-    ConfirmAuthenticatorReplacementOutput, ConfirmEmailChangeInput, ConfirmEmailChangeOutput,
+    ConfirmAuthenticatorReplacementOutput, ConfirmCheckoutInput, ConfirmCheckoutOutput,
+    ConfirmEmailChangeInput, ConfirmEmailChangeOutput, ConfirmEmailInput, ConfirmEmailOutput,
     ConfirmSecondFactorSetupInput, ConfirmSecondFactorSetupOutput, CreateApiKeyInput,
     CreateApiKeyOutput, CreateCorrectionInput, CreateCorrectionOutput, CreateDatabaseInput,
     CreateDatabaseOutput, CreateEndUserGroupInput, CreateEndUserGroupOutput, CreateEndUserInput,
@@ -99,6 +100,7 @@ use crate::types::{
     RemoveProjectCustomerKeyOutput, RemoveUnitCapInput, RemoveUnitCapOutput,
     RenameEndUserGroupInput, RenameEndUserGroupOutput, RenameEndUserOrganizationInput,
     RenameEndUserOrganizationOutput, RenameOrganizationInput, RenameOrganizationOutput,
+    RequestPasswordResetInput, RequestPasswordResetOutput, ResetPasswordInput, ResetPasswordOutput,
     RestoreDatabaseInput, RestoreDatabaseOutput, RestoreFileInput, RestoreFileOutput,
     RestoreIndexInput, RestoreIndexOutput, RestoreIndexSnapshotInput, RestoreIndexSnapshotOutput,
     RestoreKnowledgeBaseInput, RestoreKnowledgeBaseOutput, RestoreMemoryInput, RestoreMemoryOutput,
@@ -249,6 +251,17 @@ impl Himring {
         input: ConfirmAuthenticatorReplacementInput,
     ) -> OperationCall<'_, ConfirmAuthenticatorReplacementOutput> {
         OperationCall::new(self, "confirm_authenticator_replacement", &input)
+    }
+
+    pub fn confirm_checkout(
+        &self,
+        input: ConfirmCheckoutInput,
+    ) -> OperationCall<'_, ConfirmCheckoutOutput> {
+        OperationCall::new(self, "confirm_checkout", &input)
+    }
+
+    pub fn confirm_email(&self, input: ConfirmEmailInput) -> OperationCall<'_, ConfirmEmailOutput> {
+        OperationCall::new(self, "confirm_email", &input)
     }
 
     pub fn confirm_email_change(
@@ -1232,6 +1245,20 @@ impl Himring {
         input: RenameOrganizationInput,
     ) -> OperationCall<'_, RenameOrganizationOutput> {
         OperationCall::new(self, "rename_organization", &input)
+    }
+
+    pub fn request_password_reset(
+        &self,
+        input: RequestPasswordResetInput,
+    ) -> OperationCall<'_, RequestPasswordResetOutput> {
+        OperationCall::new(self, "request_password_reset", &input)
+    }
+
+    pub fn reset_password(
+        &self,
+        input: ResetPasswordInput,
+    ) -> OperationCall<'_, ResetPasswordOutput> {
+        OperationCall::new(self, "reset_password", &input)
     }
 
     pub fn restore_database(

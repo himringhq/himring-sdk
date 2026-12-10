@@ -2952,6 +2952,7 @@ pub struct ChangePricingTierOutputBilling {
     pub payment_state: ChangePricingTierOutputBillingPaymentState,
     pub payment_methods: Vec<ChangePricingTierOutputBillingPaymentMethodsItem>,
     pub has_payment_method: bool,
+    pub payment_setup_starts_subscription: bool,
     pub period: String,
     pub spend_budget_usd: f64,
     pub spent_usd: f64,
@@ -5625,6 +5626,396 @@ impl ConfirmAuthenticatorReplacementInput {
 pub struct ConfirmAuthenticatorReplacementOutput {
     #[serde(deserialize_with = "crate::serde_fields::boolean_constant::<_, _, true>")]
     pub saved: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutInput {
+    pub organization_id: String,
+    pub checkout_id: String,
+}
+impl ConfirmCheckoutInput {
+    #[must_use]
+    pub fn new(organization_id: impl Into<String>, checkout_id: impl Into<String>) -> Self {
+        Self {
+            organization_id: organization_id.into(),
+            checkout_id: checkout_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingPricingTier {
+        Sandbox => "sandbox",
+        Pro => "pro",
+        Team => "team",
+        Enterprise => "enterprise",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingBillingInterval {
+        Month => "month",
+        Year => "year",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingPaymentState {
+        Current => "current",
+        AwaitingFirstPayment => "awaiting_first_payment",
+        ChargeFailed => "charge_failed",
+        Suspended => "suspended",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingPaymentMethodsItem {
+        Card => "card",
+        AchDebit => "ach_debit",
+        BankTransfer => "bank_transfer",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutOutputBillingSelfServePricesPro {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutOutputBillingSelfServePricesTeam {
+    pub monthly_minimum_usd: f64,
+    pub annual_fee_usd: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutOutputBillingSelfServePrices {
+    pub pro: ConfirmCheckoutOutputBillingSelfServePricesPro,
+    pub team: ConfirmCheckoutOutputBillingSelfServePricesTeam,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutOutputBillingFeeWaiver {
+    pub months: f64,
+    pub starts_at: String,
+    pub ends_at: String,
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingUnitCapsItemUnit {
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingUnitCapsItemAction {
+        Stop => "stop",
+        Alert => "alert",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutOutputBillingUnitCapsItem {
+    pub unit: ConfirmCheckoutOutputBillingUnitCapsItemUnit,
+    pub monthly_limit: f64,
+    pub action: ConfirmCheckoutOutputBillingUnitCapsItemAction,
+    pub used: f64,
+    pub alerted_percent: f64,
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingSandboxOveragesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingSandboxOveragesItemMeasure {
+        Count => "count",
+        Bytes => "bytes",
+        Documents => "documents",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutOutputBillingSandboxOveragesItem {
+    pub allowance: ConfirmCheckoutOutputBillingSandboxOveragesItemAllowance,
+    pub measure: ConfirmCheckoutOutputBillingSandboxOveragesItemMeasure,
+    pub used: f64,
+    pub limit: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub resource_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub name: Option<String>,
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingAllowancesItemAllowance {
+        Projects => "projects",
+        Members => "members",
+        Databases => "databases",
+        Indexes => "indexes",
+        KnowledgeBases => "knowledge_bases",
+        Memories => "memories",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutOutputBillingAllowancesItem {
+    pub allowance: ConfirmCheckoutOutputBillingAllowancesItemAllowance,
+    pub count: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub bytes: Option<f64>,
+    pub used: f64,
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingHeldWorkItemProduct {
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingHeldWorkItemWaitsOn {
+        SpendBudget => "spend_budget",
+        Payment => "payment",
+        SandboxAllowance => "sandbox_allowance",
+        DatabaseRowsRead => "database_rows_read",
+        DatabaseRowsWritten => "database_rows_written",
+        DatabaseOpenHours => "database_open_hours",
+        DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseInternetBytes => "database_internet_bytes",
+        DatabaseChangeProposals => "database_change_proposals",
+        SearchSearches => "search_searches",
+        SearchDocumentsWritten => "search_documents_written",
+        SearchOpenHours => "search_open_hours",
+        SearchStorageByteMonths => "search_storage_byte_months",
+        SearchDocumentMicromonths => "search_document_micromonths",
+        KnowledgeBasePagesParsed => "knowledge_base_pages_parsed",
+        KnowledgeBaseRecordingMinutes => "knowledge_base_recording_minutes",
+        KnowledgeBaseSearches => "knowledge_base_searches",
+        KnowledgeBaseWrittenAnswers => "knowledge_base_written_answers",
+        KnowledgeBaseScoringRuns => "knowledge_base_scoring_runs",
+        KnowledgeBaseStorageByteMonths => "knowledge_base_storage_byte_months",
+        KnowledgeBaseOriginalFileByteMonths => "knowledge_base_original_file_byte_months",
+        KnowledgeBaseChunksEmbedded => "knowledge_base_chunks_embedded",
+        MemoryMessagesSorted => "memory_messages_sorted",
+        MemoryMemoriesStored => "memory_memories_stored",
+        MemoryRecalls => "memory_recalls",
+        MemoryRawMessages => "memory_raw_messages",
+        MemoryMemoriesEmbedded => "memory_memories_embedded",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutOutputBillingHeldWorkItem {
+    pub knowledge_base_id: String,
+    pub project_id: String,
+    pub product: ConfirmCheckoutOutputBillingHeldWorkItemProduct,
+    pub name: String,
+    pub waits_on: ConfirmCheckoutOutputBillingHeldWorkItemWaitsOn,
+    pub held_at: String,
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingIdleResourcesItemKind {
+        Database => "database",
+        Index => "index",
+        KnowledgeBase => "knowledge_base",
+        Memory => "memory",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutOutputBillingIdleResourcesItem {
+    pub resource_id: String,
+    pub kind: ConfirmCheckoutOutputBillingIdleResourcesItemKind,
+    pub project_id: String,
+    pub name: String,
+    pub paused_at: String,
+    pub deletes_at: String,
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingEntitlementsRegions {
+        UsOnly => "us_only",
+        EveryRegion => "every_region",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingEntitlementsSupport {
+        Community => "community",
+        Email => "email",
+        PriorityEmail => "priority_email",
+        AroundTheClock => "around_the_clock",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutOutputBillingEntitlements {
+    pub regions: ConfirmCheckoutOutputBillingEntitlementsRegions,
+    pub replicas: bool,
+    pub pauses_idle_resources: bool,
+    pub support: ConfirmCheckoutOutputBillingEntitlementsSupport,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub member_limit: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_limit: Option<f64>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutOutputBilling {
+    pub pricing_tier: ConfirmCheckoutOutputBillingPricingTier,
+    pub billing_interval: ConfirmCheckoutOutputBillingBillingInterval,
+    pub payment_state: ConfirmCheckoutOutputBillingPaymentState,
+    pub payment_methods: Vec<ConfirmCheckoutOutputBillingPaymentMethodsItem>,
+    pub has_payment_method: bool,
+    pub payment_setup_starts_subscription: bool,
+    pub period: String,
+    pub spend_budget_usd: f64,
+    pub spent_usd: f64,
+    pub held_usd: f64,
+    pub monthly_minimum_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub annual_fee_usd: Option<f64>,
+    pub self_serve_prices: ConfirmCheckoutOutputBillingSelfServePrices,
+    pub paid_usd: f64,
+    pub credit_usd: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub mid_month_threshold_usd: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fee_waiver: Option<ConfirmCheckoutOutputBillingFeeWaiver>,
+    pub unit_caps: Vec<ConfirmCheckoutOutputBillingUnitCapsItem>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub sandbox_overages: Option<Vec<ConfirmCheckoutOutputBillingSandboxOveragesItem>>,
+    pub allowances: Vec<ConfirmCheckoutOutputBillingAllowancesItem>,
+    pub held_work: Vec<ConfirmCheckoutOutputBillingHeldWorkItem>,
+    pub idle_resources: Vec<ConfirmCheckoutOutputBillingIdleResourcesItem>,
+    pub entitlements: ConfirmCheckoutOutputBillingEntitlements,
+}
+
+crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputConfirmation {
+        PlanActive => "plan_active",
+        PaymentReceived => "payment_received",
+        PaymentNotReceived => "payment_not_received",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutOutput {
+    pub billing: ConfirmCheckoutOutputBilling,
+    pub confirmation: ConfirmCheckoutOutputConfirmation,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmEmailInput {
+    pub token: String,
+    pub password: String,
+}
+impl ConfirmEmailInput {
+    #[must_use]
+    pub fn new(token: impl Into<String>, password: impl Into<String>) -> Self {
+        Self {
+            token: token.into(),
+            password: password.into(),
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum ConfirmEmailOutputNextStep {
+    #[default]
+    #[serde(rename = "sign_in")]
+    SignIn,
+}
+impl ConfirmEmailOutputNextStep {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::SignIn => "sign_in",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmEmailOutput {
+    #[serde(deserialize_with = "crate::serde_fields::boolean_constant::<_, _, true>")]
+    pub confirmed: bool,
+    pub next_step: ConfirmEmailOutputNextStep,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -15758,6 +16149,7 @@ pub struct GetBillingOutputBilling {
     pub payment_state: GetBillingOutputBillingPaymentState,
     pub payment_methods: Vec<GetBillingOutputBillingPaymentMethodsItem>,
     pub has_payment_method: bool,
+    pub payment_setup_starts_subscription: bool,
     pub period: String,
     pub spend_budget_usd: f64,
     pub spent_usd: f64,
@@ -38046,6 +38438,7 @@ pub struct RemoveUnitCapOutputBilling {
     pub payment_state: RemoveUnitCapOutputBillingPaymentState,
     pub payment_methods: Vec<RemoveUnitCapOutputBillingPaymentMethodsItem>,
     pub has_payment_method: bool,
+    pub payment_setup_starts_subscription: bool,
     pub period: String,
     pub spend_budget_usd: f64,
     pub spent_usd: f64,
@@ -38204,6 +38597,96 @@ pub struct RenameOrganizationOutput {
     pub created_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub deleted_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RequestPasswordResetInput {
+    pub email: String,
+}
+impl RequestPasswordResetInput {
+    #[must_use]
+    pub fn new(email: impl Into<String>) -> Self {
+        Self {
+            email: email.into(),
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum RequestPasswordResetOutputNextStep {
+    #[default]
+    #[serde(rename = "check_email")]
+    CheckEmail,
+}
+impl RequestPasswordResetOutputNextStep {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::CheckEmail => "check_email",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RequestPasswordResetOutput {
+    #[serde(deserialize_with = "crate::serde_fields::boolean_constant::<_, _, true>")]
+    pub requested: bool,
+    pub next_step: RequestPasswordResetOutputNextStep,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResetPasswordInput {
+    pub token: String,
+    pub new_password: String,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub code: Option<String>,
+}
+impl ResetPasswordInput {
+    #[must_use]
+    pub fn new(token: impl Into<String>, new_password: impl Into<String>) -> Self {
+        Self {
+            token: token.into(),
+            new_password: new_password.into(),
+            code: None,
+        }
+    }
+    #[must_use]
+    pub fn code(mut self, value: impl Into<String>) -> Self {
+        self.code = Some(value.into());
+        self
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum ResetPasswordOutputNextStep {
+    #[default]
+    #[serde(rename = "sign_in")]
+    SignIn,
+}
+impl ResetPasswordOutputNextStep {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::SignIn => "sign_in",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResetPasswordOutput {
+    #[serde(deserialize_with = "crate::serde_fields::boolean_constant::<_, _, true>")]
+    pub reset: bool,
+    pub next_step: ResetPasswordOutputNextStep,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -39303,6 +39786,7 @@ pub struct ResumeIdleResourceOutputBilling {
     pub payment_state: ResumeIdleResourceOutputBillingPaymentState,
     pub payment_methods: Vec<ResumeIdleResourceOutputBillingPaymentMethodsItem>,
     pub has_payment_method: bool,
+    pub payment_setup_starts_subscription: bool,
     pub period: String,
     pub spend_budget_usd: f64,
     pub spent_usd: f64,
@@ -42853,6 +43337,7 @@ pub struct SetSpendBudgetOutputBilling {
     pub payment_state: SetSpendBudgetOutputBillingPaymentState,
     pub payment_methods: Vec<SetSpendBudgetOutputBillingPaymentMethodsItem>,
     pub has_payment_method: bool,
+    pub payment_setup_starts_subscription: bool,
     pub period: String,
     pub spend_budget_usd: f64,
     pub spent_usd: f64,
@@ -43303,6 +43788,7 @@ pub struct SetUnitCapOutputBilling {
     pub payment_state: SetUnitCapOutputBillingPaymentState,
     pub payment_methods: Vec<SetUnitCapOutputBillingPaymentMethodsItem>,
     pub has_payment_method: bool,
+    pub payment_setup_starts_subscription: bool,
     pub period: String,
     pub spend_budget_usd: f64,
     pub spent_usd: f64,
@@ -45269,11 +45755,35 @@ impl StartPaymentSetupInputPricingTier {
     }
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum StartPaymentSetupInputBillingInterval {
+    #[serde(rename = "month")]
+    Month,
+    #[serde(rename = "year")]
+    Year,
+}
+impl StartPaymentSetupInputBillingInterval {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Month => "month",
+            Self::Year => "year",
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct StartPaymentSetupInput {
     pub organization_id: String,
     pub pricing_tier: StartPaymentSetupInputPricingTier,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub billing_interval: Option<StartPaymentSetupInputBillingInterval>,
 }
 impl StartPaymentSetupInput {
     #[must_use]
@@ -45284,7 +45794,13 @@ impl StartPaymentSetupInput {
         Self {
             organization_id: organization_id.into(),
             pricing_tier: pricing_tier,
+            billing_interval: None,
         }
+    }
+    #[must_use]
+    pub fn billing_interval(mut self, value: StartPaymentSetupInputBillingInterval) -> Self {
+        self.billing_interval = Some(value);
+        self
     }
 }
 

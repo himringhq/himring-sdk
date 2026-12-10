@@ -388,6 +388,40 @@ pub static OPERATIONS: &[OperationDescription] = &[
         },
     },
     OperationDescription {
+        operation_id: "confirm_checkout",
+        method: HttpMethod::Post,
+        path: "/v1/organizations/{organization_id}/billing/checkout-confirmation",
+        path_parameters: &["organization_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::Json,
+        body_fields: &["checkout_id"],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "confirm_email",
+        method: HttpMethod::Post,
+        path: "/v1/auth/confirm-email",
+        path_parameters: &[],
+        query_parameters: &[],
+        body_kind: BodyKind::Json,
+        body_fields: &["token", "password"],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
         operation_id: "confirm_email_change",
         method: HttpMethod::Post,
         path: "/v1/account/email/confirm",
@@ -3315,6 +3349,40 @@ pub static OPERATIONS: &[OperationDescription] = &[
         },
     },
     OperationDescription {
+        operation_id: "request_password_reset",
+        method: HttpMethod::Post,
+        path: "/v1/auth/request-password-reset",
+        path_parameters: &[],
+        query_parameters: &[],
+        body_kind: BodyKind::Json,
+        body_fields: &["email"],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "reset_password",
+        method: HttpMethod::Post,
+        path: "/v1/auth/reset-password",
+        path_parameters: &[],
+        query_parameters: &[],
+        body_kind: BodyKind::Json,
+        body_fields: &["token", "new_password", "code"],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
         operation_id: "restore_database",
         method: HttpMethod::Post,
         path: "/v1/projects/{project_id}/databases/{database_id}/restore",
@@ -4181,7 +4249,7 @@ pub static OPERATIONS: &[OperationDescription] = &[
         path_parameters: &["organization_id"],
         query_parameters: &[],
         body_kind: BodyKind::Json,
-        body_fields: &["pricing_tier"],
+        body_fields: &["pricing_tier", "billing_interval"],
         maximum_body_bytes: None,
         nullable_fields: &[],
         response: ResponseDescription {
@@ -4593,11 +4661,13 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("challenge_invalid", 401),
     ("change_proposal_too_large_for_tier", 403),
     ("checked_knowledge_bases_over_limit", 422),
+    ("checkout_in_progress", 409),
     ("column_change_invalid", 400),
     ("column_change_refused", 409),
     ("column_change_rows_fail", 409),
     ("column_name_taken", 409),
     ("column_not_found", 400),
+    ("confirmation_email_failed", 503),
     ("control_database_unavailable", 503),
     ("correction_decided", 409),
     ("correction_kinds_clash", 422),
@@ -4645,6 +4715,10 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("device_not_found", 404),
     ("device_sync_reset_required", 403),
     ("device_sync_revocation_pending", 503),
+    ("disposable_email_domain_not_found", 404),
+    ("email_confirmation_expired", 410),
+    ("email_disposable", 422),
+    ("email_not_confirmed", 403),
     ("email_unavailable", 409),
     ("embedding_unavailable", 503),
     ("end_user_group_not_found", 404),
@@ -4739,6 +4813,7 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("passage_already_confirmed", 409),
     ("passage_choice_invalid", 422),
     ("passage_not_found", 422),
+    ("password_reset_invalid", 410),
     ("password_wrong", 401),
     ("payload_too_large", 413),
     ("payment_declined", 402),
@@ -4773,6 +4848,7 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("search_timed_out", 503),
     ("second_factor_already_enabled", 409),
     ("second_factor_invalid", 401),
+    ("second_factor_required", 401),
     ("second_factor_setup_not_started", 409),
     ("second_factor_setup_required", 403),
     ("session_required", 403),
@@ -4955,6 +5031,10 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
         "A Memory checks at most 10 knowledge bases while it sorts. Shorten checked_knowledge_base_ids to the ones whose files matter most.",
     ),
     (
+        "checkout_in_progress",
+        "A payment for this organization is still going through at the billing provider. Wait until the billing page shows the new plan, then change the pricing tier.",
+    ),
+    (
         "column_change_invalid",
         "The changes contradict each other or the table, such as two changes to one column. The contradiction is in details. Correct the changes and send them again.",
     ),
@@ -4973,6 +5053,10 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     (
         "column_not_found",
         "The table has no column with a name that the request gives. The missing name is in details. Read the columns with list_database_tables.",
+    ),
+    (
+        "confirmation_email_failed",
+        "Himring could not send the confirmation email. Sign in again in a minute to get a new link.",
     ),
     (
         "control_database_unavailable",
@@ -5056,7 +5140,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "database_changed_since_proposal",
-        "Another migration reached the database after the proposal read its schema, so Himring left the database alone. Ask propose_database_change again.",
+        "Another migration reached the database after you read the expected_migration_version that this migration sent, so Himring left the database alone. Read the schema again, check that the migration fits it, and send the migration again with the new migration_version, or ask propose_database_change again for a proposed change.",
     ),
     (
         "database_compaction_disk_short",
@@ -5158,6 +5242,22 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     (
         "device_sync_revocation_pending",
         "Himring withdrew the grants and is waiting for the open feeds to close. Retry the revocation to confirm.",
+    ),
+    (
+        "disposable_email_domain_not_found",
+        "Himring holds no staff rule for this domain. List the rules to see the domains that have one.",
+    ),
+    (
+        "email_confirmation_expired",
+        "The confirmation link has expired, was already used, or took five wrong passwords. Sign in to get a new link.",
+    ),
+    (
+        "email_disposable",
+        "Himring accepts no disposable email address. Use an address that you keep, such as your work email.",
+    ),
+    (
+        "email_not_confirmed",
+        "Confirm your email address before you sign in. Open the link in the newest confirmation email that Himring sent to this address.",
     ),
     ("email_unavailable", "Choose a different email address."),
     (
@@ -5524,6 +5624,10 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
         "Himring found no passage at that place in a current version of a live file. Give a chunk that search returned, or a block range of the current version.",
     ),
     (
+        "password_reset_invalid",
+        "The reset link has expired, was already used, or a newer reset email replaced it. Ask for a new link from the sign-in page.",
+    ),
+    (
         "password_wrong",
         "The password is wrong. Send the password of your account.",
     ),
@@ -5655,6 +5759,10 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     (
         "second_factor_invalid",
         "The code is wrong or expired. Send the code that your authenticator app shows now.",
+    ),
+    (
+        "second_factor_required",
+        "This account has a second factor. Send a code from your authenticator app, or one of your backup codes.",
     ),
     (
         "second_factor_setup_not_started",

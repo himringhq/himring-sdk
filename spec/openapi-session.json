@@ -500,8 +500,8 @@
                       },
                       {
                         "kind": "regex",
-                        "expects": "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/",
-                        "message": "Send an email address such as someone@example.com."
+                        "expects": "/^(?:[a-z0-9_'+-]+\\.)*[a-z0-9_'+-]*[a-z0-9_+-]@(?:[a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$/u",
+                        "message": "Send an email address such as someone@example.com, with only English letters, digits, and . _ ' + - before the @."
                       }
                     ]
                   }
@@ -2582,6 +2582,10 @@
                         "has_payment_method": {
                           "type": "boolean"
                         },
+                        "payment_setup_starts_subscription": {
+                          "type": "boolean",
+                          "description": "Whether the billing provider's payment form takes the first payment and starts the paid tier, so that no separate move follows it."
+                        },
                         "period": {
                           "type": "string"
                         },
@@ -3043,6 +3047,7 @@
                         "payment_state",
                         "payment_methods",
                         "has_payment_method",
+                        "payment_setup_starts_subscription",
                         "period",
                         "spend_budget_usd",
                         "spent_usd",
@@ -3188,6 +3193,10 @@
                         "has_payment_method": {
                           "type": "boolean"
                         },
+                        "payment_setup_starts_subscription": {
+                          "type": "boolean",
+                          "description": "Whether the billing provider's payment form takes the first payment and starts the paid tier, so that no separate move follows it."
+                        },
                         "period": {
                           "type": "string"
                         },
@@ -3649,6 +3658,7 @@
                         "payment_state",
                         "payment_methods",
                         "has_payment_method",
+                        "payment_setup_starts_subscription",
                         "period",
                         "spend_budget_usd",
                         "spent_usd",
@@ -3826,6 +3836,10 @@
                         "has_payment_method": {
                           "type": "boolean"
                         },
+                        "payment_setup_starts_subscription": {
+                          "type": "boolean",
+                          "description": "Whether the billing provider's payment form takes the first payment and starts the paid tier, so that no separate move follows it."
+                        },
                         "period": {
                           "type": "string"
                         },
@@ -4287,6 +4301,7 @@
                         "payment_state",
                         "payment_methods",
                         "has_payment_method",
+                        "payment_setup_starts_subscription",
                         "period",
                         "spend_budget_usd",
                         "spent_usd",
@@ -4440,6 +4455,10 @@
                         "has_payment_method": {
                           "type": "boolean"
                         },
+                        "payment_setup_starts_subscription": {
+                          "type": "boolean",
+                          "description": "Whether the billing provider's payment form takes the first payment and starts the paid tier, so that no separate move follows it."
+                        },
                         "period": {
                           "type": "string"
                         },
@@ -4901,6 +4920,7 @@
                         "payment_state",
                         "payment_methods",
                         "has_payment_method",
+                        "payment_setup_starts_subscription",
                         "period",
                         "spend_budget_usd",
                         "spent_usd",
@@ -5051,6 +5071,10 @@
                         "has_payment_method": {
                           "type": "boolean"
                         },
+                        "payment_setup_starts_subscription": {
+                          "type": "boolean",
+                          "description": "Whether the billing provider's payment form takes the first payment and starts the paid tier, so that no separate move follows it."
+                        },
                         "period": {
                           "type": "string"
                         },
@@ -5512,6 +5536,7 @@
                         "payment_state",
                         "payment_methods",
                         "has_payment_method",
+                        "payment_setup_starts_subscription",
                         "period",
                         "spend_budget_usd",
                         "spent_usd",
@@ -5559,8 +5584,8 @@
         "tags": [
           "organizations"
         ],
-        "summary": "Open the billing provider's secure form, where you enter a card or bank account for a paid pricing tier, so that the payment details never reach Himring.",
-        "description": "Open the billing provider's secure form, where you enter a card or bank account for a paid pricing tier, so that the payment details never reach Himring.\n\nAn owner of this organization with a verified second factor may call this operation.",
+        "summary": "Open the billing provider's secure form, where you enter a card or bank account for a paid pricing tier, so that the payment details never reach Himring. When the provider takes the first payment in that form, the billing interval sets whether that payment covers a month or a year.",
+        "description": "Open the billing provider's secure form, where you enter a card or bank account for a paid pricing tier, so that the payment details never reach Himring. When the provider takes the first payment in that form, the billing interval sets whether that payment covers a month or a year.\n\nAn owner of this organization with a verified second factor may call this operation.",
         "security": [
           {
             "session_token": []
@@ -5589,6 +5614,13 @@
                       "pro",
                       "team",
                       "enterprise"
+                    ],
+                    "type": "string"
+                  },
+                  "billing_interval": {
+                    "enum": [
+                      "month",
+                      "year"
                     ],
                     "type": "string"
                   }
@@ -5633,6 +5665,626 @@
         },
         "x-himring-cli": {
           "command": "billing pay"
+        },
+        "x-himring-mcp": false,
+        "x-himring-access": "organization_owner",
+        "x-himring-changes-state": true
+      }
+    },
+    "/v1/organizations/{organization_id}/billing/checkout-confirmation": {
+      "post": {
+        "operationId": "confirm_checkout",
+        "tags": [
+          "organizations"
+        ],
+        "summary": "Check a checkout from start_payment_setup with the billing provider, and move the organization to the plan that it paid for. The confirmation reads plan_active once the move is done, payment_received while the provider is still settling the payment, and payment_not_received when the checkout took no payment. Send it again for the same checkout as often as you need, because a move that already happened isn't repeated.",
+        "description": "Check a checkout from start_payment_setup with the billing provider, and move the organization to the plan that it paid for. The confirmation reads plan_active once the move is done, payment_received while the provider is still settling the payment, and payment_not_received when the checkout took no payment. Send it again for the same checkout as often as you need, because a move that already happened isn't repeated.\n\nAn owner of this organization with a verified second factor may call this operation.",
+        "security": [
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^org_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "checkout_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=200"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "checkout_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "billing": {
+                      "type": "object",
+                      "properties": {
+                        "pricing_tier": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "sandbox",
+                            "pro",
+                            "team",
+                            "enterprise"
+                          ]
+                        },
+                        "billing_interval": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "month",
+                            "year"
+                          ]
+                        },
+                        "payment_state": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "current",
+                            "awaiting_first_payment",
+                            "charge_failed",
+                            "suspended"
+                          ]
+                        },
+                        "payment_methods": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "card",
+                              "ach_debit",
+                              "bank_transfer"
+                            ]
+                          }
+                        },
+                        "has_payment_method": {
+                          "type": "boolean"
+                        },
+                        "payment_setup_starts_subscription": {
+                          "type": "boolean",
+                          "description": "Whether the billing provider's payment form takes the first payment and starts the paid tier, so that no separate move follows it."
+                        },
+                        "period": {
+                          "type": "string"
+                        },
+                        "spend_budget_usd": {
+                          "type": "number"
+                        },
+                        "spent_usd": {
+                          "type": "number"
+                        },
+                        "held_usd": {
+                          "type": "number"
+                        },
+                        "monthly_minimum_usd": {
+                          "type": "number"
+                        },
+                        "annual_fee_usd": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "self_serve_prices": {
+                          "type": "object",
+                          "properties": {
+                            "pro": {
+                              "type": "object",
+                              "properties": {
+                                "monthly_minimum_usd": {
+                                  "type": "number"
+                                },
+                                "annual_fee_usd": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "monthly_minimum_usd",
+                                "annual_fee_usd"
+                              ]
+                            },
+                            "team": {
+                              "type": "object",
+                              "properties": {
+                                "monthly_minimum_usd": {
+                                  "type": "number"
+                                },
+                                "annual_fee_usd": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "monthly_minimum_usd",
+                                "annual_fee_usd"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "pro",
+                            "team"
+                          ]
+                        },
+                        "paid_usd": {
+                          "type": "number"
+                        },
+                        "credit_usd": {
+                          "type": "number"
+                        },
+                        "mid_month_threshold_usd": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "fee_waiver": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "months": {
+                                  "type": "number"
+                                },
+                                "starts_at": {
+                                  "type": "string"
+                                },
+                                "ends_at": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "months",
+                                "starts_at",
+                                "ends_at"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit_caps": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "unit": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "database_rows_read",
+                                  "database_rows_written",
+                                  "database_open_hours",
+                                  "database_storage_byte_months",
+                                  "database_internet_bytes",
+                                  "database_change_proposals",
+                                  "search_searches",
+                                  "search_documents_written",
+                                  "search_open_hours",
+                                  "search_storage_byte_months",
+                                  "search_document_micromonths",
+                                  "knowledge_base_pages_parsed",
+                                  "knowledge_base_recording_minutes",
+                                  "knowledge_base_searches",
+                                  "knowledge_base_written_answers",
+                                  "knowledge_base_scoring_runs",
+                                  "knowledge_base_storage_byte_months",
+                                  "knowledge_base_original_file_byte_months",
+                                  "knowledge_base_chunks_embedded",
+                                  "memory_messages_sorted",
+                                  "memory_memories_stored",
+                                  "memory_recalls",
+                                  "memory_raw_messages",
+                                  "memory_memories_embedded"
+                                ]
+                              },
+                              "monthly_limit": {
+                                "type": "number"
+                              },
+                              "action": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "stop",
+                                  "alert"
+                                ]
+                              },
+                              "used": {
+                                "type": "number"
+                              },
+                              "alerted_percent": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "unit",
+                              "monthly_limit",
+                              "action",
+                              "used",
+                              "alerted_percent"
+                            ]
+                          }
+                        },
+                        "sandbox_monthly_units": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "description": "Each entry gives a billing unit and its monthly Sandbox allowance, even before you set a cap."
+                        },
+                        "sandbox_overages": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "allowance": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "projects",
+                                  "members",
+                                  "databases",
+                                  "indexes",
+                                  "knowledge_bases",
+                                  "memories"
+                                ]
+                              },
+                              "measure": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "count",
+                                  "bytes",
+                                  "documents"
+                                ]
+                              },
+                              "used": {
+                                "type": "number"
+                              },
+                              "limit": {
+                                "type": "number"
+                              },
+                              "project_id": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "resource_id": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "name": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "allowance",
+                              "measure",
+                              "used",
+                              "limit",
+                              "project_id",
+                              "resource_id",
+                              "name"
+                            ]
+                          }
+                        },
+                        "allowances": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "allowance": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "projects",
+                                  "members",
+                                  "databases",
+                                  "indexes",
+                                  "knowledge_bases",
+                                  "memories"
+                                ]
+                              },
+                              "count": {
+                                "type": "number"
+                              },
+                              "bytes": {
+                                "anyOf": [
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "used": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "allowance",
+                              "count",
+                              "bytes",
+                              "used"
+                            ]
+                          }
+                        },
+                        "held_work": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "knowledge_base_id": {
+                                "type": "string"
+                              },
+                              "project_id": {
+                                "type": "string"
+                              },
+                              "product": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "knowledge_base",
+                                  "memory"
+                                ]
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "waits_on": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "spend_budget",
+                                  "payment",
+                                  "sandbox_allowance",
+                                  "database_rows_read",
+                                  "database_rows_written",
+                                  "database_open_hours",
+                                  "database_storage_byte_months",
+                                  "database_internet_bytes",
+                                  "database_change_proposals",
+                                  "search_searches",
+                                  "search_documents_written",
+                                  "search_open_hours",
+                                  "search_storage_byte_months",
+                                  "search_document_micromonths",
+                                  "knowledge_base_pages_parsed",
+                                  "knowledge_base_recording_minutes",
+                                  "knowledge_base_searches",
+                                  "knowledge_base_written_answers",
+                                  "knowledge_base_scoring_runs",
+                                  "knowledge_base_storage_byte_months",
+                                  "knowledge_base_original_file_byte_months",
+                                  "knowledge_base_chunks_embedded",
+                                  "memory_messages_sorted",
+                                  "memory_memories_stored",
+                                  "memory_recalls",
+                                  "memory_raw_messages",
+                                  "memory_memories_embedded"
+                                ],
+                                "description": "What the held work waits on: spend_budget, payment, sandbox_allowance, or the billing unit whose monthly cap stops it."
+                              },
+                              "held_at": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "knowledge_base_id",
+                              "project_id",
+                              "product",
+                              "name",
+                              "waits_on",
+                              "held_at"
+                            ]
+                          }
+                        },
+                        "idle_resources": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "resource_id": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "database",
+                                  "index",
+                                  "knowledge_base",
+                                  "memory"
+                                ]
+                              },
+                              "project_id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "paused_at": {
+                                "type": "string"
+                              },
+                              "deletes_at": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "resource_id",
+                              "kind",
+                              "project_id",
+                              "name",
+                              "paused_at",
+                              "deletes_at"
+                            ]
+                          }
+                        },
+                        "entitlements": {
+                          "type": "object",
+                          "properties": {
+                            "regions": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "us_only",
+                                "every_region"
+                              ]
+                            },
+                            "replicas": {
+                              "type": "boolean"
+                            },
+                            "pauses_idle_resources": {
+                              "type": "boolean"
+                            },
+                            "support": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "community",
+                                "email",
+                                "priority_email",
+                                "around_the_clock"
+                              ]
+                            },
+                            "member_limit": {
+                              "anyOf": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "project_limit": {
+                              "anyOf": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "regions",
+                            "replicas",
+                            "pauses_idle_resources",
+                            "support",
+                            "member_limit",
+                            "project_limit"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "pricing_tier",
+                        "billing_interval",
+                        "payment_state",
+                        "payment_methods",
+                        "has_payment_method",
+                        "payment_setup_starts_subscription",
+                        "period",
+                        "spend_budget_usd",
+                        "spent_usd",
+                        "held_usd",
+                        "monthly_minimum_usd",
+                        "annual_fee_usd",
+                        "self_serve_prices",
+                        "paid_usd",
+                        "credit_usd",
+                        "mid_month_threshold_usd",
+                        "unit_caps",
+                        "allowances",
+                        "held_work",
+                        "idle_resources",
+                        "entitlements"
+                      ]
+                    },
+                    "confirmation": {
+                      "type": "string",
+                      "x-extensible-enum": [
+                        "plan_active",
+                        "payment_received",
+                        "payment_not_received"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "billing",
+                    "confirmation"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "billing confirm-checkout"
         },
         "x-himring-mcp": false,
         "x-himring-access": "organization_owner",
@@ -5727,6 +6379,10 @@
                         "has_payment_method": {
                           "type": "boolean"
                         },
+                        "payment_setup_starts_subscription": {
+                          "type": "boolean",
+                          "description": "Whether the billing provider's payment form takes the first payment and starts the paid tier, so that no separate move follows it."
+                        },
                         "period": {
                           "type": "string"
                         },
@@ -6188,6 +6844,7 @@
                         "payment_state",
                         "payment_methods",
                         "has_payment_method",
+                        "payment_setup_starts_subscription",
                         "period",
                         "spend_budget_usd",
                         "spent_usd",
@@ -8494,8 +9151,8 @@
                       },
                       {
                         "kind": "regex",
-                        "expects": "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/",
-                        "message": "Send an email address such as someone@example.com."
+                        "expects": "/^(?:[a-z0-9_'+-]+\\.)*[a-z0-9_'+-]*[a-z0-9_+-]@(?:[a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$/u",
+                        "message": "Send an email address such as someone@example.com, with only English letters, digits, and . _ ' + - before the @."
                       }
                     ]
                   },
@@ -12375,6 +13032,13 @@
           "sign_in_failed",
           "account_email_failed",
           "account_change_invalid",
+          "email_disposable",
+          "email_not_confirmed",
+          "email_confirmation_expired",
+          "confirmation_email_failed",
+          "password_reset_invalid",
+          "second_factor_required",
+          "disposable_email_domain_not_found",
           "email_unavailable",
           "photo_invalid",
           "password_wrong",
@@ -12612,6 +13276,7 @@
           "billing_provider_unavailable",
           "payment_method_required",
           "payment_declined",
+          "checkout_in_progress",
           "pricing_tier_change_in_progress",
           "sandbox_allowances_exceeded",
           "pricing_tier_change_needs_payment",
@@ -12749,6 +13414,34 @@
           "account_change_invalid": {
             "status": 400,
             "message": "Check the confirmation codes or start the change again."
+          },
+          "email_disposable": {
+            "status": 422,
+            "message": "Himring accepts no disposable email address. Use an address that you keep, such as your work email."
+          },
+          "email_not_confirmed": {
+            "status": 403,
+            "message": "Confirm your email address before you sign in. Open the link in the newest confirmation email that Himring sent to this address."
+          },
+          "email_confirmation_expired": {
+            "status": 410,
+            "message": "The confirmation link has expired, was already used, or took five wrong passwords. Sign in to get a new link."
+          },
+          "confirmation_email_failed": {
+            "status": 503,
+            "message": "Himring could not send the confirmation email. Sign in again in a minute to get a new link."
+          },
+          "password_reset_invalid": {
+            "status": 410,
+            "message": "The reset link has expired, was already used, or a newer reset email replaced it. Ask for a new link from the sign-in page."
+          },
+          "second_factor_required": {
+            "status": 401,
+            "message": "This account has a second factor. Send a code from your authenticator app, or one of your backup codes."
+          },
+          "disposable_email_domain_not_found": {
+            "status": 404,
+            "message": "Himring holds no staff rule for this domain. List the rules to see the domains that have one."
           },
           "email_unavailable": {
             "status": 409,
@@ -13484,7 +14177,7 @@
           },
           "database_changed_since_proposal": {
             "status": 409,
-            "message": "Another migration reached the database after the proposal read its schema, so Himring left the database alone. Ask propose_database_change again."
+            "message": "Another migration reached the database after you read the expected_migration_version that this migration sent, so Himring left the database alone. Read the schema again, check that the migration fits it, and send the migration again with the new migration_version, or ask propose_database_change again for a proposed change."
           },
           "database_assistant_unavailable": {
             "status": 503,
@@ -13697,6 +14390,10 @@
           "payment_declined": {
             "status": 402,
             "message": "The bank declined the saved payment method. Add another one with start_payment_setup, then send the request again."
+          },
+          "checkout_in_progress": {
+            "status": 409,
+            "message": "A payment for this organization is still going through at the billing provider. Wait until the billing page shows the new plan, then change the pricing tier."
           },
           "pricing_tier_change_in_progress": {
             "status": 409,

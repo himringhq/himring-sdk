@@ -71,6 +71,14 @@ export type ConfirmAuthenticatorReplacementInput = OperationInput<SessionOperati
 
 export type ConfirmAuthenticatorReplacementOutput = OperationOutput<SessionOperations["confirm_authenticator_replacement"], 200>
 
+export type ConfirmCheckoutInput = OperationInput<SessionOperations["confirm_checkout"]>
+
+export type ConfirmCheckoutOutput = OperationOutput<SessionOperations["confirm_checkout"], 200>
+
+export type ConfirmEmailInput = OperationInput<ApiOperations["confirm_email"]>
+
+export type ConfirmEmailOutput = OperationOutput<ApiOperations["confirm_email"], 200>
+
 export type ConfirmEmailChangeInput = OperationInput<SessionOperations["confirm_email_change"]>
 
 export type ConfirmEmailChangeOutput = OperationOutput<SessionOperations["confirm_email_change"], 200>
@@ -699,6 +707,14 @@ export type RenameOrganizationInput = OperationInput<SessionOperations["rename_o
 
 export type RenameOrganizationOutput = OperationOutput<SessionOperations["rename_organization"], 200>
 
+export type RequestPasswordResetInput = OperationInput<ApiOperations["request_password_reset"]>
+
+export type RequestPasswordResetOutput = OperationOutput<ApiOperations["request_password_reset"], 200>
+
+export type ResetPasswordInput = OperationInput<ApiOperations["reset_password"]>
+
+export type ResetPasswordOutput = OperationOutput<ApiOperations["reset_password"], 200>
+
 export type RestoreDatabaseInput = OperationInput<ApiOperations["restore_database"]>
 
 export type RestoreDatabaseOutput = OperationOutput<ApiOperations["restore_database"], 200>
@@ -985,6 +1001,8 @@ export interface HimringOperationInputs {
   compare_index_search: CompareIndexSearchInput
   complete_upload: CompleteUploadInput
   confirm_authenticator_replacement: ConfirmAuthenticatorReplacementInput
+  confirm_checkout: ConfirmCheckoutInput
+  confirm_email: ConfirmEmailInput
   confirm_email_change: ConfirmEmailChangeInput
   confirm_second_factor_setup: ConfirmSecondFactorSetupInput
   create_api_key: CreateApiKeyInput
@@ -1142,6 +1160,8 @@ export interface HimringOperationInputs {
   rename_end_user_group: RenameEndUserGroupInput
   rename_end_user_organization: RenameEndUserOrganizationInput
   rename_organization: RenameOrganizationInput
+  request_password_reset: RequestPasswordResetInput
+  reset_password: ResetPasswordInput
   restore_database: RestoreDatabaseInput
   restore_file: RestoreFileInput
   restore_index: RestoreIndexInput
@@ -1229,6 +1249,8 @@ export interface HimringOperationOutputs {
   compare_index_search: CompareIndexSearchOutput
   complete_upload: CompleteUploadOutput
   confirm_authenticator_replacement: ConfirmAuthenticatorReplacementOutput
+  confirm_checkout: ConfirmCheckoutOutput
+  confirm_email: ConfirmEmailOutput
   confirm_email_change: ConfirmEmailChangeOutput
   confirm_second_factor_setup: ConfirmSecondFactorSetupOutput
   create_api_key: CreateApiKeyOutput
@@ -1386,6 +1408,8 @@ export interface HimringOperationOutputs {
   rename_end_user_group: RenameEndUserGroupOutput
   rename_end_user_organization: RenameEndUserOrganizationOutput
   rename_organization: RenameOrganizationOutput
+  request_password_reset: RequestPasswordResetOutput
+  reset_password: ResetPasswordOutput
   restore_database: RestoreDatabaseOutput
   restore_file: RestoreFileOutput
   restore_index: RestoreIndexOutput
