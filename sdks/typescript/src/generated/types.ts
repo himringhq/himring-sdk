@@ -23,6 +23,14 @@ export type ApplyTableImportInput = OperationInput<ApiOperations["apply_table_im
 
 export type ApplyTableImportOutput = OperationOutput<ApiOperations["apply_table_import"], 201>
 
+export type BackUpDatabaseInput = OperationInput<SessionOperations["back_up_database"]>
+
+export type BackUpDatabaseOutput = OperationOutput<SessionOperations["back_up_database"], 200>
+
+export type BackUpIndexInput = OperationInput<SessionOperations["back_up_index"]>
+
+export type BackUpIndexOutput = OperationOutput<SessionOperations["back_up_index"], 200>
+
 export type BeginAuthenticatorReplacementInput = OperationInput<SessionOperations["begin_authenticator_replacement"]>
 
 export type BeginAuthenticatorReplacementOutput = OperationOutput<SessionOperations["begin_authenticator_replacement"], 200>
@@ -142,6 +150,10 @@ export type CreateTableOutput = OperationOutput<ApiOperations["create_table"], 2
 export type CreateUploadInput = OperationInput<ApiOperations["create_upload"]>
 
 export type CreateUploadOutput = OperationOutput<ApiOperations["create_upload"], 201>
+
+export type DeleteAccountInput = OperationInput<SessionOperations["delete_account"]>
+
+export type DeleteAccountOutput = OperationOutput<SessionOperations["delete_account"], 200>
 
 export type DeleteDatabaseInput = OperationInput<ApiOperations["delete_database"]>
 
@@ -315,6 +327,10 @@ export type GetIndexInput = OperationInput<ApiOperations["get_index"]>
 
 export type GetIndexOutput = OperationOutput<ApiOperations["get_index"], 200>
 
+export type GetIndexBackupActivityInput = OperationInput<ApiOperations["get_index_backup_activity"]>
+
+export type GetIndexBackupActivityOutput = OperationOutput<ApiOperations["get_index_backup_activity"], 200>
+
 export type GetIndexRecordInput = OperationInput<ApiOperations["get_index_record"]>
 
 export type GetIndexRecordOutput = OperationOutput<ApiOperations["get_index_record"], 200>
@@ -439,6 +455,10 @@ export type ListCorrectionsInput = OperationInput<ApiOperations["list_correction
 
 export type ListCorrectionsOutput = OperationOutput<ApiOperations["list_corrections"], 200>
 
+export type ListDatabaseBackupsInput = OperationInput<ApiOperations["list_database_backups"]>
+
+export type ListDatabaseBackupsOutput = OperationOutput<ApiOperations["list_database_backups"], 200>
+
 export type ListDatabaseMigrationsInput = OperationInput<ApiOperations["list_database_migrations"]>
 
 export type ListDatabaseMigrationsOutput = OperationOutput<ApiOperations["list_database_migrations"], 200>
@@ -494,6 +514,10 @@ export type ListFolderOutput = OperationOutput<ApiOperations["list_folder"], 200
 export type ListForgettingSuggestionsInput = OperationInput<ApiOperations["list_forgetting_suggestions"]>
 
 export type ListForgettingSuggestionsOutput = OperationOutput<ApiOperations["list_forgetting_suggestions"], 200>
+
+export type ListIndexBackupsInput = OperationInput<ApiOperations["list_index_backups"]>
+
+export type ListIndexBackupsOutput = OperationOutput<ApiOperations["list_index_backups"], 200>
 
 export type ListIndexRecordsInput = OperationInput<ApiOperations["list_index_records"]>
 
@@ -726,6 +750,10 @@ export type RestoreFileOutput = OperationOutput<ApiOperations["restore_file"], 2
 export type RestoreIndexInput = OperationInput<ApiOperations["restore_index"]>
 
 export type RestoreIndexOutput = OperationOutput<ApiOperations["restore_index"], 200>
+
+export type RestoreIndexFromBackupInput = OperationInput<SessionOperations["restore_index_from_backup"]>
+
+export type RestoreIndexFromBackupOutput = OperationOutput<SessionOperations["restore_index_from_backup"], 200>
 
 export type RestoreIndexSnapshotInput = OperationInput<SessionOperations["restore_index_snapshot"]> & { content: FileContent }
 
@@ -989,6 +1017,8 @@ export interface HimringOperationInputs {
   add_messages: AddMessagesInput
   answer_question: AnswerQuestionInput
   apply_table_import: ApplyTableImportInput
+  back_up_database: BackUpDatabaseInput
+  back_up_index: BackUpIndexInput
   begin_authenticator_replacement: BeginAuthenticatorReplacementInput
   begin_email_change: BeginEmailChangeInput
   begin_second_factor_setup: BeginSecondFactorSetupInput
@@ -1019,6 +1049,7 @@ export interface HimringOperationInputs {
   create_source: CreateSourceInput
   create_table: CreateTableInput
   create_upload: CreateUploadInput
+  delete_account: DeleteAccountInput
   delete_database: DeleteDatabaseInput
   delete_end_user_group: DeleteEndUserGroupInput
   delete_end_user_organization: DeleteEndUserOrganizationInput
@@ -1062,6 +1093,7 @@ export interface HimringOperationInputs {
   get_file: GetFileInput
   get_flagged_question: GetFlaggedQuestionInput
   get_index: GetIndexInput
+  get_index_backup_activity: GetIndexBackupActivityInput
   get_index_record: GetIndexRecordInput
   get_index_stats: GetIndexStatsInput
   get_knowledge_base: GetKnowledgeBaseInput
@@ -1093,6 +1125,7 @@ export interface HimringOperationInputs {
   list_billing_webhook_deliveries: ListBillingWebhookDeliveriesInput
   list_correction_passes: ListCorrectionPassesInput
   list_corrections: ListCorrectionsInput
+  list_database_backups: ListDatabaseBackupsInput
   list_database_migrations: ListDatabaseMigrationsInput
   list_database_tables: ListDatabaseTablesInput
   list_databases: ListDatabasesInput
@@ -1107,6 +1140,7 @@ export interface HimringOperationInputs {
   list_flagged_questions: ListFlaggedQuestionsInput
   list_folder: ListFolderInput
   list_forgetting_suggestions: ListForgettingSuggestionsInput
+  list_index_backups: ListIndexBackupsInput
   list_index_records: ListIndexRecordsInput
   list_indexes: ListIndexesInput
   list_invitations: ListInvitationsInput
@@ -1165,6 +1199,7 @@ export interface HimringOperationInputs {
   restore_database: RestoreDatabaseInput
   restore_file: RestoreFileInput
   restore_index: RestoreIndexInput
+  restore_index_from_backup: RestoreIndexFromBackupInput
   restore_index_snapshot: RestoreIndexSnapshotInput
   restore_knowledge_base: RestoreKnowledgeBaseInput
   restore_memory: RestoreMemoryInput
@@ -1237,6 +1272,8 @@ export interface HimringOperationOutputs {
   add_messages: AddMessagesOutput
   answer_question: AnswerQuestionOutput
   apply_table_import: ApplyTableImportOutput
+  back_up_database: BackUpDatabaseOutput
+  back_up_index: BackUpIndexOutput
   begin_authenticator_replacement: BeginAuthenticatorReplacementOutput
   begin_email_change: BeginEmailChangeOutput
   begin_second_factor_setup: BeginSecondFactorSetupOutput
@@ -1267,6 +1304,7 @@ export interface HimringOperationOutputs {
   create_source: CreateSourceOutput
   create_table: CreateTableOutput
   create_upload: CreateUploadOutput
+  delete_account: DeleteAccountOutput
   delete_database: DeleteDatabaseOutput
   delete_end_user_group: DeleteEndUserGroupOutput
   delete_end_user_organization: DeleteEndUserOrganizationOutput
@@ -1310,6 +1348,7 @@ export interface HimringOperationOutputs {
   get_file: GetFileOutput
   get_flagged_question: GetFlaggedQuestionOutput
   get_index: GetIndexOutput
+  get_index_backup_activity: GetIndexBackupActivityOutput
   get_index_record: GetIndexRecordOutput
   get_index_stats: GetIndexStatsOutput
   get_knowledge_base: GetKnowledgeBaseOutput
@@ -1341,6 +1380,7 @@ export interface HimringOperationOutputs {
   list_billing_webhook_deliveries: ListBillingWebhookDeliveriesOutput
   list_correction_passes: ListCorrectionPassesOutput
   list_corrections: ListCorrectionsOutput
+  list_database_backups: ListDatabaseBackupsOutput
   list_database_migrations: ListDatabaseMigrationsOutput
   list_database_tables: ListDatabaseTablesOutput
   list_databases: ListDatabasesOutput
@@ -1355,6 +1395,7 @@ export interface HimringOperationOutputs {
   list_flagged_questions: ListFlaggedQuestionsOutput
   list_folder: ListFolderOutput
   list_forgetting_suggestions: ListForgettingSuggestionsOutput
+  list_index_backups: ListIndexBackupsOutput
   list_index_records: ListIndexRecordsOutput
   list_indexes: ListIndexesOutput
   list_invitations: ListInvitationsOutput
@@ -1413,6 +1454,7 @@ export interface HimringOperationOutputs {
   restore_database: RestoreDatabaseOutput
   restore_file: RestoreFileOutput
   restore_index: RestoreIndexOutput
+  restore_index_from_backup: RestoreIndexFromBackupOutput
   restore_index_snapshot: RestoreIndexSnapshotOutput
   restore_knowledge_base: RestoreKnowledgeBaseOutput
   restore_memory: RestoreMemoryOutput

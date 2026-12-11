@@ -700,6 +700,49 @@ type ApplyTableImportOutput struct {
 	Imported ApplyTableImportOutputImported `json:"imported"`
 }
 
+type BackUpDatabaseInput struct {
+	ProjectID  string `json:"project_id"`
+	DatabaseID string `json:"database_id"`
+}
+
+type BackUpDatabaseOutputChainsItem struct {
+	ChainID              string  `json:"chain_id"`
+	FullCopyFinishedAt   string  `json:"full_copy_finished_at"`
+	LastChangeCapturedAt *string `json:"last_change_captured_at"`
+	ChangeCount          float64 `json:"change_count"`
+}
+
+type BackUpDatabaseOutput struct {
+	DatabaseID      string                           `json:"database_id"`
+	RestoreWindowMs *float64                         `json:"restore_window_ms"`
+	RestorableFrom  *string                          `json:"restorable_from"`
+	RestorableUntil *string                          `json:"restorable_until"`
+	BackUpRunning   bool                             `json:"back_up_running"`
+	StoredBytes     float64                          `json:"stored_bytes"`
+	Chains          []BackUpDatabaseOutputChainsItem `json:"chains"`
+}
+
+type BackUpIndexInput struct {
+	ProjectID string `json:"project_id"`
+	IndexID   string `json:"index_id"`
+}
+
+type BackUpIndexOutputError struct {
+	Code    string  `json:"code"`
+	Message *string `json:"message"`
+}
+
+type BackUpIndexOutput struct {
+	IndexID    string                  `json:"index_id"`
+	BackupID   string                  `json:"backup_id"`
+	State      string                  `json:"state"`
+	StepsDone  float64                 `json:"steps_done"`
+	StepsTotal float64                 `json:"steps_total"`
+	Error      *BackUpIndexOutputError `json:"error"`
+	StartedAt  string                  `json:"started_at"`
+	FinishedAt *string                 `json:"finished_at"`
+}
+
 type BeginAuthenticatorReplacementInput struct {
 	Password string `json:"password"`
 	Code     string `json:"code"`
@@ -1332,6 +1375,7 @@ type CompactDatabaseOutputSize struct {
 type CompactDatabaseOutputCompaction struct {
 	State           string  `json:"state"`
 	StartedAt       string  `json:"started_at"`
+	NextAllowedAt   string  `json:"next_allowed_at"`
 	FinishedAt      *string `json:"finished_at"`
 	FileBytesBefore int64   `json:"file_bytes_before"`
 	FileBytesAfter  *int64  `json:"file_bytes_after"`
@@ -2613,6 +2657,7 @@ type CreateDatabaseOutputSize struct {
 type CreateDatabaseOutputCompaction struct {
 	State           string  `json:"state"`
 	StartedAt       string  `json:"started_at"`
+	NextAllowedAt   string  `json:"next_allowed_at"`
 	FinishedAt      *string `json:"finished_at"`
 	FileBytesBefore int64   `json:"file_bytes_before"`
 	FileBytesAfter  *int64  `json:"file_bytes_after"`
@@ -3296,6 +3341,17 @@ type CreateUploadOutput struct {
 	Parts  []CreateUploadOutputPartsItem `json:"parts"`
 }
 
+type DeleteAccountInput struct {
+	Password string `json:"password"`
+	Code     string `json:"code"`
+}
+
+type DeleteAccountOutput struct {
+	Status      string `json:"status"`
+	RequestedAt string `json:"requested_at"`
+	DeadlineAt  string `json:"deadline_at"`
+}
+
 type DeleteDatabaseInput struct {
 	ProjectID  string `json:"project_id"`
 	DatabaseID string `json:"database_id"`
@@ -3323,6 +3379,7 @@ type DeleteDatabaseOutputSize struct {
 type DeleteDatabaseOutputCompaction struct {
 	State           string  `json:"state"`
 	StartedAt       string  `json:"started_at"`
+	NextAllowedAt   string  `json:"next_allowed_at"`
 	FinishedAt      *string `json:"finished_at"`
 	FileBytesBefore int64   `json:"file_bytes_before"`
 	FileBytesAfter  *int64  `json:"file_bytes_after"`
@@ -5449,6 +5506,7 @@ type GetDatabaseOutputSize struct {
 type GetDatabaseOutputCompaction struct {
 	State           string  `json:"state"`
 	StartedAt       string  `json:"started_at"`
+	NextAllowedAt   string  `json:"next_allowed_at"`
 	FinishedAt      *string `json:"finished_at"`
 	FileBytesBefore int64   `json:"file_bytes_before"`
 	FileBytesAfter  *int64  `json:"file_bytes_after"`
@@ -5931,6 +5989,52 @@ type GetIndexOutput struct {
 	PurgeAfter            *string                  `json:"purge_after"`
 	Config                map[string]any           `json:"config"`
 	NarsilURL             string                   `json:"narsil_url"`
+}
+
+type GetIndexBackupActivityInput struct {
+	ProjectID string `json:"project_id"`
+	IndexID   string `json:"index_id"`
+}
+
+type GetIndexBackupActivityOutputBackUpError struct {
+	Code    string  `json:"code"`
+	Message *string `json:"message"`
+}
+
+type GetIndexBackupActivityOutputBackUp struct {
+	IndexID    string                                   `json:"index_id"`
+	BackupID   string                                   `json:"backup_id"`
+	State      string                                   `json:"state"`
+	StepsDone  float64                                  `json:"steps_done"`
+	StepsTotal float64                                  `json:"steps_total"`
+	Error      *GetIndexBackupActivityOutputBackUpError `json:"error"`
+	StartedAt  string                                   `json:"started_at"`
+	FinishedAt *string                                  `json:"finished_at"`
+}
+
+type GetIndexBackupActivityOutputRestoreError struct {
+	Code    string  `json:"code"`
+	Message *string `json:"message"`
+}
+
+type GetIndexBackupActivityOutputRestore struct {
+	IndexID     string                                    `json:"index_id"`
+	BackupID    string                                    `json:"backup_id"`
+	State       string                                    `json:"state"`
+	Phase       string                                    `json:"phase"`
+	StepsDone   float64                                   `json:"steps_done"`
+	StepsTotal  float64                                   `json:"steps_total"`
+	RecordCount *float64                                  `json:"record_count"`
+	Error       *GetIndexBackupActivityOutputRestoreError `json:"error"`
+	StartedAt   string                                    `json:"started_at"`
+	FinishedAt  *string                                   `json:"finished_at"`
+}
+
+type GetIndexBackupActivityOutput struct {
+	IndexID       string                               `json:"index_id"`
+	BackUpRunning bool                                 `json:"back_up_running"`
+	BackUp        *GetIndexBackupActivityOutputBackUp  `json:"back_up"`
+	Restore       *GetIndexBackupActivityOutputRestore `json:"restore"`
 }
 
 type GetIndexRecordInput struct {
@@ -8374,6 +8478,28 @@ type ListCorrectionsOutput struct {
 	Offset      float64                                `json:"offset"`
 }
 
+type ListDatabaseBackupsInput struct {
+	ProjectID  string `json:"project_id"`
+	DatabaseID string `json:"database_id"`
+}
+
+type ListDatabaseBackupsOutputChainsItem struct {
+	ChainID              string  `json:"chain_id"`
+	FullCopyFinishedAt   string  `json:"full_copy_finished_at"`
+	LastChangeCapturedAt *string `json:"last_change_captured_at"`
+	ChangeCount          float64 `json:"change_count"`
+}
+
+type ListDatabaseBackupsOutput struct {
+	DatabaseID      string                                `json:"database_id"`
+	RestoreWindowMs *float64                              `json:"restore_window_ms"`
+	RestorableFrom  *string                               `json:"restorable_from"`
+	RestorableUntil *string                               `json:"restorable_until"`
+	BackUpRunning   bool                                  `json:"back_up_running"`
+	StoredBytes     float64                               `json:"stored_bytes"`
+	Chains          []ListDatabaseBackupsOutputChainsItem `json:"chains"`
+}
+
 type ListDatabaseMigrationsInput struct {
 	ProjectID  string `json:"project_id"`
 	DatabaseID string `json:"database_id"`
@@ -8467,6 +8593,7 @@ type ListDatabasesOutputDatabasesItemSize struct {
 type ListDatabasesOutputDatabasesItemCompaction struct {
 	State           string  `json:"state"`
 	StartedAt       string  `json:"started_at"`
+	NextAllowedAt   string  `json:"next_allowed_at"`
 	FinishedAt      *string `json:"finished_at"`
 	FileBytesBefore int64   `json:"file_bytes_before"`
 	FileBytesAfter  *int64  `json:"file_bytes_after"`
@@ -8952,6 +9079,62 @@ type ListForgettingSuggestionsOutput struct {
 	TotalCount float64                                       `json:"total_count"`
 	Limit      float64                                       `json:"limit"`
 	Offset     float64                                       `json:"offset"`
+}
+
+type ListIndexBackupsInput struct {
+	ProjectID string `json:"project_id"`
+	IndexID   string `json:"index_id"`
+}
+
+type ListIndexBackupsOutputBackUpError struct {
+	Code    string  `json:"code"`
+	Message *string `json:"message"`
+}
+
+type ListIndexBackupsOutputBackUp struct {
+	IndexID    string                             `json:"index_id"`
+	BackupID   string                             `json:"backup_id"`
+	State      string                             `json:"state"`
+	StepsDone  float64                            `json:"steps_done"`
+	StepsTotal float64                            `json:"steps_total"`
+	Error      *ListIndexBackupsOutputBackUpError `json:"error"`
+	StartedAt  string                             `json:"started_at"`
+	FinishedAt *string                            `json:"finished_at"`
+}
+
+type ListIndexBackupsOutputRestoreError struct {
+	Code    string  `json:"code"`
+	Message *string `json:"message"`
+}
+
+type ListIndexBackupsOutputRestore struct {
+	IndexID     string                              `json:"index_id"`
+	BackupID    string                              `json:"backup_id"`
+	State       string                              `json:"state"`
+	Phase       string                              `json:"phase"`
+	StepsDone   float64                             `json:"steps_done"`
+	StepsTotal  float64                             `json:"steps_total"`
+	RecordCount *float64                            `json:"record_count"`
+	Error       *ListIndexBackupsOutputRestoreError `json:"error"`
+	StartedAt   string                              `json:"started_at"`
+	FinishedAt  *string                             `json:"finished_at"`
+}
+
+type ListIndexBackupsOutputBackupsItem struct {
+	BackupID    string   `json:"backup_id"`
+	OnDemand    bool     `json:"on_demand"`
+	StartedAt   string   `json:"started_at"`
+	CompletedAt string   `json:"completed_at"`
+	Bytes       *float64 `json:"bytes"`
+}
+
+type ListIndexBackupsOutput struct {
+	IndexID         string                              `json:"index_id"`
+	BackUpRunning   bool                                `json:"back_up_running"`
+	BackUp          *ListIndexBackupsOutputBackUp       `json:"back_up"`
+	Restore         *ListIndexBackupsOutputRestore      `json:"restore"`
+	RestoreWindowMs *float64                            `json:"restore_window_ms"`
+	Backups         []ListIndexBackupsOutputBackupsItem `json:"backups"`
 }
 
 type ListIndexRecordsInput struct {
@@ -12704,6 +12887,7 @@ type RestoreDatabaseOutputSize struct {
 type RestoreDatabaseOutputCompaction struct {
 	State           string  `json:"state"`
 	StartedAt       string  `json:"started_at"`
+	NextAllowedAt   string  `json:"next_allowed_at"`
 	FinishedAt      *string `json:"finished_at"`
 	FileBytesBefore int64   `json:"file_bytes_before"`
 	FileBytesAfter  *int64  `json:"file_bytes_after"`
@@ -12817,6 +13001,30 @@ type RestoreIndexOutput struct {
 	PurgeAfter            *string                      `json:"purge_after"`
 	Config                map[string]any               `json:"config"`
 	NarsilURL             string                       `json:"narsil_url"`
+}
+
+type RestoreIndexFromBackupInput struct {
+	ProjectID string `json:"project_id"`
+	IndexID   string `json:"index_id"`
+	BackupID  string `json:"backup_id"`
+}
+
+type RestoreIndexFromBackupOutputError struct {
+	Code    string  `json:"code"`
+	Message *string `json:"message"`
+}
+
+type RestoreIndexFromBackupOutput struct {
+	IndexID     string                             `json:"index_id"`
+	BackupID    string                             `json:"backup_id"`
+	State       string                             `json:"state"`
+	Phase       string                             `json:"phase"`
+	StepsDone   float64                            `json:"steps_done"`
+	StepsTotal  float64                            `json:"steps_total"`
+	RecordCount *float64                           `json:"record_count"`
+	Error       *RestoreIndexFromBackupOutputError `json:"error"`
+	StartedAt   string                             `json:"started_at"`
+	FinishedAt  *string                            `json:"finished_at"`
 }
 
 type RestoreIndexSnapshotInput struct {
@@ -15100,15 +15308,19 @@ type SignInInput struct {
 }
 
 type SignInOutputSecondFactorRequired struct {
-	State            string `json:"state"`
-	ChallengeToken   string `json:"challenge_token"`
-	KnownDeviceToken string `json:"known_device_token"`
+	State                string `json:"state"`
+	ChallengeToken       string `json:"challenge_token"`
+	ChallengeExpiresAt   string `json:"challenge_expires_at"`
+	KnownDeviceToken     string `json:"known_device_token"`
+	KnownDeviceExpiresAt string `json:"known_device_expires_at"`
 }
 
 type SignInOutputSecondFactorSetupRequired struct {
-	State            string `json:"state"`
-	SessionToken     string `json:"session_token"`
-	KnownDeviceToken string `json:"known_device_token"`
+	State                string `json:"state"`
+	SessionToken         string `json:"session_token"`
+	ChallengeExpiresAt   string `json:"challenge_expires_at"`
+	KnownDeviceToken     string `json:"known_device_token"`
+	KnownDeviceExpiresAt string `json:"known_device_expires_at"`
 }
 
 type SignInOutput struct {
@@ -15117,8 +15329,8 @@ type SignInOutput struct {
 }
 
 var signInOutputMembers = []unionMember{
-	{kind: unionObject, required: []string{"state", "challenge_token", "known_device_token"}, properties: []string{"state", "challenge_token", "known_device_token"}, constants: map[string]any{"state": "second_factor_required"}},
-	{kind: unionObject, required: []string{"state", "session_token", "known_device_token"}, properties: []string{"state", "session_token", "known_device_token"}, constants: map[string]any{"state": "second_factor_setup_required"}},
+	{kind: unionObject, required: []string{"state", "challenge_token", "challenge_expires_at", "known_device_token", "known_device_expires_at"}, properties: []string{"state", "challenge_token", "challenge_expires_at", "known_device_token", "known_device_expires_at"}, constants: map[string]any{"state": "second_factor_required"}},
+	{kind: unionObject, required: []string{"state", "session_token", "challenge_expires_at", "known_device_token", "known_device_expires_at"}, properties: []string{"state", "session_token", "challenge_expires_at", "known_device_token", "known_device_expires_at"}, constants: map[string]any{"state": "second_factor_setup_required"}},
 }
 
 func (union SignInOutput) MarshalJSON() ([]byte, error) {
@@ -15647,6 +15859,7 @@ type UpdateDatabaseOutputSize struct {
 type UpdateDatabaseOutputCompaction struct {
 	State           string  `json:"state"`
 	StartedAt       string  `json:"started_at"`
+	NextAllowedAt   string  `json:"next_allowed_at"`
 	FinishedAt      *string `json:"finished_at"`
 	FileBytesBefore int64   `json:"file_bytes_before"`
 	FileBytesAfter  *int64  `json:"file_bytes_after"`

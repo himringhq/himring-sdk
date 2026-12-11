@@ -2339,6 +2339,95 @@ pub struct ApplyTableImportOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct BackUpDatabaseInput {
+    pub project_id: String,
+    pub database_id: String,
+}
+impl BackUpDatabaseInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, database_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            database_id: database_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BackUpDatabaseOutputChainsItem {
+    pub chain_id: String,
+    pub full_copy_finished_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_change_captured_at: Option<String>,
+    pub change_count: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BackUpDatabaseOutput {
+    pub database_id: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restore_window_ms: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restorable_from: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restorable_until: Option<String>,
+    pub back_up_running: bool,
+    pub stored_bytes: f64,
+    pub chains: Vec<BackUpDatabaseOutputChainsItem>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BackUpIndexInput {
+    pub project_id: String,
+    pub index_id: String,
+}
+impl BackUpIndexInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, index_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            index_id: index_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    BackUpIndexOutputState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BackUpIndexOutputError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BackUpIndexOutput {
+    pub index_id: String,
+    pub backup_id: String,
+    pub state: BackUpIndexOutputState,
+    pub steps_done: f64,
+    pub steps_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<BackUpIndexOutputError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BeginAuthenticatorReplacementInput {
     pub password: String,
     pub code: String,
@@ -2740,6 +2829,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -2857,6 +2947,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -4402,6 +4493,7 @@ crate::response_enum::response_enum! {
 pub struct CompactDatabaseOutputCompaction {
     pub state: CompactDatabaseOutputCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -5716,6 +5808,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -5833,6 +5926,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -8368,6 +8462,7 @@ crate::response_enum::response_enum! {
 pub struct CreateDatabaseOutputCompaction {
     pub state: CreateDatabaseOutputCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -9865,6 +9960,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -11179,6 +11275,38 @@ pub struct CreateUploadOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct DeleteAccountInput {
+    pub password: String,
+    pub code: String,
+}
+impl DeleteAccountInput {
+    #[must_use]
+    pub fn new(password: impl Into<String>, code: impl Into<String>) -> Self {
+        Self {
+            password: password.into(),
+            code: code.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    DeleteAccountOutputStatus {
+        Pending => "pending",
+        Completed => "completed",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct DeleteAccountOutput {
+    pub status: DeleteAccountOutputStatus,
+    pub requested_at: String,
+    pub deadline_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DeleteDatabaseInput {
     pub project_id: String,
     pub database_id: String,
@@ -11259,6 +11387,7 @@ crate::response_enum::response_enum! {
 pub struct DeleteDatabaseOutputCompaction {
     pub state: DeleteDatabaseOutputCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -11606,6 +11735,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -11862,6 +11992,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -14828,6 +14959,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -15937,6 +16069,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -16054,6 +16187,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -17063,6 +17197,7 @@ crate::response_enum::response_enum! {
 pub struct GetDatabaseOutputCompaction {
     pub state: GetDatabaseOutputCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -18319,6 +18454,109 @@ pub struct GetIndexOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct GetIndexBackupActivityInput {
+    pub project_id: String,
+    pub index_id: String,
+}
+impl GetIndexBackupActivityInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, index_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            index_id: index_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetIndexBackupActivityOutputBackUpState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetIndexBackupActivityOutputBackUpError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetIndexBackupActivityOutputBackUp {
+    pub index_id: String,
+    pub backup_id: String,
+    pub state: GetIndexBackupActivityOutputBackUpState,
+    pub steps_done: f64,
+    pub steps_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<GetIndexBackupActivityOutputBackUpError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+crate::response_enum::response_enum! {
+    GetIndexBackupActivityOutputRestoreState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetIndexBackupActivityOutputRestorePhase {
+        Restoring => "restoring",
+        Checking => "checking",
+        Switching => "switching",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetIndexBackupActivityOutputRestoreError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetIndexBackupActivityOutputRestore {
+    pub index_id: String,
+    pub backup_id: String,
+    pub state: GetIndexBackupActivityOutputRestoreState,
+    pub phase: GetIndexBackupActivityOutputRestorePhase,
+    pub steps_done: f64,
+    pub steps_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub record_count: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<GetIndexBackupActivityOutputRestoreError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetIndexBackupActivityOutput {
+    pub index_id: String,
+    pub back_up_running: bool,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub back_up: Option<GetIndexBackupActivityOutputBackUp>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restore: Option<GetIndexBackupActivityOutputRestore>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct GetIndexRecordInput {
     pub project_id: String,
     pub index_id: String,
@@ -18443,6 +18681,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -18742,6 +18981,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -25274,6 +25514,47 @@ pub struct ListCorrectionsOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct ListDatabaseBackupsInput {
+    pub project_id: String,
+    pub database_id: String,
+}
+impl ListDatabaseBackupsInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, database_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            database_id: database_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabaseBackupsOutputChainsItem {
+    pub chain_id: String,
+    pub full_copy_finished_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_change_captured_at: Option<String>,
+    pub change_count: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabaseBackupsOutput {
+    pub database_id: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restore_window_ms: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restorable_from: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restorable_until: Option<String>,
+    pub back_up_running: bool,
+    pub stored_bytes: f64,
+    pub chains: Vec<ListDatabaseBackupsOutputChainsItem>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ListDatabaseMigrationsInput {
     pub project_id: String,
     pub database_id: String,
@@ -25622,6 +25903,7 @@ crate::response_enum::response_enum! {
 pub struct ListDatabasesOutputDatabasesItemCompaction {
     pub state: ListDatabasesOutputDatabasesItemCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -27185,6 +27467,123 @@ pub struct ListForgettingSuggestionsOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct ListIndexBackupsInput {
+    pub project_id: String,
+    pub index_id: String,
+}
+impl ListIndexBackupsInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, index_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            index_id: index_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    ListIndexBackupsOutputBackUpState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexBackupsOutputBackUpError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexBackupsOutputBackUp {
+    pub index_id: String,
+    pub backup_id: String,
+    pub state: ListIndexBackupsOutputBackUpState,
+    pub steps_done: f64,
+    pub steps_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<ListIndexBackupsOutputBackUpError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+crate::response_enum::response_enum! {
+    ListIndexBackupsOutputRestoreState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ListIndexBackupsOutputRestorePhase {
+        Restoring => "restoring",
+        Checking => "checking",
+        Switching => "switching",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexBackupsOutputRestoreError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexBackupsOutputRestore {
+    pub index_id: String,
+    pub backup_id: String,
+    pub state: ListIndexBackupsOutputRestoreState,
+    pub phase: ListIndexBackupsOutputRestorePhase,
+    pub steps_done: f64,
+    pub steps_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub record_count: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<ListIndexBackupsOutputRestoreError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexBackupsOutputBackupsItem {
+    pub backup_id: String,
+    pub on_demand: bool,
+    pub started_at: String,
+    pub completed_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub bytes: Option<f64>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexBackupsOutput {
+    pub index_id: String,
+    pub back_up_running: bool,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub back_up: Option<ListIndexBackupsOutputBackUp>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restore: Option<ListIndexBackupsOutputRestore>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restore_window_ms: Option<f64>,
+    pub backups: Vec<ListIndexBackupsOutputBackupsItem>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ListIndexRecordsInput {
     pub project_id: String,
     pub index_id: String,
@@ -27932,6 +28331,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -38065,6 +38465,8 @@ pub enum RemoveUnitCapInputUnit {
     DatabaseOpenHours,
     #[serde(rename = "database_storage_byte_months")]
     DatabaseStorageByteMonths,
+    #[serde(rename = "database_restore_history_byte_months")]
+    DatabaseRestoreHistoryByteMonths,
     #[serde(rename = "database_internet_bytes")]
     DatabaseInternetBytes,
     #[serde(rename = "database_change_proposals")]
@@ -38114,6 +38516,7 @@ impl RemoveUnitCapInputUnit {
             Self::DatabaseRowsWritten => "database_rows_written",
             Self::DatabaseOpenHours => "database_open_hours",
             Self::DatabaseStorageByteMonths => "database_storage_byte_months",
+            Self::DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
             Self::DatabaseInternetBytes => "database_internet_bytes",
             Self::DatabaseChangeProposals => "database_change_proposals",
             Self::SearchSearches => "search_searches",
@@ -38226,6 +38629,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -38343,6 +38747,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -38771,6 +39176,7 @@ crate::response_enum::response_enum! {
 pub struct RestoreDatabaseOutputCompaction {
     pub state: RestoreDatabaseOutputCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -38998,6 +39404,72 @@ pub struct RestoreIndexOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct RestoreIndexFromBackupInput {
+    pub project_id: String,
+    pub index_id: String,
+    pub backup_id: String,
+}
+impl RestoreIndexFromBackupInput {
+    #[must_use]
+    pub fn new(
+        project_id: impl Into<String>,
+        index_id: impl Into<String>,
+        backup_id: impl Into<String>,
+    ) -> Self {
+        Self {
+            project_id: project_id.into(),
+            index_id: index_id.into(),
+            backup_id: backup_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    RestoreIndexFromBackupOutputState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    RestoreIndexFromBackupOutputPhase {
+        Restoring => "restoring",
+        Checking => "checking",
+        Switching => "switching",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreIndexFromBackupOutputError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreIndexFromBackupOutput {
+    pub index_id: String,
+    pub backup_id: String,
+    pub state: RestoreIndexFromBackupOutputState,
+    pub phase: RestoreIndexFromBackupOutputPhase,
+    pub steps_done: f64,
+    pub steps_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub record_count: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<RestoreIndexFromBackupOutputError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct RestoreIndexSnapshotInput {
     pub project_id: String,
     pub index_id: String,
@@ -39130,6 +39602,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -39386,6 +39859,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -39574,6 +40048,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -39691,6 +40166,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -43125,6 +43601,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -43242,6 +43719,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -43388,6 +43866,8 @@ pub enum SetUnitCapInputUnit {
     DatabaseOpenHours,
     #[serde(rename = "database_storage_byte_months")]
     DatabaseStorageByteMonths,
+    #[serde(rename = "database_restore_history_byte_months")]
+    DatabaseRestoreHistoryByteMonths,
     #[serde(rename = "database_internet_bytes")]
     DatabaseInternetBytes,
     #[serde(rename = "database_change_proposals")]
@@ -43437,6 +43917,7 @@ impl SetUnitCapInputUnit {
             Self::DatabaseRowsWritten => "database_rows_written",
             Self::DatabaseOpenHours => "database_open_hours",
             Self::DatabaseStorageByteMonths => "database_storage_byte_months",
+            Self::DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
             Self::DatabaseInternetBytes => "database_internet_bytes",
             Self::DatabaseChangeProposals => "database_change_proposals",
             Self::SearchSearches => "search_searches",
@@ -43576,6 +44057,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -43693,6 +44175,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -45232,7 +45715,9 @@ impl SignInOutputSecondFactorRequiredState {
 pub struct SignInOutputSecondFactorRequired {
     pub state: SignInOutputSecondFactorRequiredState,
     pub challenge_token: String,
+    pub challenge_expires_at: String,
     pub known_device_token: String,
+    pub known_device_expires_at: String,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -45256,7 +45741,9 @@ impl SignInOutputSecondFactorSetupRequiredState {
 pub struct SignInOutputSecondFactorSetupRequired {
     pub state: SignInOutputSecondFactorSetupRequiredState,
     pub session_token: String,
+    pub challenge_expires_at: String,
     pub known_device_token: String,
+    pub known_device_expires_at: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -46963,6 +47450,7 @@ crate::response_enum::response_enum! {
 pub struct UpdateDatabaseOutputCompaction {
     pub state: UpdateDatabaseOutputCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -47912,6 +48400,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -48779,6 +49268,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",

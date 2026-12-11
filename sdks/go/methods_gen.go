@@ -42,6 +42,22 @@ func (c *Client) ApplyTableImport(ctx context.Context, input ApplyTableImportInp
 	return &output, nil
 }
 
+func (c *Client) BackUpDatabase(ctx context.Context, input BackUpDatabaseInput, options ...RequestOption) (*BackUpDatabaseOutput, error) {
+	var output BackUpDatabaseOutput
+	if err := c.callOperation(ctx, "back_up_database", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) BackUpIndex(ctx context.Context, input BackUpIndexInput, options ...RequestOption) (*BackUpIndexOutput, error) {
+	var output BackUpIndexOutput
+	if err := c.callOperation(ctx, "back_up_index", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) BeginAuthenticatorReplacement(ctx context.Context, input BeginAuthenticatorReplacementInput, options ...RequestOption) (*BeginAuthenticatorReplacementOutput, error) {
 	var output BeginAuthenticatorReplacementOutput
 	if err := c.callOperation(ctx, "begin_authenticator_replacement", input, nil, &output, options); err != nil {
@@ -277,6 +293,14 @@ func (c *Client) CreateTable(ctx context.Context, input CreateTableInput, option
 func (c *Client) CreateUpload(ctx context.Context, input CreateUploadInput, options ...RequestOption) (*CreateUploadOutput, error) {
 	var output CreateUploadOutput
 	if err := c.callOperation(ctx, "create_upload", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) DeleteAccount(ctx context.Context, input DeleteAccountInput, options ...RequestOption) (*DeleteAccountOutput, error) {
+	var output DeleteAccountOutput
+	if err := c.callOperation(ctx, "delete_account", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
@@ -610,6 +634,14 @@ func (c *Client) GetIndex(ctx context.Context, input GetIndexInput, options ...R
 	return &output, nil
 }
 
+func (c *Client) GetIndexBackupActivity(ctx context.Context, input GetIndexBackupActivityInput, options ...RequestOption) (*GetIndexBackupActivityOutput, error) {
+	var output GetIndexBackupActivityOutput
+	if err := c.callOperation(ctx, "get_index_backup_activity", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) GetIndexRecord(ctx context.Context, input GetIndexRecordInput, options ...RequestOption) (*GetIndexRecordOutput, error) {
 	var output GetIndexRecordOutput
 	if err := c.callOperation(ctx, "get_index_record", input, nil, &output, options); err != nil {
@@ -858,6 +890,14 @@ func (c *Client) ListCorrections(ctx context.Context, input ListCorrectionsInput
 	return &output, nil
 }
 
+func (c *Client) ListDatabaseBackups(ctx context.Context, input ListDatabaseBackupsInput, options ...RequestOption) (*ListDatabaseBackupsOutput, error) {
+	var output ListDatabaseBackupsOutput
+	if err := c.callOperation(ctx, "list_database_backups", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
 func (c *Client) ListDatabaseMigrations(ctx context.Context, input ListDatabaseMigrationsInput, options ...RequestOption) (*ListDatabaseMigrationsOutput, error) {
 	var output ListDatabaseMigrationsOutput
 	if err := c.callOperation(ctx, "list_database_migrations", input, nil, &output, options); err != nil {
@@ -965,6 +1005,14 @@ func (c *Client) ListFolder(ctx context.Context, input ListFolderInput, options 
 func (c *Client) ListForgettingSuggestions(ctx context.Context, input ListForgettingSuggestionsInput, options ...RequestOption) (*ListForgettingSuggestionsOutput, error) {
 	var output ListForgettingSuggestionsOutput
 	if err := c.callOperation(ctx, "list_forgetting_suggestions", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) ListIndexBackups(ctx context.Context, input ListIndexBackupsInput, options ...RequestOption) (*ListIndexBackupsOutput, error) {
+	var output ListIndexBackupsOutput
+	if err := c.callOperation(ctx, "list_index_backups", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil
@@ -1429,6 +1477,14 @@ func (c *Client) RestoreFile(ctx context.Context, input RestoreFileInput, option
 func (c *Client) RestoreIndex(ctx context.Context, input RestoreIndexInput, options ...RequestOption) (*RestoreIndexOutput, error) {
 	var output RestoreIndexOutput
 	if err := c.callOperation(ctx, "restore_index", input, nil, &output, options); err != nil {
+		return nil, err
+	}
+	return &output, nil
+}
+
+func (c *Client) RestoreIndexFromBackup(ctx context.Context, input RestoreIndexFromBackupInput, options ...RequestOption) (*RestoreIndexFromBackupOutput, error) {
+	var output RestoreIndexFromBackupOutput
+	if err := c.callOperation(ctx, "restore_index_from_backup", input, nil, &output, options); err != nil {
 		return nil, err
 	}
 	return &output, nil

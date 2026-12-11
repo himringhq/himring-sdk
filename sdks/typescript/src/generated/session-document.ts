@@ -47,6 +47,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/account/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["delete_account"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/account/email": {
         parameters: {
             query?: never;
@@ -591,6 +607,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/projects/{project_id}/databases/{database_id}/backups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["back_up_database"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/projects/{project_id}/encryption": {
         parameters: {
             query?: never;
@@ -601,6 +633,38 @@ export interface paths {
         get: operations["get_project_encryption"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/projects/{project_id}/indexes/{index_id}/backups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["back_up_index"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/projects/{project_id}/indexes/{index_id}/backups/{backup_id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restore_index_from_backup"];
         delete?: never;
         options?: never;
         head?: never;
@@ -691,7 +755,7 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        error_code: "device_not_found" | "device_not_eligible" | "organization_not_found" | "organization_deleted" | "not_an_organization_owner" | "paid_tier_required" | "end_user_not_found" | "end_user_group_not_found" | "end_user_organization_not_found" | "end_user_organization_mismatch" | "validation_failed" | "invalid_json" | "invalid_path_parameter" | "payload_too_large" | "unsupported_media_type" | "not_found" | "method_not_allowed" | "rate_limited" | "handler_timeout" | "internal_error" | "credential_required" | "credential_invalid" | "api_key_expired" | "session_required" | "second_factor_setup_required" | "account_pending_approval" | "account_rejected" | "not_an_operator" | "sign_in_failed" | "account_email_failed" | "account_change_invalid" | "email_disposable" | "email_not_confirmed" | "email_confirmation_expired" | "confirmation_email_failed" | "password_reset_invalid" | "second_factor_required" | "disposable_email_domain_not_found" | "email_unavailable" | "photo_invalid" | "password_wrong" | "account_locked" | "challenge_invalid" | "second_factor_invalid" | "second_factor_already_enabled" | "second_factor_setup_not_started" | "account_not_found" | "account_already_decided" | "project_not_found" | "project_deleted" | "not_a_project_owner" | "no_cell_accepts_projects" | "last_owner" | "member_not_found" | "already_a_member" | "invitation_not_found" | "invitation_already_open" | "invitation_closed" | "invitation_expired" | "invitation_email_failed" | "invitation_for_another_email" | "api_key_not_found" | "api_key_permission_missing" | "device_sync_revocation_pending" | "device_sync_reset_required" | "database_not_found" | "database_name_taken" | "database_deleted" | "database_migration_refused" | "database_migration_failed" | "database_migration_conflict" | "database_migration_pending" | "customer_key_refused" | "customer_key_unavailable" | "database_key_unavailable" | "customer_key_not_set" | "customer_key_changed" | "project_key_changed" | "project_key_rotating" | "index_not_found" | "index_name_taken" | "index_deleted" | "index_config_invalid" | "knowledge_base_not_found" | "knowledge_base_name_taken" | "knowledge_base_deleted" | "knowledge_base_not_ready" | "file_not_found" | "file_deleted" | "file_path_taken" | "file_too_large" | "file_empty" | "file_version_not_found" | "file_rendition_missing" | "storage_unavailable" | "embedding_unavailable" | "usage_log_unavailable" | "search_timed_out" | "search_filters_rebuilding" | "saved_question_not_found" | "question_already_saved" | "question_set_full" | "question_set_empty" | "passage_not_found" | "passage_choice_invalid" | "question_file_invalid" | "scorecard_not_found" | "correction_not_found" | "correction_pass_not_found" | "correction_decided" | "correction_not_tried" | "correction_lowers_held_back" | "no_held_back_questions" | "correction_kinds_clash" | "correction_pass_running" | "correction_passes_exhausted" | "correction_settings_moved" | "flagged_question_not_found" | "flagged_question_saved" | "answer_log_invalid" | "passage_already_confirmed" | "api_key_already_revoked" | "account_identity_fixed" | "record_fixed" | "migration_fixed" | "cell_mismatch" | "purge_not_due" | "erasure_not_found" | "question_log_not_found" | "cell_unavailable" | "control_database_unavailable" | "index_record_not_found" | "index_record_invalid" | "index_filters_invalid" | "index_cursor_invalid" | "index_records_file_invalid" | "index_settings_invalid" | "index_synonym_stop_word" | "index_settings_changed" | "index_embedding_model_unknown" | "index_settings_pending" | "index_restore_running" | "index_snapshot_invalid" | "index_snapshot_schema_mismatch" | "index_snapshot_model_mismatch" | "source_not_found" | "source_limit_reached" | "source_settings_invalid" | "source_credentials_refused" | "source_credentials_unreadable" | "source_unreachable" | "source_endpoint_refused" | "source_not_pushable" | "source_not_syncable" | "source_has_no_webhook_secret" | "source_changed" | "source_deleting" | "source_sign_in_not_used" | "source_platform_not_configured" | "source_sign_in_invalid" | "source_sign_in_refused" | "source_workspace_in_another_project" | "file_path_reserved" | "webhook_signature_invalid" | "webhook_timestamp_invalid" | "webhook_too_large" | "webhook_not_understood" | "webhook_not_expected" | "memory_not_found" | "memory_not_enabled" | "memory_already_enabled" | "memory_deleted" | "memory_not_ready" | "stored_memory_not_found" | "memory_message_not_found" | "memory_review_not_found" | "memory_review_settled" | "memory_replaced" | "memory_not_personal" | "memory_forgotten" | "memory_not_forgotten" | "memory_decision_not_found" | "memory_webhook_not_set" | "memory_webhook_url_refused" | "learned_change_not_found" | "learned_change_undone" | "memory_tuning_has_no_new_input" | "memory_saved_question_not_found" | "memory_saved_questions_over_limit" | "recall_reader_missing" | "recall_date_in_future" | "memory_scope_invalid" | "memory_message_owner_invalid" | "memory_owner_scope_missing" | "memory_export_record_too_large" | "source_kind_memory_only" | "source_kind_knowledge_base_only" | "checked_knowledge_bases_over_limit" | "knowledge_base_in_another_cell" | "sorting_not_offered" | "source_table_unreadable" | "sorting_unavailable" | "database_access_denied" | "table_not_found" | "column_not_found" | "table_read_only" | "table_row_not_found" | "table_row_changed" | "table_row_invalid" | "database_sql_refused" | "database_sql_failed" | "database_schema_change_needs_migration" | "database_query_timed_out" | "database_result_too_large" | "database_change_too_large" | "database_write_timed_out" | "database_confirmation_invalid" | "database_workspace_busy" | "database_writes_busy" | "saved_query_not_found" | "saved_queries_full" | "database_changed_since_proposal" | "database_assistant_unavailable" | "database_assistant_declined" | "table_columns_fixed" | "column_change_invalid" | "column_name_taken" | "column_change_refused" | "table_too_large_to_rebuild" | "column_change_rows_fail" | "database_schema_changed" | "table_definition_invalid" | "table_name_taken" | "table_name_reserved" | "table_export_value_too_large" | "table_import_file_invalid" | "table_import_too_large" | "table_import_database_full" | "table_import_not_found" | "table_import_pending" | "table_import_not_checked" | "table_import_changed" | "table_import_check_failed" | "table_import_too_many_failures" | "database_size_limit_reached" | "database_compaction_too_soon" | "database_compaction_disk_short" | "database_server_disk_full" | "upload_not_found" | "upload_closed" | "upload_expired" | "upload_incomplete" | "upload_part_out_of_range" | "upload_part_mismatch" | "upload_size_mismatch" | "upload_checksum_mismatch" | "upload_cancelled" | "uploads_busy" | "storage_events_not_expected" | "storage_event_signature_invalid" | "storage_event_timestamp_invalid" | "storage_event_too_large" | "storage_event_not_understood" | "spend_budget_reached" | "unit_cap_reached" | "allowance_reached" | "payment_overdue" | "first_payment_pending" | "payment_suspended" | "change_proposal_too_large_for_tier" | "region_not_in_tier" | "billing_unavailable" | "billing_provider_unavailable" | "payment_method_required" | "payment_declined" | "checkout_in_progress" | "pricing_tier_change_in_progress" | "sandbox_allowances_exceeded" | "pricing_tier_change_needs_payment" | "payment_method_not_in_tier" | "annual_billing_not_in_tier" | "fee_waiver_needs_paid_tier" | "fee_waiver_not_found" | "spend_budget_below_minimum" | "billing_webhook_not_set" | "idle_resource_not_found" | "billing_webhook_url_refused" | "billing_webhook_refused" | (string & {});
+        error_code: "device_not_found" | "device_not_eligible" | "organization_not_found" | "organization_deleted" | "not_an_organization_owner" | "paid_tier_required" | "end_user_not_found" | "end_user_group_not_found" | "end_user_organization_not_found" | "end_user_organization_mismatch" | "validation_failed" | "invalid_json" | "invalid_path_parameter" | "payload_too_large" | "unsupported_media_type" | "not_found" | "method_not_allowed" | "rate_limited" | "handler_timeout" | "internal_error" | "credential_required" | "credential_invalid" | "api_key_expired" | "session_required" | "second_factor_setup_required" | "account_pending_approval" | "account_rejected" | "not_an_operator" | "sign_in_failed" | "account_email_failed" | "account_change_invalid" | "email_disposable" | "email_not_confirmed" | "email_confirmation_expired" | "confirmation_email_failed" | "password_reset_invalid" | "second_factor_required" | "disposable_email_domain_not_found" | "email_unavailable" | "photo_invalid" | "password_wrong" | "account_locked" | "challenge_invalid" | "second_factor_invalid" | "second_factor_already_enabled" | "second_factor_setup_not_started" | "account_not_found" | "sole_owner_of_shared_organization" | "account_already_decided" | "project_not_found" | "project_deleted" | "not_a_project_owner" | "no_cell_accepts_projects" | "last_owner" | "member_not_found" | "already_a_member" | "invitation_not_found" | "invitation_already_open" | "invitation_closed" | "invitation_expired" | "invitation_email_failed" | "invitation_for_another_email" | "api_key_not_found" | "api_key_permission_missing" | "device_sync_revocation_pending" | "device_sync_reset_required" | "database_not_found" | "database_name_taken" | "database_deleted" | "database_migration_refused" | "database_migration_failed" | "database_migration_conflict" | "database_migration_pending" | "customer_key_refused" | "customer_key_unavailable" | "database_key_unavailable" | "customer_key_not_set" | "customer_key_changed" | "project_key_changed" | "project_key_rotating" | "index_not_found" | "index_name_taken" | "index_deleted" | "index_config_invalid" | "knowledge_base_not_found" | "knowledge_base_name_taken" | "knowledge_base_deleted" | "knowledge_base_not_ready" | "file_not_found" | "file_deleted" | "file_path_taken" | "file_too_large" | "file_empty" | "file_version_not_found" | "file_rendition_missing" | "storage_unavailable" | "embedding_unavailable" | "usage_log_unavailable" | "search_timed_out" | "search_filters_rebuilding" | "saved_question_not_found" | "question_already_saved" | "question_set_full" | "question_set_empty" | "passage_not_found" | "passage_choice_invalid" | "question_file_invalid" | "scorecard_not_found" | "correction_not_found" | "correction_pass_not_found" | "correction_decided" | "correction_not_tried" | "correction_lowers_held_back" | "no_held_back_questions" | "correction_kinds_clash" | "correction_pass_running" | "correction_passes_exhausted" | "correction_settings_moved" | "flagged_question_not_found" | "flagged_question_saved" | "answer_log_invalid" | "passage_already_confirmed" | "api_key_already_revoked" | "account_identity_fixed" | "record_fixed" | "migration_fixed" | "cell_mismatch" | "purge_not_due" | "erasure_not_found" | "question_log_not_found" | "cell_unavailable" | "control_database_unavailable" | "index_record_not_found" | "index_record_invalid" | "index_filters_invalid" | "index_cursor_invalid" | "index_records_file_invalid" | "index_settings_invalid" | "index_synonym_stop_word" | "index_settings_changed" | "index_embedding_model_unknown" | "index_settings_pending" | "index_restore_running" | "index_snapshot_invalid" | "index_snapshot_schema_mismatch" | "index_snapshot_model_mismatch" | "backup_needs_paid_tier" | "backup_running" | "backup_too_soon" | "index_backup_not_found" | "index_backup_schema_mismatch" | "restore_moment_outside_window" | "database_restore_failed" | "source_not_found" | "source_limit_reached" | "source_settings_invalid" | "source_credentials_refused" | "source_credentials_unreadable" | "source_unreachable" | "source_endpoint_refused" | "source_not_pushable" | "source_not_syncable" | "source_has_no_webhook_secret" | "source_changed" | "source_deleting" | "source_sign_in_not_used" | "source_platform_not_configured" | "source_sign_in_invalid" | "source_sign_in_refused" | "source_workspace_in_another_project" | "file_path_reserved" | "webhook_signature_invalid" | "webhook_timestamp_invalid" | "webhook_too_large" | "webhook_not_understood" | "webhook_not_expected" | "memory_not_found" | "memory_not_enabled" | "memory_already_enabled" | "memory_deleted" | "memory_not_ready" | "stored_memory_not_found" | "memory_message_not_found" | "memory_review_not_found" | "memory_review_settled" | "memory_replaced" | "memory_not_personal" | "memory_forgotten" | "memory_not_forgotten" | "memory_decision_not_found" | "memory_webhook_not_set" | "memory_webhook_url_refused" | "learned_change_not_found" | "learned_change_undone" | "memory_tuning_has_no_new_input" | "memory_saved_question_not_found" | "memory_saved_questions_over_limit" | "recall_reader_missing" | "recall_date_in_future" | "memory_scope_invalid" | "memory_message_owner_invalid" | "memory_owner_scope_missing" | "memory_export_record_too_large" | "source_kind_memory_only" | "source_kind_knowledge_base_only" | "checked_knowledge_bases_over_limit" | "knowledge_base_in_another_cell" | "sorting_not_offered" | "source_table_unreadable" | "sorting_unavailable" | "database_access_denied" | "table_not_found" | "column_not_found" | "table_read_only" | "table_row_not_found" | "table_row_changed" | "table_row_invalid" | "database_sql_refused" | "database_sql_failed" | "database_schema_change_needs_migration" | "database_query_timed_out" | "database_result_too_large" | "database_change_too_large" | "database_write_timed_out" | "database_confirmation_invalid" | "database_workspace_busy" | "database_writes_busy" | "saved_query_not_found" | "saved_queries_full" | "database_changed_since_proposal" | "database_assistant_unavailable" | "database_assistant_declined" | "table_columns_fixed" | "column_change_invalid" | "column_name_taken" | "column_change_refused" | "table_too_large_to_rebuild" | "column_change_rows_fail" | "database_schema_changed" | "table_definition_invalid" | "table_name_taken" | "table_name_reserved" | "table_export_value_too_large" | "table_import_file_invalid" | "table_import_too_large" | "table_import_database_full" | "table_import_not_found" | "table_import_pending" | "table_import_not_checked" | "table_import_changed" | "table_import_check_failed" | "table_import_too_many_failures" | "database_size_limit_reached" | "database_compaction_too_soon" | "database_compaction_disk_short" | "database_server_disk_full" | "upload_not_found" | "upload_closed" | "upload_expired" | "upload_incomplete" | "upload_part_out_of_range" | "upload_part_mismatch" | "upload_size_mismatch" | "upload_checksum_mismatch" | "upload_cancelled" | "uploads_busy" | "storage_events_not_expected" | "storage_event_signature_invalid" | "storage_event_timestamp_invalid" | "storage_event_too_large" | "storage_event_not_understood" | "spend_budget_reached" | "unit_cap_reached" | "allowance_reached" | "payment_overdue" | "first_payment_pending" | "payment_suspended" | "change_proposal_too_large_for_tier" | "region_not_in_tier" | "billing_unavailable" | "billing_provider_unavailable" | "payment_method_required" | "payment_declined" | "checkout_in_progress" | "pricing_tier_change_in_progress" | "sandbox_allowances_exceeded" | "pricing_tier_change_needs_payment" | "payment_method_not_in_tier" | "annual_billing_not_in_tier" | "fee_waiver_needs_paid_tier" | "fee_waiver_not_found" | "spend_budget_below_minimum" | "billing_webhook_not_set" | "idle_resource_not_found" | "billing_webhook_url_refused" | "billing_webhook_refused" | (string & {});
         error_envelope: {
             error: {
                 code: components["schemas"]["error_code"];
@@ -729,7 +793,7 @@ export interface components {
             content: {
                 "application/json": {
                     error: {
-                        code: "device_not_found" | "device_not_eligible" | "organization_not_found" | "organization_deleted" | "not_an_organization_owner" | "paid_tier_required" | "end_user_not_found" | "end_user_group_not_found" | "end_user_organization_not_found" | "end_user_organization_mismatch" | "validation_failed" | "invalid_json" | "invalid_path_parameter" | "payload_too_large" | "unsupported_media_type" | "not_found" | "method_not_allowed" | "rate_limited" | "handler_timeout" | "internal_error" | "credential_required" | "credential_invalid" | "api_key_expired" | "session_required" | "second_factor_setup_required" | "account_pending_approval" | "account_rejected" | "not_an_operator" | "sign_in_failed" | "account_email_failed" | "account_change_invalid" | "email_disposable" | "email_not_confirmed" | "email_confirmation_expired" | "confirmation_email_failed" | "password_reset_invalid" | "second_factor_required" | "disposable_email_domain_not_found" | "email_unavailable" | "photo_invalid" | "password_wrong" | "account_locked" | "challenge_invalid" | "second_factor_invalid" | "second_factor_already_enabled" | "second_factor_setup_not_started" | "account_not_found" | "account_already_decided" | "project_not_found" | "project_deleted" | "not_a_project_owner" | "no_cell_accepts_projects" | "last_owner" | "member_not_found" | "already_a_member" | "invitation_not_found" | "invitation_already_open" | "invitation_closed" | "invitation_expired" | "invitation_email_failed" | "invitation_for_another_email" | "api_key_not_found" | "api_key_permission_missing" | "device_sync_revocation_pending" | "device_sync_reset_required" | "database_not_found" | "database_name_taken" | "database_deleted" | "database_migration_refused" | "database_migration_failed" | "database_migration_conflict" | "database_migration_pending" | "customer_key_refused" | "customer_key_unavailable" | "database_key_unavailable" | "customer_key_not_set" | "customer_key_changed" | "project_key_changed" | "project_key_rotating" | "index_not_found" | "index_name_taken" | "index_deleted" | "index_config_invalid" | "knowledge_base_not_found" | "knowledge_base_name_taken" | "knowledge_base_deleted" | "knowledge_base_not_ready" | "file_not_found" | "file_deleted" | "file_path_taken" | "file_too_large" | "file_empty" | "file_version_not_found" | "file_rendition_missing" | "storage_unavailable" | "embedding_unavailable" | "usage_log_unavailable" | "search_timed_out" | "search_filters_rebuilding" | "saved_question_not_found" | "question_already_saved" | "question_set_full" | "question_set_empty" | "passage_not_found" | "passage_choice_invalid" | "question_file_invalid" | "scorecard_not_found" | "correction_not_found" | "correction_pass_not_found" | "correction_decided" | "correction_not_tried" | "correction_lowers_held_back" | "no_held_back_questions" | "correction_kinds_clash" | "correction_pass_running" | "correction_passes_exhausted" | "correction_settings_moved" | "flagged_question_not_found" | "flagged_question_saved" | "answer_log_invalid" | "passage_already_confirmed" | "api_key_already_revoked" | "account_identity_fixed" | "record_fixed" | "migration_fixed" | "cell_mismatch" | "purge_not_due" | "erasure_not_found" | "question_log_not_found" | "cell_unavailable" | "control_database_unavailable" | "index_record_not_found" | "index_record_invalid" | "index_filters_invalid" | "index_cursor_invalid" | "index_records_file_invalid" | "index_settings_invalid" | "index_synonym_stop_word" | "index_settings_changed" | "index_embedding_model_unknown" | "index_settings_pending" | "index_restore_running" | "index_snapshot_invalid" | "index_snapshot_schema_mismatch" | "index_snapshot_model_mismatch" | "source_not_found" | "source_limit_reached" | "source_settings_invalid" | "source_credentials_refused" | "source_credentials_unreadable" | "source_unreachable" | "source_endpoint_refused" | "source_not_pushable" | "source_not_syncable" | "source_has_no_webhook_secret" | "source_changed" | "source_deleting" | "source_sign_in_not_used" | "source_platform_not_configured" | "source_sign_in_invalid" | "source_sign_in_refused" | "source_workspace_in_another_project" | "file_path_reserved" | "webhook_signature_invalid" | "webhook_timestamp_invalid" | "webhook_too_large" | "webhook_not_understood" | "webhook_not_expected" | "memory_not_found" | "memory_not_enabled" | "memory_already_enabled" | "memory_deleted" | "memory_not_ready" | "stored_memory_not_found" | "memory_message_not_found" | "memory_review_not_found" | "memory_review_settled" | "memory_replaced" | "memory_not_personal" | "memory_forgotten" | "memory_not_forgotten" | "memory_decision_not_found" | "memory_webhook_not_set" | "memory_webhook_url_refused" | "learned_change_not_found" | "learned_change_undone" | "memory_tuning_has_no_new_input" | "memory_saved_question_not_found" | "memory_saved_questions_over_limit" | "recall_reader_missing" | "recall_date_in_future" | "memory_scope_invalid" | "memory_message_owner_invalid" | "memory_owner_scope_missing" | "memory_export_record_too_large" | "source_kind_memory_only" | "source_kind_knowledge_base_only" | "checked_knowledge_bases_over_limit" | "knowledge_base_in_another_cell" | "sorting_not_offered" | "source_table_unreadable" | "sorting_unavailable" | "database_access_denied" | "table_not_found" | "column_not_found" | "table_read_only" | "table_row_not_found" | "table_row_changed" | "table_row_invalid" | "database_sql_refused" | "database_sql_failed" | "database_schema_change_needs_migration" | "database_query_timed_out" | "database_result_too_large" | "database_change_too_large" | "database_write_timed_out" | "database_confirmation_invalid" | "database_workspace_busy" | "database_writes_busy" | "saved_query_not_found" | "saved_queries_full" | "database_changed_since_proposal" | "database_assistant_unavailable" | "database_assistant_declined" | "table_columns_fixed" | "column_change_invalid" | "column_name_taken" | "column_change_refused" | "table_too_large_to_rebuild" | "column_change_rows_fail" | "database_schema_changed" | "table_definition_invalid" | "table_name_taken" | "table_name_reserved" | "table_export_value_too_large" | "table_import_file_invalid" | "table_import_too_large" | "table_import_database_full" | "table_import_not_found" | "table_import_pending" | "table_import_not_checked" | "table_import_changed" | "table_import_check_failed" | "table_import_too_many_failures" | "database_size_limit_reached" | "database_compaction_too_soon" | "database_compaction_disk_short" | "database_server_disk_full" | "upload_not_found" | "upload_closed" | "upload_expired" | "upload_incomplete" | "upload_part_out_of_range" | "upload_part_mismatch" | "upload_size_mismatch" | "upload_checksum_mismatch" | "upload_cancelled" | "uploads_busy" | "storage_events_not_expected" | "storage_event_signature_invalid" | "storage_event_timestamp_invalid" | "storage_event_too_large" | "storage_event_not_understood" | "spend_budget_reached" | "unit_cap_reached" | "allowance_reached" | "payment_overdue" | "first_payment_pending" | "payment_suspended" | "change_proposal_too_large_for_tier" | "region_not_in_tier" | "billing_unavailable" | "billing_provider_unavailable" | "payment_method_required" | "payment_declined" | "checkout_in_progress" | "pricing_tier_change_in_progress" | "sandbox_allowances_exceeded" | "pricing_tier_change_needs_payment" | "payment_method_not_in_tier" | "annual_billing_not_in_tier" | "fee_waiver_needs_paid_tier" | "fee_waiver_not_found" | "spend_budget_below_minimum" | "billing_webhook_not_set" | "idle_resource_not_found" | "billing_webhook_url_refused" | "billing_webhook_refused" | (string & {});
+                        code: "device_not_found" | "device_not_eligible" | "organization_not_found" | "organization_deleted" | "not_an_organization_owner" | "paid_tier_required" | "end_user_not_found" | "end_user_group_not_found" | "end_user_organization_not_found" | "end_user_organization_mismatch" | "validation_failed" | "invalid_json" | "invalid_path_parameter" | "payload_too_large" | "unsupported_media_type" | "not_found" | "method_not_allowed" | "rate_limited" | "handler_timeout" | "internal_error" | "credential_required" | "credential_invalid" | "api_key_expired" | "session_required" | "second_factor_setup_required" | "account_pending_approval" | "account_rejected" | "not_an_operator" | "sign_in_failed" | "account_email_failed" | "account_change_invalid" | "email_disposable" | "email_not_confirmed" | "email_confirmation_expired" | "confirmation_email_failed" | "password_reset_invalid" | "second_factor_required" | "disposable_email_domain_not_found" | "email_unavailable" | "photo_invalid" | "password_wrong" | "account_locked" | "challenge_invalid" | "second_factor_invalid" | "second_factor_already_enabled" | "second_factor_setup_not_started" | "account_not_found" | "sole_owner_of_shared_organization" | "account_already_decided" | "project_not_found" | "project_deleted" | "not_a_project_owner" | "no_cell_accepts_projects" | "last_owner" | "member_not_found" | "already_a_member" | "invitation_not_found" | "invitation_already_open" | "invitation_closed" | "invitation_expired" | "invitation_email_failed" | "invitation_for_another_email" | "api_key_not_found" | "api_key_permission_missing" | "device_sync_revocation_pending" | "device_sync_reset_required" | "database_not_found" | "database_name_taken" | "database_deleted" | "database_migration_refused" | "database_migration_failed" | "database_migration_conflict" | "database_migration_pending" | "customer_key_refused" | "customer_key_unavailable" | "database_key_unavailable" | "customer_key_not_set" | "customer_key_changed" | "project_key_changed" | "project_key_rotating" | "index_not_found" | "index_name_taken" | "index_deleted" | "index_config_invalid" | "knowledge_base_not_found" | "knowledge_base_name_taken" | "knowledge_base_deleted" | "knowledge_base_not_ready" | "file_not_found" | "file_deleted" | "file_path_taken" | "file_too_large" | "file_empty" | "file_version_not_found" | "file_rendition_missing" | "storage_unavailable" | "embedding_unavailable" | "usage_log_unavailable" | "search_timed_out" | "search_filters_rebuilding" | "saved_question_not_found" | "question_already_saved" | "question_set_full" | "question_set_empty" | "passage_not_found" | "passage_choice_invalid" | "question_file_invalid" | "scorecard_not_found" | "correction_not_found" | "correction_pass_not_found" | "correction_decided" | "correction_not_tried" | "correction_lowers_held_back" | "no_held_back_questions" | "correction_kinds_clash" | "correction_pass_running" | "correction_passes_exhausted" | "correction_settings_moved" | "flagged_question_not_found" | "flagged_question_saved" | "answer_log_invalid" | "passage_already_confirmed" | "api_key_already_revoked" | "account_identity_fixed" | "record_fixed" | "migration_fixed" | "cell_mismatch" | "purge_not_due" | "erasure_not_found" | "question_log_not_found" | "cell_unavailable" | "control_database_unavailable" | "index_record_not_found" | "index_record_invalid" | "index_filters_invalid" | "index_cursor_invalid" | "index_records_file_invalid" | "index_settings_invalid" | "index_synonym_stop_word" | "index_settings_changed" | "index_embedding_model_unknown" | "index_settings_pending" | "index_restore_running" | "index_snapshot_invalid" | "index_snapshot_schema_mismatch" | "index_snapshot_model_mismatch" | "backup_needs_paid_tier" | "backup_running" | "backup_too_soon" | "index_backup_not_found" | "index_backup_schema_mismatch" | "restore_moment_outside_window" | "database_restore_failed" | "source_not_found" | "source_limit_reached" | "source_settings_invalid" | "source_credentials_refused" | "source_credentials_unreadable" | "source_unreachable" | "source_endpoint_refused" | "source_not_pushable" | "source_not_syncable" | "source_has_no_webhook_secret" | "source_changed" | "source_deleting" | "source_sign_in_not_used" | "source_platform_not_configured" | "source_sign_in_invalid" | "source_sign_in_refused" | "source_workspace_in_another_project" | "file_path_reserved" | "webhook_signature_invalid" | "webhook_timestamp_invalid" | "webhook_too_large" | "webhook_not_understood" | "webhook_not_expected" | "memory_not_found" | "memory_not_enabled" | "memory_already_enabled" | "memory_deleted" | "memory_not_ready" | "stored_memory_not_found" | "memory_message_not_found" | "memory_review_not_found" | "memory_review_settled" | "memory_replaced" | "memory_not_personal" | "memory_forgotten" | "memory_not_forgotten" | "memory_decision_not_found" | "memory_webhook_not_set" | "memory_webhook_url_refused" | "learned_change_not_found" | "learned_change_undone" | "memory_tuning_has_no_new_input" | "memory_saved_question_not_found" | "memory_saved_questions_over_limit" | "recall_reader_missing" | "recall_date_in_future" | "memory_scope_invalid" | "memory_message_owner_invalid" | "memory_owner_scope_missing" | "memory_export_record_too_large" | "source_kind_memory_only" | "source_kind_knowledge_base_only" | "checked_knowledge_bases_over_limit" | "knowledge_base_in_another_cell" | "sorting_not_offered" | "source_table_unreadable" | "sorting_unavailable" | "database_access_denied" | "table_not_found" | "column_not_found" | "table_read_only" | "table_row_not_found" | "table_row_changed" | "table_row_invalid" | "database_sql_refused" | "database_sql_failed" | "database_schema_change_needs_migration" | "database_query_timed_out" | "database_result_too_large" | "database_change_too_large" | "database_write_timed_out" | "database_confirmation_invalid" | "database_workspace_busy" | "database_writes_busy" | "saved_query_not_found" | "saved_queries_full" | "database_changed_since_proposal" | "database_assistant_unavailable" | "database_assistant_declined" | "table_columns_fixed" | "column_change_invalid" | "column_name_taken" | "column_change_refused" | "table_too_large_to_rebuild" | "column_change_rows_fail" | "database_schema_changed" | "table_definition_invalid" | "table_name_taken" | "table_name_reserved" | "table_export_value_too_large" | "table_import_file_invalid" | "table_import_too_large" | "table_import_database_full" | "table_import_not_found" | "table_import_pending" | "table_import_not_checked" | "table_import_changed" | "table_import_check_failed" | "table_import_too_many_failures" | "database_size_limit_reached" | "database_compaction_too_soon" | "database_compaction_disk_short" | "database_server_disk_full" | "upload_not_found" | "upload_closed" | "upload_expired" | "upload_incomplete" | "upload_part_out_of_range" | "upload_part_mismatch" | "upload_size_mismatch" | "upload_checksum_mismatch" | "upload_cancelled" | "uploads_busy" | "storage_events_not_expected" | "storage_event_signature_invalid" | "storage_event_timestamp_invalid" | "storage_event_too_large" | "storage_event_not_understood" | "spend_budget_reached" | "unit_cap_reached" | "allowance_reached" | "payment_overdue" | "first_payment_pending" | "payment_suspended" | "change_proposal_too_large_for_tier" | "region_not_in_tier" | "billing_unavailable" | "billing_provider_unavailable" | "payment_method_required" | "payment_declined" | "checkout_in_progress" | "pricing_tier_change_in_progress" | "sandbox_allowances_exceeded" | "pricing_tier_change_needs_payment" | "payment_method_not_in_tier" | "annual_billing_not_in_tier" | "fee_waiver_needs_paid_tier" | "fee_waiver_not_found" | "spend_budget_below_minimum" | "billing_webhook_not_set" | "idle_resource_not_found" | "billing_webhook_url_refused" | "billing_webhook_refused" | (string & {});
                         details?: string;
                         issues?: {
                             message: string;
@@ -855,6 +919,39 @@ export interface operations {
                 content: {
                     "application/json": {
                         backup_codes: string[];
+                    };
+                };
+            };
+        };
+    };
+    delete_account: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    code: string;
+                    password: string;
+                };
+            };
+        };
+        responses: {
+            "4XX": components["responses"]["error"];
+            "5XX": components["responses"]["error"];
+            200: {
+                headers: {
+                    "x-request-id": components["headers"]["request_id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        deadline_at: string;
+                        requested_at: string;
+                        status: "pending" | "completed" | (string & {});
                     };
                 };
             };
@@ -1498,7 +1595,7 @@ export interface operations {
                                 name: string;
                                 product: "knowledge_base" | "memory" | (string & {});
                                 project_id: string;
-                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                             }[];
                             idle_resources: {
                                 deletes_at: string;
@@ -1544,7 +1641,7 @@ export interface operations {
                                 action: "stop" | "alert" | (string & {});
                                 alerted_percent: number;
                                 monthly_limit: number;
-                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                                 used: number;
                             }[];
                         };
@@ -1610,7 +1707,7 @@ export interface operations {
                                 name: string;
                                 product: "knowledge_base" | "memory" | (string & {});
                                 project_id: string;
-                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                             }[];
                             idle_resources: {
                                 deletes_at: string;
@@ -1656,7 +1753,7 @@ export interface operations {
                                 action: "stop" | "alert" | (string & {});
                                 alerted_percent: number;
                                 monthly_limit: number;
-                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                                 used: number;
                             }[];
                         };
@@ -1679,7 +1776,7 @@ export interface operations {
                 "application/json": {
                     action: "stop" | "alert";
                     monthly_limit: number;
-                    unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded";
+                    unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded";
                 };
             };
         };
@@ -1724,7 +1821,7 @@ export interface operations {
                                 name: string;
                                 product: "knowledge_base" | "memory" | (string & {});
                                 project_id: string;
-                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                             }[];
                             idle_resources: {
                                 deletes_at: string;
@@ -1770,7 +1867,7 @@ export interface operations {
                                 action: "stop" | "alert" | (string & {});
                                 alerted_percent: number;
                                 monthly_limit: number;
-                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                                 used: number;
                             }[];
                         };
@@ -1785,7 +1882,7 @@ export interface operations {
             header?: never;
             path: {
                 organization_id: string;
-                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded";
+                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded";
             };
             cookie?: never;
         };
@@ -1831,7 +1928,7 @@ export interface operations {
                                 name: string;
                                 product: "knowledge_base" | "memory" | (string & {});
                                 project_id: string;
-                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                             }[];
                             idle_resources: {
                                 deletes_at: string;
@@ -1877,7 +1974,7 @@ export interface operations {
                                 action: "stop" | "alert" | (string & {});
                                 alerted_percent: number;
                                 monthly_limit: number;
-                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                                 used: number;
                             }[];
                         };
@@ -1943,7 +2040,7 @@ export interface operations {
                                 name: string;
                                 product: "knowledge_base" | "memory" | (string & {});
                                 project_id: string;
-                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                             }[];
                             idle_resources: {
                                 deletes_at: string;
@@ -1989,7 +2086,7 @@ export interface operations {
                                 action: "stop" | "alert" | (string & {});
                                 alerted_percent: number;
                                 monthly_limit: number;
-                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                                 used: number;
                             }[];
                         };
@@ -2051,7 +2148,7 @@ export interface operations {
                                 name: string;
                                 product: "knowledge_base" | "memory" | (string & {});
                                 project_id: string;
-                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                             }[];
                             idle_resources: {
                                 deletes_at: string;
@@ -2097,7 +2194,7 @@ export interface operations {
                                 action: "stop" | "alert" | (string & {});
                                 alerted_percent: number;
                                 monthly_limit: number;
-                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                                 used: number;
                             }[];
                         };
@@ -2197,7 +2294,7 @@ export interface operations {
                                 name: string;
                                 product: "knowledge_base" | "memory" | (string & {});
                                 project_id: string;
-                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                waits_on: "spend_budget" | "payment" | "sandbox_allowance" | "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                             }[];
                             idle_resources: {
                                 deletes_at: string;
@@ -2243,7 +2340,7 @@ export interface operations {
                                 action: "stop" | "alert" | (string & {});
                                 alerted_percent: number;
                                 monthly_limit: number;
-                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
+                                unit: "database_rows_read" | "database_rows_written" | "database_open_hours" | "database_storage_byte_months" | "database_restore_history_byte_months" | "database_internet_bytes" | "database_change_proposals" | "search_searches" | "search_documents_written" | "search_open_hours" | "search_storage_byte_months" | "search_document_micromonths" | "knowledge_base_pages_parsed" | "knowledge_base_recording_minutes" | "knowledge_base_searches" | "knowledge_base_written_answers" | "knowledge_base_scoring_runs" | "knowledge_base_storage_byte_months" | "knowledge_base_original_file_byte_months" | "knowledge_base_chunks_embedded" | "memory_messages_sorted" | "memory_memories_stored" | "memory_recalls" | "memory_raw_messages" | "memory_memories_embedded" | (string & {});
                                 used: number;
                             }[];
                         };
@@ -3231,6 +3328,44 @@ export interface operations {
             };
         };
     };
+    back_up_database: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                database_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            "4XX": components["responses"]["error"];
+            "5XX": components["responses"]["error"];
+            200: {
+                headers: {
+                    "x-request-id": components["headers"]["request_id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        back_up_running: boolean;
+                        chains: {
+                            chain_id: string;
+                            change_count: number;
+                            full_copy_finished_at: string;
+                            last_change_captured_at: string | null;
+                        }[];
+                        database_id: string;
+                        restorable_from: string | null;
+                        restorable_until: string | null;
+                        restore_window_ms: number | null;
+                        stored_bytes: number;
+                    };
+                };
+            };
+        };
+    };
     get_project_encryption: {
         parameters: {
             query?: never;
@@ -3268,6 +3403,127 @@ export interface operations {
                             databases_moved: number;
                             databases_waiting: number;
                         } | null;
+                    };
+                };
+            };
+        };
+    };
+    back_up_index: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                index_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            "2XX": {
+                headers: {
+                    "x-request-id": components["headers"]["request_id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        backup_id: string;
+                        error: {
+                            code: string;
+                            message: string | null;
+                        } | null;
+                        finished_at: string | null;
+                        index_id: string;
+                        started_at: string;
+                        state: "running" | "done" | "failed" | (string & {});
+                        steps_done: number;
+                        steps_total: number;
+                    };
+                };
+            };
+            "4XX": components["responses"]["error"];
+            "5XX": components["responses"]["error"];
+            200: {
+                headers: {
+                    "x-request-id": components["headers"]["request_id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        backup_id: string;
+                        error: {
+                            code: string;
+                            message: string | null;
+                        } | null;
+                        finished_at: string | null;
+                        index_id: string;
+                        started_at: string;
+                        state: "running" | "done" | "failed" | (string & {});
+                        steps_done: number;
+                        steps_total: number;
+                    };
+                };
+            };
+        };
+    };
+    restore_index_from_backup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                backup_id: string;
+                index_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            "2XX": {
+                headers: {
+                    "x-request-id": components["headers"]["request_id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        backup_id: string;
+                        error: {
+                            code: string;
+                            message: string | null;
+                        } | null;
+                        finished_at: string | null;
+                        index_id: string;
+                        phase: "restoring" | "checking" | "switching" | (string & {});
+                        record_count: number | null;
+                        started_at: string;
+                        state: "running" | "done" | "failed" | (string & {});
+                        steps_done: number;
+                        steps_total: number;
+                    };
+                };
+            };
+            "4XX": components["responses"]["error"];
+            "5XX": components["responses"]["error"];
+            200: {
+                headers: {
+                    "x-request-id": components["headers"]["request_id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        backup_id: string;
+                        error: {
+                            code: string;
+                            message: string | null;
+                        } | null;
+                        finished_at: string | null;
+                        index_id: string;
+                        phase: "restoring" | "checking" | "switching" | (string & {});
+                        record_count: number | null;
+                        started_at: string;
+                        state: "running" | "done" | "failed" | (string & {});
+                        steps_done: number;
+                        steps_total: number;
                     };
                 };
             };

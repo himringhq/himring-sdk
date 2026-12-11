@@ -18,6 +18,8 @@ from himring._generated.types import (
     ApplyTableImportInputColumnsItem,
     ApplyTableImportInputNewTableColumnsItem,
     ApplyTableImportOutput,
+    BackUpDatabaseOutput,
+    BackUpIndexOutput,
     BeginAuthenticatorReplacementOutput,
     BeginEmailChangeOutput,
     BeginSecondFactorSetupOutput,
@@ -71,6 +73,7 @@ from himring._generated.types import (
     CreateTableInputColumnsItem,
     CreateTableOutput,
     CreateUploadOutput,
+    DeleteAccountOutput,
     DeleteDatabaseOutput,
     DeleteEndUserGroupOutput,
     DeleteEndUserOrganizationOutput,
@@ -116,6 +119,7 @@ from himring._generated.types import (
     GetEndUserOutput,
     GetFileOutput,
     GetFlaggedQuestionOutput,
+    GetIndexBackupActivityOutput,
     GetIndexOutput,
     GetIndexRecordOutput,
     GetIndexStatsOutput,
@@ -156,6 +160,7 @@ from himring._generated.types import (
     ListBillingWebhookDeliveriesOutput,
     ListCorrectionPassesOutput,
     ListCorrectionsOutput,
+    ListDatabaseBackupsOutput,
     ListDatabaseMigrationsOutput,
     ListDatabasesOutput,
     ListDatabaseTablesOutput,
@@ -170,6 +175,7 @@ from himring._generated.types import (
     ListFlaggedQuestionsOutput,
     ListFolderOutput,
     ListForgettingSuggestionsOutput,
+    ListIndexBackupsOutput,
     ListIndexesOutput,
     ListIndexRecordsOutput,
     ListInvitationsOutput,
@@ -242,6 +248,7 @@ from himring._generated.types import (
     ResetPasswordOutput,
     RestoreDatabaseOutput,
     RestoreFileOutput,
+    RestoreIndexFromBackupOutput,
     RestoreIndexOutput,
     RestoreIndexSnapshotOutput,
     RestoreKnowledgeBaseOutput,
@@ -463,6 +470,36 @@ class SyncOperationMethods(ABC):
                     "new_table_columns": new_table_columns,
                 },
                 timeout_seconds,
+            ),
+        )
+
+    def back_up_database(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        timeout_seconds: float | None = None,
+    ) -> BackUpDatabaseOutput:
+        return cast(
+            "BackUpDatabaseOutput",
+            self._call_operation(
+                "back_up_database",
+                {"project_id": project_id, "database_id": database_id},
+                timeout_seconds,
+            ),
+        )
+
+    def back_up_index(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        timeout_seconds: float | None = None,
+    ) -> BackUpIndexOutput:
+        return cast(
+            "BackUpIndexOutput",
+            self._call_operation(
+                "back_up_index", {"project_id": project_id, "index_id": index_id}, timeout_seconds
             ),
         )
 
@@ -1307,6 +1344,20 @@ class SyncOperationMethods(ABC):
                     "metadata": metadata,
                 },
                 timeout_seconds,
+            ),
+        )
+
+    def delete_account(
+        self,
+        *,
+        password: str,
+        code: str,
+        timeout_seconds: float | None = None,
+    ) -> DeleteAccountOutput:
+        return cast(
+            "DeleteAccountOutput",
+            self._call_operation(
+                "delete_account", {"password": password, "code": code}, timeout_seconds
             ),
         )
 
@@ -2251,6 +2302,22 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def get_index_backup_activity(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetIndexBackupActivityOutput:
+        return cast(
+            "GetIndexBackupActivityOutput",
+            self._call_operation(
+                "get_index_backup_activity",
+                {"project_id": project_id, "index_id": index_id},
+                timeout_seconds,
+            ),
+        )
+
     def get_index_record(
         self,
         *,
@@ -2869,6 +2936,22 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def list_database_backups(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListDatabaseBackupsOutput:
+        return cast(
+            "ListDatabaseBackupsOutput",
+            self._call_operation(
+                "list_database_backups",
+                {"project_id": project_id, "database_id": database_id},
+                timeout_seconds,
+            ),
+        )
+
     def list_database_migrations(
         self,
         *,
@@ -3213,6 +3296,22 @@ class SyncOperationMethods(ABC):
                     "limit": limit,
                     "offset": offset,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    def list_index_backups(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListIndexBackupsOutput:
+        return cast(
+            "ListIndexBackupsOutput",
+            self._call_operation(
+                "list_index_backups",
+                {"project_id": project_id, "index_id": index_id},
                 timeout_seconds,
             ),
         )
@@ -4515,6 +4614,7 @@ class SyncOperationMethods(ABC):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -4677,6 +4777,23 @@ class SyncOperationMethods(ABC):
             "RestoreIndexOutput",
             self._call_operation(
                 "restore_index", {"project_id": project_id, "index_id": index_id}, timeout_seconds
+            ),
+        )
+
+    def restore_index_from_backup(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        backup_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RestoreIndexFromBackupOutput:
+        return cast(
+            "RestoreIndexFromBackupOutput",
+            self._call_operation(
+                "restore_index_from_backup",
+                {"project_id": project_id, "index_id": index_id, "backup_id": backup_id},
+                timeout_seconds,
             ),
         )
 
@@ -5368,6 +5485,7 @@ class SyncOperationMethods(ABC):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",

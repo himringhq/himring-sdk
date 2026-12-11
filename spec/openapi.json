@@ -4071,14 +4071,22 @@
                         "challenge_token": {
                           "type": "string"
                         },
+                        "challenge_expires_at": {
+                          "type": "string"
+                        },
                         "known_device_token": {
+                          "type": "string"
+                        },
+                        "known_device_expires_at": {
                           "type": "string"
                         }
                       },
                       "required": [
                         "state",
                         "challenge_token",
-                        "known_device_token"
+                        "challenge_expires_at",
+                        "known_device_token",
+                        "known_device_expires_at"
                       ]
                     },
                     {
@@ -4090,14 +4098,22 @@
                         "session_token": {
                           "type": "string"
                         },
+                        "challenge_expires_at": {
+                          "type": "string"
+                        },
                         "known_device_token": {
+                          "type": "string"
+                        },
+                        "known_device_expires_at": {
                           "type": "string"
                         }
                       },
                       "required": [
                         "state",
                         "session_token",
-                        "known_device_token"
+                        "challenge_expires_at",
+                        "known_device_token",
+                        "known_device_expires_at"
                       ]
                     }
                   ]
@@ -4972,6 +4988,9 @@
                             "started_at": {
                               "type": "string"
                             },
+                            "next_allowed_at": {
+                              "type": "string"
+                            },
                             "finished_at": {
                               "anyOf": [
                                 {
@@ -5016,6 +5035,7 @@
                           "required": [
                             "state",
                             "started_at",
+                            "next_allowed_at",
                             "finished_at",
                             "file_bytes_before",
                             "file_bytes_after",
@@ -5531,6 +5551,9 @@
                                   "started_at": {
                                     "type": "string"
                                   },
+                                  "next_allowed_at": {
+                                    "type": "string"
+                                  },
                                   "finished_at": {
                                     "anyOf": [
                                       {
@@ -5575,6 +5598,7 @@
                                 "required": [
                                   "state",
                                   "started_at",
+                                  "next_allowed_at",
                                   "finished_at",
                                   "file_bytes_before",
                                   "file_bytes_after",
@@ -5924,6 +5948,9 @@
                             "started_at": {
                               "type": "string"
                             },
+                            "next_allowed_at": {
+                              "type": "string"
+                            },
                             "finished_at": {
                               "anyOf": [
                                 {
@@ -5968,6 +5995,7 @@
                           "required": [
                             "state",
                             "started_at",
+                            "next_allowed_at",
                             "finished_at",
                             "file_bytes_before",
                             "file_bytes_after",
@@ -6352,6 +6380,9 @@
                             "started_at": {
                               "type": "string"
                             },
+                            "next_allowed_at": {
+                              "type": "string"
+                            },
                             "finished_at": {
                               "anyOf": [
                                 {
@@ -6396,6 +6427,7 @@
                           "required": [
                             "state",
                             "started_at",
+                            "next_allowed_at",
                             "finished_at",
                             "file_bytes_before",
                             "file_bytes_after",
@@ -6726,6 +6758,9 @@
                             "started_at": {
                               "type": "string"
                             },
+                            "next_allowed_at": {
+                              "type": "string"
+                            },
                             "finished_at": {
                               "anyOf": [
                                 {
@@ -6770,6 +6805,7 @@
                           "required": [
                             "state",
                             "started_at",
+                            "next_allowed_at",
                             "finished_at",
                             "file_bytes_before",
                             "file_bytes_after",
@@ -7102,6 +7138,9 @@
                             "started_at": {
                               "type": "string"
                             },
+                            "next_allowed_at": {
+                              "type": "string"
+                            },
                             "finished_at": {
                               "anyOf": [
                                 {
@@ -7146,6 +7185,7 @@
                           "required": [
                             "state",
                             "started_at",
+                            "next_allowed_at",
                             "finished_at",
                             "file_bytes_before",
                             "file_bytes_after",
@@ -7477,6 +7517,9 @@
                             "started_at": {
                               "type": "string"
                             },
+                            "next_allowed_at": {
+                              "type": "string"
+                            },
                             "finished_at": {
                               "anyOf": [
                                 {
@@ -7521,6 +7564,7 @@
                           "required": [
                             "state",
                             "started_at",
+                            "next_allowed_at",
                             "finished_at",
                             "file_bytes_before",
                             "file_bytes_after",
@@ -7589,6 +7633,169 @@
           {
             "resource_kind": "databases",
             "level": "write",
+            "target": "resource",
+            "resource_id_field": "database_id",
+            "only_with_field": null
+          }
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/databases/{database_id}/backups": {
+      "get": {
+        "operationId": "list_database_backups",
+        "tags": [
+          "databases"
+        ],
+        "summary": "List the backup chains of a database, each a full copy and the changes captured after it, with the earliest and latest moments that the backups reach inside the restore window of the pricing tier. Sandbox keeps only the newest backup, for Himring to recover from the loss of a machine.",
+        "description": "List the backup chains of a database, each a full copy and the changes captured after it, with the earliest and latest moments that the backups reach inside the restore window of the pricing tier. Sandbox keeps only the newest backup, for Himring to recover from the loss of a machine.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "database_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^db_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "database_id": {
+                      "type": "string"
+                    },
+                    "restore_window_ms": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "How many milliseconds back a restore can reach on the pricing tier of the project, or null on Sandbox, which offers no customer restore."
+                    },
+                    "restorable_from": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The earliest moment inside the restore window that the backups reach, or null when none does."
+                    },
+                    "restorable_until": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The latest moment that the backups hold, which is the time of the newest capture."
+                    },
+                    "back_up_running": {
+                      "type": "boolean"
+                    },
+                    "stored_bytes": {
+                      "type": "number",
+                      "description": "The bytes that the backups of this database hold in storage."
+                    },
+                    "chains": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "chain_id": {
+                            "type": "string"
+                          },
+                          "full_copy_finished_at": {
+                            "type": "string"
+                          },
+                          "last_change_captured_at": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "change_count": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "chain_id",
+                          "full_copy_finished_at",
+                          "last_change_captured_at",
+                          "change_count"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "database_id",
+                    "restore_window_ms",
+                    "restorable_from",
+                    "restorable_until",
+                    "back_up_running",
+                    "stored_bytes",
+                    "chains"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "databases backups"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": false,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "read",
             "target": "resource",
             "resource_id_field": "database_id",
             "only_with_field": null
@@ -23074,6 +23281,635 @@
         ]
       }
     },
+    "/v1/projects/{project_id}/indexes/{index_id}/backups": {
+      "get": {
+        "operationId": "list_index_backups",
+        "tags": [
+          "indexes"
+        ],
+        "summary": "List the backups of an index inside the restore window of the pricing tier, newest first. Himring backs up every index once a day.",
+        "description": "List the backups of an index inside the restore window of the pricing tier, newest first. Himring backs up every index once a day.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "index_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^ix_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "index_id": {
+                      "type": "string"
+                    },
+                    "back_up_running": {
+                      "type": "boolean"
+                    },
+                    "back_up": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "index_id": {
+                              "type": "string"
+                            },
+                            "backup_id": {
+                              "type": "string",
+                              "description": "The backup that this run stores, as list_index_backups lists it."
+                            },
+                            "state": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "running",
+                                "done",
+                                "failed"
+                              ],
+                              "description": "running while the search server stores the backup, then done or failed."
+                            },
+                            "steps_done": {
+                              "type": "number"
+                            },
+                            "steps_total": {
+                              "type": "number",
+                              "description": "The steps of the backup, or 0 until the search server knows them."
+                            },
+                            "error": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "message": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "code",
+                                    "message"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "Why a failed restore stopped, or null. The code interrupted means that the server running the restore stopped before it finished."
+                            },
+                            "started_at": {
+                              "type": "string"
+                            },
+                            "finished_at": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "index_id",
+                            "backup_id",
+                            "state",
+                            "steps_done",
+                            "steps_total",
+                            "error",
+                            "started_at",
+                            "finished_at"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The latest backup that a project owner asked for, or null when there is none."
+                    },
+                    "restore": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "index_id": {
+                              "type": "string"
+                            },
+                            "backup_id": {
+                              "type": "string"
+                            },
+                            "state": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "running",
+                                "done",
+                                "failed"
+                              ],
+                              "description": "running while Himring restores the backup, then done or failed. A failed restore leaves the index as it was."
+                            },
+                            "phase": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "restoring",
+                                "checking",
+                                "switching"
+                              ],
+                              "description": "restoring while the search server reads the backup into a new copy, checking while Himring checks that copy and applies the settings of the index, and switching while searches move to it."
+                            },
+                            "steps_done": {
+                              "type": "number"
+                            },
+                            "steps_total": {
+                              "type": "number",
+                              "description": "The steps of the restoring phase, or 0 until the search server knows them."
+                            },
+                            "record_count": {
+                              "anyOf": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The records of the restored index, once the restore is done."
+                            },
+                            "error": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "message": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "code",
+                                    "message"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "Why a failed restore stopped, or null. The code interrupted means that the server running the restore stopped before it finished."
+                            },
+                            "started_at": {
+                              "type": "string"
+                            },
+                            "finished_at": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "index_id",
+                            "backup_id",
+                            "state",
+                            "phase",
+                            "steps_done",
+                            "steps_total",
+                            "record_count",
+                            "error",
+                            "started_at",
+                            "finished_at"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The latest restore of this index from a backup, or null when it has none."
+                    },
+                    "restore_window_ms": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "How many milliseconds back a restore can reach on the pricing tier of the project, or null on Sandbox, which offers no customer restore."
+                    },
+                    "backups": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "backup_id": {
+                            "type": "string"
+                          },
+                          "on_demand": {
+                            "type": "boolean",
+                            "description": "true for a backup that a project owner asked for. Himring keeps the newest backups on request of each index up to a limit, and it never counts the daily backups toward it."
+                          },
+                          "started_at": {
+                            "type": "string"
+                          },
+                          "completed_at": {
+                            "type": "string"
+                          },
+                          "bytes": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The bytes that the files of the backup hold, or null for a backup on request until the next daily backup round measures it."
+                          }
+                        },
+                        "required": [
+                          "backup_id",
+                          "on_demand",
+                          "started_at",
+                          "completed_at",
+                          "bytes"
+                        ]
+                      },
+                      "description": "The backups inside the restore window, newest first. On Pro, Team, and Enterprise, the list also holds the newest backup when it is older than the window, because Himring keeps it."
+                    }
+                  },
+                  "required": [
+                    "index_id",
+                    "back_up_running",
+                    "back_up",
+                    "restore",
+                    "restore_window_ms",
+                    "backups"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "indexes backups"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": false,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "indexes",
+            "level": "read",
+            "target": "resource",
+            "resource_id_field": "index_id",
+            "only_with_field": null
+          }
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/indexes/{index_id}/backups/activity": {
+      "get": {
+        "operationId": "get_index_backup_activity",
+        "tags": [
+          "indexes"
+        ],
+        "summary": "Read the state and progress of the latest backup that a project owner asked for and of the latest restore of an index, without listing its backups.",
+        "description": "Read the state and progress of the latest backup that a project owner asked for and of the latest restore of an index, without listing its backups.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "index_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^ix_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "index_id": {
+                      "type": "string"
+                    },
+                    "back_up_running": {
+                      "type": "boolean"
+                    },
+                    "back_up": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "index_id": {
+                              "type": "string"
+                            },
+                            "backup_id": {
+                              "type": "string",
+                              "description": "The backup that this run stores, as list_index_backups lists it."
+                            },
+                            "state": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "running",
+                                "done",
+                                "failed"
+                              ],
+                              "description": "running while the search server stores the backup, then done or failed."
+                            },
+                            "steps_done": {
+                              "type": "number"
+                            },
+                            "steps_total": {
+                              "type": "number",
+                              "description": "The steps of the backup, or 0 until the search server knows them."
+                            },
+                            "error": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "message": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "code",
+                                    "message"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "Why a failed restore stopped, or null. The code interrupted means that the server running the restore stopped before it finished."
+                            },
+                            "started_at": {
+                              "type": "string"
+                            },
+                            "finished_at": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "index_id",
+                            "backup_id",
+                            "state",
+                            "steps_done",
+                            "steps_total",
+                            "error",
+                            "started_at",
+                            "finished_at"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The latest backup that a project owner asked for, or null when there is none."
+                    },
+                    "restore": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "index_id": {
+                              "type": "string"
+                            },
+                            "backup_id": {
+                              "type": "string"
+                            },
+                            "state": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "running",
+                                "done",
+                                "failed"
+                              ],
+                              "description": "running while Himring restores the backup, then done or failed. A failed restore leaves the index as it was."
+                            },
+                            "phase": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "restoring",
+                                "checking",
+                                "switching"
+                              ],
+                              "description": "restoring while the search server reads the backup into a new copy, checking while Himring checks that copy and applies the settings of the index, and switching while searches move to it."
+                            },
+                            "steps_done": {
+                              "type": "number"
+                            },
+                            "steps_total": {
+                              "type": "number",
+                              "description": "The steps of the restoring phase, or 0 until the search server knows them."
+                            },
+                            "record_count": {
+                              "anyOf": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The records of the restored index, once the restore is done."
+                            },
+                            "error": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "message": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "code",
+                                    "message"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "Why a failed restore stopped, or null. The code interrupted means that the server running the restore stopped before it finished."
+                            },
+                            "started_at": {
+                              "type": "string"
+                            },
+                            "finished_at": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "index_id",
+                            "backup_id",
+                            "state",
+                            "phase",
+                            "steps_done",
+                            "steps_total",
+                            "record_count",
+                            "error",
+                            "started_at",
+                            "finished_at"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The latest restore of this index from a backup, or null when it has none."
+                    }
+                  },
+                  "required": [
+                    "index_id",
+                    "back_up_running",
+                    "back_up",
+                    "restore"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "project",
+        "x-himring-changes-state": false,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "indexes",
+            "level": "read",
+            "target": "resource",
+            "resource_id_field": "index_id",
+            "only_with_field": null
+          }
+        ]
+      }
+    },
     "/v1/projects/{project_id}/knowledge-bases": {
       "post": {
         "operationId": "create_knowledge_base",
@@ -23610,6 +24446,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -24136,6 +24973,7 @@
                                       "database_rows_written",
                                       "database_open_hours",
                                       "database_storage_byte_months",
+                                      "database_restore_history_byte_months",
                                       "database_internet_bytes",
                                       "database_change_proposals",
                                       "search_searches",
@@ -24496,6 +25334,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -25044,6 +25883,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -25385,6 +26225,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -25728,6 +26569,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -59369,6 +60211,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -59949,6 +60792,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -61631,6 +62475,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -62206,6 +63051,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -62783,6 +63629,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -77906,6 +78753,7 @@
           "second_factor_already_enabled",
           "second_factor_setup_not_started",
           "account_not_found",
+          "sole_owner_of_shared_organization",
           "account_already_decided",
           "project_not_found",
           "project_deleted",
@@ -78004,6 +78852,13 @@
           "index_snapshot_invalid",
           "index_snapshot_schema_mismatch",
           "index_snapshot_model_mismatch",
+          "backup_needs_paid_tier",
+          "backup_running",
+          "backup_too_soon",
+          "index_backup_not_found",
+          "index_backup_schema_mismatch",
+          "restore_moment_outside_window",
+          "database_restore_failed",
           "source_not_found",
           "source_limit_reached",
           "source_settings_invalid",
@@ -78336,6 +79191,10 @@
           "account_not_found": {
             "status": 404,
             "message": "No account has this ID. Check the ID in the list of accounts."
+          },
+          "sole_owner_of_shared_organization": {
+            "status": 409,
+            "message": "You are the only owner of an organization that has other members. Make another member an owner, or delete the organization, before you delete your account."
           },
           "account_already_decided": {
             "status": 409,
@@ -78728,6 +79587,34 @@
           "index_snapshot_model_mismatch": {
             "status": 409,
             "message": "The vectors in the snapshot differ from the vectors that the embedding model of this index makes for the same text, so a search by meaning would return the wrong records. Restore a snapshot that the same model embedded."
+          },
+          "backup_needs_paid_tier": {
+            "status": 403,
+            "message": "Sandbox keeps one backup for Himring to recover from the loss of a machine, and it offers no customer backups or restores. Move the organization to Pro, Team, or Enterprise to back up and restore."
+          },
+          "backup_running": {
+            "status": 409,
+            "message": "A backup or a restore of this resource is in progress. Wait until it finishes, then try again."
+          },
+          "backup_too_soon": {
+            "status": 429,
+            "message": "This resource had a backup on request too recently. Details give the time when the next one can start, and the Retry-After header gives the seconds until then."
+          },
+          "index_backup_not_found": {
+            "status": 404,
+            "message": "This index has no backup with this ID inside its restore window. Choose a backup from the list."
+          },
+          "index_backup_schema_mismatch": {
+            "status": 409,
+            "message": "The fields of the backup differ from the schema of this index, because the schema changed after the backup. The difference is in details."
+          },
+          "restore_moment_outside_window": {
+            "status": 422,
+            "message": "This database has no backup that reaches this moment. Choose a moment between restorable_from and restorable_until from list_database_backups."
+          },
+          "database_restore_failed": {
+            "status": 500,
+            "message": "Himring could not finish the restored database, so it removed the new database. The original database is unchanged. Try again, and contact support if it fails again."
           },
           "source_not_found": {
             "status": 404,

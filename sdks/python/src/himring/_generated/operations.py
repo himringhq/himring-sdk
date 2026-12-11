@@ -174,6 +174,40 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=201, content_types=("application/json",), file_extension=None
         ),
     ),
+    "back_up_database": OperationDescription(
+        operation_id="back_up_database",
+        method="POST",
+        path="/v1/projects/{project_id}/databases/{database_id}/backups",
+        path_parameters=(
+            "project_id",
+            "database_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "back_up_index": OperationDescription(
+        operation_id="back_up_index",
+        method="POST",
+        path="/v1/projects/{project_id}/indexes/{index_id}/backups",
+        path_parameters=(
+            "project_id",
+            "index_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "begin_authenticator_replacement": OperationDescription(
         operation_id="begin_authenticator_replacement",
         method="POST",
@@ -757,6 +791,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         nullable_fields=frozenset(),
         response=ResponseDescription(
             kind="json", status=201, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "delete_account": OperationDescription(
+        operation_id="delete_account",
+        method="POST",
+        path="/v1/account/delete",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "password",
+            "code",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
     "delete_database": OperationDescription(
@@ -1552,6 +1603,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "get_index_backup_activity": OperationDescription(
+        operation_id="get_index_backup_activity",
+        method="GET",
+        path="/v1/projects/{project_id}/indexes/{index_id}/backups/activity",
+        path_parameters=(
+            "project_id",
+            "index_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "get_index_record": OperationDescription(
         operation_id="get_index_record",
         method="GET",
@@ -2101,6 +2169,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "list_database_backups": OperationDescription(
+        operation_id="list_database_backups",
+        method="GET",
+        path="/v1/projects/{project_id}/databases/{database_id}/backups",
+        path_parameters=(
+            "project_id",
+            "database_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "list_database_migrations": OperationDescription(
         operation_id="list_database_migrations",
         method="GET",
@@ -2381,6 +2466,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "limit",
             "offset",
         ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "list_index_backups": OperationDescription(
+        operation_id="list_index_backups",
+        method="GET",
+        path="/v1/projects/{project_id}/indexes/{index_id}/backups",
+        path_parameters=(
+            "project_id",
+            "index_id",
+        ),
+        query_parameters=(),
         body_kind="none",
         body_fields=(),
         maximum_body_bytes=None,
@@ -3563,6 +3665,24 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         path_parameters=(
             "project_id",
             "index_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "restore_index_from_backup": OperationDescription(
+        operation_id="restore_index_from_backup",
+        method="POST",
+        path="/v1/projects/{project_id}/indexes/{index_id}/backups/{backup_id}/restore",
+        path_parameters=(
+            "project_id",
+            "index_id",
+            "backup_id",
         ),
         query_parameters=(),
         body_kind="none",
@@ -4846,6 +4966,9 @@ ERROR_STATUSES: Mapping[str, int] = {
     "api_key_expired": 401,
     "api_key_not_found": 404,
     "api_key_permission_missing": 403,
+    "backup_needs_paid_tier": 403,
+    "backup_running": 409,
+    "backup_too_soon": 429,
     "billing_provider_unavailable": 503,
     "billing_unavailable": 503,
     "billing_webhook_not_set": 404,
@@ -4896,6 +5019,7 @@ ERROR_STATUSES: Mapping[str, int] = {
     "database_name_taken": 409,
     "database_not_found": 404,
     "database_query_timed_out": 422,
+    "database_restore_failed": 500,
     "database_result_too_large": 422,
     "database_schema_change_needs_migration": 422,
     "database_schema_changed": 409,
@@ -4936,6 +5060,8 @@ ERROR_STATUSES: Mapping[str, int] = {
     "flagged_question_saved": 409,
     "handler_timeout": 503,
     "idle_resource_not_found": 404,
+    "index_backup_not_found": 404,
+    "index_backup_schema_mismatch": 409,
     "index_config_invalid": 422,
     "index_cursor_invalid": 400,
     "index_deleted": 409,
@@ -5034,6 +5160,7 @@ ERROR_STATUSES: Mapping[str, int] = {
     "recall_reader_missing": 422,
     "record_fixed": 409,
     "region_not_in_tier": 403,
+    "restore_moment_outside_window": 422,
     "sandbox_allowances_exceeded": 409,
     "saved_queries_full": 409,
     "saved_query_not_found": 404,
@@ -5048,6 +5175,7 @@ ERROR_STATUSES: Mapping[str, int] = {
     "second_factor_setup_required": 403,
     "session_required": 403,
     "sign_in_failed": 401,
+    "sole_owner_of_shared_organization": 409,
     "sorting_not_offered": 422,
     "sorting_unavailable": 503,
     "source_changed": 409,
@@ -5137,6 +5265,9 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "api_key_expired": "The API key passed its expiry date. Create a new API key in Himring, or ask a member of the project for one.",
     "api_key_not_found": "No API key of this project has this ID. Check the ID.",
     "api_key_permission_missing": "The permissions of this API key leave out what this request needs. The missing permission is in missing_permission. Ask a member of the project to give the key that permission, or use another key.",
+    "backup_needs_paid_tier": "Sandbox keeps one backup for Himring to recover from the loss of a machine, and it offers no customer backups or restores. Move the organization to Pro, Team, or Enterprise to back up and restore.",
+    "backup_running": "A backup or a restore of this resource is in progress. Wait until it finishes, then try again.",
+    "backup_too_soon": "This resource had a backup on request too recently. Details give the time when the next one can start, and the Retry-After header gives the seconds until then.",
     "billing_provider_unavailable": "Himring could not reach the billing provider. Try again after 10 seconds.",
     "billing_unavailable": "Himring could not read the spend counter, so it refused the paid work. Try again after 2 seconds.",
     "billing_webhook_not_set": "The organization sends its billing alerts to no webhook. Set one with set_billing_webhook.",
@@ -5187,6 +5318,7 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "database_name_taken": "Another database of this project has this name. Choose another name.",
     "database_not_found": "No database of this project has this ID. Check the ID in the list of databases.",
     "database_query_timed_out": "The query read for longer than the workspace allows, so Himring stopped it. Narrow it with a WHERE clause or an index, or read fewer rows.",
+    "database_restore_failed": "Himring could not finish the restored database, so it removed the new database. The original database is unchanged. Try again, and contact support if it fails again.",
     "database_result_too_large": "The rows of the query come to more than the workspace sends at once. Read fewer rows or fewer columns.",
     "database_schema_change_needs_migration": "The SQL changes the schema, and Himring changes a schema only through a migration, so that every copy of the database applies the same change. Add it with add_database_migration, or ask propose_database_change to write one.",
     "database_schema_changed": "Another migration reached the database after you read its columns, so Himring left it alone. Read the table again with list_database_tables, then make the change on what it holds now.",
@@ -5227,6 +5359,8 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "flagged_question_saved": "This flagged question is already a saved question. Update the saved question to change its passage.",
     "handler_timeout": "The API took too long to answer. Try the request again.",
     "idle_resource_not_found": "The organization has no paused Sandbox resource with this ID. Read idle_resources in get_billing for the resources that wait.",
+    "index_backup_not_found": "This index has no backup with this ID inside its restore window. Choose a backup from the list.",
+    "index_backup_schema_mismatch": "The fields of the backup differ from the schema of this index, because the schema changed after the backup. The difference is in details.",
     "index_config_invalid": "The search server refused the index config. Its reason is in details. Correct the config, then send it again.",
     "index_cursor_invalid": "The cursor belongs to another search or other filters. Start again from the first page.",
     "index_deleted": "The index is deleted. Restore it first.",
@@ -5325,6 +5459,7 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "recall_reader_missing": "Send end_user_id or group_id, since the context belongs to one end user or group.",
     "record_fixed": "Himring keeps this part of the record as it was first written. Create a new record.",
     "region_not_in_tier": "Sandbox offers the US region alone. Move to Pro to use every region that Himring operates.",
+    "restore_moment_outside_window": "This database has no backup that reaches this moment. Choose a moment between restorable_from and restorable_until from list_database_backups.",
     "sandbox_allowances_exceeded": "Reduce the listed resources to the Sandbox limits before changing tiers.",
     "saved_queries_full": "A database keeps at most 200 saved queries. Delete one with delete_saved_query first.",
     "saved_query_not_found": "The database has no saved query with this ID. Read the IDs with list_saved_queries.",
@@ -5339,6 +5474,7 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "second_factor_setup_required": "Set up your second factor before you use Himring. Begin the setup, then confirm it with a code.",
     "session_required": "This operation needs a signed-in engineer, not an API key. Sign in and send the session token.",
     "sign_in_failed": "The email address or the password is wrong. Check both and try again.",
+    "sole_owner_of_shared_organization": "You are the only owner of an organization that has other members. Make another member an owner, or delete the organization, before you delete your account.",
     "sorting_not_offered": "Sorting applies to sources of the Memory alone. Leave sorting out for a source of a knowledge base.",
     "sorting_unavailable": "Himring could not sort the message, because a part of sorting did not answer. Try again after 10 seconds.",
     "source_changed": "Another change to this source arrived at the same moment. Read the source, then send your change again.",

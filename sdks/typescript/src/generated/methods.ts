@@ -7,6 +7,8 @@ export interface HimringOperationMethods {
   addMessages(input: Types.AddMessagesInput, options?: RequestOptions): Promise<Types.AddMessagesOutput>
   answerQuestion(input: Types.AnswerQuestionInput, options?: RequestOptions): Promise<Types.AnswerQuestionOutput>
   applyTableImport(input: Types.ApplyTableImportInput, options?: RequestOptions): Promise<Types.ApplyTableImportOutput>
+  backUpDatabase(input: Types.BackUpDatabaseInput, options?: RequestOptions): Promise<Types.BackUpDatabaseOutput>
+  backUpIndex(input: Types.BackUpIndexInput, options?: RequestOptions): Promise<Types.BackUpIndexOutput>
   beginAuthenticatorReplacement(input: Types.BeginAuthenticatorReplacementInput, options?: RequestOptions): Promise<Types.BeginAuthenticatorReplacementOutput>
   beginEmailChange(input: Types.BeginEmailChangeInput, options?: RequestOptions): Promise<Types.BeginEmailChangeOutput>
   beginSecondFactorSetup(input: Types.BeginSecondFactorSetupInput, options?: RequestOptions): Promise<Types.BeginSecondFactorSetupOutput>
@@ -37,6 +39,7 @@ export interface HimringOperationMethods {
   createSource(input: Types.CreateSourceInput, options?: RequestOptions): Promise<Types.CreateSourceOutput>
   createTable(input: Types.CreateTableInput, options?: RequestOptions): Promise<Types.CreateTableOutput>
   createUpload(input: Types.CreateUploadInput, options?: RequestOptions): Promise<Types.CreateUploadOutput>
+  deleteAccount(input: Types.DeleteAccountInput, options?: RequestOptions): Promise<Types.DeleteAccountOutput>
   deleteDatabase(input: Types.DeleteDatabaseInput, options?: RequestOptions): Promise<Types.DeleteDatabaseOutput>
   deleteEndUserGroup(input: Types.DeleteEndUserGroupInput, options?: RequestOptions): Promise<Types.DeleteEndUserGroupOutput>
   deleteEndUserOrganization(input: Types.DeleteEndUserOrganizationInput, options?: RequestOptions): Promise<Types.DeleteEndUserOrganizationOutput>
@@ -80,6 +83,7 @@ export interface HimringOperationMethods {
   getFile(input: Types.GetFileInput, options?: RequestOptions): Promise<Types.GetFileOutput>
   getFlaggedQuestion(input: Types.GetFlaggedQuestionInput, options?: RequestOptions): Promise<Types.GetFlaggedQuestionOutput>
   getIndex(input: Types.GetIndexInput, options?: RequestOptions): Promise<Types.GetIndexOutput>
+  getIndexBackupActivity(input: Types.GetIndexBackupActivityInput, options?: RequestOptions): Promise<Types.GetIndexBackupActivityOutput>
   getIndexRecord(input: Types.GetIndexRecordInput, options?: RequestOptions): Promise<Types.GetIndexRecordOutput>
   getIndexStats(input: Types.GetIndexStatsInput, options?: RequestOptions): Promise<Types.GetIndexStatsOutput>
   getKnowledgeBase(input: Types.GetKnowledgeBaseInput, options?: RequestOptions): Promise<Types.GetKnowledgeBaseOutput>
@@ -111,6 +115,7 @@ export interface HimringOperationMethods {
   listBillingWebhookDeliveries(input: Types.ListBillingWebhookDeliveriesInput, options?: RequestOptions): Promise<Types.ListBillingWebhookDeliveriesOutput>
   listCorrectionPasses(input: Types.ListCorrectionPassesInput, options?: RequestOptions): Promise<Types.ListCorrectionPassesOutput>
   listCorrections(input: Types.ListCorrectionsInput, options?: RequestOptions): Promise<Types.ListCorrectionsOutput>
+  listDatabaseBackups(input: Types.ListDatabaseBackupsInput, options?: RequestOptions): Promise<Types.ListDatabaseBackupsOutput>
   listDatabaseMigrations(input: Types.ListDatabaseMigrationsInput, options?: RequestOptions): Promise<Types.ListDatabaseMigrationsOutput>
   listDatabaseTables(input: Types.ListDatabaseTablesInput, options?: RequestOptions): Promise<Types.ListDatabaseTablesOutput>
   listDatabases(input: Types.ListDatabasesInput, options?: RequestOptions): Promise<Types.ListDatabasesOutput>
@@ -125,6 +130,7 @@ export interface HimringOperationMethods {
   listFlaggedQuestions(input: Types.ListFlaggedQuestionsInput, options?: RequestOptions): Promise<Types.ListFlaggedQuestionsOutput>
   listFolder(input: Types.ListFolderInput, options?: RequestOptions): Promise<Types.ListFolderOutput>
   listForgettingSuggestions(input: Types.ListForgettingSuggestionsInput, options?: RequestOptions): Promise<Types.ListForgettingSuggestionsOutput>
+  listIndexBackups(input: Types.ListIndexBackupsInput, options?: RequestOptions): Promise<Types.ListIndexBackupsOutput>
   listIndexRecords(input: Types.ListIndexRecordsInput, options?: RequestOptions): Promise<Types.ListIndexRecordsOutput>
   listIndexes(input: Types.ListIndexesInput, options?: RequestOptions): Promise<Types.ListIndexesOutput>
   listInvitations(input: Types.ListInvitationsInput, options?: RequestOptions): Promise<Types.ListInvitationsOutput>
@@ -183,6 +189,7 @@ export interface HimringOperationMethods {
   restoreDatabase(input: Types.RestoreDatabaseInput, options?: RequestOptions): Promise<Types.RestoreDatabaseOutput>
   restoreFile(input: Types.RestoreFileInput, options?: RequestOptions): Promise<Types.RestoreFileOutput>
   restoreIndex(input: Types.RestoreIndexInput, options?: RequestOptions): Promise<Types.RestoreIndexOutput>
+  restoreIndexFromBackup(input: Types.RestoreIndexFromBackupInput, options?: RequestOptions): Promise<Types.RestoreIndexFromBackupOutput>
   restoreIndexSnapshot(input: Types.RestoreIndexSnapshotInput, options?: RequestOptions): Promise<Types.RestoreIndexSnapshotOutput>
   restoreKnowledgeBase(input: Types.RestoreKnowledgeBaseInput, options?: RequestOptions): Promise<Types.RestoreKnowledgeBaseOutput>
   restoreMemory(input: Types.RestoreMemoryInput, options?: RequestOptions): Promise<Types.RestoreMemoryOutput>
@@ -256,6 +263,8 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     addMessages: (input, options) => call('add_messages', input, options),
     answerQuestion: (input, options) => call('answer_question', input, options),
     applyTableImport: (input, options) => call('apply_table_import', input, options),
+    backUpDatabase: (input, options) => call('back_up_database', input, options),
+    backUpIndex: (input, options) => call('back_up_index', input, options),
     beginAuthenticatorReplacement: (input, options) => call('begin_authenticator_replacement', input, options),
     beginEmailChange: (input, options) => call('begin_email_change', input, options),
     beginSecondFactorSetup: (input, options) => call('begin_second_factor_setup', input, options),
@@ -286,6 +295,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     createSource: (input, options) => call('create_source', input, options),
     createTable: (input, options) => call('create_table', input, options),
     createUpload: (input, options) => call('create_upload', input, options),
+    deleteAccount: (input, options) => call('delete_account', input, options),
     deleteDatabase: (input, options) => call('delete_database', input, options),
     deleteEndUserGroup: (input, options) => call('delete_end_user_group', input, options),
     deleteEndUserOrganization: (input, options) => call('delete_end_user_organization', input, options),
@@ -329,6 +339,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     getFile: (input, options) => call('get_file', input, options),
     getFlaggedQuestion: (input, options) => call('get_flagged_question', input, options),
     getIndex: (input, options) => call('get_index', input, options),
+    getIndexBackupActivity: (input, options) => call('get_index_backup_activity', input, options),
     getIndexRecord: (input, options) => call('get_index_record', input, options),
     getIndexStats: (input, options) => call('get_index_stats', input, options),
     getKnowledgeBase: (input, options) => call('get_knowledge_base', input, options),
@@ -360,6 +371,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     listBillingWebhookDeliveries: (input, options) => call('list_billing_webhook_deliveries', input, options),
     listCorrectionPasses: (input, options) => call('list_correction_passes', input, options),
     listCorrections: (input, options) => call('list_corrections', input, options),
+    listDatabaseBackups: (input, options) => call('list_database_backups', input, options),
     listDatabaseMigrations: (input, options) => call('list_database_migrations', input, options),
     listDatabaseTables: (input, options) => call('list_database_tables', input, options),
     listDatabases: (input, options) => call('list_databases', input, options),
@@ -374,6 +386,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     listFlaggedQuestions: (input, options) => call('list_flagged_questions', input, options),
     listFolder: (input, options) => call('list_folder', input, options),
     listForgettingSuggestions: (input, options) => call('list_forgetting_suggestions', input, options),
+    listIndexBackups: (input, options) => call('list_index_backups', input, options),
     listIndexRecords: (input, options) => call('list_index_records', input, options),
     listIndexes: (input, options) => call('list_indexes', input, options),
     listInvitations: (input, options) => call('list_invitations', input, options),
@@ -432,6 +445,7 @@ export function bindOperationMethods(call: OperationCaller): HimringOperationMet
     restoreDatabase: (input, options) => call('restore_database', input, options),
     restoreFile: (input, options) => call('restore_file', input, options),
     restoreIndex: (input, options) => call('restore_index', input, options),
+    restoreIndexFromBackup: (input, options) => call('restore_index_from_backup', input, options),
     restoreIndexSnapshot: (input, options) => call('restore_index_snapshot', input, options),
     restoreKnowledgeBase: (input, options) => call('restore_knowledge_base', input, options),
     restoreMemory: (input, options) => call('restore_memory', input, options),

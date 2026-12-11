@@ -5,10 +5,11 @@ use crate::operation_call::OperationCall;
 use crate::types::{
     AcceptInvitationInput, AcceptInvitationOutput, AddDatabaseMigrationInput,
     AddDatabaseMigrationOutput, AddMessagesInput, AddMessagesOutput, AnswerQuestionInput,
-    AnswerQuestionOutput, ApplyTableImportInput, ApplyTableImportOutput,
-    BeginAuthenticatorReplacementInput, BeginAuthenticatorReplacementOutput, BeginEmailChangeInput,
-    BeginEmailChangeOutput, BeginSecondFactorSetupInput, BeginSecondFactorSetupOutput,
-    CancelUploadInput, CancelUploadOutput, ChangeAccountPasswordInput, ChangeAccountPasswordOutput,
+    AnswerQuestionOutput, ApplyTableImportInput, ApplyTableImportOutput, BackUpDatabaseInput,
+    BackUpDatabaseOutput, BackUpIndexInput, BackUpIndexOutput, BeginAuthenticatorReplacementInput,
+    BeginAuthenticatorReplacementOutput, BeginEmailChangeInput, BeginEmailChangeOutput,
+    BeginSecondFactorSetupInput, BeginSecondFactorSetupOutput, CancelUploadInput,
+    CancelUploadOutput, ChangeAccountPasswordInput, ChangeAccountPasswordOutput,
     ChangePricingTierInput, ChangePricingTierOutput, ChangeTableColumnsInput,
     ChangeTableColumnsOutput, CheckTableImportInput, CheckTableImportOutput, CompactDatabaseInput,
     CompactDatabaseOutput, CompareIndexSearchInput, CompareIndexSearchOutput, CompleteUploadInput,
@@ -23,16 +24,16 @@ use crate::types::{
     CreateMemorySourceInput, CreateMemorySourceOutput, CreateOrganizationInput,
     CreateOrganizationOutput, CreateProjectInput, CreateProjectOutput, CreateSourceInput,
     CreateSourceOutput, CreateTableInput, CreateTableOutput, CreateUploadInput, CreateUploadOutput,
-    DeleteDatabaseInput, DeleteDatabaseOutput, DeleteEndUserGroupInput, DeleteEndUserGroupOutput,
-    DeleteEndUserOrganizationInput, DeleteEndUserOrganizationOutput, DeleteFileInput,
-    DeleteFileOutput, DeleteIndexInput, DeleteIndexOutput, DeleteIndexRecordInput,
-    DeleteIndexRecordOutput, DeleteKnowledgeBaseInput, DeleteKnowledgeBaseOutput,
-    DeleteMemoryInput, DeleteMemoryOutput, DeleteMemorySavedQuestionInput,
-    DeleteMemorySavedQuestionOutput, DeleteMemorySourceInput, DeleteMemorySourceOutput,
-    DeleteOrganizationInput, DeleteOrganizationOutput, DeleteProjectInput, DeleteProjectOutput,
-    DeleteSavedQueryInput, DeleteSavedQueryOutput, DeleteSavedQuestionInput,
-    DeleteSavedQuestionOutput, DeleteSourceInput, DeleteSourceOutput, DeleteTableRowsInput,
-    DeleteTableRowsOutput, DiscardCorrectionInput, DiscardCorrectionOutput,
+    DeleteAccountInput, DeleteAccountOutput, DeleteDatabaseInput, DeleteDatabaseOutput,
+    DeleteEndUserGroupInput, DeleteEndUserGroupOutput, DeleteEndUserOrganizationInput,
+    DeleteEndUserOrganizationOutput, DeleteFileInput, DeleteFileOutput, DeleteIndexInput,
+    DeleteIndexOutput, DeleteIndexRecordInput, DeleteIndexRecordOutput, DeleteKnowledgeBaseInput,
+    DeleteKnowledgeBaseOutput, DeleteMemoryInput, DeleteMemoryOutput,
+    DeleteMemorySavedQuestionInput, DeleteMemorySavedQuestionOutput, DeleteMemorySourceInput,
+    DeleteMemorySourceOutput, DeleteOrganizationInput, DeleteOrganizationOutput,
+    DeleteProjectInput, DeleteProjectOutput, DeleteSavedQueryInput, DeleteSavedQueryOutput,
+    DeleteSavedQuestionInput, DeleteSavedQuestionOutput, DeleteSourceInput, DeleteSourceOutput,
+    DeleteTableRowsInput, DeleteTableRowsOutput, DiscardCorrectionInput, DiscardCorrectionOutput,
     DiscardTableImportInput, DiscardTableImportOutput, DismissFlaggedQuestionInput,
     DismissFlaggedQuestionOutput, DownloadIndexInput, EnableMemoryInput, EnableMemoryOutput,
     EraseEndUserInput, EraseEndUserOutput, ExportIndexRecordsInput, ExportMemoriesInput,
@@ -44,37 +45,39 @@ use crate::types::{
     GetDatabaseSyncAccessOutput, GetDownloadLinkInput, GetDownloadLinkOutput,
     GetEndUserErasureInput, GetEndUserErasureOutput, GetEndUserGroupInput, GetEndUserGroupOutput,
     GetEndUserInput, GetEndUserOrganizationInput, GetEndUserOrganizationOutput, GetEndUserOutput,
-    GetFileInput, GetFileOutput, GetFlaggedQuestionInput, GetFlaggedQuestionOutput, GetIndexInput,
-    GetIndexOutput, GetIndexRecordInput, GetIndexRecordOutput, GetIndexStatsInput,
-    GetIndexStatsOutput, GetKnowledgeBaseInput, GetKnowledgeBaseOutput, GetMemoryContextInput,
-    GetMemoryContextOutput, GetMemoryInput, GetMemoryOutput, GetMemoryScoresInput,
-    GetMemoryScoresOutput, GetMemorySourceInput, GetMemorySourceOutput, GetMemoryWebhookInput,
-    GetMemoryWebhookOutput, GetMessageInput, GetMessageOutput, GetOrganizationInput,
-    GetOrganizationOutput, GetProjectEncryptionInput, GetProjectEncryptionOutput, GetProjectInput,
-    GetProjectOutput, GetQuestionSetInput, GetQuestionSetOutput, GetSavedQuestionInput,
-    GetSavedQuestionOutput, GetScorecardInput, GetScorecardOutput, GetSessionInput,
-    GetSessionOutput, GetSourceInput, GetSourceOutput, GetTableRowInput, GetTableRowOutput,
-    GetUploadInput, GetUploadOutput, ImportAnswerLogInput, ImportAnswerLogOutput,
-    ImportIndexRecordsInput, ImportIndexRecordsOutput, ImportSavedQuestionsInput,
-    ImportSavedQuestionsOutput, IngestItemsInput, IngestItemsOutput, InsertTableRowInput,
-    InsertTableRowOutput, InspectMemoryInput, InspectMemoryOutput, InviteMemberInput,
-    InviteMemberOutput, ListApiKeyPermissionChangesInput, ListApiKeyPermissionChangesOutput,
-    ListApiKeysInput, ListApiKeysOutput, ListBillingWebhookDeliveriesInput,
-    ListBillingWebhookDeliveriesOutput, ListCorrectionPassesInput, ListCorrectionPassesOutput,
-    ListCorrectionsInput, ListCorrectionsOutput, ListDatabaseMigrationsInput,
-    ListDatabaseMigrationsOutput, ListDatabaseTablesInput, ListDatabaseTablesOutput,
-    ListDatabasesInput, ListDatabasesOutput, ListDevicesInput, ListDevicesOutput,
-    ListEndUserGroupMembersInput, ListEndUserGroupMembersOutput, ListEndUserGroupsInput,
-    ListEndUserGroupsOutput, ListEndUserOrganizationsInput, ListEndUserOrganizationsOutput,
-    ListEndUsersInput, ListEndUsersOutput, ListFileGrantsInput, ListFileGrantsOutput,
-    ListFileVersionsInput, ListFileVersionsOutput, ListFilesInput, ListFilesOutput,
-    ListFlaggedQuestionsInput, ListFlaggedQuestionsOutput, ListFolderInput, ListFolderOutput,
-    ListForgettingSuggestionsInput, ListForgettingSuggestionsOutput, ListIndexRecordsInput,
-    ListIndexRecordsOutput, ListIndexesInput, ListIndexesOutput, ListInvitationsInput,
-    ListInvitationsOutput, ListKnowledgeBasesInput, ListKnowledgeBasesOutput,
-    ListLearnedChangesInput, ListLearnedChangesOutput, ListMembersInput, ListMembersOutput,
-    ListMemoriesInput, ListMemoriesOutput, ListMemoryDecisionsInput, ListMemoryDecisionsOutput,
-    ListMemoryOwnersInput, ListMemoryOwnersOutput, ListMemoryReviewsInput, ListMemoryReviewsOutput,
+    GetFileInput, GetFileOutput, GetFlaggedQuestionInput, GetFlaggedQuestionOutput,
+    GetIndexBackupActivityInput, GetIndexBackupActivityOutput, GetIndexInput, GetIndexOutput,
+    GetIndexRecordInput, GetIndexRecordOutput, GetIndexStatsInput, GetIndexStatsOutput,
+    GetKnowledgeBaseInput, GetKnowledgeBaseOutput, GetMemoryContextInput, GetMemoryContextOutput,
+    GetMemoryInput, GetMemoryOutput, GetMemoryScoresInput, GetMemoryScoresOutput,
+    GetMemorySourceInput, GetMemorySourceOutput, GetMemoryWebhookInput, GetMemoryWebhookOutput,
+    GetMessageInput, GetMessageOutput, GetOrganizationInput, GetOrganizationOutput,
+    GetProjectEncryptionInput, GetProjectEncryptionOutput, GetProjectInput, GetProjectOutput,
+    GetQuestionSetInput, GetQuestionSetOutput, GetSavedQuestionInput, GetSavedQuestionOutput,
+    GetScorecardInput, GetScorecardOutput, GetSessionInput, GetSessionOutput, GetSourceInput,
+    GetSourceOutput, GetTableRowInput, GetTableRowOutput, GetUploadInput, GetUploadOutput,
+    ImportAnswerLogInput, ImportAnswerLogOutput, ImportIndexRecordsInput, ImportIndexRecordsOutput,
+    ImportSavedQuestionsInput, ImportSavedQuestionsOutput, IngestItemsInput, IngestItemsOutput,
+    InsertTableRowInput, InsertTableRowOutput, InspectMemoryInput, InspectMemoryOutput,
+    InviteMemberInput, InviteMemberOutput, ListApiKeyPermissionChangesInput,
+    ListApiKeyPermissionChangesOutput, ListApiKeysInput, ListApiKeysOutput,
+    ListBillingWebhookDeliveriesInput, ListBillingWebhookDeliveriesOutput,
+    ListCorrectionPassesInput, ListCorrectionPassesOutput, ListCorrectionsInput,
+    ListCorrectionsOutput, ListDatabaseBackupsInput, ListDatabaseBackupsOutput,
+    ListDatabaseMigrationsInput, ListDatabaseMigrationsOutput, ListDatabaseTablesInput,
+    ListDatabaseTablesOutput, ListDatabasesInput, ListDatabasesOutput, ListDevicesInput,
+    ListDevicesOutput, ListEndUserGroupMembersInput, ListEndUserGroupMembersOutput,
+    ListEndUserGroupsInput, ListEndUserGroupsOutput, ListEndUserOrganizationsInput,
+    ListEndUserOrganizationsOutput, ListEndUsersInput, ListEndUsersOutput, ListFileGrantsInput,
+    ListFileGrantsOutput, ListFileVersionsInput, ListFileVersionsOutput, ListFilesInput,
+    ListFilesOutput, ListFlaggedQuestionsInput, ListFlaggedQuestionsOutput, ListFolderInput,
+    ListFolderOutput, ListForgettingSuggestionsInput, ListForgettingSuggestionsOutput,
+    ListIndexBackupsInput, ListIndexBackupsOutput, ListIndexRecordsInput, ListIndexRecordsOutput,
+    ListIndexesInput, ListIndexesOutput, ListInvitationsInput, ListInvitationsOutput,
+    ListKnowledgeBasesInput, ListKnowledgeBasesOutput, ListLearnedChangesInput,
+    ListLearnedChangesOutput, ListMembersInput, ListMembersOutput, ListMemoriesInput,
+    ListMemoriesOutput, ListMemoryDecisionsInput, ListMemoryDecisionsOutput, ListMemoryOwnersInput,
+    ListMemoryOwnersOutput, ListMemoryReviewsInput, ListMemoryReviewsOutput,
     ListMemorySavedQuestionsInput, ListMemorySavedQuestionsOutput, ListMemorySourcesInput,
     ListMemorySourcesOutput, ListMemoryWebhookDeliveriesInput, ListMemoryWebhookDeliveriesOutput,
     ListMessagesInput, ListMessagesOutput, ListMetadataKeysInput, ListMetadataKeysOutput,
@@ -102,7 +105,8 @@ use crate::types::{
     RenameEndUserOrganizationOutput, RenameOrganizationInput, RenameOrganizationOutput,
     RequestPasswordResetInput, RequestPasswordResetOutput, ResetPasswordInput, ResetPasswordOutput,
     RestoreDatabaseInput, RestoreDatabaseOutput, RestoreFileInput, RestoreFileOutput,
-    RestoreIndexInput, RestoreIndexOutput, RestoreIndexSnapshotInput, RestoreIndexSnapshotOutput,
+    RestoreIndexFromBackupInput, RestoreIndexFromBackupOutput, RestoreIndexInput,
+    RestoreIndexOutput, RestoreIndexSnapshotInput, RestoreIndexSnapshotOutput,
     RestoreKnowledgeBaseInput, RestoreKnowledgeBaseOutput, RestoreMemoryInput, RestoreMemoryOutput,
     RestoreProjectInput, RestoreProjectOutput, ResumeIdleResourceInput, ResumeIdleResourceOutput,
     ReviewFlaggedQuestionsInput, ReviewFlaggedQuestionsOutput, RevokeApiKeyInput,
@@ -170,6 +174,17 @@ impl Himring {
         input: ApplyTableImportInput,
     ) -> OperationCall<'_, ApplyTableImportOutput> {
         OperationCall::new(self, "apply_table_import", &input)
+    }
+
+    pub fn back_up_database(
+        &self,
+        input: BackUpDatabaseInput,
+    ) -> OperationCall<'_, BackUpDatabaseOutput> {
+        OperationCall::new(self, "back_up_database", &input)
+    }
+
+    pub fn back_up_index(&self, input: BackUpIndexInput) -> OperationCall<'_, BackUpIndexOutput> {
+        OperationCall::new(self, "back_up_index", &input)
     }
 
     pub fn begin_authenticator_replacement(
@@ -362,6 +377,13 @@ impl Himring {
 
     pub fn create_upload(&self, input: CreateUploadInput) -> OperationCall<'_, CreateUploadOutput> {
         OperationCall::new(self, "create_upload", &input)
+    }
+
+    pub fn delete_account(
+        &self,
+        input: DeleteAccountInput,
+    ) -> OperationCall<'_, DeleteAccountOutput> {
+        OperationCall::new(self, "delete_account", &input)
     }
 
     pub fn delete_database(
@@ -623,6 +645,13 @@ impl Himring {
         OperationCall::new(self, "get_index", &input)
     }
 
+    pub fn get_index_backup_activity(
+        &self,
+        input: GetIndexBackupActivityInput,
+    ) -> OperationCall<'_, GetIndexBackupActivityOutput> {
+        OperationCall::new(self, "get_index_backup_activity", &input)
+    }
+
     pub fn get_index_record(
         &self,
         input: GetIndexRecordInput,
@@ -810,6 +839,13 @@ impl Himring {
         OperationCall::new(self, "list_corrections", &input)
     }
 
+    pub fn list_database_backups(
+        &self,
+        input: ListDatabaseBackupsInput,
+    ) -> OperationCall<'_, ListDatabaseBackupsOutput> {
+        OperationCall::new(self, "list_database_backups", &input)
+    }
+
     pub fn list_database_migrations(
         &self,
         input: ListDatabaseMigrationsInput,
@@ -897,6 +933,13 @@ impl Himring {
         input: ListForgettingSuggestionsInput,
     ) -> OperationCall<'_, ListForgettingSuggestionsOutput> {
         OperationCall::new(self, "list_forgetting_suggestions", &input)
+    }
+
+    pub fn list_index_backups(
+        &self,
+        input: ListIndexBackupsInput,
+    ) -> OperationCall<'_, ListIndexBackupsOutput> {
+        OperationCall::new(self, "list_index_backups", &input)
     }
 
     pub fn list_index_records(
@@ -1274,6 +1317,13 @@ impl Himring {
 
     pub fn restore_index(&self, input: RestoreIndexInput) -> OperationCall<'_, RestoreIndexOutput> {
         OperationCall::new(self, "restore_index", &input)
+    }
+
+    pub fn restore_index_from_backup(
+        &self,
+        input: RestoreIndexFromBackupInput,
+    ) -> OperationCall<'_, RestoreIndexFromBackupOutput> {
+        OperationCall::new(self, "restore_index_from_backup", &input)
     }
 
     pub fn restore_index_snapshot(
