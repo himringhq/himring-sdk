@@ -57,7 +57,13 @@ describe('credentials', () => {
     const environment = { HIMRING_API_URL: server.baseUrl, HIMRING_CONFIG_DIR: configFolder }
     server.stub('sign_in', {
       status: 200,
-      body: { state: 'second_factor_required', challenge_token: CHALLENGE_TOKEN, known_device_token: DEVICE_TOKEN },
+      body: {
+        state: 'second_factor_required',
+        challenge_token: CHALLENGE_TOKEN,
+        challenge_expires_at: '2026-11-01T00:10:00.000Z',
+        known_device_token: DEVICE_TOKEN,
+        known_device_expires_at: '2027-04-30T00:00:00.000Z',
+      },
     })
     server.stub('verify_second_factor', {
       status: 200,
