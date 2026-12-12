@@ -174,6 +174,40 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=201, content_types=("application/json",), file_extension=None
         ),
     ),
+    "back_up_database": OperationDescription(
+        operation_id="back_up_database",
+        method="POST",
+        path="/v1/projects/{project_id}/databases/{database_id}/backups",
+        path_parameters=(
+            "project_id",
+            "database_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "back_up_index": OperationDescription(
+        operation_id="back_up_index",
+        method="POST",
+        path="/v1/projects/{project_id}/indexes/{index_id}/backups",
+        path_parameters=(
+            "project_id",
+            "index_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "begin_authenticator_replacement": OperationDescription(
         operation_id="begin_authenticator_replacement",
         method="POST",
@@ -759,6 +793,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=201, content_types=("application/json",), file_extension=None
         ),
     ),
+    "delete_account": OperationDescription(
+        operation_id="delete_account",
+        method="POST",
+        path="/v1/account/delete",
+        path_parameters=(),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "password",
+            "code",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "delete_database": OperationDescription(
         operation_id="delete_database",
         method="DELETE",
@@ -1206,6 +1257,27 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="download", status=200, content_types=("application/json",), file_extension=".json"
         ),
     ),
+    "export_organization_audit_events": OperationDescription(
+        operation_id="export_organization_audit_events",
+        method="GET",
+        path="/v1/organizations/{organization_id}/audit-events/export",
+        path_parameters=("organization_id",),
+        query_parameters=(
+            "actions",
+            "outcomes",
+            "actor_id",
+            "project_id",
+            "from",
+            "until",
+        ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="download", status=200, content_types=("text/csv",), file_extension=".csv"
+        ),
+    ),
     "export_table_rows": OperationDescription(
         operation_id="export_table_rows",
         method="POST",
@@ -1306,6 +1378,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "get_audit_stream": OperationDescription(
+        operation_id="get_audit_stream",
+        method="GET",
+        path="/v1/organizations/{organization_id}/audit-stream",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "get_billing": OperationDescription(
         operation_id="get_billing",
         method="GET",
@@ -1374,6 +1460,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         operation_id="get_database",
         method="GET",
         path="/v1/projects/{project_id}/databases/{database_id}",
+        path_parameters=(
+            "project_id",
+            "database_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "get_database_restore": OperationDescription(
+        operation_id="get_database_restore",
+        method="GET",
+        path="/v1/projects/{project_id}/databases/{database_id}/restore",
         path_parameters=(
             "project_id",
             "database_id",
@@ -1539,6 +1642,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         operation_id="get_index",
         method="GET",
         path="/v1/projects/{project_id}/indexes/{index_id}",
+        path_parameters=(
+            "project_id",
+            "index_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "get_index_backup_activity": OperationDescription(
+        operation_id="get_index_backup_activity",
+        method="GET",
+        path="/v1/projects/{project_id}/indexes/{index_id}/backups/activity",
         path_parameters=(
             "project_id",
             "index_id",
@@ -1718,6 +1838,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         operation_id="get_organization",
         method="GET",
         path="/v1/organizations/{organization_id}",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "get_organization_audit_settings": OperationDescription(
+        operation_id="get_organization_audit_settings",
+        method="GET",
+        path="/v1/organizations/{organization_id}/audit-settings",
         path_parameters=("organization_id",),
         query_parameters=(),
         body_kind="none",
@@ -1992,11 +2126,29 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         body_fields=(
             "email",
             "role",
+            "project_ids",
         ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset({"project_ids"}),
+        response=ResponseDescription(
+            kind="json", status=201, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "list_account_security_events": OperationDescription(
+        operation_id="list_account_security_events",
+        method="GET",
+        path="/v1/account/security-events",
+        path_parameters=(),
+        query_parameters=(
+            "cursor",
+            "limit",
+        ),
+        body_kind="none",
+        body_fields=(),
         maximum_body_bytes=None,
         nullable_fields=frozenset(),
         response=ResponseDescription(
-            kind="json", status=201, content_types=("application/json",), file_extension=None
+            kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
     "list_api_key_permission_changes": OperationDescription(
@@ -2093,6 +2245,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "limit",
             "offset",
         ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "list_database_backups": OperationDescription(
+        operation_id="list_database_backups",
+        method="GET",
+        path="/v1/projects/{project_id}/databases/{database_id}/backups",
+        path_parameters=(
+            "project_id",
+            "database_id",
+        ),
+        query_parameters=(),
         body_kind="none",
         body_fields=(),
         maximum_body_bytes=None,
@@ -2381,6 +2550,23 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             "limit",
             "offset",
         ),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "list_index_backups": OperationDescription(
+        operation_id="list_index_backups",
+        method="GET",
+        path="/v1/projects/{project_id}/indexes/{index_id}/backups",
+        path_parameters=(
+            "project_id",
+            "index_id",
+        ),
+        query_parameters=(),
         body_kind="none",
         body_fields=(),
         maximum_body_bytes=None,
@@ -2761,6 +2947,29 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         path="/v1/operations",
         path_parameters=(),
         query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "list_organization_audit_events": OperationDescription(
+        operation_id="list_organization_audit_events",
+        method="GET",
+        path="/v1/organizations/{organization_id}/audit-events",
+        path_parameters=("organization_id",),
+        query_parameters=(
+            "actions",
+            "outcomes",
+            "actor_id",
+            "project_id",
+            "from",
+            "until",
+            "cursor",
+            "limit",
+        ),
         body_kind="none",
         body_fields=(),
         maximum_body_bytes=None,
@@ -3362,6 +3571,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "remove_audit_stream": OperationDescription(
+        operation_id="remove_audit_stream",
+        method="DELETE",
+        path="/v1/organizations/{organization_id}/audit-stream",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "remove_billing_webhook": OperationDescription(
         operation_id="remove_billing_webhook",
         method="DELETE",
@@ -3538,6 +3761,26 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "restore_database_to_moment": OperationDescription(
+        operation_id="restore_database_to_moment",
+        method="POST",
+        path="/v1/projects/{project_id}/databases/{database_id}/restores",
+        path_parameters=(
+            "project_id",
+            "database_id",
+        ),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=(
+            "moment",
+            "name",
+        ),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "restore_file": OperationDescription(
         operation_id="restore_file",
         method="POST",
@@ -3563,6 +3806,24 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         path_parameters=(
             "project_id",
             "index_id",
+        ),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "restore_index_from_backup": OperationDescription(
+        operation_id="restore_index_from_backup",
+        method="POST",
+        path="/v1/projects/{project_id}/indexes/{index_id}/backups/{backup_id}/restore",
+        path_parameters=(
+            "project_id",
+            "index_id",
+            "backup_id",
         ),
         query_parameters=(),
         body_kind="none",
@@ -3964,6 +4225,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "set_audit_stream": OperationDescription(
+        operation_id="set_audit_stream",
+        method="POST",
+        path="/v1/organizations/{organization_id}/audit-stream",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("destination",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=201, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "set_billing_webhook": OperationDescription(
         operation_id="set_billing_webhook",
         method="POST",
@@ -4120,6 +4395,37 @@ OPERATIONS: Mapping[str, OperationDescription] = {
         nullable_fields=frozenset(),
         response=ResponseDescription(
             kind="json", status=201, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "set_organization_audit_settings": OperationDescription(
+        operation_id="set_organization_audit_settings",
+        method="POST",
+        path="/v1/organizations/{organization_id}/audit-settings",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("visible_days",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
+    "set_organization_member_projects": OperationDescription(
+        operation_id="set_organization_member_projects",
+        method="POST",
+        path="/v1/organizations/{organization_id}/members/{account_id}/projects",
+        path_parameters=(
+            "organization_id",
+            "account_id",
+        ),
+        query_parameters=(),
+        body_kind="json",
+        body_fields=("project_ids",),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset({"project_ids"}),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
     "set_organization_member_role": OperationDescription(
@@ -4501,6 +4807,20 @@ OPERATIONS: Mapping[str, OperationDescription] = {
             kind="json", status=200, content_types=("application/json",), file_extension=None
         ),
     ),
+    "test_audit_stream": OperationDescription(
+        operation_id="test_audit_stream",
+        method="POST",
+        path="/v1/organizations/{organization_id}/audit-stream/test",
+        path_parameters=("organization_id",),
+        query_parameters=(),
+        body_kind="none",
+        body_fields=(),
+        maximum_body_bytes=None,
+        nullable_fields=frozenset(),
+        response=ResponseDescription(
+            kind="json", status=200, content_types=("application/json",), file_extension=None
+        ),
+    ),
     "try_corrections": OperationDescription(
         operation_id="try_corrections",
         method="POST",
@@ -4846,6 +5166,15 @@ ERROR_STATUSES: Mapping[str, int] = {
     "api_key_expired": 401,
     "api_key_not_found": 404,
     "api_key_permission_missing": 403,
+    "audit_cursor_invalid": 400,
+    "audit_log_not_in_plan": 403,
+    "audit_setting_not_in_plan": 403,
+    "audit_stream_destination_refused": 400,
+    "audit_stream_not_in_plan": 403,
+    "audit_stream_not_set": 404,
+    "backup_needs_paid_tier": 403,
+    "backup_running": 409,
+    "backup_too_soon": 429,
     "billing_provider_unavailable": 503,
     "billing_unavailable": 503,
     "billing_webhook_not_set": 404,
@@ -4896,6 +5225,7 @@ ERROR_STATUSES: Mapping[str, int] = {
     "database_name_taken": 409,
     "database_not_found": 404,
     "database_query_timed_out": 422,
+    "database_restore_failed": 500,
     "database_result_too_large": 422,
     "database_schema_change_needs_migration": 422,
     "database_schema_changed": 409,
@@ -4936,6 +5266,8 @@ ERROR_STATUSES: Mapping[str, int] = {
     "flagged_question_saved": 409,
     "handler_timeout": 503,
     "idle_resource_not_found": 404,
+    "index_backup_not_found": 404,
+    "index_backup_schema_mismatch": 409,
     "index_config_invalid": 422,
     "index_cursor_invalid": 400,
     "index_deleted": 409,
@@ -5004,6 +5336,7 @@ ERROR_STATUSES: Mapping[str, int] = {
     "not_found": 404,
     "organization_deleted": 409,
     "organization_not_found": 404,
+    "owners_reach_every_project": 409,
     "paid_tier_required": 409,
     "passage_already_confirmed": 409,
     "passage_choice_invalid": 422,
@@ -5022,6 +5355,7 @@ ERROR_STATUSES: Mapping[str, int] = {
     "project_deleted": 409,
     "project_key_changed": 409,
     "project_key_rotating": 409,
+    "project_limits_need_team": 409,
     "project_not_found": 404,
     "purge_not_due": 409,
     "question_already_saved": 409,
@@ -5034,6 +5368,7 @@ ERROR_STATUSES: Mapping[str, int] = {
     "recall_reader_missing": 422,
     "record_fixed": 409,
     "region_not_in_tier": 403,
+    "restore_moment_outside_window": 422,
     "sandbox_allowances_exceeded": 409,
     "saved_queries_full": 409,
     "saved_query_not_found": 404,
@@ -5048,6 +5383,7 @@ ERROR_STATUSES: Mapping[str, int] = {
     "second_factor_setup_required": 403,
     "session_required": 403,
     "sign_in_failed": 401,
+    "sole_owner_of_shared_organization": 409,
     "sorting_not_offered": 422,
     "sorting_unavailable": 503,
     "source_changed": 409,
@@ -5113,6 +5449,7 @@ ERROR_STATUSES: Mapping[str, int] = {
     "uploads_busy": 429,
     "usage_log_unavailable": 503,
     "validation_failed": 400,
+    "viewer_read_only": 403,
     "webhook_not_expected": 404,
     "webhook_not_understood": 422,
     "webhook_signature_invalid": 401,
@@ -5137,6 +5474,15 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "api_key_expired": "The API key passed its expiry date. Create a new API key in Himring, or ask a member of the project for one.",
     "api_key_not_found": "No API key of this project has this ID. Check the ID.",
     "api_key_permission_missing": "The permissions of this API key leave out what this request needs. The missing permission is in missing_permission. Ask a member of the project to give the key that permission, or use another key.",
+    "audit_cursor_invalid": "Send the cursor exactly as the previous page returned it, with the same filters.",
+    "audit_log_not_in_plan": "Move this organization to Team or Enterprise to read its audit log.",
+    "audit_setting_not_in_plan": "Move this organization to Enterprise to choose how long its audit log stays visible.",
+    "audit_stream_destination_refused": "Himring streams to public https addresses alone, and this URL or endpoint leads to a private, local, or reserved one, or uses http. Send the public https address of your endpoint or bucket.",
+    "audit_stream_not_in_plan": "Move this organization to Enterprise to stream its audit log to your own endpoint or bucket.",
+    "audit_stream_not_set": "The organization streams its audit log nowhere. Set a destination with set_audit_stream.",
+    "backup_needs_paid_tier": "Sandbox keeps one backup for Himring to recover from the loss of a machine, and it offers no customer backups or restores. Move the organization to Pro, Team, or Enterprise to back up and restore.",
+    "backup_running": "A backup or a restore of this resource is in progress. Wait until it finishes, then try again.",
+    "backup_too_soon": "This resource had a backup on request too recently. Details give the time when the next one can start, and the Retry-After header gives the seconds until then.",
     "billing_provider_unavailable": "Himring could not reach the billing provider. Try again after 10 seconds.",
     "billing_unavailable": "Himring could not read the spend counter, so it refused the paid work. Try again after 2 seconds.",
     "billing_webhook_not_set": "The organization sends its billing alerts to no webhook. Set one with set_billing_webhook.",
@@ -5187,6 +5533,7 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "database_name_taken": "Another database of this project has this name. Choose another name.",
     "database_not_found": "No database of this project has this ID. Check the ID in the list of databases.",
     "database_query_timed_out": "The query read for longer than the workspace allows, so Himring stopped it. Narrow it with a WHERE clause or an index, or read fewer rows.",
+    "database_restore_failed": "Himring could not finish the restored database, so it removed the new database. The original database is unchanged. Try again, and contact support if it fails again.",
     "database_result_too_large": "The rows of the query come to more than the workspace sends at once. Read fewer rows or fewer columns.",
     "database_schema_change_needs_migration": "The SQL changes the schema, and Himring changes a schema only through a migration, so that every copy of the database applies the same change. Add it with add_database_migration, or ask propose_database_change to write one.",
     "database_schema_changed": "Another migration reached the database after you read its columns, so Himring left it alone. Read the table again with list_database_tables, then make the change on what it holds now.",
@@ -5227,6 +5574,8 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "flagged_question_saved": "This flagged question is already a saved question. Update the saved question to change its passage.",
     "handler_timeout": "The API took too long to answer. Try the request again.",
     "idle_resource_not_found": "The organization has no paused Sandbox resource with this ID. Read idle_resources in get_billing for the resources that wait.",
+    "index_backup_not_found": "This index has no backup with this ID inside its restore window. Choose a backup from the list.",
+    "index_backup_schema_mismatch": "The fields of the backup differ from the schema of this index, because the schema changed after the backup. The difference is in details.",
     "index_config_invalid": "The search server refused the index config. Its reason is in details. Correct the config, then send it again.",
     "index_cursor_invalid": "The cursor belongs to another search or other filters. Start again from the first page.",
     "index_deleted": "The index is deleted. Restore it first.",
@@ -5295,6 +5644,7 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "not_found": "The API has no route for this path. Read GET /v1/operations for the routes.",
     "organization_deleted": "The organization has been deleted.",
     "organization_not_found": "This account cannot access the requested organization.",
+    "owners_reach_every_project": "An owner reaches every project. Make them a member or a viewer before you limit their projects.",
     "paid_tier_required": "Choose a paid pricing tier for this organization.",
     "passage_already_confirmed": "The passage of this saved question waits for no confirmation. Give a new passage to change it.",
     "passage_choice_invalid": "Give one passage, either by chunk_id or by file_id with first_position and last_position. To keep the passage that a saved question already holds, send confirm with no passage.",
@@ -5313,6 +5663,7 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "project_deleted": "The project is deleted. Restore the project first.",
     "project_key_changed": "The key of this project changed while Himring worked on it. Try again.",
     "project_key_rotating": "Himring is still moving the databases of this project to its last new key. Wait until the rotation in the encryption of the project ends.",
+    "project_limits_need_team": "Only the Team and Enterprise tiers add or widen project limits. Remove the limit, or change the tier.",
     "project_not_found": "No project that you can reach has this ID. Check the ID in your list of projects.",
     "purge_not_due": "The record is still recoverable, so Himring keeps it. Wait until its purge time passes.",
     "question_already_saved": "The knowledge base already holds a saved question with this text. Update that question instead.",
@@ -5325,6 +5676,7 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "recall_reader_missing": "Send end_user_id or group_id, since the context belongs to one end user or group.",
     "record_fixed": "Himring keeps this part of the record as it was first written. Create a new record.",
     "region_not_in_tier": "Sandbox offers the US region alone. Move to Pro to use every region that Himring operates.",
+    "restore_moment_outside_window": "This database has no backup that reaches this moment. Choose a moment between restorable_from and restorable_until from list_database_backups.",
     "sandbox_allowances_exceeded": "Reduce the listed resources to the Sandbox limits before changing tiers.",
     "saved_queries_full": "A database keeps at most 200 saved queries. Delete one with delete_saved_query first.",
     "saved_query_not_found": "The database has no saved query with this ID. Read the IDs with list_saved_queries.",
@@ -5339,6 +5691,7 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "second_factor_setup_required": "Set up your second factor before you use Himring. Begin the setup, then confirm it with a code.",
     "session_required": "This operation needs a signed-in engineer, not an API key. Sign in and send the session token.",
     "sign_in_failed": "The email address or the password is wrong. Check both and try again.",
+    "sole_owner_of_shared_organization": "You are the only owner of an organization that has other members. Make another member an owner, or delete the organization, before you delete your account.",
     "sorting_not_offered": "Sorting applies to sources of the Memory alone. Leave sorting out for a source of a knowledge base.",
     "sorting_unavailable": "Himring could not sort the message, because a part of sorting did not answer. Try again after 10 seconds.",
     "source_changed": "Another change to this source arrived at the same moment. Read the source, then send your change again.",
@@ -5404,6 +5757,7 @@ ERROR_MESSAGES: Mapping[str, str] = {
     "uploads_busy": "This project has as many uploads open as Himring allows. The limit is in details. Complete or cancel an upload, or try again after 30 seconds.",
     "usage_log_unavailable": "Himring could not record the search for billing, so it held back the answer. Try again after 2 seconds.",
     "validation_failed": "The API refused some fields of the request. Correct the fields listed under issues, then send it again.",
+    "viewer_read_only": "A viewer reads the projects of the organization and asks them questions, and changes nothing else. Ask an owner for the member role.",
     "webhook_not_expected": "This source takes no webhooks.",
     "webhook_not_understood": "The webhook carries no ID of a call, a conversation, or a ticket that Himring can read.",
     "webhook_signature_invalid": "The signature of the webhook is missing or does not match the secret of this source.",

@@ -63,6 +63,14 @@ __all__ = [
     "ApplyTableImportOutput",
     "ApplyTableImportOutputImported",
     "ApplyTableImportOutputImportedMigration",
+    "BackUpDatabaseInput",
+    "BackUpDatabaseOutput",
+    "BackUpDatabaseOutputChainsItem",
+    "BackUpDatabaseOutputRestore",
+    "BackUpDatabaseOutputRestoreError",
+    "BackUpIndexInput",
+    "BackUpIndexOutput",
+    "BackUpIndexOutputError",
     "BeginAuthenticatorReplacementInput",
     "BeginAuthenticatorReplacementOutput",
     "BeginEmailChangeInput",
@@ -305,6 +313,8 @@ __all__ = [
     "CreateUploadOutputUploadFileFailure",
     "CreateUploadOutputUploadFileUnreadPartsItem",
     "CreateUploadOutputUploadFileUnreadPartsItemFailure",
+    "DeleteAccountInput",
+    "DeleteAccountOutput",
     "DeleteDatabaseInput",
     "DeleteDatabaseOutput",
     "DeleteDatabaseOutputCompaction",
@@ -432,6 +442,7 @@ __all__ = [
     "EraseEndUserOutput",
     "ExportIndexRecordsInput",
     "ExportMemoriesInput",
+    "ExportOrganizationAuditEventsInput",
     "ExportTableRowsInput",
     "ExportTableRowsInputFiltersItem",
     "ExportTableRowsInputFiltersItemValueBlob",
@@ -452,6 +463,8 @@ __all__ = [
     "ForgetOwnerMemoriesOutput",
     "GetAccountPhotoInput",
     "GetAccountPhotoOutput",
+    "GetAuditStreamInput",
+    "GetAuditStreamOutput",
     "GetBillingInput",
     "GetBillingOutput",
     "GetBillingOutputBilling",
@@ -497,6 +510,9 @@ __all__ = [
     "GetDatabaseOutputCreatedBy",
     "GetDatabaseOutputIdlePause",
     "GetDatabaseOutputSize",
+    "GetDatabaseRestoreInput",
+    "GetDatabaseRestoreOutput",
+    "GetDatabaseRestoreOutputError",
     "GetDatabaseSyncAccessInput",
     "GetDatabaseSyncAccessOutput",
     "GetDownloadLinkInput",
@@ -544,6 +560,12 @@ __all__ = [
     "GetFlaggedQuestionOutputReturnedPassagesItemCitationSpreadsheet",
     "GetFlaggedQuestionOutputReturnedPassagesItemCitationWebPage",
     "GetFlaggedQuestionOutputSignalDetailsItem",
+    "GetIndexBackupActivityInput",
+    "GetIndexBackupActivityOutput",
+    "GetIndexBackupActivityOutputBackUp",
+    "GetIndexBackupActivityOutputBackUpError",
+    "GetIndexBackupActivityOutputRestore",
+    "GetIndexBackupActivityOutputRestoreError",
     "GetIndexInput",
     "GetIndexOutput",
     "GetIndexOutputCreatedBy",
@@ -605,6 +627,8 @@ __all__ = [
     "GetMessageOutput",
     "GetMessageOutputMemoriesItem",
     "GetMessageOutputTurnsItem",
+    "GetOrganizationAuditSettingsInput",
+    "GetOrganizationAuditSettingsOutput",
     "GetOrganizationInput",
     "GetOrganizationOutput",
     "GetProjectEncryptionInput",
@@ -748,6 +772,11 @@ __all__ = [
     "InviteMemberInput",
     "InviteMemberOutput",
     "InviteMemberOutputInvitation",
+    "ListAccountSecurityEventsInput",
+    "ListAccountSecurityEventsOutput",
+    "ListAccountSecurityEventsOutputEventsItem",
+    "ListAccountSecurityEventsOutputEventsItemActor",
+    "ListAccountSecurityEventsOutputEventsItemTarget",
     "ListApiKeyPermissionChangesInput",
     "ListApiKeyPermissionChangesOutput",
     "ListApiKeyPermissionChangesOutputChangesItem",
@@ -801,6 +830,11 @@ __all__ = [
     "ListCorrectionsOutputCorrectionsItemSettingSynonyms",
     "ListCorrectionsOutputCorrectionsItemSettingSynonymsRulesItemOption1",
     "ListCorrectionsOutputCorrectionsItemSettingSynonymsRulesItemOption2",
+    "ListDatabaseBackupsInput",
+    "ListDatabaseBackupsOutput",
+    "ListDatabaseBackupsOutputChainsItem",
+    "ListDatabaseBackupsOutputRestore",
+    "ListDatabaseBackupsOutputRestoreError",
     "ListDatabaseMigrationsInput",
     "ListDatabaseMigrationsOutput",
     "ListDatabaseMigrationsOutputMigrationsItem",
@@ -863,6 +897,13 @@ __all__ = [
     "ListForgettingSuggestionsOutputMemoriesItem",
     "ListForgettingSuggestionsOutputMemoriesItemPlan",
     "ListForgettingSuggestionsOutputMemoriesItemSourcesItem",
+    "ListIndexBackupsInput",
+    "ListIndexBackupsOutput",
+    "ListIndexBackupsOutputBackUp",
+    "ListIndexBackupsOutputBackUpError",
+    "ListIndexBackupsOutputBackupsItem",
+    "ListIndexBackupsOutputRestore",
+    "ListIndexBackupsOutputRestoreError",
     "ListIndexRecordsInput",
     "ListIndexRecordsOutput",
     "ListIndexRecordsOutputRecordsItem",
@@ -937,6 +978,11 @@ __all__ = [
     "ListOperationsOutput",
     "ListOperationsOutputOperationsItem",
     "ListOperationsOutputOperationsItemKeyPermissionsItem",
+    "ListOrganizationAuditEventsInput",
+    "ListOrganizationAuditEventsOutput",
+    "ListOrganizationAuditEventsOutputEventsItem",
+    "ListOrganizationAuditEventsOutputEventsItemActor",
+    "ListOrganizationAuditEventsOutputEventsItemTarget",
     "ListOrganizationsInput",
     "ListOrganizationsOutput",
     "ListOrganizationsOutputOrganizationsItem",
@@ -1167,6 +1213,8 @@ __all__ = [
     "RegenerateBackupCodesOutput",
     "RemoveAccountPhotoInput",
     "RemoveAccountPhotoOutput",
+    "RemoveAuditStreamInput",
+    "RemoveAuditStreamOutput",
     "RemoveBillingWebhookInput",
     "RemoveBillingWebhookOutput",
     "RemoveMemberInput",
@@ -1206,11 +1254,17 @@ __all__ = [
     "RestoreDatabaseOutputCreatedBy",
     "RestoreDatabaseOutputIdlePause",
     "RestoreDatabaseOutputSize",
+    "RestoreDatabaseToMomentInput",
+    "RestoreDatabaseToMomentOutput",
+    "RestoreDatabaseToMomentOutputError",
     "RestoreFileInput",
     "RestoreFileOutput",
     "RestoreFileOutputFailure",
     "RestoreFileOutputUnreadPartsItem",
     "RestoreFileOutputUnreadPartsItemFailure",
+    "RestoreIndexFromBackupInput",
+    "RestoreIndexFromBackupOutput",
+    "RestoreIndexFromBackupOutputError",
     "RestoreIndexInput",
     "RestoreIndexOutput",
     "RestoreIndexOutputCreatedBy",
@@ -1363,6 +1417,10 @@ __all__ = [
     "SendMemoryFeedbackOutput",
     "SetAccountPhotoInput",
     "SetAccountPhotoOutput",
+    "SetAuditStreamInput",
+    "SetAuditStreamInputDestinationHttps",
+    "SetAuditStreamInputDestinationS3",
+    "SetAuditStreamOutput",
     "SetBillingWebhookInput",
     "SetBillingWebhookOutput",
     "SetDatabaseSyncAccessInput",
@@ -1379,6 +1437,10 @@ __all__ = [
     "SetIndexSyncOutput",
     "SetMemoryWebhookInput",
     "SetMemoryWebhookOutput",
+    "SetOrganizationAuditSettingsInput",
+    "SetOrganizationAuditSettingsOutput",
+    "SetOrganizationMemberProjectsInput",
+    "SetOrganizationMemberProjectsOutput",
     "SetOrganizationMemberRoleInput",
     "SetOrganizationMemberRoleOutput",
     "SetProjectCustomerKeyInput",
@@ -1487,6 +1549,8 @@ __all__ = [
     "SyncSourceOutputCreatedBy",
     "SyncSourceOutputLastError",
     "SyncSourceOutputSignIn",
+    "TestAuditStreamInput",
+    "TestAuditStreamOutput",
     "TryCorrectionsInput",
     "TryCorrectionsOutput",
     "TuneMemoryInput",
@@ -1610,7 +1674,7 @@ class AcceptInvitationInput(TypedDict):
 class AcceptInvitationOutput(TypedDict):
     id: str
     name: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer"] | str | None
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
@@ -2080,6 +2144,70 @@ class ApplyTableImportOutput(TypedDict):
     imported: ApplyTableImportOutputImported
 
 
+class BackUpDatabaseInput(TypedDict):
+    project_id: str
+    database_id: str
+
+
+class BackUpDatabaseOutputChainsItem(TypedDict):
+    chain_id: str
+    full_copy_finished_at: str
+    last_change_captured_at: str | None
+    change_count: float
+
+
+class BackUpDatabaseOutputRestoreError(TypedDict):
+    code: str
+    message: str | None
+
+
+class BackUpDatabaseOutputRestore(TypedDict):
+    database_id: str
+    source_database_id: str
+    moment: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["starting", "full_copy", "changes", "finishing"] | str
+    pieces_fetched: float
+    bytes_fetched: float
+    changes_applied: float
+    changes_total: float
+    error: BackUpDatabaseOutputRestoreError | None
+    started_at: str
+    finished_at: str | None
+
+
+class BackUpDatabaseOutput(TypedDict):
+    database_id: str
+    restore_window_ms: float | None
+    restorable_from: str | None
+    restorable_until: str | None
+    back_up_running: bool
+    stored_bytes: float
+    chains: list[BackUpDatabaseOutputChainsItem]
+    restore: BackUpDatabaseOutputRestore | None
+
+
+class BackUpIndexInput(TypedDict):
+    project_id: str
+    index_id: str
+
+
+class BackUpIndexOutputError(TypedDict):
+    code: str
+    message: str | None
+
+
+class BackUpIndexOutput(TypedDict):
+    index_id: str
+    backup_id: str
+    state: Literal["running", "done", "failed"] | str
+    steps_done: float
+    steps_total: float
+    error: BackUpIndexOutputError | None
+    started_at: str
+    finished_at: str | None
+
+
 class BeginAuthenticatorReplacementInput(TypedDict):
     password: str
     code: str
@@ -2225,6 +2353,7 @@ class ChangePricingTierOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -2289,6 +2418,7 @@ class ChangePricingTierOutputBillingHeldWorkItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -2650,6 +2780,7 @@ class CompactDatabaseOutputSize(TypedDict):
 class CompactDatabaseOutputCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -3094,6 +3225,7 @@ class ConfirmCheckoutOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -3158,6 +3290,7 @@ class ConfirmCheckoutOutputBillingHeldWorkItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -3963,6 +4096,7 @@ class CreateDatabaseOutputSize(TypedDict):
 class CreateDatabaseOutputCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -4384,6 +4518,7 @@ class CreateKnowledgeBaseOutputBillingHold(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -4533,7 +4668,7 @@ class CreateOrganizationInput(TypedDict):
 class CreateOrganizationOutput(TypedDict):
     id: str
     name: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer"] | str | None
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
@@ -4550,7 +4685,7 @@ class CreateProjectOutput(TypedDict):
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer"] | str | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -4806,6 +4941,17 @@ class CreateUploadOutput(TypedDict):
     parts: list[CreateUploadOutputPartsItem]
 
 
+class DeleteAccountInput(TypedDict):
+    password: str
+    code: str
+
+
+class DeleteAccountOutput(TypedDict):
+    status: Literal["pending", "completed"] | str
+    requested_at: str
+    deadline_at: str
+
+
 class DeleteDatabaseInput(TypedDict):
     project_id: str
     database_id: str
@@ -4833,6 +4979,7 @@ class DeleteDatabaseOutputSize(TypedDict):
 class DeleteDatabaseOutputCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -5011,6 +5158,7 @@ class DeleteKnowledgeBaseOutputBillingHold(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -5162,6 +5310,7 @@ class DeleteMemoryOutputBillingHold(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -5298,7 +5447,7 @@ class DeleteOrganizationInput(TypedDict):
 class DeleteOrganizationOutput(TypedDict):
     id: str
     name: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer"] | str | None
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
@@ -5314,7 +5463,7 @@ class DeleteProjectOutput(TypedDict):
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer"] | str | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -6168,6 +6317,7 @@ class EnableMemoryOutputBillingHold(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -6245,6 +6395,30 @@ class _ExportMemoriesInputRequired(TypedDict):
 class ExportMemoriesInput(_ExportMemoriesInputRequired, total=False):
     end_user_id: str
     after: str
+
+
+class _ExportOrganizationAuditEventsInputRequired(TypedDict):
+    organization_id: str
+
+
+_ExportOrganizationAuditEventsInputOptional = TypedDict(
+    "_ExportOrganizationAuditEventsInputOptional",
+    {
+        "actions": str,
+        "outcomes": str,
+        "actor_id": str,
+        "project_id": str,
+        "from": str,
+        "until": str,
+    },
+    total=False,
+)
+
+
+class ExportOrganizationAuditEventsInput(
+    _ExportOrganizationAuditEventsInputRequired, _ExportOrganizationAuditEventsInputOptional
+):
+    pass
 
 
 class ExportTableRowsInputFiltersItemValueInteger(TypedDict):
@@ -6453,6 +6627,30 @@ class GetAccountPhotoOutput(TypedDict):
     jpeg: str | None
 
 
+class GetAuditStreamInput(TypedDict):
+    organization_id: str
+
+
+class GetAuditStreamOutput(TypedDict):
+    organization_id: str
+    kind: Literal["https", "s3"] | str
+    url: str | None
+    bucket: str | None
+    region: str | None
+    endpoint: str | None
+    prefix: str | None
+    access_key_id: str | None
+    state: Literal["active", "paused"] | str
+    delivered_through: str | None
+    last_delivered_at: str | None
+    failures: float
+    last_error: str | None
+    last_failed_at: str | None
+    paused_at: str | None
+    created_at: str
+    updated_at: str
+
+
 class _GetBillingInputRequired(TypedDict):
     organization_id: str
 
@@ -6489,6 +6687,7 @@ class GetBillingOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -6553,6 +6752,7 @@ class GetBillingOutputBillingHeldWorkItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -7001,6 +7201,7 @@ class GetDatabaseOutputSize(TypedDict):
 class GetDatabaseOutputCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -7032,6 +7233,31 @@ class _GetDatabaseOutputRequired(TypedDict):
 
 class GetDatabaseOutput(_GetDatabaseOutputRequired, total=False):
     idle_pause: GetDatabaseOutputIdlePause | None
+
+
+class GetDatabaseRestoreInput(TypedDict):
+    project_id: str
+    database_id: str
+
+
+class GetDatabaseRestoreOutputError(TypedDict):
+    code: str
+    message: str | None
+
+
+class GetDatabaseRestoreOutput(TypedDict):
+    database_id: str
+    source_database_id: str
+    moment: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["starting", "full_copy", "changes", "finishing"] | str
+    pieces_fetched: float
+    bytes_fetched: float
+    changes_applied: float
+    changes_total: float
+    error: GetDatabaseRestoreOutputError | None
+    started_at: str
+    finished_at: str | None
 
 
 class _GetDatabaseSyncAccessInputRequired(TypedDict):
@@ -7495,6 +7721,52 @@ class GetIndexOutput(_GetIndexOutputRequired, total=False):
     idle_pause: GetIndexOutputIdlePause | None
 
 
+class GetIndexBackupActivityInput(TypedDict):
+    project_id: str
+    index_id: str
+
+
+class GetIndexBackupActivityOutputBackUpError(TypedDict):
+    code: str
+    message: str | None
+
+
+class GetIndexBackupActivityOutputBackUp(TypedDict):
+    index_id: str
+    backup_id: str
+    state: Literal["running", "done", "failed"] | str
+    steps_done: float
+    steps_total: float
+    error: GetIndexBackupActivityOutputBackUpError | None
+    started_at: str
+    finished_at: str | None
+
+
+class GetIndexBackupActivityOutputRestoreError(TypedDict):
+    code: str
+    message: str | None
+
+
+class GetIndexBackupActivityOutputRestore(TypedDict):
+    index_id: str
+    backup_id: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["restoring", "checking", "switching"] | str
+    steps_done: float
+    steps_total: float
+    record_count: float | None
+    error: GetIndexBackupActivityOutputRestoreError | None
+    started_at: str
+    finished_at: str | None
+
+
+class GetIndexBackupActivityOutput(TypedDict):
+    index_id: str
+    back_up_running: bool
+    back_up: GetIndexBackupActivityOutputBackUp | None
+    restore: GetIndexBackupActivityOutputRestore | None
+
+
 class GetIndexRecordInput(TypedDict):
     project_id: str
     index_id: str
@@ -7560,6 +7832,7 @@ class GetKnowledgeBaseOutputBillingHold(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -7725,6 +7998,7 @@ class GetMemoryOutputBillingHold(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -8116,11 +8390,23 @@ class GetOrganizationInput(TypedDict):
 class GetOrganizationOutput(TypedDict):
     id: str
     name: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer"] | str | None
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
     deleted_at: str | None
+
+
+class GetOrganizationAuditSettingsInput(TypedDict):
+    organization_id: str
+
+
+class GetOrganizationAuditSettingsOutput(TypedDict):
+    organization_id: str
+    available: bool
+    adjustable: bool
+    visible_days: float
+    maximum_days: float
 
 
 class GetProjectInput(TypedDict):
@@ -8132,7 +8418,7 @@ class GetProjectOutput(TypedDict):
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer"] | str | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -9312,7 +9598,8 @@ class _InviteMemberInputRequired(TypedDict):
 
 
 class InviteMemberInput(_InviteMemberInputRequired, total=False):
-    role: Literal["owner", "member"]
+    role: Literal["owner", "member", "viewer"]
+    project_ids: Sequence[str] | None
 
 
 class InviteMemberOutputInvitation(TypedDict):
@@ -9320,7 +9607,8 @@ class InviteMemberOutputInvitation(TypedDict):
     organization_id: str
     organization_name: str
     email: str
-    role: Literal["owner", "member"] | str
+    role: Literal["owner", "member", "viewer"] | str
+    project_ids: list[str] | None
     created_at: str
     expires_at: str
     accepted_at: str | None
@@ -9329,6 +9617,45 @@ class InviteMemberOutputInvitation(TypedDict):
 
 class InviteMemberOutput(TypedDict):
     invitation: InviteMemberOutputInvitation
+
+
+class ListAccountSecurityEventsInput(TypedDict, total=False):
+    cursor: str
+    limit: str
+
+
+class ListAccountSecurityEventsOutputEventsItemActor(TypedDict):
+    kind: Literal["account", "key", "staff", "anonymous"] | str
+    id: str | None
+    name: str | None
+    email: str | None
+
+
+class ListAccountSecurityEventsOutputEventsItemTarget(TypedDict):
+    kind: str
+    id: str
+    name: str | None
+
+
+class ListAccountSecurityEventsOutputEventsItem(TypedDict):
+    id: str
+    occurred_at: str
+    action: str
+    outcome: Literal["succeeded", "refused", "failed"] | str
+    error_code: str | None
+    organization_id: str | None
+    project_id: str | None
+    actor: ListAccountSecurityEventsOutputEventsItemActor
+    target: ListAccountSecurityEventsOutputEventsItemTarget | None
+    request_id: str
+    ip_address: str | None
+    user_agent: str | None
+
+
+class ListAccountSecurityEventsOutput(TypedDict):
+    events: list[ListAccountSecurityEventsOutputEventsItem]
+    next_cursor: str | None
+    visible_from: str
 
 
 class _ListApiKeyPermissionChangesInputRequired(TypedDict):
@@ -9889,6 +10216,49 @@ class ListCorrectionsOutput(TypedDict):
     offset: float
 
 
+class ListDatabaseBackupsInput(TypedDict):
+    project_id: str
+    database_id: str
+
+
+class ListDatabaseBackupsOutputChainsItem(TypedDict):
+    chain_id: str
+    full_copy_finished_at: str
+    last_change_captured_at: str | None
+    change_count: float
+
+
+class ListDatabaseBackupsOutputRestoreError(TypedDict):
+    code: str
+    message: str | None
+
+
+class ListDatabaseBackupsOutputRestore(TypedDict):
+    database_id: str
+    source_database_id: str
+    moment: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["starting", "full_copy", "changes", "finishing"] | str
+    pieces_fetched: float
+    bytes_fetched: float
+    changes_applied: float
+    changes_total: float
+    error: ListDatabaseBackupsOutputRestoreError | None
+    started_at: str
+    finished_at: str | None
+
+
+class ListDatabaseBackupsOutput(TypedDict):
+    database_id: str
+    restore_window_ms: float | None
+    restorable_from: str | None
+    restorable_until: str | None
+    back_up_running: bool
+    stored_bytes: float
+    chains: list[ListDatabaseBackupsOutputChainsItem]
+    restore: ListDatabaseBackupsOutputRestore | None
+
+
 class ListDatabaseMigrationsInput(TypedDict):
     project_id: str
     database_id: str
@@ -9985,6 +10355,7 @@ class ListDatabasesOutputDatabasesItemSize(TypedDict):
 class ListDatabasesOutputDatabasesItemCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -10468,6 +10839,62 @@ class ListForgettingSuggestionsOutput(TypedDict):
     offset: float
 
 
+class ListIndexBackupsInput(TypedDict):
+    project_id: str
+    index_id: str
+
+
+class ListIndexBackupsOutputBackUpError(TypedDict):
+    code: str
+    message: str | None
+
+
+class ListIndexBackupsOutputBackUp(TypedDict):
+    index_id: str
+    backup_id: str
+    state: Literal["running", "done", "failed"] | str
+    steps_done: float
+    steps_total: float
+    error: ListIndexBackupsOutputBackUpError | None
+    started_at: str
+    finished_at: str | None
+
+
+class ListIndexBackupsOutputRestoreError(TypedDict):
+    code: str
+    message: str | None
+
+
+class ListIndexBackupsOutputRestore(TypedDict):
+    index_id: str
+    backup_id: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["restoring", "checking", "switching"] | str
+    steps_done: float
+    steps_total: float
+    record_count: float | None
+    error: ListIndexBackupsOutputRestoreError | None
+    started_at: str
+    finished_at: str | None
+
+
+class ListIndexBackupsOutputBackupsItem(TypedDict):
+    backup_id: str
+    on_demand: bool
+    started_at: str
+    completed_at: str
+    bytes: float | None
+
+
+class ListIndexBackupsOutput(TypedDict):
+    index_id: str
+    back_up_running: bool
+    back_up: ListIndexBackupsOutputBackUp | None
+    restore: ListIndexBackupsOutputRestore | None
+    restore_window_ms: float | None
+    backups: list[ListIndexBackupsOutputBackupsItem]
+
+
 class _ListIndexRecordsInputRequired(TypedDict):
     project_id: str
     index_id: str
@@ -10576,7 +11003,8 @@ class ListInvitationsOutputInvitationsItem(TypedDict):
     organization_id: str
     organization_name: str
     email: str
-    role: Literal["owner", "member"] | str
+    role: Literal["owner", "member", "viewer"] | str
+    project_ids: list[str] | None
     created_at: str
     expires_at: str
     accepted_at: str | None
@@ -10628,6 +11056,7 @@ class ListKnowledgeBasesOutputKnowledgeBasesItemBillingHold(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -10745,7 +11174,8 @@ class ListMembersOutputMembersItem(TypedDict):
     account_id: str
     email: str
     name: str
-    role: Literal["owner", "member"] | str
+    role: Literal["owner", "member", "viewer"] | str
+    project_ids: list[str] | None
     added_at: str
 
 
@@ -11321,6 +11751,66 @@ class ListOperationsOutput(TypedDict):
     operations: list[ListOperationsOutputOperationsItem]
 
 
+class _ListOrganizationAuditEventsInputRequired(TypedDict):
+    organization_id: str
+
+
+_ListOrganizationAuditEventsInputOptional = TypedDict(
+    "_ListOrganizationAuditEventsInputOptional",
+    {
+        "actions": str,
+        "outcomes": str,
+        "actor_id": str,
+        "project_id": str,
+        "from": str,
+        "until": str,
+        "cursor": str,
+        "limit": str,
+    },
+    total=False,
+)
+
+
+class ListOrganizationAuditEventsInput(
+    _ListOrganizationAuditEventsInputRequired, _ListOrganizationAuditEventsInputOptional
+):
+    pass
+
+
+class ListOrganizationAuditEventsOutputEventsItemActor(TypedDict):
+    kind: Literal["account", "key", "staff", "anonymous"] | str
+    id: str | None
+    name: str | None
+    email: str | None
+
+
+class ListOrganizationAuditEventsOutputEventsItemTarget(TypedDict):
+    kind: str
+    id: str
+    name: str | None
+
+
+class ListOrganizationAuditEventsOutputEventsItem(TypedDict):
+    id: str
+    occurred_at: str
+    action: str
+    outcome: Literal["succeeded", "refused", "failed"] | str
+    error_code: str | None
+    organization_id: str | None
+    project_id: str | None
+    actor: ListOrganizationAuditEventsOutputEventsItemActor
+    target: ListOrganizationAuditEventsOutputEventsItemTarget | None
+    request_id: str
+    ip_address: str | None
+    user_agent: str | None
+
+
+class ListOrganizationAuditEventsOutput(TypedDict):
+    events: list[ListOrganizationAuditEventsOutputEventsItem]
+    next_cursor: str | None
+    visible_from: str
+
+
 class ListOrganizationsInput(TypedDict, total=False):
     limit: str
     offset: str
@@ -11329,7 +11819,7 @@ class ListOrganizationsInput(TypedDict, total=False):
 class ListOrganizationsOutputOrganizationsItem(TypedDict):
     id: str
     name: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer"] | str | None
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
@@ -11361,7 +11851,7 @@ class ListProjectsOutputProjectsItem(TypedDict):
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer"] | str | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -12447,7 +12937,7 @@ class MoveProjectOutput(TypedDict):
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer"] | str | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -13555,6 +14045,30 @@ class RemoveAccountPhotoOutput(TypedDict):
     saved: Literal[True]
 
 
+class RemoveAuditStreamInput(TypedDict):
+    organization_id: str
+
+
+class RemoveAuditStreamOutput(TypedDict):
+    organization_id: str
+    kind: Literal["https", "s3"] | str
+    url: str | None
+    bucket: str | None
+    region: str | None
+    endpoint: str | None
+    prefix: str | None
+    access_key_id: str | None
+    state: Literal["active", "paused"] | str
+    delivered_through: str | None
+    last_delivered_at: str | None
+    failures: float
+    last_error: str | None
+    last_failed_at: str | None
+    paused_at: str | None
+    created_at: str
+    updated_at: str
+
+
 class RemoveBillingWebhookInput(TypedDict):
     organization_id: str
 
@@ -13620,6 +14134,7 @@ class RemoveUnitCapInput(TypedDict):
         "database_rows_written",
         "database_open_hours",
         "database_storage_byte_months",
+        "database_restore_history_byte_months",
         "database_internet_bytes",
         "database_change_proposals",
         "search_searches",
@@ -13671,6 +14186,7 @@ class RemoveUnitCapOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -13735,6 +14251,7 @@ class RemoveUnitCapOutputBillingHeldWorkItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -13846,7 +14363,7 @@ class RenameOrganizationInput(TypedDict):
 class RenameOrganizationOutput(TypedDict):
     id: str
     name: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer"] | str | None
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
@@ -13903,6 +14420,7 @@ class RestoreDatabaseOutputSize(TypedDict):
 class RestoreDatabaseOutputCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -13934,6 +14452,36 @@ class _RestoreDatabaseOutputRequired(TypedDict):
 
 class RestoreDatabaseOutput(_RestoreDatabaseOutputRequired, total=False):
     idle_pause: RestoreDatabaseOutputIdlePause | None
+
+
+class _RestoreDatabaseToMomentInputRequired(TypedDict):
+    project_id: str
+    database_id: str
+    moment: str
+
+
+class RestoreDatabaseToMomentInput(_RestoreDatabaseToMomentInputRequired, total=False):
+    name: str
+
+
+class RestoreDatabaseToMomentOutputError(TypedDict):
+    code: str
+    message: str | None
+
+
+class RestoreDatabaseToMomentOutput(TypedDict):
+    database_id: str
+    source_database_id: str
+    moment: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["starting", "full_copy", "changes", "finishing"] | str
+    pieces_fetched: float
+    bytes_fetched: float
+    changes_applied: float
+    changes_total: float
+    error: RestoreDatabaseToMomentOutputError | None
+    started_at: str
+    finished_at: str | None
 
 
 class RestoreFileInput(TypedDict):
@@ -14026,6 +14574,30 @@ class RestoreIndexOutput(_RestoreIndexOutputRequired, total=False):
     idle_pause: RestoreIndexOutputIdlePause | None
 
 
+class RestoreIndexFromBackupInput(TypedDict):
+    project_id: str
+    index_id: str
+    backup_id: str
+
+
+class RestoreIndexFromBackupOutputError(TypedDict):
+    code: str
+    message: str | None
+
+
+class RestoreIndexFromBackupOutput(TypedDict):
+    index_id: str
+    backup_id: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["restoring", "checking", "switching"] | str
+    steps_done: float
+    steps_total: float
+    record_count: float | None
+    error: RestoreIndexFromBackupOutputError | None
+    started_at: str
+    finished_at: str | None
+
+
 class RestoreIndexSnapshotInput(TypedDict):
     project_id: str
     index_id: str
@@ -14103,6 +14675,7 @@ class RestoreKnowledgeBaseOutputBillingHold(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -14254,6 +14827,7 @@ class RestoreMemoryOutputBillingHold(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -14312,7 +14886,7 @@ class RestoreProjectOutput(TypedDict):
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer"] | str | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -14353,6 +14927,7 @@ class ResumeIdleResourceOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -14417,6 +14992,7 @@ class ResumeIdleResourceOutputBillingHeldWorkItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -14596,7 +15172,8 @@ class RevokeInvitationOutput(TypedDict):
     organization_id: str
     organization_name: str
     email: str
-    role: Literal["owner", "member"] | str
+    role: Literal["owner", "member", "viewer"] | str
+    project_ids: list[str] | None
     created_at: str
     expires_at: str
     accepted_at: str | None
@@ -15385,6 +15962,50 @@ class SetAccountPhotoOutput(TypedDict):
     saved: Literal[True]
 
 
+class SetAuditStreamInputDestinationHttps(TypedDict):
+    kind: Literal["https"]
+    url: str
+
+
+class _SetAuditStreamInputDestinationS3Required(TypedDict):
+    kind: Literal["s3"]
+    bucket: str
+    region: str
+    access_key_id: str
+    secret_access_key: str
+
+
+class SetAuditStreamInputDestinationS3(_SetAuditStreamInputDestinationS3Required, total=False):
+    endpoint: str
+    prefix: str
+
+
+class SetAuditStreamInput(TypedDict):
+    organization_id: str
+    destination: SetAuditStreamInputDestinationHttps | SetAuditStreamInputDestinationS3
+
+
+class SetAuditStreamOutput(TypedDict):
+    organization_id: str
+    kind: Literal["https", "s3"] | str
+    url: str | None
+    bucket: str | None
+    region: str | None
+    endpoint: str | None
+    prefix: str | None
+    access_key_id: str | None
+    state: Literal["active", "paused"] | str
+    delivered_through: str | None
+    last_delivered_at: str | None
+    failures: float
+    last_error: str | None
+    last_failed_at: str | None
+    paused_at: str | None
+    created_at: str
+    updated_at: str
+    signing_secret: str | None
+
+
 class SetBillingWebhookInput(TypedDict):
     organization_id: str
     url: str
@@ -15502,17 +16123,49 @@ class SetMemoryWebhookOutput(TypedDict):
     signing_secret: str
 
 
+class _SetOrganizationAuditSettingsInputRequired(TypedDict):
+    organization_id: str
+
+
+class SetOrganizationAuditSettingsInput(_SetOrganizationAuditSettingsInputRequired, total=False):
+    visible_days: int | str
+
+
+class SetOrganizationAuditSettingsOutput(TypedDict):
+    organization_id: str
+    available: bool
+    adjustable: bool
+    visible_days: float
+    maximum_days: float
+
+
+class SetOrganizationMemberProjectsInput(TypedDict):
+    organization_id: str
+    account_id: str
+    project_ids: Sequence[str] | None
+
+
+class SetOrganizationMemberProjectsOutput(TypedDict):
+    account_id: str
+    email: str
+    name: str
+    role: Literal["owner", "member", "viewer"] | str
+    project_ids: list[str] | None
+    added_at: str
+
+
 class SetOrganizationMemberRoleInput(TypedDict):
     organization_id: str
     account_id: str
-    role: Literal["owner", "member"]
+    role: Literal["owner", "member", "viewer"]
 
 
 class SetOrganizationMemberRoleOutput(TypedDict):
     account_id: str
     email: str
     name: str
-    role: Literal["owner", "member"] | str
+    role: Literal["owner", "member", "viewer"] | str
+    project_ids: list[str] | None
     added_at: str
 
 
@@ -15595,6 +16248,7 @@ class SetSpendBudgetOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -15659,6 +16313,7 @@ class SetSpendBudgetOutputBillingHeldWorkItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -15744,6 +16399,7 @@ class SetUnitCapInput(TypedDict):
         "database_rows_written",
         "database_open_hours",
         "database_storage_byte_months",
+        "database_restore_history_byte_months",
         "database_internet_bytes",
         "database_change_proposals",
         "search_searches",
@@ -15797,6 +16453,7 @@ class SetUnitCapOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -15861,6 +16518,7 @@ class SetUnitCapOutputBillingHeldWorkItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -16366,13 +17024,17 @@ class SignInInput(_SignInInputRequired, total=False):
 class SignInOutputSecondFactorRequired(TypedDict):
     state: Literal["second_factor_required"]
     challenge_token: str
+    challenge_expires_at: str
     known_device_token: str
+    known_device_expires_at: str
 
 
 class SignInOutputSecondFactorSetupRequired(TypedDict):
     state: Literal["second_factor_setup_required"]
     session_token: str
+    challenge_expires_at: str
     known_device_token: str
+    known_device_expires_at: str
 
 
 SignInOutput: TypeAlias = SignInOutputSecondFactorRequired | SignInOutputSecondFactorSetupRequired
@@ -16667,6 +17329,16 @@ class SyncSourceOutput(TypedDict):
     last_error: SyncSourceOutputLastError | None
 
 
+class TestAuditStreamInput(TypedDict):
+    organization_id: str
+
+
+class TestAuditStreamOutput(TypedDict):
+    delivered: bool
+    status: float | None
+    error: str | None
+
+
 class _TryCorrectionsInputRequired(TypedDict):
     project_id: str
     knowledge_base_id: str
@@ -16910,6 +17582,7 @@ class UpdateDatabaseOutputSize(TypedDict):
 class UpdateDatabaseOutputCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -17169,6 +17842,7 @@ class UpdateKnowledgeBaseOutputBillingHold(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -17381,6 +18055,7 @@ class UpdateMemoryOutputBillingHold(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
