@@ -32,6 +32,25 @@ himring files upload --knowledge-base kb_6e2a1c9f4b8d47e3a5c0d9f2b1e7a463 --fold
 
 The CLI checks every input against the schema of its operation before it sends anything. A file that holds more bytes than the operation takes, a list limit above its maximum, or an ID that would change the request path fails at once with exit code 2, and no request leaves your machine. Commands such as `projects delete` and `files upload --delete` need `--yes`, and the commands that change records take `--dry-run`, which shows the request without sending it.
 
+## Search several indexes in one request
+
+Set `HIMRING_NARSIL_URL` to the `narsil_url` that Himring returns when you create an index. Set `HIMRING_API_KEY` to a project key that can read every index in the request. Replace the example IDs with two index IDs from that project.
+
+```bash
+himring indexes multi-search --input-file - --output json <<'JSON'
+{
+  "mode": "merged",
+  "searches": [
+    { "index": "ix_8c4b2a0f1e3d5c7b9a8f6e4d2c0b1a3f", "query": { "term": "harbor" } },
+    { "index": "ix_6e2a1c9f4b8d47e3a5c0d9f2b1e7a463", "query": { "term": "harbor" } }
+  ],
+  "merge": { "limit": 10 }
+}
+JSON
+```
+
+Each hit in `data.hits` includes the index that supplied it. Omit `mode` and `merge` to get separate entries in `data.results`. To read the same JSON from a file, pass `--input-file searches.json`.
+
 ## Read the output
 
 The CLI prints readable text by default. Pass `--output json` to receive one JSON object on the last line of stdout, with `status`, `data`, `error`, and `metadata` fields. A failure carries `error.code`, `error.message`, and `error.suggestion`, and `error.missing_permission` when an API key lacks a permission. The CLI refuses an answer that breaks the documented schema with the code `invalid_response`, and its text output shows control characters from an answer as visible escapes.
@@ -49,6 +68,7 @@ The exit code tells a script what happened: 0 for success, 2 for invalid input, 
 | `HIMRING_API_URL`        | The address of the API, in place of `--api-url`. The default is the first server of the OpenAPI documents. |
 | `HIMRING_API_TIMEOUT_MS` | How long each request may take, in place of `--timeout-ms`.                                                |
 | `HIMRING_API_KEY`        | The API key of a project, in place of a session.                                                           |
+| `HIMRING_NARSIL_URL`     | The search URL for multi-search, in place of `--narsil-url`.                                               |
 | `HIMRING_SESSION_TOKEN`  | A session token, in place of the credentials file.                                                         |
 | `HIMRING_PROJECT`        | The project ID, in place of `--project`.                                                                   |
 | `HIMRING_PASSWORD`       | The password, in place of `--password-stdin`.                                                              |

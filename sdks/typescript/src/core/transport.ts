@@ -176,14 +176,18 @@ export async function readJson(response: Response, path: string): Promise<unknow
   }
 }
 
-export async function refusalFrom(response: Response, path: string): Promise<HimringApiError> {
+export async function refusalFrom(
+  response: Response,
+  path: string,
+  schema: v.GenericSchema<unknown, v.InferOutput<typeof ERROR_ENVELOPE_SCHEMA>> = ERROR_ENVELOPE_SCHEMA,
+): Promise<HimringApiError> {
   let body: unknown
   try {
     body = await response.json()
   } catch {
     body = undefined
   }
-  const envelope = v.safeParse(ERROR_ENVELOPE_SCHEMA, body)
+  const envelope = v.safeParse(schema, body)
   if (!envelope.success) {
     return new HimringApiError(
       'invalid_response',

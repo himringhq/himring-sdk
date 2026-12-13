@@ -26,6 +26,27 @@ The client calls `https://api.himring.ai`, the first server that the OpenAPI doc
 
 `createHimringClient` also takes `timeoutMs`, which defaults to 30 seconds per request, `uploadIdleTimeoutMs`, which defaults to two minutes without progress during a file transfer, `headers` for headers of your own, and `fetch` to replace the global one. Pass `{ signal, timeoutMs }` as the second argument of any method to cancel that one call or to give it another deadline. `withCredential` and `withHeaders` return a copy of the client with another key or more headers.
 
+## Search several indexes in one request
+
+Set `narsilUrl` to the `narsil_url` that Himring returns when you create an index. Use a project API key that can read every index in the request. Replace the two example IDs with index IDs from that project.
+
+```ts
+const search = createHimringClient({
+  credential: process.env.HIMRING_API_KEY,
+  narsilUrl: process.env.HIMRING_NARSIL_URL,
+})
+const searches = [
+  { index: 'ix_8c4b2a0f1e3d5c7b9a8f6e4d2c0b1a3f', query: { term: 'harbor' } },
+  { index: 'ix_6e2a1c9f4b8d47e3a5c0d9f2b1e7a463', query: { term: 'harbor' } },
+]
+const { results } = await search.multiSearch({ searches })
+const page = await search.multiSearch({ mode: 'merged', searches, merge: { limit: 10 } })
+```
+
+Independent searches return a result or an error for each entry in request order. They can repeat an index. For a merged page, use each index once. Each hit includes its source index. To fetch the next page, pass the cursor as `merge.search_after` with the same searches in the same order.
+
+Use snake_case for search options such as `field_map` and `include_scores`. The client preserves the spelling of document fields. If the key lacks access to one index, Himring refuses the whole request.
+
 ## Handle errors
 
 Every failure is a `HimringApiError`. Its `kind` is `refused` when the API answered with an error, `network` or `timeout` when no answer came, `invalid_response` when the answer broke the documented schema, and `invalid_input` when the client refused your input before sending it. A refusal carries the HTTP `status`, the documented `code`, the `issues` of each refused field, `missingPermission` when the API key lacks a permission, and `retryAfterSeconds` when the API asks you to wait.

@@ -18,6 +18,17 @@ export {
   isHimringApiError,
   isRefusal,
 } from './core/errors.js'
+export {
+  type IndependentSearch,
+  type IndependentSearchResult,
+  type MergedSearch,
+  type MergedSearchResult,
+  type MultiSearchInput,
+  type MultiSearchResult,
+  parseMultiSearch,
+  type SearchPageOptions,
+  type SearchQuery,
+} from './core/multi-search.js'
 export type { OperationCaller, RequestOptions } from './core/operation-caller.js'
 export type {
   HimringKeyPermissionNeed,

@@ -6,6 +6,7 @@ import { HIMRING_OPERATIONS, HIMRING_SPEC_API_URL, type HimringOperationId } fro
 import type { HimringOperationInputs, HimringOperationOutputs } from '../generated/types.js'
 import { HimringApiError, invalidInput } from './errors.js'
 import { idleLimitedStream } from './idle-stream.js'
+import { createMultiSearch, type MultiSearch } from './multi-search.js'
 import type { OperationCaller, RequestOptions } from './operation-caller.js'
 import type { HimringOperationDescription } from './operation-description.js'
 import { checkedOutput } from './operation-shapes.js'
@@ -32,6 +33,7 @@ const ENCODED_FILE_NAME_PATTERN = /filename\*=UTF-8''([^;\s]+)/i
 const DOWNLOAD_ID_FIELDS = ['index_id', 'file_id', 'memory_id', 'table_name'] as const
 
 export interface HimringClientOptions {
+  narsilUrl?: string | undefined
   baseUrl?: string | undefined
   timeoutMs?: number | undefined
   uploadIdleTimeoutMs?: number | undefined
@@ -41,6 +43,7 @@ export interface HimringClientOptions {
 }
 
 export interface HimringClientCore {
+  multiSearch: MultiSearch
   readonly baseUrl: string
   getLiveness(options?: RequestOptions): Promise<LivenessReport>
   getReadiness(options?: RequestOptions): Promise<ReadinessReport>
@@ -60,18 +63,18 @@ function positiveMilliseconds(value: number | undefined, fallback: number, optio
   return value
 }
 
-function apiUrlOf(baseUrl: string): URL {
+function apiUrlOf(baseUrl: string, option = 'baseUrl'): URL {
   let url: URL
   try {
     url = new URL(baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`)
   } catch {
-    throw new RangeError(`Set baseUrl to an http or https URL, such as ${DEFAULT_HIMRING_API_URL}.`)
+    throw new RangeError(`Set ${option} to an http or https URL, such as ${DEFAULT_HIMRING_API_URL}.`)
   }
   if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-    throw new RangeError(`Set baseUrl to an http or https URL, such as ${DEFAULT_HIMRING_API_URL}.`)
+    throw new RangeError(`Set ${option} to an http or https URL, such as ${DEFAULT_HIMRING_API_URL}.`)
   }
   if (url.username !== '' || url.password !== '' || url.search !== '' || url.hash !== '') {
-    throw new RangeError('Set baseUrl without a user name, a password, a query, or a fragment.')
+    throw new RangeError(`Set ${option} without a user name, a password, a query, or a fragment.`)
   }
   return url
 }
@@ -271,6 +274,10 @@ export function createHimringClient(options: HimringClientOptions = {}): Himring
   return {
     ...bindOperationMethods(call),
     ...transfers,
+    multiSearch: createMultiSearch(
+      transport,
+      options.narsilUrl === undefined ? undefined : apiUrlOf(options.narsilUrl, 'narsilUrl'),
+    ),
     baseUrl: baseUrl.href,
     getLiveness: (requestOptions = {}) => readReport('/health', livenessReportSchema, [HTTP_OK], requestOptions),
     getReadiness: (requestOptions = {}) =>

@@ -9,6 +9,7 @@ import { createCredentialsStore } from './credentials.js'
 import { EXIT_CODE_HELP, EXIT_CODES, type ExitCode } from './exit-codes.js'
 import { addFileCommands } from './file-commands.js'
 import { addIndexRecordFileCommands } from './index-record-file-commands.js'
+import { addMultiSearchCommand } from './multi-search-command.js'
 import { addOperationCommands } from './operation-commands.js'
 import { httpUrlOf, wholeNumberInRangeOf } from './option-values.js'
 import { type CliIo, type CommandFailure, OUTPUT_FORMATS, writeFailure } from './output.js'
@@ -130,6 +131,7 @@ Examples:
 
   addAuthCommands(program, contextFor, recordExitCode)
   addOperationCommands(program, contextFor, recordExitCode)
+  addMultiSearchCommand(program, contextFor, recordExitCode)
   addFileCommands(program, contextFor, recordExitCode)
   addQuestionFileCommands(program, contextFor, recordExitCode)
   addIndexRecordFileCommands(program, contextFor, recordExitCode)
