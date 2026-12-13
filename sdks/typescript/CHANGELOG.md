@@ -1,3 +1,9 @@
+## 0.8.0 (2026-12-13)
+
+### Features
+
+- **search:** support multi-search in the TypeScript SDK and CLI ([b7696c8](https://github.com/himringhq/himring-sdk/commit/b7696c823c4320e5de0491e636b7484ee7c544a3))
+
 ## 0.7.0 (2026-12-10)
 
 ### Other changes
