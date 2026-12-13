@@ -1,3 +1,13 @@
+## 0.7.0 (2026-12-13)
+
+### Fixes
+
+- **cli:** describe every command group in the help ([76fe01d](https://github.com/himringhq/himring-sdk/commit/76fe01d661f0b91a436e30cc443e97d69365a518))
+
+### Other changes
+
+- **cli:** stub the sign-in reply with its challenge and known-device expiries ([26b89fa](https://github.com/himringhq/himring-sdk/commit/26b89fa7419a9d3a59f4e2c5fb125961e7091b91))
+
 ## 0.6.0 (2026-12-09)
 
 This release records no changes to the package.
