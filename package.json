@@ -10,10 +10,10 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "nx run-many -t build",
-    "test": "nx run-many -t test",
-    "lint": "nx run-many -t lint",
-    "typecheck": "nx run-many -t typecheck",
+    "build": "node scripts/workspace-task.mjs nx run-many -t build",
+    "test": "node scripts/workspace-task.mjs nx run-many -t test",
+    "lint": "node scripts/workspace-task.mjs nx run-many -t lint",
+    "typecheck": "node scripts/workspace-task.mjs nx run-many -t typecheck",
     "format": "nx run-many -t format",
     "generate": "nx run-many -t generate",
     "spec:sync": "nx run spec:sync"
