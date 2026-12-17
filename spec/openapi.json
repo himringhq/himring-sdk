@@ -19,6 +19,9 @@
       "name": "billing"
     },
     {
+      "name": "database-uploads"
+    },
+    {
       "name": "databases"
     },
     {
@@ -4071,14 +4074,22 @@
                         "challenge_token": {
                           "type": "string"
                         },
+                        "challenge_expires_at": {
+                          "type": "string"
+                        },
                         "known_device_token": {
+                          "type": "string"
+                        },
+                        "known_device_expires_at": {
                           "type": "string"
                         }
                       },
                       "required": [
                         "state",
                         "challenge_token",
-                        "known_device_token"
+                        "challenge_expires_at",
+                        "known_device_token",
+                        "known_device_expires_at"
                       ]
                     },
                     {
@@ -4090,14 +4101,22 @@
                         "session_token": {
                           "type": "string"
                         },
+                        "challenge_expires_at": {
+                          "type": "string"
+                        },
                         "known_device_token": {
+                          "type": "string"
+                        },
+                        "known_device_expires_at": {
                           "type": "string"
                         }
                       },
                       "required": [
                         "state",
                         "session_token",
-                        "known_device_token"
+                        "challenge_expires_at",
+                        "known_device_token",
+                        "known_device_expires_at"
                       ]
                     }
                   ]
@@ -4441,7 +4460,8 @@
                           "type": "string",
                           "x-extensible-enum": [
                             "owner",
-                            "member"
+                            "member",
+                            "viewer"
                           ]
                         },
                         {
@@ -4972,6 +4992,9 @@
                             "started_at": {
                               "type": "string"
                             },
+                            "next_allowed_at": {
+                              "type": "string"
+                            },
                             "finished_at": {
                               "anyOf": [
                                 {
@@ -5016,6 +5039,7 @@
                           "required": [
                             "state",
                             "started_at",
+                            "next_allowed_at",
                             "finished_at",
                             "file_bytes_before",
                             "file_bytes_after",
@@ -5531,6 +5555,9 @@
                                   "started_at": {
                                     "type": "string"
                                   },
+                                  "next_allowed_at": {
+                                    "type": "string"
+                                  },
                                   "finished_at": {
                                     "anyOf": [
                                       {
@@ -5575,6 +5602,7 @@
                                 "required": [
                                   "state",
                                   "started_at",
+                                  "next_allowed_at",
                                   "finished_at",
                                   "file_bytes_before",
                                   "file_bytes_after",
@@ -5924,6 +5952,9 @@
                             "started_at": {
                               "type": "string"
                             },
+                            "next_allowed_at": {
+                              "type": "string"
+                            },
                             "finished_at": {
                               "anyOf": [
                                 {
@@ -5968,6 +5999,7 @@
                           "required": [
                             "state",
                             "started_at",
+                            "next_allowed_at",
                             "finished_at",
                             "file_bytes_before",
                             "file_bytes_after",
@@ -6352,6 +6384,9 @@
                             "started_at": {
                               "type": "string"
                             },
+                            "next_allowed_at": {
+                              "type": "string"
+                            },
                             "finished_at": {
                               "anyOf": [
                                 {
@@ -6396,6 +6431,7 @@
                           "required": [
                             "state",
                             "started_at",
+                            "next_allowed_at",
                             "finished_at",
                             "file_bytes_before",
                             "file_bytes_after",
@@ -6726,6 +6762,9 @@
                             "started_at": {
                               "type": "string"
                             },
+                            "next_allowed_at": {
+                              "type": "string"
+                            },
                             "finished_at": {
                               "anyOf": [
                                 {
@@ -6770,6 +6809,7 @@
                           "required": [
                             "state",
                             "started_at",
+                            "next_allowed_at",
                             "finished_at",
                             "file_bytes_before",
                             "file_bytes_after",
@@ -7102,6 +7142,9 @@
                             "started_at": {
                               "type": "string"
                             },
+                            "next_allowed_at": {
+                              "type": "string"
+                            },
                             "finished_at": {
                               "anyOf": [
                                 {
@@ -7146,6 +7189,7 @@
                           "required": [
                             "state",
                             "started_at",
+                            "next_allowed_at",
                             "finished_at",
                             "file_bytes_before",
                             "file_bytes_after",
@@ -7214,6 +7258,180 @@
           {
             "resource_kind": "databases",
             "level": "write",
+            "target": "resource",
+            "resource_id_field": "database_id",
+            "only_with_field": null
+          }
+        ]
+      },
+      "get": {
+        "operationId": "get_database_restore",
+        "tags": [
+          "databases"
+        ],
+        "summary": "Read the restore that built this database from the backups of another database, with its state and progress. A restore that stopped because its server stopped reads as failed with the code interrupted.",
+        "description": "Read the restore that built this database from the backups of another database, with its state and progress. A restore that stopped because its server stopped reads as failed with the code interrupted.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "database_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^db_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "database_id": {
+                      "type": "string",
+                      "description": "The new database that the restore builds."
+                    },
+                    "source_database_id": {
+                      "type": "string"
+                    },
+                    "moment": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "x-extensible-enum": [
+                        "running",
+                        "done",
+                        "failed"
+                      ],
+                      "description": "running while Himring rebuilds the new database, then done once the new database is ready, or failed. A failed restore removes the new database and leaves the original unchanged."
+                    },
+                    "phase": {
+                      "type": "string",
+                      "x-extensible-enum": [
+                        "starting",
+                        "full_copy",
+                        "changes",
+                        "finishing"
+                      ],
+                      "description": "full_copy while Himring reads the full copy, changes while it applies the changes captured after it, and finishing while it puts the new database under its own key and opens it."
+                    },
+                    "pieces_fetched": {
+                      "type": "number"
+                    },
+                    "bytes_fetched": {
+                      "type": "number"
+                    },
+                    "changes_applied": {
+                      "type": "number"
+                    },
+                    "changes_total": {
+                      "type": "number"
+                    },
+                    "error": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string"
+                            },
+                            "message": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Why a failed restore stopped, or null. The code interrupted means that the server running the restore stopped before it finished."
+                    },
+                    "started_at": {
+                      "type": "string"
+                    },
+                    "finished_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "database_id",
+                    "source_database_id",
+                    "moment",
+                    "state",
+                    "phase",
+                    "pieces_fetched",
+                    "bytes_fetched",
+                    "changes_applied",
+                    "changes_total",
+                    "error",
+                    "started_at",
+                    "finished_at"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "databases restore-status"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": false,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "read",
             "target": "resource",
             "resource_id_field": "database_id",
             "only_with_field": null
@@ -7477,6 +7695,9 @@
                             "started_at": {
                               "type": "string"
                             },
+                            "next_allowed_at": {
+                              "type": "string"
+                            },
                             "finished_at": {
                               "anyOf": [
                                 {
@@ -7521,6 +7742,7 @@
                           "required": [
                             "state",
                             "started_at",
+                            "next_allowed_at",
                             "finished_at",
                             "file_bytes_before",
                             "file_bytes_after",
@@ -7591,6 +7813,1797 @@
             "level": "write",
             "target": "resource",
             "resource_id_field": "database_id",
+            "only_with_field": null
+          }
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/databases/{database_id}/backups": {
+      "get": {
+        "operationId": "list_database_backups",
+        "tags": [
+          "databases"
+        ],
+        "summary": "List the backup chains of a database, each a full copy and the changes captured after it, with the earliest and latest moments that the backups reach inside the restore window of the pricing tier. Sandbox keeps only the newest backup, for Himring to recover from the loss of a machine.",
+        "description": "List the backup chains of a database, each a full copy and the changes captured after it, with the earliest and latest moments that the backups reach inside the restore window of the pricing tier. Sandbox keeps only the newest backup, for Himring to recover from the loss of a machine.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "database_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^db_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "database_id": {
+                      "type": "string"
+                    },
+                    "restore_window_ms": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "How many milliseconds back a restore can reach on the pricing tier of the project, or null on Sandbox, which offers no customer restore."
+                    },
+                    "restorable_from": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The earliest moment inside the restore window that the backups reach, or null when none does."
+                    },
+                    "restorable_until": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The latest moment that the backups hold, which is the time of the newest capture."
+                    },
+                    "back_up_running": {
+                      "type": "boolean"
+                    },
+                    "stored_bytes": {
+                      "type": "number",
+                      "description": "The bytes that the backups of this database hold in storage."
+                    },
+                    "chains": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "chain_id": {
+                            "type": "string"
+                          },
+                          "full_copy_finished_at": {
+                            "type": "string"
+                          },
+                          "last_change_captured_at": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "change_count": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "chain_id",
+                          "full_copy_finished_at",
+                          "last_change_captured_at",
+                          "change_count"
+                        ]
+                      }
+                    },
+                    "restore": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "database_id": {
+                              "type": "string",
+                              "description": "The new database that the restore builds."
+                            },
+                            "source_database_id": {
+                              "type": "string"
+                            },
+                            "moment": {
+                              "type": "string"
+                            },
+                            "state": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "running",
+                                "done",
+                                "failed"
+                              ],
+                              "description": "running while Himring rebuilds the new database, then done once the new database is ready, or failed. A failed restore removes the new database and leaves the original unchanged."
+                            },
+                            "phase": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "starting",
+                                "full_copy",
+                                "changes",
+                                "finishing"
+                              ],
+                              "description": "full_copy while Himring reads the full copy, changes while it applies the changes captured after it, and finishing while it puts the new database under its own key and opens it."
+                            },
+                            "pieces_fetched": {
+                              "type": "number"
+                            },
+                            "bytes_fetched": {
+                              "type": "number"
+                            },
+                            "changes_applied": {
+                              "type": "number"
+                            },
+                            "changes_total": {
+                              "type": "number"
+                            },
+                            "error": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "message": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "code",
+                                    "message"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "Why a failed restore stopped, or null. The code interrupted means that the server running the restore stopped before it finished."
+                            },
+                            "started_at": {
+                              "type": "string"
+                            },
+                            "finished_at": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "database_id",
+                            "source_database_id",
+                            "moment",
+                            "state",
+                            "phase",
+                            "pieces_fetched",
+                            "bytes_fetched",
+                            "changes_applied",
+                            "changes_total",
+                            "error",
+                            "started_at",
+                            "finished_at"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The latest restore of this database into a new database, or null when it has none."
+                    }
+                  },
+                  "required": [
+                    "database_id",
+                    "restore_window_ms",
+                    "restorable_from",
+                    "restorable_until",
+                    "back_up_running",
+                    "stored_bytes",
+                    "chains",
+                    "restore"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "databases backups"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": false,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "read",
+            "target": "resource",
+            "resource_id_field": "database_id",
+            "only_with_field": null
+          }
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/database-uploads": {
+      "post": {
+        "operationId": "create_database_upload",
+        "tags": [
+          "database-uploads"
+        ],
+        "summary": "Start turning a whole SQLite database file into a new database. Send the name of the new database and the size of the file. Himring answers with the upload and the number of parts to split the file into. Sign each part with sign_database_upload_parts, send the parts straight to storage, then call complete_database_upload. Before you start, close every program that writes to the file and run PRAGMA wal_checkpoint(TRUNCATE), so that the file holds every row.",
+        "description": "Start turning a whole SQLite database file into a new database. Send the name of the new database and the size of the file. Himring answers with the upload and the number of parts to split the file into. Sign each part with sign_database_upload_parts, send the parts straight to storage, then call complete_database_upload. Before you start, close every program that writes to the file and run PRAGMA wal_checkpoint(TRUNCATE), so that the file holds every row.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 63,
+                    "pattern": "^[a-z](?:[a-z0-9-]*[a-z0-9])?$",
+                    "x-himring-rules": [
+                      {
+                        "kind": "max_length",
+                        "expects": "<=63",
+                        "message": "Shorten the name to 63 characters or fewer."
+                      }
+                    ]
+                  },
+                  "size_bytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991,
+                    "description": "The size of the SQLite file in bytes."
+                  }
+                },
+                "required": [
+                  "name",
+                  "size_bytes"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "project_id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "The name that the new database takes."
+                    },
+                    "database_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The new database, once the upload is done, or null until then."
+                    },
+                    "size_bytes": {
+                      "type": "number"
+                    },
+                    "part_bytes": {
+                      "type": "number",
+                      "description": "The size of every part except the last one, which can be smaller."
+                    },
+                    "part_count": {
+                      "type": "number"
+                    },
+                    "state": {
+                      "type": "string",
+                      "x-extensible-enum": [
+                        "open",
+                        "queued",
+                        "building",
+                        "done",
+                        "failed"
+                      ],
+                      "description": "open while Himring waits for the parts, queued while the whole file waits for a server to build from it, building while a server builds the database, then done or failed."
+                    },
+                    "phase": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "downloading",
+                            "checking",
+                            "encrypting",
+                            "copying"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "What the server does while the state is building. It reads the file from storage, checks it for damage, encrypts it under the key of the new database, and copies it to the other servers and to the backups."
+                    },
+                    "bytes_fetched": {
+                      "type": "number",
+                      "description": "The bytes of the file that the server has read from storage."
+                    },
+                    "waiting_for_room": {
+                      "type": "boolean",
+                      "description": "true while the state is queued because no server has enough free disk space. Himring keeps the file and starts the build once a server has the space."
+                    },
+                    "error": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string"
+                            },
+                            "message": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Why a failed upload stopped, or null."
+                    },
+                    "created_at": {
+                      "type": "string"
+                    },
+                    "deadline_at": {
+                      "type": "string",
+                      "description": "The time by which every part must arrive."
+                    },
+                    "received_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "finished_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "project_id",
+                    "name",
+                    "database_id",
+                    "size_bytes",
+                    "part_bytes",
+                    "part_count",
+                    "state",
+                    "phase",
+                    "bytes_fetched",
+                    "waiting_for_room",
+                    "error",
+                    "created_at",
+                    "deadline_at",
+                    "received_at",
+                    "finished_at"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "database-uploads create"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": true,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "write",
+            "target": "every",
+            "resource_id_field": null,
+            "only_with_field": null
+          }
+        ]
+      },
+      "get": {
+        "operationId": "list_database_uploads",
+        "tags": [
+          "database-uploads"
+        ],
+        "summary": "List the 50 newest database uploads of a project, newest first. Himring forgets an upload 7 days after it finishes.",
+        "description": "List the 50 newest database uploads of a project, newest first. Himring forgets an upload 7 days after it finishes.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "uploads": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "project_id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "The name that the new database takes."
+                          },
+                          "database_id": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The new database, once the upload is done, or null until then."
+                          },
+                          "size_bytes": {
+                            "type": "number"
+                          },
+                          "part_bytes": {
+                            "type": "number",
+                            "description": "The size of every part except the last one, which can be smaller."
+                          },
+                          "part_count": {
+                            "type": "number"
+                          },
+                          "state": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "open",
+                              "queued",
+                              "building",
+                              "done",
+                              "failed"
+                            ],
+                            "description": "open while Himring waits for the parts, queued while the whole file waits for a server to build from it, building while a server builds the database, then done or failed."
+                          },
+                          "phase": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "downloading",
+                                  "checking",
+                                  "encrypting",
+                                  "copying"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "What the server does while the state is building. It reads the file from storage, checks it for damage, encrypts it under the key of the new database, and copies it to the other servers and to the backups."
+                          },
+                          "bytes_fetched": {
+                            "type": "number",
+                            "description": "The bytes of the file that the server has read from storage."
+                          },
+                          "waiting_for_room": {
+                            "type": "boolean",
+                            "description": "true while the state is queued because no server has enough free disk space. Himring keeps the file and starts the build once a server has the space."
+                          },
+                          "error": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "code": {
+                                    "type": "string"
+                                  },
+                                  "message": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "code",
+                                  "message"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Why a failed upload stopped, or null."
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "deadline_at": {
+                            "type": "string",
+                            "description": "The time by which every part must arrive."
+                          },
+                          "received_at": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "finished_at": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "project_id",
+                          "name",
+                          "database_id",
+                          "size_bytes",
+                          "part_bytes",
+                          "part_count",
+                          "state",
+                          "phase",
+                          "bytes_fetched",
+                          "waiting_for_room",
+                          "error",
+                          "created_at",
+                          "deadline_at",
+                          "received_at",
+                          "finished_at"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "uploads"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "database-uploads list"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": false,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "write",
+            "target": "every",
+            "resource_id_field": null,
+            "only_with_field": null
+          }
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/database-uploads/{upload_id}": {
+      "get": {
+        "operationId": "get_database_upload",
+        "tags": [
+          "database-uploads"
+        ],
+        "summary": "Read one database upload, with its state and progress, and the new database once it is done.",
+        "description": "Read one database upload, with its state and progress, and the new database once it is done.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "upload_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^dbu_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "project_id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "The name that the new database takes."
+                    },
+                    "database_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The new database, once the upload is done, or null until then."
+                    },
+                    "size_bytes": {
+                      "type": "number"
+                    },
+                    "part_bytes": {
+                      "type": "number",
+                      "description": "The size of every part except the last one, which can be smaller."
+                    },
+                    "part_count": {
+                      "type": "number"
+                    },
+                    "state": {
+                      "type": "string",
+                      "x-extensible-enum": [
+                        "open",
+                        "queued",
+                        "building",
+                        "done",
+                        "failed"
+                      ],
+                      "description": "open while Himring waits for the parts, queued while the whole file waits for a server to build from it, building while a server builds the database, then done or failed."
+                    },
+                    "phase": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "downloading",
+                            "checking",
+                            "encrypting",
+                            "copying"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "What the server does while the state is building. It reads the file from storage, checks it for damage, encrypts it under the key of the new database, and copies it to the other servers and to the backups."
+                    },
+                    "bytes_fetched": {
+                      "type": "number",
+                      "description": "The bytes of the file that the server has read from storage."
+                    },
+                    "waiting_for_room": {
+                      "type": "boolean",
+                      "description": "true while the state is queued because no server has enough free disk space. Himring keeps the file and starts the build once a server has the space."
+                    },
+                    "error": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string"
+                            },
+                            "message": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Why a failed upload stopped, or null."
+                    },
+                    "created_at": {
+                      "type": "string"
+                    },
+                    "deadline_at": {
+                      "type": "string",
+                      "description": "The time by which every part must arrive."
+                    },
+                    "received_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "finished_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "project_id",
+                    "name",
+                    "database_id",
+                    "size_bytes",
+                    "part_bytes",
+                    "part_count",
+                    "state",
+                    "phase",
+                    "bytes_fetched",
+                    "waiting_for_room",
+                    "error",
+                    "created_at",
+                    "deadline_at",
+                    "received_at",
+                    "finished_at"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "database-uploads get"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": false,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "write",
+            "target": "every",
+            "resource_id_field": null,
+            "only_with_field": null
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "cancel_database_upload",
+        "tags": [
+          "database-uploads"
+        ],
+        "summary": "Cancel a database upload that is open or queued, and delete its file. A build that has started runs to its end, so delete the new database afterwards if you do not need it.",
+        "description": "Cancel a database upload that is open or queued, and delete its file. A build that has started runs to its end, so delete the new database afterwards if you do not need it.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "upload_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^dbu_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "project_id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "The name that the new database takes."
+                    },
+                    "database_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The new database, once the upload is done, or null until then."
+                    },
+                    "size_bytes": {
+                      "type": "number"
+                    },
+                    "part_bytes": {
+                      "type": "number",
+                      "description": "The size of every part except the last one, which can be smaller."
+                    },
+                    "part_count": {
+                      "type": "number"
+                    },
+                    "state": {
+                      "type": "string",
+                      "x-extensible-enum": [
+                        "open",
+                        "queued",
+                        "building",
+                        "done",
+                        "failed"
+                      ],
+                      "description": "open while Himring waits for the parts, queued while the whole file waits for a server to build from it, building while a server builds the database, then done or failed."
+                    },
+                    "phase": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "downloading",
+                            "checking",
+                            "encrypting",
+                            "copying"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "What the server does while the state is building. It reads the file from storage, checks it for damage, encrypts it under the key of the new database, and copies it to the other servers and to the backups."
+                    },
+                    "bytes_fetched": {
+                      "type": "number",
+                      "description": "The bytes of the file that the server has read from storage."
+                    },
+                    "waiting_for_room": {
+                      "type": "boolean",
+                      "description": "true while the state is queued because no server has enough free disk space. Himring keeps the file and starts the build once a server has the space."
+                    },
+                    "error": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string"
+                            },
+                            "message": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Why a failed upload stopped, or null."
+                    },
+                    "created_at": {
+                      "type": "string"
+                    },
+                    "deadline_at": {
+                      "type": "string",
+                      "description": "The time by which every part must arrive."
+                    },
+                    "received_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "finished_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "project_id",
+                    "name",
+                    "database_id",
+                    "size_bytes",
+                    "part_bytes",
+                    "part_count",
+                    "state",
+                    "phase",
+                    "bytes_fetched",
+                    "waiting_for_room",
+                    "error",
+                    "created_at",
+                    "deadline_at",
+                    "received_at",
+                    "finished_at"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "database-uploads cancel",
+          "confirm": true
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": true,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "write",
+            "target": "every",
+            "resource_id_field": null,
+            "only_with_field": null
+          }
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/database-uploads/{upload_id}/parts": {
+      "post": {
+        "operationId": "sign_database_upload_parts",
+        "tags": [
+          "database-uploads"
+        ],
+        "summary": "Sign the links for some parts of an open database upload, each with the SHA-256 of its bytes, so that storage accepts only those bytes for each part. A link lasts a few minutes, so sign each part shortly before you send it.",
+        "description": "Sign the links for some parts of an open database upload, each with the SHA-256 of its bytes, so that storage accepts only those bytes for each part. A link lasts a few minutes, so sign each part shortly before you send it.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "upload_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^dbu_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "parts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "part_number": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10000
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "part_number",
+                        "sha256"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "x-himring-rules": [
+                      {
+                        "kind": "check",
+                        "expects": null,
+                        "message": "Send each part number once."
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "parts"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "parts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "part_number": {
+                            "type": "number"
+                          },
+                          "size_bytes": {
+                            "type": "number"
+                          },
+                          "method": {
+                            "const": "PUT"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "headers": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          },
+                          "expires_at": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "part_number",
+                          "size_bytes",
+                          "method",
+                          "url",
+                          "headers",
+                          "expires_at"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "parts"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "database-uploads sign-parts"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": true,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "write",
+            "target": "every",
+            "resource_id_field": null,
+            "only_with_field": null
+          }
+        ]
+      },
+      "get": {
+        "operationId": "list_database_upload_parts",
+        "tags": [
+          "database-uploads"
+        ],
+        "summary": "List the parts of an open database upload that storage already holds, each with its SHA-256. After an interruption, send only the parts that are missing or whose SHA-256 differs from the one of the same part of your file.",
+        "description": "List the parts of an open database upload that storage already holds, each with its SHA-256. After an interruption, send only the parts that are missing or whose SHA-256 differs from the one of the same part of your file.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "upload_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^dbu_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "parts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "part_number": {
+                            "type": "number"
+                          },
+                          "size_bytes": {
+                            "type": "number"
+                          },
+                          "sha256": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The SHA-256 of the part that storage holds, or null when storage did not return one."
+                          }
+                        },
+                        "required": [
+                          "part_number",
+                          "size_bytes",
+                          "sha256"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "parts"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "database-uploads parts"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": false,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "write",
+            "target": "every",
+            "resource_id_field": null,
+            "only_with_field": null
+          }
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/database-uploads/{upload_id}/complete": {
+      "post": {
+        "operationId": "complete_database_upload",
+        "tags": [
+          "database-uploads"
+        ],
+        "summary": "Tell Himring that storage holds every part of a database upload, and answer 202 at once. A server then builds the new database in the background. It checks the file for damage, encrypts it, and copies it to the other servers and to the backups. Read get_database_upload until its state is done or failed. Himring deletes the uploaded file once the upload finishes.",
+        "description": "Tell Himring that storage holds every part of a database upload, and answer 202 at once. A server then builds the new database in the background. It checks the file for damage, encrypts it, and copies it to the other servers and to the backups. Read get_database_upload until its state is done or failed. Himring deletes the uploaded file once the upload finishes.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "upload_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^dbu_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "project_id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "The name that the new database takes."
+                    },
+                    "database_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The new database, once the upload is done, or null until then."
+                    },
+                    "size_bytes": {
+                      "type": "number"
+                    },
+                    "part_bytes": {
+                      "type": "number",
+                      "description": "The size of every part except the last one, which can be smaller."
+                    },
+                    "part_count": {
+                      "type": "number"
+                    },
+                    "state": {
+                      "type": "string",
+                      "x-extensible-enum": [
+                        "open",
+                        "queued",
+                        "building",
+                        "done",
+                        "failed"
+                      ],
+                      "description": "open while Himring waits for the parts, queued while the whole file waits for a server to build from it, building while a server builds the database, then done or failed."
+                    },
+                    "phase": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "downloading",
+                            "checking",
+                            "encrypting",
+                            "copying"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "What the server does while the state is building. It reads the file from storage, checks it for damage, encrypts it under the key of the new database, and copies it to the other servers and to the backups."
+                    },
+                    "bytes_fetched": {
+                      "type": "number",
+                      "description": "The bytes of the file that the server has read from storage."
+                    },
+                    "waiting_for_room": {
+                      "type": "boolean",
+                      "description": "true while the state is queued because no server has enough free disk space. Himring keeps the file and starts the build once a server has the space."
+                    },
+                    "error": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string"
+                            },
+                            "message": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Why a failed upload stopped, or null."
+                    },
+                    "created_at": {
+                      "type": "string"
+                    },
+                    "deadline_at": {
+                      "type": "string",
+                      "description": "The time by which every part must arrive."
+                    },
+                    "received_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "finished_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "project_id",
+                    "name",
+                    "database_id",
+                    "size_bytes",
+                    "part_bytes",
+                    "part_count",
+                    "state",
+                    "phase",
+                    "bytes_fetched",
+                    "waiting_for_room",
+                    "error",
+                    "created_at",
+                    "deadline_at",
+                    "received_at",
+                    "finished_at"
+                  ]
+                }
+              }
+            }
+          },
+          "2XX": {
+            "description": "HTTP 202 means that the API accepted the request and cleanup is in progress.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "project_id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "The name that the new database takes."
+                    },
+                    "database_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The new database, once the upload is done, or null until then."
+                    },
+                    "size_bytes": {
+                      "type": "number"
+                    },
+                    "part_bytes": {
+                      "type": "number",
+                      "description": "The size of every part except the last one, which can be smaller."
+                    },
+                    "part_count": {
+                      "type": "number"
+                    },
+                    "state": {
+                      "type": "string",
+                      "x-extensible-enum": [
+                        "open",
+                        "queued",
+                        "building",
+                        "done",
+                        "failed"
+                      ],
+                      "description": "open while Himring waits for the parts, queued while the whole file waits for a server to build from it, building while a server builds the database, then done or failed."
+                    },
+                    "phase": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "downloading",
+                            "checking",
+                            "encrypting",
+                            "copying"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "What the server does while the state is building. It reads the file from storage, checks it for damage, encrypts it under the key of the new database, and copies it to the other servers and to the backups."
+                    },
+                    "bytes_fetched": {
+                      "type": "number",
+                      "description": "The bytes of the file that the server has read from storage."
+                    },
+                    "waiting_for_room": {
+                      "type": "boolean",
+                      "description": "true while the state is queued because no server has enough free disk space. Himring keeps the file and starts the build once a server has the space."
+                    },
+                    "error": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string"
+                            },
+                            "message": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Why a failed upload stopped, or null."
+                    },
+                    "created_at": {
+                      "type": "string"
+                    },
+                    "deadline_at": {
+                      "type": "string",
+                      "description": "The time by which every part must arrive."
+                    },
+                    "received_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "finished_at": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "project_id",
+                    "name",
+                    "database_id",
+                    "size_bytes",
+                    "part_bytes",
+                    "part_count",
+                    "state",
+                    "phase",
+                    "bytes_fetched",
+                    "waiting_for_room",
+                    "error",
+                    "created_at",
+                    "deadline_at",
+                    "received_at",
+                    "finished_at"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "database-uploads complete"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": true,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "databases",
+            "level": "write",
+            "target": "every",
+            "resource_id_field": null,
             "only_with_field": null
           }
         ]
@@ -15755,7 +17768,17 @@
                       {
                         "kind": "check",
                         "expects": null,
-                        "message": "Declare every field under embedding.fields in the schema as vector[1024], the length of the vectors that Himring's embedding model makes."
+                        "message": "Declare every field under embedding.fields in the schema with a vector length that the embedding model makes: vector[32] to vector[1024] for Qwen/Qwen3-Embedding-0.6B, the default, and vector[1024] for BAAI/bge-m3."
+                      },
+                      {
+                        "kind": "check",
+                        "expects": null,
+                        "message": "Declare every field under embedding.fields with the same vector length, because an index embeds its text at one length."
+                      },
+                      {
+                        "kind": "check",
+                        "expects": null,
+                        "message": "Declare each vector field that you fill yourself with a length from 1 to 4096, such as vector[768]."
                       },
                       {
                         "kind": "check",
@@ -15939,7 +17962,8 @@
                             },
                             "dimensions": {
                               "type": "integer",
-                              "minimum": 1
+                              "minimum": 1,
+                              "description": "The length of the vectors that the resource stores. When the model makes a longer vector, keep this many of its leading numbers and scale them to unit length."
                             },
                             "query_prefix": {
                               "anyOf": [
@@ -16386,7 +18410,8 @@
                                   },
                                   "dimensions": {
                                     "type": "integer",
-                                    "minimum": 1
+                                    "minimum": 1,
+                                    "description": "The length of the vectors that the resource stores. When the model makes a longer vector, keep this many of its leading numbers and scale them to unit length."
                                   },
                                   "query_prefix": {
                                     "anyOf": [
@@ -16667,7 +18692,8 @@
                             },
                             "dimensions": {
                               "type": "integer",
-                              "minimum": 1
+                              "minimum": 1,
+                              "description": "The length of the vectors that the resource stores. When the model makes a longer vector, keep this many of its leading numbers and scale them to unit length."
                             },
                             "query_prefix": {
                               "anyOf": [
@@ -16928,7 +18954,8 @@
                             },
                             "dimensions": {
                               "type": "integer",
-                              "minimum": 1
+                              "minimum": 1,
+                              "description": "The length of the vectors that the resource stores. When the model makes a longer vector, keep this many of its leading numbers and scale them to unit length."
                             },
                             "query_prefix": {
                               "anyOf": [
@@ -17892,7 +19919,8 @@
                             },
                             "dimensions": {
                               "type": "integer",
-                              "minimum": 1
+                              "minimum": 1,
+                              "description": "The length of the vectors that the resource stores. When the model makes a longer vector, keep this many of its leading numbers and scale them to unit length."
                             },
                             "query_prefix": {
                               "anyOf": [
@@ -18155,7 +20183,8 @@
                             },
                             "dimensions": {
                               "type": "integer",
-                              "minimum": 1
+                              "minimum": 1,
+                              "description": "The length of the vectors that the resource stores. When the model makes a longer vector, keep this many of its leading numbers and scale them to unit length."
                             },
                             "query_prefix": {
                               "anyOf": [
@@ -19232,8 +21261,8 @@
         "tags": [
           "indexes"
         ],
-        "summary": "Run a search on a live index and explain the rank of each result. An index with embedding fields searches in hybrid mode unless you choose keyword or vector, and each result shows its keyword rank, its BM25 score with the matched terms and the share of each field, and its vector rank and similarity. Tune the search with the same settings that the index can keep as its search defaults: the fields to search and their boosts, term_match, typo tolerance, prefix and partial-word matching, exact matching, a minimum score, the fusion of a hybrid search, and a minimum similarity and the number of candidates of a vector search. A setting that you leave out takes the index default, and tuning echoes the settings that applied. Narrow it with filters, sort a keyword or vector search by a number, boolean, enum, or sortable text field, pin records to fixed ranks, and collapse the results into groups with group_by. Count the values of enum and boolean fields with facets, and the values of number fields in ranges with facet_ranges: a keyword search counts every match, while a vector or hybrid search counts its first 1,000 results. Put the filters on those fields in facet_filters, keyed by field, so that each facet counts its values with every filter but its own, and a choice of several values keeps the counts of the values not yet chosen. Page through the first 1,000 results with offset and limit, and read next_offset for the next page. Each preview counts as one search request.",
-        "description": "Run a search on a live index and explain the rank of each result. An index with embedding fields searches in hybrid mode unless you choose keyword or vector, and each result shows its keyword rank, its BM25 score with the matched terms and the share of each field, and its vector rank and similarity. Tune the search with the same settings that the index can keep as its search defaults: the fields to search and their boosts, term_match, typo tolerance, prefix and partial-word matching, exact matching, a minimum score, the fusion of a hybrid search, and a minimum similarity and the number of candidates of a vector search. A setting that you leave out takes the index default, and tuning echoes the settings that applied. Narrow it with filters, sort a keyword or vector search by a number, boolean, enum, or sortable text field, pin records to fixed ranks, and collapse the results into groups with group_by. Count the values of enum and boolean fields with facets, and the values of number fields in ranges with facet_ranges: a keyword search counts every match, while a vector or hybrid search counts its first 1,000 results. Put the filters on those fields in facet_filters, keyed by field, so that each facet counts its values with every filter but its own, and a choice of several values keeps the counts of the values not yet chosen. Page through the first 1,000 results with offset and limit, and read next_offset for the next page. Each preview counts as one search request.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "summary": "Run a search on a live index and explain the rank of each result. An index with embedding fields searches in hybrid mode unless you choose keyword or vector. A vector or hybrid search embeds the query, so the query can hold at most 1,024 bytes of UTF-8 text in those modes. Each result shows its keyword rank, its BM25 score with the matched terms and the share of each field, and its vector rank and similarity. Tune the search with the same settings that the index can keep as its search defaults: the fields to search and their boosts, term_match, typo tolerance, prefix and partial-word matching, exact matching, a minimum score, the fusion of a hybrid search, and a minimum similarity and the number of candidates of a vector search. A setting that you leave out takes the index default, and tuning echoes the settings that applied. Narrow it with filters, sort a keyword or vector search by a number, boolean, enum, or sortable text field, pin records to fixed ranks, and collapse the results into groups with group_by. Count the values of enum and boolean fields with facets, and the values of number fields in ranges with facet_ranges: a keyword search counts every match, while a vector or hybrid search counts its first 1,000 results. Put the filters on those fields in facet_filters, keyed by field, so that each facet counts its values with every filter but its own, and a choice of several values keeps the counts of the values not yet chosen. Page through the first 1,000 results with offset and limit, and read next_offset for the next page. Each preview counts as one search request.",
+        "description": "Run a search on a live index and explain the rank of each result. An index with embedding fields searches in hybrid mode unless you choose keyword or vector. A vector or hybrid search embeds the query, so the query can hold at most 1,024 bytes of UTF-8 text in those modes. Each result shows its keyword rank, its BM25 score with the matched terms and the share of each field, and its vector rank and similarity. Tune the search with the same settings that the index can keep as its search defaults: the fields to search and their boosts, term_match, typo tolerance, prefix and partial-word matching, exact matching, a minimum score, the fusion of a hybrid search, and a minimum similarity and the number of candidates of a vector search. A setting that you leave out takes the index default, and tuning echoes the settings that applied. Narrow it with filters, sort a keyword or vector search by a number, boolean, enum, or sortable text field, pin records to fixed ranks, and collapse the results into groups with group_by. Count the values of enum and boolean fields with facets, and the values of number fields in ranges with facet_ranges: a keyword search counts every match, while a vector or hybrid search counts its first 1,000 results. Put the filters on those fields in facet_filters, keyed by field, so that each facet counts its values with every filter but its own, and a choice of several values keeps the counts of the values not yet chosen. Page through the first 1,000 results with offset and limit, and read next_offset for the next page. Each preview counts as one search request.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
         "security": [
           {
             "api_key": []
@@ -23074,6 +25103,635 @@
         ]
       }
     },
+    "/v1/projects/{project_id}/indexes/{index_id}/backups": {
+      "get": {
+        "operationId": "list_index_backups",
+        "tags": [
+          "indexes"
+        ],
+        "summary": "List the backups of an index inside the restore window of the pricing tier, newest first. Himring backs up every index once a day.",
+        "description": "List the backups of an index inside the restore window of the pricing tier, newest first. Himring backs up every index once a day.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "index_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^ix_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "index_id": {
+                      "type": "string"
+                    },
+                    "back_up_running": {
+                      "type": "boolean"
+                    },
+                    "back_up": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "index_id": {
+                              "type": "string"
+                            },
+                            "backup_id": {
+                              "type": "string",
+                              "description": "The backup that this run stores, as list_index_backups lists it."
+                            },
+                            "state": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "running",
+                                "done",
+                                "failed"
+                              ],
+                              "description": "running while the search server stores the backup, then done or failed."
+                            },
+                            "steps_done": {
+                              "type": "number"
+                            },
+                            "steps_total": {
+                              "type": "number",
+                              "description": "The steps of the backup, or 0 until the search server knows them."
+                            },
+                            "error": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "message": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "code",
+                                    "message"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "Why a failed restore stopped, or null. The code interrupted means that the server running the restore stopped before it finished."
+                            },
+                            "started_at": {
+                              "type": "string"
+                            },
+                            "finished_at": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "index_id",
+                            "backup_id",
+                            "state",
+                            "steps_done",
+                            "steps_total",
+                            "error",
+                            "started_at",
+                            "finished_at"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The latest backup that a project owner asked for, or null when there is none."
+                    },
+                    "restore": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "index_id": {
+                              "type": "string"
+                            },
+                            "backup_id": {
+                              "type": "string"
+                            },
+                            "state": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "running",
+                                "done",
+                                "failed"
+                              ],
+                              "description": "running while Himring restores the backup, then done or failed. A failed restore leaves the index as it was."
+                            },
+                            "phase": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "restoring",
+                                "checking",
+                                "switching"
+                              ],
+                              "description": "restoring while the search server reads the backup into a new copy, checking while Himring checks that copy and applies the settings of the index, and switching while searches move to it."
+                            },
+                            "steps_done": {
+                              "type": "number"
+                            },
+                            "steps_total": {
+                              "type": "number",
+                              "description": "The steps of the restoring phase, or 0 until the search server knows them."
+                            },
+                            "record_count": {
+                              "anyOf": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The records of the restored index, once the restore is done."
+                            },
+                            "error": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "message": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "code",
+                                    "message"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "Why a failed restore stopped, or null. The code interrupted means that the server running the restore stopped before it finished."
+                            },
+                            "started_at": {
+                              "type": "string"
+                            },
+                            "finished_at": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "index_id",
+                            "backup_id",
+                            "state",
+                            "phase",
+                            "steps_done",
+                            "steps_total",
+                            "record_count",
+                            "error",
+                            "started_at",
+                            "finished_at"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The latest restore of this index from a backup, or null when it has none."
+                    },
+                    "restore_window_ms": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "How many milliseconds back a restore can reach on the pricing tier of the project, or null on Sandbox, which offers no customer restore."
+                    },
+                    "backups": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "backup_id": {
+                            "type": "string"
+                          },
+                          "on_demand": {
+                            "type": "boolean",
+                            "description": "true for a backup that a project owner asked for. Himring keeps the newest backups on request of each index up to a limit, and it never counts the daily backups toward it."
+                          },
+                          "started_at": {
+                            "type": "string"
+                          },
+                          "completed_at": {
+                            "type": "string"
+                          },
+                          "bytes": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The bytes that the files of the backup hold, or null for a backup on request until the next daily backup round measures it."
+                          }
+                        },
+                        "required": [
+                          "backup_id",
+                          "on_demand",
+                          "started_at",
+                          "completed_at",
+                          "bytes"
+                        ]
+                      },
+                      "description": "The backups inside the restore window, newest first. On Pro, Team, and Enterprise, the list also holds the newest backup when it is older than the window, because Himring keeps it."
+                    }
+                  },
+                  "required": [
+                    "index_id",
+                    "back_up_running",
+                    "back_up",
+                    "restore",
+                    "restore_window_ms",
+                    "backups"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": {
+          "command": "indexes backups"
+        },
+        "x-himring-mcp": true,
+        "x-himring-access": "project",
+        "x-himring-changes-state": false,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "indexes",
+            "level": "read",
+            "target": "resource",
+            "resource_id_field": "index_id",
+            "only_with_field": null
+          }
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/indexes/{index_id}/backups/activity": {
+      "get": {
+        "operationId": "get_index_backup_activity",
+        "tags": [
+          "indexes"
+        ],
+        "summary": "Read the state and progress of the latest backup that a project owner asked for and of the latest restore of an index, without listing its backups.",
+        "description": "Read the state and progress of the latest backup that a project owner asked for and of the latest restore of an index, without listing its backups.\n\nAn API key of the project whose permissions include this operation, or a signed-in member of the organization that holds the project with a verified second factor and access to Himring, may call this operation.",
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "session_token": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^prj_[0-9a-f]{32}$"
+            }
+          },
+          {
+            "name": "index_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^ix_[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API handled the request.",
+            "headers": {
+              "x-request-id": {
+                "$ref": "#/components/headers/request_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "index_id": {
+                      "type": "string"
+                    },
+                    "back_up_running": {
+                      "type": "boolean"
+                    },
+                    "back_up": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "index_id": {
+                              "type": "string"
+                            },
+                            "backup_id": {
+                              "type": "string",
+                              "description": "The backup that this run stores, as list_index_backups lists it."
+                            },
+                            "state": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "running",
+                                "done",
+                                "failed"
+                              ],
+                              "description": "running while the search server stores the backup, then done or failed."
+                            },
+                            "steps_done": {
+                              "type": "number"
+                            },
+                            "steps_total": {
+                              "type": "number",
+                              "description": "The steps of the backup, or 0 until the search server knows them."
+                            },
+                            "error": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "message": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "code",
+                                    "message"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "Why a failed restore stopped, or null. The code interrupted means that the server running the restore stopped before it finished."
+                            },
+                            "started_at": {
+                              "type": "string"
+                            },
+                            "finished_at": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "index_id",
+                            "backup_id",
+                            "state",
+                            "steps_done",
+                            "steps_total",
+                            "error",
+                            "started_at",
+                            "finished_at"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The latest backup that a project owner asked for, or null when there is none."
+                    },
+                    "restore": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "index_id": {
+                              "type": "string"
+                            },
+                            "backup_id": {
+                              "type": "string"
+                            },
+                            "state": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "running",
+                                "done",
+                                "failed"
+                              ],
+                              "description": "running while Himring restores the backup, then done or failed. A failed restore leaves the index as it was."
+                            },
+                            "phase": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "restoring",
+                                "checking",
+                                "switching"
+                              ],
+                              "description": "restoring while the search server reads the backup into a new copy, checking while Himring checks that copy and applies the settings of the index, and switching while searches move to it."
+                            },
+                            "steps_done": {
+                              "type": "number"
+                            },
+                            "steps_total": {
+                              "type": "number",
+                              "description": "The steps of the restoring phase, or 0 until the search server knows them."
+                            },
+                            "record_count": {
+                              "anyOf": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The records of the restored index, once the restore is done."
+                            },
+                            "error": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "message": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "code",
+                                    "message"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "Why a failed restore stopped, or null. The code interrupted means that the server running the restore stopped before it finished."
+                            },
+                            "started_at": {
+                              "type": "string"
+                            },
+                            "finished_at": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "index_id",
+                            "backup_id",
+                            "state",
+                            "phase",
+                            "steps_done",
+                            "steps_total",
+                            "record_count",
+                            "error",
+                            "started_at",
+                            "finished_at"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The latest restore of this index from a backup, or null when it has none."
+                    }
+                  },
+                  "required": [
+                    "index_id",
+                    "back_up_running",
+                    "back_up",
+                    "restore"
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/error"
+          }
+        },
+        "x-himring-cli": null,
+        "x-himring-mcp": false,
+        "x-himring-access": "project",
+        "x-himring-changes-state": false,
+        "x-himring-key-permissions": [
+          {
+            "resource_kind": "indexes",
+            "level": "read",
+            "target": "resource",
+            "resource_id_field": "index_id",
+            "only_with_field": null
+          }
+        ]
+      }
+    },
     "/v1/projects/{project_id}/knowledge-bases": {
       "post": {
         "operationId": "create_knowledge_base",
@@ -23484,7 +26142,8 @@
                         },
                         "dimensions": {
                           "type": "integer",
-                          "minimum": 1
+                          "minimum": 1,
+                          "description": "The length of the vectors that the resource stores. When the model makes a longer vector, keep this many of its leading numbers and scale them to unit length."
                         },
                         "query_prefix": {
                           "anyOf": [
@@ -23610,6 +26269,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -24010,7 +26670,8 @@
                               },
                               "dimensions": {
                                 "type": "integer",
-                                "minimum": 1
+                                "minimum": 1,
+                                "description": "The length of the vectors that the resource stores. When the model makes a longer vector, keep this many of its leading numbers and scale them to unit length."
                               },
                               "query_prefix": {
                                 "anyOf": [
@@ -24136,6 +26797,7 @@
                                       "database_rows_written",
                                       "database_open_hours",
                                       "database_storage_byte_months",
+                                      "database_restore_history_byte_months",
                                       "database_internet_bytes",
                                       "database_change_proposals",
                                       "search_searches",
@@ -24370,7 +27032,8 @@
                         },
                         "dimensions": {
                           "type": "integer",
-                          "minimum": 1
+                          "minimum": 1,
+                          "description": "The length of the vectors that the resource stores. When the model makes a longer vector, keep this many of its leading numbers and scale them to unit length."
                         },
                         "query_prefix": {
                           "anyOf": [
@@ -24496,6 +27159,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -24918,7 +27582,8 @@
                         },
                         "dimensions": {
                           "type": "integer",
-                          "minimum": 1
+                          "minimum": 1,
+                          "description": "The length of the vectors that the resource stores. When the model makes a longer vector, keep this many of its leading numbers and scale them to unit length."
                         },
                         "query_prefix": {
                           "anyOf": [
@@ -25044,6 +27709,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -25259,7 +27925,8 @@
                         },
                         "dimensions": {
                           "type": "integer",
-                          "minimum": 1
+                          "minimum": 1,
+                          "description": "The length of the vectors that the resource stores. When the model makes a longer vector, keep this many of its leading numbers and scale them to unit length."
                         },
                         "query_prefix": {
                           "anyOf": [
@@ -25385,6 +28052,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -25602,7 +28270,8 @@
                         },
                         "dimensions": {
                           "type": "integer",
-                          "minimum": 1
+                          "minimum": 1,
+                          "description": "The length of the vectors that the resource stores. When the model makes a longer vector, keep this many of its leading numbers and scale them to unit length."
                         },
                         "query_prefix": {
                           "anyOf": [
@@ -25728,6 +28397,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -59369,6 +62039,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -59949,6 +62620,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -61631,6 +64303,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -62206,6 +64879,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -62783,6 +65457,7 @@
                                 "database_rows_written",
                                 "database_open_hours",
                                 "database_storage_byte_months",
+                                "database_restore_history_byte_months",
                                 "database_internet_bytes",
                                 "database_change_proposals",
                                 "search_searches",
@@ -77864,11 +80539,20 @@
           "organization_not_found",
           "organization_deleted",
           "not_an_organization_owner",
+          "viewer_read_only",
+          "project_limits_need_team",
+          "owners_reach_every_project",
           "paid_tier_required",
           "end_user_not_found",
           "end_user_group_not_found",
           "end_user_organization_not_found",
           "end_user_organization_mismatch",
+          "audit_log_not_in_plan",
+          "audit_setting_not_in_plan",
+          "audit_cursor_invalid",
+          "audit_stream_not_in_plan",
+          "audit_stream_not_set",
+          "audit_stream_destination_refused",
           "validation_failed",
           "invalid_json",
           "invalid_path_parameter",
@@ -77906,6 +80590,7 @@
           "second_factor_already_enabled",
           "second_factor_setup_not_started",
           "account_not_found",
+          "sole_owner_of_shared_organization",
           "account_already_decided",
           "project_not_found",
           "project_deleted",
@@ -78004,6 +80689,13 @@
           "index_snapshot_invalid",
           "index_snapshot_schema_mismatch",
           "index_snapshot_model_mismatch",
+          "backup_needs_paid_tier",
+          "backup_running",
+          "backup_too_soon",
+          "index_backup_not_found",
+          "index_backup_schema_mismatch",
+          "restore_moment_outside_window",
+          "database_restore_failed",
           "source_not_found",
           "source_limit_reached",
           "source_settings_invalid",
@@ -78107,6 +80799,16 @@
           "database_compaction_too_soon",
           "database_compaction_disk_short",
           "database_server_disk_full",
+          "database_upload_not_found",
+          "database_upload_closed",
+          "database_upload_expired",
+          "database_upload_incomplete",
+          "database_upload_part_out_of_range",
+          "database_upload_cancelled",
+          "database_file_too_large",
+          "database_file_invalid",
+          "database_file_refused",
+          "database_build_failed",
           "upload_not_found",
           "upload_closed",
           "upload_expired",
@@ -78169,6 +80871,18 @@
             "status": 403,
             "message": "This operation requires an organization owner."
           },
+          "viewer_read_only": {
+            "status": 403,
+            "message": "A viewer reads the projects of the organization and asks them questions, and changes nothing else. Ask an owner for the member role."
+          },
+          "project_limits_need_team": {
+            "status": 409,
+            "message": "Only the Team and Enterprise tiers add or widen project limits. Remove the limit, or change the tier."
+          },
+          "owners_reach_every_project": {
+            "status": 409,
+            "message": "An owner reaches every project. Make them a member or a viewer before you limit their projects."
+          },
           "paid_tier_required": {
             "status": 409,
             "message": "Choose a paid pricing tier for this organization."
@@ -78188,6 +80902,30 @@
           "end_user_organization_mismatch": {
             "status": 409,
             "message": "The end user or group belongs to another end-user organization."
+          },
+          "audit_log_not_in_plan": {
+            "status": 403,
+            "message": "Move this organization to Team or Enterprise to read its audit log."
+          },
+          "audit_setting_not_in_plan": {
+            "status": 403,
+            "message": "Move this organization to Enterprise to choose how long its audit log stays visible."
+          },
+          "audit_cursor_invalid": {
+            "status": 400,
+            "message": "Send the cursor exactly as the previous page returned it, with the same filters."
+          },
+          "audit_stream_not_in_plan": {
+            "status": 403,
+            "message": "Move this organization to Enterprise to stream its audit log to your own endpoint or bucket."
+          },
+          "audit_stream_not_set": {
+            "status": 404,
+            "message": "The organization streams its audit log nowhere. Set a destination with set_audit_stream."
+          },
+          "audit_stream_destination_refused": {
+            "status": 400,
+            "message": "Himring streams to public https addresses alone, and this URL or endpoint leads to a private, local, or reserved one, or uses http. Send the public https address of your endpoint or bucket."
           },
           "validation_failed": {
             "status": 400,
@@ -78223,11 +80961,11 @@
           },
           "handler_timeout": {
             "status": 503,
-            "message": "The API took too long to answer. Try the request again."
+            "message": "The API took too long to answer. You can retry a read. A write can finish after this timeout, so check the result before you repeat it."
           },
           "internal_error": {
             "status": 500,
-            "message": "The API failed to handle the request. Try again, and report the problem if it keeps failing."
+            "message": "The API failed to handle the request. Check whether a write took effect before you repeat it. Report the problem if it keeps happening."
           },
           "credential_required": {
             "status": 401,
@@ -78336,6 +81074,10 @@
           "account_not_found": {
             "status": 404,
             "message": "No account has this ID. Check the ID in the list of accounts."
+          },
+          "sole_owner_of_shared_organization": {
+            "status": 409,
+            "message": "You are the only owner of an organization that has other members. Make another member an owner, or delete the organization, before you delete your account."
           },
           "account_already_decided": {
             "status": 409,
@@ -78667,11 +81409,11 @@
           },
           "cell_unavailable": {
             "status": 503,
-            "message": "The database server or the search server of this region did not answer. Try again after 10 seconds."
+            "message": "Himring could not confirm the result from the database or search server. Retry a read after 10 seconds. A write can finish later, so repeating it can create a duplicate."
           },
           "control_database_unavailable": {
             "status": 503,
-            "message": "The API could not reach its control database. Try again after 10 seconds."
+            "message": "The API could not confirm the result from its control database. Retry a read after 10 seconds. Check whether a write took effect before you repeat it."
           },
           "index_record_not_found": {
             "status": 404,
@@ -78728,6 +81470,34 @@
           "index_snapshot_model_mismatch": {
             "status": 409,
             "message": "The vectors in the snapshot differ from the vectors that the embedding model of this index makes for the same text, so a search by meaning would return the wrong records. Restore a snapshot that the same model embedded."
+          },
+          "backup_needs_paid_tier": {
+            "status": 403,
+            "message": "Sandbox keeps one backup for Himring to recover from the loss of a machine, and it offers no customer backups or restores. Move the organization to Pro, Team, or Enterprise to back up and restore."
+          },
+          "backup_running": {
+            "status": 409,
+            "message": "A backup or a restore of this resource is in progress. Wait until it finishes, then try again."
+          },
+          "backup_too_soon": {
+            "status": 429,
+            "message": "This resource had a backup on request too recently. Details give the time when the next one can start, and the Retry-After header gives the seconds until then."
+          },
+          "index_backup_not_found": {
+            "status": 404,
+            "message": "This index has no backup with this ID inside its restore window. Choose a backup from the list."
+          },
+          "index_backup_schema_mismatch": {
+            "status": 409,
+            "message": "The fields of the backup differ from the schema of this index, because the schema changed after the backup. The difference is in details."
+          },
+          "restore_moment_outside_window": {
+            "status": 422,
+            "message": "This database has no backup that reaches this moment. Choose a moment between restorable_from and restorable_until from list_database_backups."
+          },
+          "database_restore_failed": {
+            "status": 500,
+            "message": "Himring could not finish the restored database, so it removed the new database. The original database is unchanged. Try again, and contact support if it fails again."
           },
           "source_not_found": {
             "status": 404,
@@ -79140,6 +81910,46 @@
           "database_server_disk_full": {
             "status": 503,
             "message": "The disk of the database server is full, so the server refused the write. Send the write again after one minute, and report the code to Himring if it repeats."
+          },
+          "database_upload_not_found": {
+            "status": 404,
+            "message": "No database upload of this project has this ID. Start the upload again with create_database_upload."
+          },
+          "database_upload_closed": {
+            "status": 409,
+            "message": "Himring has received the whole file or closed this upload, so the upload takes no more changes. Read it with get_database_upload."
+          },
+          "database_upload_expired": {
+            "status": 409,
+            "message": "The upload passed its deadline before every part arrived, so Himring deleted the parts. Start a new upload with create_database_upload."
+          },
+          "database_upload_incomplete": {
+            "status": 409,
+            "message": "Storage holds only some parts of the file. The missing parts are in details. Send those parts, then complete the upload again."
+          },
+          "database_upload_part_out_of_range": {
+            "status": 400,
+            "message": "The upload has fewer parts than this part number. Number the parts from 1 up to part_count."
+          },
+          "database_upload_cancelled": {
+            "status": 409,
+            "message": "The upload was cancelled, so Himring built no database. Start a new one with create_database_upload."
+          },
+          "database_file_too_large": {
+            "status": 413,
+            "message": "The file is larger than a database of this project can be. The limit is in details. Delete the rows and tables that you do not need, run VACUUM on the file, then upload it again."
+          },
+          "database_file_invalid": {
+            "status": 422,
+            "message": "The file is not an undamaged SQLite database, so Himring built no database from it. Close every program that writes to the file, run PRAGMA wal_checkpoint(TRUNCATE) and PRAGMA integrity_check on it, then upload it again."
+          },
+          "database_file_refused": {
+            "status": 422,
+            "message": "The schema of the file uses something that Himring databases do not allow, so Himring built no database from it. The reason is in details. Change the schema of the file, then upload it again."
+          },
+          "database_build_failed": {
+            "status": 500,
+            "message": "Himring could not build the database from the file after several tries, so it deleted the file. Upload it again, and contact support if it fails again."
           },
           "upload_not_found": {
             "status": 404,
