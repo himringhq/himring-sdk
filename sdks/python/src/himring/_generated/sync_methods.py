@@ -18,6 +18,8 @@ from himring._generated.types import (
     ApplyTableImportInputColumnsItem,
     ApplyTableImportInputNewTableColumnsItem,
     ApplyTableImportOutput,
+    BackUpDatabaseOutput,
+    BackUpIndexOutput,
     BeginAuthenticatorReplacementOutput,
     BeginEmailChangeOutput,
     BeginSecondFactorSetupOutput,
@@ -71,6 +73,7 @@ from himring._generated.types import (
     CreateTableInputColumnsItem,
     CreateTableOutput,
     CreateUploadOutput,
+    DeleteAccountOutput,
     DeleteDatabaseOutput,
     DeleteEndUserGroupOutput,
     DeleteEndUserOrganizationOutput,
@@ -103,11 +106,13 @@ from himring._generated.types import (
     ForgetMemoryOutput,
     ForgetOwnerMemoriesOutput,
     GetAccountPhotoOutput,
+    GetAuditStreamOutput,
     GetBillingOutput,
     GetBillingWebhookOutput,
     GetCorrectionOutput,
     GetCorrectionPassOutput,
     GetDatabaseOutput,
+    GetDatabaseRestoreOutput,
     GetDatabaseSyncAccessOutput,
     GetDownloadLinkOutput,
     GetEndUserErasureOutput,
@@ -116,6 +121,7 @@ from himring._generated.types import (
     GetEndUserOutput,
     GetFileOutput,
     GetFlaggedQuestionOutput,
+    GetIndexBackupActivityOutput,
     GetIndexOutput,
     GetIndexRecordOutput,
     GetIndexStatsOutput,
@@ -126,6 +132,7 @@ from himring._generated.types import (
     GetMemorySourceOutput,
     GetMemoryWebhookOutput,
     GetMessageOutput,
+    GetOrganizationAuditSettingsOutput,
     GetOrganizationOutput,
     GetProjectEncryptionOutput,
     GetProjectOutput,
@@ -151,11 +158,13 @@ from himring._generated.types import (
     InsertTableRowOutput,
     InspectMemoryOutput,
     InviteMemberOutput,
+    ListAccountSecurityEventsOutput,
     ListApiKeyPermissionChangesOutput,
     ListApiKeysOutput,
     ListBillingWebhookDeliveriesOutput,
     ListCorrectionPassesOutput,
     ListCorrectionsOutput,
+    ListDatabaseBackupsOutput,
     ListDatabaseMigrationsOutput,
     ListDatabasesOutput,
     ListDatabaseTablesOutput,
@@ -170,6 +179,7 @@ from himring._generated.types import (
     ListFlaggedQuestionsOutput,
     ListFolderOutput,
     ListForgettingSuggestionsOutput,
+    ListIndexBackupsOutput,
     ListIndexesOutput,
     ListIndexRecordsOutput,
     ListInvitationsOutput,
@@ -187,6 +197,7 @@ from himring._generated.types import (
     ListMetadataKeysOutput,
     ListMetadataValuesOutput,
     ListOperationsOutput,
+    ListOrganizationAuditEventsOutput,
     ListOrganizationsOutput,
     ListProjectsOutput,
     ListQuestionsOutput,
@@ -230,6 +241,7 @@ from himring._generated.types import (
     RecoverMemoryOutput,
     RegenerateBackupCodesOutput,
     RemoveAccountPhotoOutput,
+    RemoveAuditStreamOutput,
     RemoveBillingWebhookOutput,
     RemoveMemberOutput,
     RemoveMemoryWebhookOutput,
@@ -241,7 +253,9 @@ from himring._generated.types import (
     RequestPasswordResetOutput,
     ResetPasswordOutput,
     RestoreDatabaseOutput,
+    RestoreDatabaseToMomentOutput,
     RestoreFileOutput,
+    RestoreIndexFromBackupOutput,
     RestoreIndexOutput,
     RestoreIndexSnapshotOutput,
     RestoreKnowledgeBaseOutput,
@@ -264,6 +278,9 @@ from himring._generated.types import (
     SearchKnowledgeBaseOutput,
     SendMemoryFeedbackOutput,
     SetAccountPhotoOutput,
+    SetAuditStreamInputDestinationHttps,
+    SetAuditStreamInputDestinationS3,
+    SetAuditStreamOutput,
     SetBillingWebhookOutput,
     SetDatabaseSyncAccessOutput,
     SetDatabaseSyncOutput,
@@ -272,6 +289,8 @@ from himring._generated.types import (
     SetFileGrantOutput,
     SetIndexSyncOutput,
     SetMemoryWebhookOutput,
+    SetOrganizationAuditSettingsOutput,
+    SetOrganizationMemberProjectsOutput,
     SetOrganizationMemberRoleOutput,
     SetProjectCustomerKeyOutput,
     SetSourceEndUserIdentityOutput,
@@ -293,6 +312,7 @@ from himring._generated.types import (
     SuggestIndexTermsOutput,
     SyncMemorySourceOutput,
     SyncSourceOutput,
+    TestAuditStreamOutput,
     TryCorrectionsOutput,
     TuneMemoryOutput,
     UndoLearnedChangeOutput,
@@ -463,6 +483,36 @@ class SyncOperationMethods(ABC):
                     "new_table_columns": new_table_columns,
                 },
                 timeout_seconds,
+            ),
+        )
+
+    def back_up_database(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        timeout_seconds: float | None = None,
+    ) -> BackUpDatabaseOutput:
+        return cast(
+            "BackUpDatabaseOutput",
+            self._call_operation(
+                "back_up_database",
+                {"project_id": project_id, "database_id": database_id},
+                timeout_seconds,
+            ),
+        )
+
+    def back_up_index(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        timeout_seconds: float | None = None,
+    ) -> BackUpIndexOutput:
+        return cast(
+            "BackUpIndexOutput",
+            self._call_operation(
+                "back_up_index", {"project_id": project_id, "index_id": index_id}, timeout_seconds
             ),
         )
 
@@ -1310,6 +1360,20 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def delete_account(
+        self,
+        *,
+        password: str,
+        code: str,
+        timeout_seconds: float | None = None,
+    ) -> DeleteAccountOutput:
+        return cast(
+            "DeleteAccountOutput",
+            self._call_operation(
+                "delete_account", {"password": password, "code": code}, timeout_seconds
+            ),
+        )
+
     def delete_database(
         self,
         *,
@@ -1890,6 +1954,35 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def export_organization_audit_events(
+        self,
+        *,
+        organization_id: str,
+        actions: str | None = None,
+        outcomes: str | None = None,
+        actor_id: str | None = None,
+        project_id: str | None = None,
+        from_: str | None = None,
+        until: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> Download:
+        return cast(
+            "Download",
+            self._call_operation(
+                "export_organization_audit_events",
+                {
+                    "organization_id": organization_id,
+                    "actions": actions,
+                    "outcomes": outcomes,
+                    "actor_id": actor_id,
+                    "project_id": project_id,
+                    "from": from_,
+                    "until": until,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def export_table_rows(
         self,
         *,
@@ -1990,6 +2083,19 @@ class SyncOperationMethods(ABC):
             "GetAccountPhotoOutput", self._call_operation("get_account_photo", {}, timeout_seconds)
         )
 
+    def get_audit_stream(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetAuditStreamOutput:
+        return cast(
+            "GetAuditStreamOutput",
+            self._call_operation(
+                "get_audit_stream", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
     def get_billing(
         self,
         *,
@@ -2072,6 +2178,22 @@ class SyncOperationMethods(ABC):
             "GetDatabaseOutput",
             self._call_operation(
                 "get_database",
+                {"project_id": project_id, "database_id": database_id},
+                timeout_seconds,
+            ),
+        )
+
+    def get_database_restore(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetDatabaseRestoreOutput:
+        return cast(
+            "GetDatabaseRestoreOutput",
+            self._call_operation(
+                "get_database_restore",
                 {"project_id": project_id, "database_id": database_id},
                 timeout_seconds,
             ),
@@ -2251,6 +2373,22 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def get_index_backup_activity(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetIndexBackupActivityOutput:
+        return cast(
+            "GetIndexBackupActivityOutput",
+            self._call_operation(
+                "get_index_backup_activity",
+                {"project_id": project_id, "index_id": index_id},
+                timeout_seconds,
+            ),
+        )
+
     def get_index_record(
         self,
         *,
@@ -2425,6 +2563,21 @@ class SyncOperationMethods(ABC):
             "GetOrganizationOutput",
             self._call_operation(
                 "get_organization", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
+    def get_organization_audit_settings(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetOrganizationAuditSettingsOutput:
+        return cast(
+            "GetOrganizationAuditSettingsOutput",
+            self._call_operation(
+                "get_organization_audit_settings",
+                {"organization_id": organization_id},
+                timeout_seconds,
             ),
         )
 
@@ -2735,15 +2888,35 @@ class SyncOperationMethods(ABC):
         *,
         organization_id: str,
         email: str,
-        role: Literal["owner", "member"] | None = None,
+        role: Literal["owner", "member", "viewer"] | None = None,
+        project_ids: Sequence[str] | Omitted | None = OMITTED,
         timeout_seconds: float | None = None,
     ) -> InviteMemberOutput:
         return cast(
             "InviteMemberOutput",
             self._call_operation(
                 "invite_member",
-                {"organization_id": organization_id, "email": email, "role": role},
+                {
+                    "organization_id": organization_id,
+                    "email": email,
+                    "role": role,
+                    "project_ids": project_ids,
+                },
                 timeout_seconds,
+            ),
+        )
+
+    def list_account_security_events(
+        self,
+        *,
+        cursor: str | None = None,
+        limit: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListAccountSecurityEventsOutput:
+        return cast(
+            "ListAccountSecurityEventsOutput",
+            self._call_operation(
+                "list_account_security_events", {"cursor": cursor, "limit": limit}, timeout_seconds
             ),
         )
 
@@ -2865,6 +3038,22 @@ class SyncOperationMethods(ABC):
                     "limit": limit,
                     "offset": offset,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    def list_database_backups(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListDatabaseBackupsOutput:
+        return cast(
+            "ListDatabaseBackupsOutput",
+            self._call_operation(
+                "list_database_backups",
+                {"project_id": project_id, "database_id": database_id},
                 timeout_seconds,
             ),
         )
@@ -3213,6 +3402,22 @@ class SyncOperationMethods(ABC):
                     "limit": limit,
                     "offset": offset,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    def list_index_backups(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListIndexBackupsOutput:
+        return cast(
+            "ListIndexBackupsOutput",
+            self._call_operation(
+                "list_index_backups",
+                {"project_id": project_id, "index_id": index_id},
                 timeout_seconds,
             ),
         )
@@ -3700,6 +3905,39 @@ class SyncOperationMethods(ABC):
     ) -> ListOperationsOutput:
         return cast(
             "ListOperationsOutput", self._call_operation("list_operations", {}, timeout_seconds)
+        )
+
+    def list_organization_audit_events(
+        self,
+        *,
+        organization_id: str,
+        actions: str | None = None,
+        outcomes: str | None = None,
+        actor_id: str | None = None,
+        project_id: str | None = None,
+        from_: str | None = None,
+        until: str | None = None,
+        cursor: str | None = None,
+        limit: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListOrganizationAuditEventsOutput:
+        return cast(
+            "ListOrganizationAuditEventsOutput",
+            self._call_operation(
+                "list_organization_audit_events",
+                {
+                    "organization_id": organization_id,
+                    "actions": actions,
+                    "outcomes": outcomes,
+                    "actor_id": actor_id,
+                    "project_id": project_id,
+                    "from": from_,
+                    "until": until,
+                    "cursor": cursor,
+                    "limit": limit,
+                },
+                timeout_seconds,
+            ),
         )
 
     def list_organizations(
@@ -4448,6 +4686,19 @@ class SyncOperationMethods(ABC):
             self._call_operation("remove_account_photo", {}, timeout_seconds),
         )
 
+    def remove_audit_stream(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RemoveAuditStreamOutput:
+        return cast(
+            "RemoveAuditStreamOutput",
+            self._call_operation(
+                "remove_audit_stream", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
     def remove_billing_webhook(
         self,
         *,
@@ -4515,6 +4766,7 @@ class SyncOperationMethods(ABC):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -4645,6 +4897,29 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def restore_database_to_moment(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        moment: str,
+        name: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> RestoreDatabaseToMomentOutput:
+        return cast(
+            "RestoreDatabaseToMomentOutput",
+            self._call_operation(
+                "restore_database_to_moment",
+                {
+                    "project_id": project_id,
+                    "database_id": database_id,
+                    "moment": moment,
+                    "name": name,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def restore_file(
         self,
         *,
@@ -4677,6 +4952,23 @@ class SyncOperationMethods(ABC):
             "RestoreIndexOutput",
             self._call_operation(
                 "restore_index", {"project_id": project_id, "index_id": index_id}, timeout_seconds
+            ),
+        )
+
+    def restore_index_from_backup(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        backup_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RestoreIndexFromBackupOutput:
+        return cast(
+            "RestoreIndexFromBackupOutput",
+            self._call_operation(
+                "restore_index_from_backup",
+                {"project_id": project_id, "index_id": index_id, "backup_id": backup_id},
+                timeout_seconds,
             ),
         )
 
@@ -5100,6 +5392,22 @@ class SyncOperationMethods(ABC):
             self._call_operation("set_account_photo", {"photo": photo}, timeout_seconds),
         )
 
+    def set_audit_stream(
+        self,
+        *,
+        organization_id: str,
+        destination: SetAuditStreamInputDestinationHttps | SetAuditStreamInputDestinationS3,
+        timeout_seconds: float | None = None,
+    ) -> SetAuditStreamOutput:
+        return cast(
+            "SetAuditStreamOutput",
+            self._call_operation(
+                "set_audit_stream",
+                {"organization_id": organization_id, "destination": destination},
+                timeout_seconds,
+            ),
+        )
+
     def set_billing_webhook(
         self,
         *,
@@ -5285,12 +5593,49 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def set_organization_audit_settings(
+        self,
+        *,
+        organization_id: str,
+        visible_days: int | str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> SetOrganizationAuditSettingsOutput:
+        return cast(
+            "SetOrganizationAuditSettingsOutput",
+            self._call_operation(
+                "set_organization_audit_settings",
+                {"organization_id": organization_id, "visible_days": visible_days},
+                timeout_seconds,
+            ),
+        )
+
+    def set_organization_member_projects(
+        self,
+        *,
+        organization_id: str,
+        account_id: str,
+        project_ids: Sequence[str] | None,
+        timeout_seconds: float | None = None,
+    ) -> SetOrganizationMemberProjectsOutput:
+        return cast(
+            "SetOrganizationMemberProjectsOutput",
+            self._call_operation(
+                "set_organization_member_projects",
+                {
+                    "organization_id": organization_id,
+                    "account_id": account_id,
+                    "project_ids": project_ids,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def set_organization_member_role(
         self,
         *,
         organization_id: str,
         account_id: str,
-        role: Literal["owner", "member"],
+        role: Literal["owner", "member", "viewer"],
         timeout_seconds: float | None = None,
     ) -> SetOrganizationMemberRoleOutput:
         return cast(
@@ -5368,6 +5713,7 @@ class SyncOperationMethods(ABC):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -5735,6 +6081,19 @@ class SyncOperationMethods(ABC):
                     "source_id": source_id,
                 },
                 timeout_seconds,
+            ),
+        )
+
+    def test_audit_stream(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> TestAuditStreamOutput:
+        return cast(
+            "TestAuditStreamOutput",
+            self._call_operation(
+                "test_audit_stream", {"organization_id": organization_id}, timeout_seconds
             ),
         )
 
