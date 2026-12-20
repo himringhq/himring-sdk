@@ -1,6 +1,7 @@
 import type { HimringClient, VerifySecondFactorOutput } from '@himring/sdk'
 import { type Command, Option } from 'commander'
 import * as v from 'valibot'
+import { signInThroughBrowser } from './browser-sign-in.js'
 import {
   type CommandContext,
   type ContextFor,
@@ -19,6 +20,8 @@ const optionsSchema = v.object({
   passwordStdin: v.optional(v.boolean(), false),
   code: v.optional(v.string()),
   backupCode: v.optional(v.string()),
+  web: v.optional(v.boolean(), false),
+  browser: v.optional(v.boolean(), true),
 })
 
 type AuthOptions = v.InferOutput<typeof optionsSchema>
@@ -91,7 +94,23 @@ async function finishWithChallenge(context: CommandContext, challengeToken: stri
   return verifyWith(context, challengeToken, secondFactor)
 }
 
+function signInOnTheWeb(context: CommandContext, options: AuthOptions) {
+  if (
+    options.email !== undefined ||
+    options.passwordStdin ||
+    options.code !== undefined ||
+    options.backupCode !== undefined
+  ) {
+    throw new UsageError(
+      'Pass --web on its own, without --email, --password-stdin, --code, or --backup-code.',
+      'Run himring auth sign-in --web, and sign in through the browser.',
+    )
+  }
+  return signInThroughBrowser(context, { openBrowser: options.browser })
+}
+
 async function signIn(context: CommandContext, options: AuthOptions) {
+  if (options.web) return signInOnTheWeb(context, options)
   const email = required(options.email, '--email', 'himring auth sign-in --email owner@example.com --password-stdin')
   const password = await readPassword(context, options.passwordStdin)
   const stored = await context.credentials.read(context.options.apiUrl)
@@ -216,12 +235,17 @@ export function addAuthCommands(program: Command, contextFor: ContextFor, record
     withSecondFactorCodes(
       auth
         .command('sign-in')
-        .description('Sign in with your password and second factor, and keep the session in the credentials file.')
+        .description(
+          'Sign in with your password and second factor, or through the browser with --web, and keep the session in the credentials file.',
+        )
         .option('--email <address>', 'your email address')
-        .addOption(passwordStdin()),
+        .addOption(passwordStdin())
+        .option('--web', 'sign in through the browser, which also works when your company signs you in')
+        .option('--no-browser', 'with --web, print the sign-in address without opening a browser'),
     ).addHelpText(
       'after',
       examples(
+        'himring auth sign-in --web',
         'printf "%s" "$PASSWORD" | himring auth sign-in --email owner@example.com --password-stdin --code 123456',
         'HIMRING_PASSWORD=… himring auth sign-in --email owner@example.com && himring auth verify --code 123456',
       ),
