@@ -19,6 +19,7 @@ crate::response_enum::response_enum! {
     AcceptInvitationOutputRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -2214,6 +2215,12 @@ pub struct ApplyTableImportInputNewTableColumnsItem {
         deserialize_with = "crate::serde_fields::double_option"
     )]
     pub references: Option<Option<ApplyTableImportInputNewTableColumnsItemReferences>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::double_option"
+    )]
+    pub check: Option<Option<String>>,
 }
 impl ApplyTableImportInputNewTableColumnsItem {
     #[must_use]
@@ -2229,6 +2236,7 @@ impl ApplyTableImportInputNewTableColumnsItem {
             primary_key: None,
             unique: None,
             references: None,
+            check: None,
         }
     }
     #[must_use]
@@ -2260,6 +2268,11 @@ impl ApplyTableImportInputNewTableColumnsItem {
         value: Option<ApplyTableImportInputNewTableColumnsItemReferences>,
     ) -> Self {
         self.references = Some(value);
+        self
+    }
+    #[must_use]
+    pub fn check(mut self, value: Option<String>) -> Self {
+        self.check = Some(value);
         self
     }
 }
@@ -2339,6 +2352,143 @@ pub struct ApplyTableImportOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct BackUpDatabaseInput {
+    pub project_id: String,
+    pub database_id: String,
+}
+impl BackUpDatabaseInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, database_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            database_id: database_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BackUpDatabaseOutputChainsItem {
+    pub chain_id: String,
+    pub full_copy_finished_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_change_captured_at: Option<String>,
+    pub change_count: f64,
+}
+
+crate::response_enum::response_enum! {
+    BackUpDatabaseOutputRestoreState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    BackUpDatabaseOutputRestorePhase {
+        Starting => "starting",
+        FullCopy => "full_copy",
+        Changes => "changes",
+        Finishing => "finishing",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BackUpDatabaseOutputRestoreError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BackUpDatabaseOutputRestore {
+    pub database_id: String,
+    pub source_database_id: String,
+    pub moment: String,
+    pub state: BackUpDatabaseOutputRestoreState,
+    pub phase: BackUpDatabaseOutputRestorePhase,
+    pub pieces_fetched: f64,
+    pub bytes_fetched: f64,
+    pub changes_applied: f64,
+    pub changes_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<BackUpDatabaseOutputRestoreError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BackUpDatabaseOutput {
+    pub database_id: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restore_window_ms: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restorable_from: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restorable_until: Option<String>,
+    pub back_up_running: bool,
+    pub stored_bytes: f64,
+    pub chains: Vec<BackUpDatabaseOutputChainsItem>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restore: Option<BackUpDatabaseOutputRestore>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BackUpIndexInput {
+    pub project_id: String,
+    pub index_id: String,
+}
+impl BackUpIndexInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, index_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            index_id: index_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    BackUpIndexOutputState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BackUpIndexOutputError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BackUpIndexOutput {
+    pub index_id: String,
+    pub backup_id: String,
+    pub state: BackUpIndexOutputState,
+    pub steps_done: f64,
+    pub steps_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<BackUpIndexOutputError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BeginAuthenticatorReplacementInput {
     pub password: String,
     pub code: String,
@@ -2407,6 +2557,76 @@ impl BeginSecondFactorSetupInput {
 pub struct BeginSecondFactorSetupOutput {
     pub totp_uri: String,
     pub backup_codes: Vec<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CancelDatabaseUploadInput {
+    pub project_id: String,
+    pub upload_id: String,
+}
+impl CancelDatabaseUploadInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, upload_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            upload_id: upload_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    CancelDatabaseUploadOutputState {
+        Open => "open",
+        Queued => "queued",
+        Building => "building",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    CancelDatabaseUploadOutputPhase {
+        Downloading => "downloading",
+        Checking => "checking",
+        Encrypting => "encrypting",
+        Copying => "copying",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CancelDatabaseUploadOutputError {
+    pub code: String,
+    pub message: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CancelDatabaseUploadOutput {
+    pub id: String,
+    pub project_id: String,
+    pub name: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub database_id: Option<String>,
+    pub size_bytes: f64,
+    pub part_bytes: f64,
+    pub part_count: f64,
+    pub state: CancelDatabaseUploadOutputState,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub phase: Option<CancelDatabaseUploadOutputPhase>,
+    pub bytes_fetched: f64,
+    pub waiting_for_room: bool,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<CancelDatabaseUploadOutputError>,
+    pub created_at: String,
+    pub deadline_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub received_at: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -2740,6 +2960,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -2841,6 +3062,54 @@ pub struct ChangePricingTierOutputBillingAllowancesItem {
 }
 
 crate::response_enum::response_enum! {
+    ChangePricingTierOutputBillingResourceLimitsItemResource {
+        EndUsers => "end_users",
+        EndUserGroups => "end_user_groups",
+        EndUserOrganizations => "end_user_organizations",
+        Devices => "devices",
+        ApiKeysPerProject => "api_keys_per_project",
+        UnfinishedDatabaseUploadsPerProject => "unfinished_database_uploads_per_project",
+        MigrationsPerDatabase => "migrations_per_database",
+        SavedQueriesPerDatabase => "saved_queries_per_database",
+        IndexDocuments => "index_documents",
+        SourcesPerKnowledgeBase => "sources_per_knowledge_base",
+        SavedQuestionsPerKnowledgeBase => "saved_questions_per_knowledge_base",
+        CorrectionsPerKnowledgeBase => "corrections_per_knowledge_base",
+        SavedQuestionsPerMemory => "saved_questions_per_memory",
+        FeedbackPerStoredMemory => "feedback_per_stored_memory",
+        GroupsPerEndUser => "groups_per_end_user",
+        OpenUploadsPerProject => "open_uploads_per_project",
+        SyncsPerSource => "syncs_per_source",
+        SignInsPerSource => "sign_ins_per_source",
+        FollowUpsPerQuestion => "follow_ups_per_question",
+        ScorecardsPerKnowledgeBase => "scorecards_per_knowledge_base",
+        OnDemandBackupsPerIndex => "on_demand_backups_per_index",
+        RevokedApiKeysPerProject => "revoked_api_keys_per_project",
+        ClosedInvitationsPerOrganization => "closed_invitations_per_organization",
+        CorrectionPassesPerKnowledgeBase => "correction_passes_per_knowledge_base",
+        LearnedChangesPerMemory => "learned_changes_per_memory",
+        VersionsPerSourceItem => "versions_per_source_item",
+        DecisionsPerStoredMemory => "decisions_per_stored_memory",
+        RestoreWindowDays => "restore_window_days",
+        AuditLogVisibleDays => "audit_log_visible_days",
+        QuestionLogRetentionDays => "question_log_retention_days",
+        MemoryRetentionDays => "memory_retention_days",
+        IdlePauseDays => "idle_pause_days",
+        IdleDeleteDays => "idle_delete_days",
+        ChangedPassagesRetentionDays => "changed_passages_retention_days",
+        ErasureReceiptsRetentionDays => "erasure_receipts_retention_days",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ChangePricingTierOutputBillingResourceLimitsItem {
+    pub resource: ChangePricingTierOutputBillingResourceLimitsItemResource,
+    pub limit: f64,
+}
+
+crate::response_enum::response_enum! {
     ChangePricingTierOutputBillingHeldWorkItemProduct {
         KnowledgeBase => "knowledge_base",
         Memory => "memory",
@@ -2853,10 +3122,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -2938,10 +3209,8 @@ pub struct ChangePricingTierOutputBillingEntitlements {
     pub replicas: bool,
     pub pauses_idle_resources: bool,
     pub support: ChangePricingTierOutputBillingEntitlementsSupport,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub member_limit: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub project_limit: Option<f64>,
+    pub member_limit: f64,
+    pub project_limit: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -2968,12 +3237,7 @@ pub struct ChangePricingTierOutputBilling {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fee_waiver: Option<ChangePricingTierOutputBillingFeeWaiver>,
     pub unit_caps: Vec<ChangePricingTierOutputBillingUnitCapsItem>,
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::serde_fields::present"
-    )]
-    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    pub monthly_limits: BTreeMap<String, i64>,
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
@@ -2981,6 +3245,7 @@ pub struct ChangePricingTierOutputBilling {
     )]
     pub sandbox_overages: Option<Vec<ChangePricingTierOutputBillingSandboxOveragesItem>>,
     pub allowances: Vec<ChangePricingTierOutputBillingAllowancesItem>,
+    pub resource_limits: Vec<ChangePricingTierOutputBillingResourceLimitsItem>,
     pub held_work: Vec<ChangePricingTierOutputBillingHeldWorkItem>,
     pub idle_resources: Vec<ChangePricingTierOutputBillingIdleResourcesItem>,
     pub entitlements: ChangePricingTierOutputBillingEntitlements,
@@ -4199,6 +4464,12 @@ pub struct CheckTableImportInputNewTableColumnsItem {
         deserialize_with = "crate::serde_fields::double_option"
     )]
     pub references: Option<Option<CheckTableImportInputNewTableColumnsItemReferences>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::double_option"
+    )]
+    pub check: Option<Option<String>>,
 }
 impl CheckTableImportInputNewTableColumnsItem {
     #[must_use]
@@ -4214,6 +4485,7 @@ impl CheckTableImportInputNewTableColumnsItem {
             primary_key: None,
             unique: None,
             references: None,
+            check: None,
         }
     }
     #[must_use]
@@ -4245,6 +4517,11 @@ impl CheckTableImportInputNewTableColumnsItem {
         value: Option<CheckTableImportInputNewTableColumnsItemReferences>,
     ) -> Self {
         self.references = Some(value);
+        self
+    }
+    #[must_use]
+    pub fn check(mut self, value: Option<String>) -> Self {
+        self.check = Some(value);
         self
     }
 }
@@ -4402,6 +4679,7 @@ crate::response_enum::response_enum! {
 pub struct CompactDatabaseOutputCompaction {
     pub state: CompactDatabaseOutputCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -5447,6 +5725,76 @@ pub struct CompareIndexSearchOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct CompleteDatabaseUploadInput {
+    pub project_id: String,
+    pub upload_id: String,
+}
+impl CompleteDatabaseUploadInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, upload_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            upload_id: upload_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    CompleteDatabaseUploadOutputState {
+        Open => "open",
+        Queued => "queued",
+        Building => "building",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    CompleteDatabaseUploadOutputPhase {
+        Downloading => "downloading",
+        Checking => "checking",
+        Encrypting => "encrypting",
+        Copying => "copying",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CompleteDatabaseUploadOutputError {
+    pub code: String,
+    pub message: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CompleteDatabaseUploadOutput {
+    pub id: String,
+    pub project_id: String,
+    pub name: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub database_id: Option<String>,
+    pub size_bytes: f64,
+    pub part_bytes: f64,
+    pub part_count: f64,
+    pub state: CompleteDatabaseUploadOutputState,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub phase: Option<CompleteDatabaseUploadOutputPhase>,
+    pub bytes_fetched: f64,
+    pub waiting_for_room: bool,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<CompleteDatabaseUploadOutputError>,
+    pub created_at: String,
+    pub deadline_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub received_at: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CompleteUploadInput {
     pub project_id: String,
     pub knowledge_base_id: String,
@@ -5716,6 +6064,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -5817,6 +6166,54 @@ pub struct ConfirmCheckoutOutputBillingAllowancesItem {
 }
 
 crate::response_enum::response_enum! {
+    ConfirmCheckoutOutputBillingResourceLimitsItemResource {
+        EndUsers => "end_users",
+        EndUserGroups => "end_user_groups",
+        EndUserOrganizations => "end_user_organizations",
+        Devices => "devices",
+        ApiKeysPerProject => "api_keys_per_project",
+        UnfinishedDatabaseUploadsPerProject => "unfinished_database_uploads_per_project",
+        MigrationsPerDatabase => "migrations_per_database",
+        SavedQueriesPerDatabase => "saved_queries_per_database",
+        IndexDocuments => "index_documents",
+        SourcesPerKnowledgeBase => "sources_per_knowledge_base",
+        SavedQuestionsPerKnowledgeBase => "saved_questions_per_knowledge_base",
+        CorrectionsPerKnowledgeBase => "corrections_per_knowledge_base",
+        SavedQuestionsPerMemory => "saved_questions_per_memory",
+        FeedbackPerStoredMemory => "feedback_per_stored_memory",
+        GroupsPerEndUser => "groups_per_end_user",
+        OpenUploadsPerProject => "open_uploads_per_project",
+        SyncsPerSource => "syncs_per_source",
+        SignInsPerSource => "sign_ins_per_source",
+        FollowUpsPerQuestion => "follow_ups_per_question",
+        ScorecardsPerKnowledgeBase => "scorecards_per_knowledge_base",
+        OnDemandBackupsPerIndex => "on_demand_backups_per_index",
+        RevokedApiKeysPerProject => "revoked_api_keys_per_project",
+        ClosedInvitationsPerOrganization => "closed_invitations_per_organization",
+        CorrectionPassesPerKnowledgeBase => "correction_passes_per_knowledge_base",
+        LearnedChangesPerMemory => "learned_changes_per_memory",
+        VersionsPerSourceItem => "versions_per_source_item",
+        DecisionsPerStoredMemory => "decisions_per_stored_memory",
+        RestoreWindowDays => "restore_window_days",
+        AuditLogVisibleDays => "audit_log_visible_days",
+        QuestionLogRetentionDays => "question_log_retention_days",
+        MemoryRetentionDays => "memory_retention_days",
+        IdlePauseDays => "idle_pause_days",
+        IdleDeleteDays => "idle_delete_days",
+        ChangedPassagesRetentionDays => "changed_passages_retention_days",
+        ErasureReceiptsRetentionDays => "erasure_receipts_retention_days",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ConfirmCheckoutOutputBillingResourceLimitsItem {
+    pub resource: ConfirmCheckoutOutputBillingResourceLimitsItemResource,
+    pub limit: f64,
+}
+
+crate::response_enum::response_enum! {
     ConfirmCheckoutOutputBillingHeldWorkItemProduct {
         KnowledgeBase => "knowledge_base",
         Memory => "memory",
@@ -5829,10 +6226,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -5914,10 +6313,8 @@ pub struct ConfirmCheckoutOutputBillingEntitlements {
     pub replicas: bool,
     pub pauses_idle_resources: bool,
     pub support: ConfirmCheckoutOutputBillingEntitlementsSupport,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub member_limit: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub project_limit: Option<f64>,
+    pub member_limit: f64,
+    pub project_limit: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -5944,12 +6341,7 @@ pub struct ConfirmCheckoutOutputBilling {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fee_waiver: Option<ConfirmCheckoutOutputBillingFeeWaiver>,
     pub unit_caps: Vec<ConfirmCheckoutOutputBillingUnitCapsItem>,
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::serde_fields::present"
-    )]
-    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    pub monthly_limits: BTreeMap<String, i64>,
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
@@ -5957,6 +6349,7 @@ pub struct ConfirmCheckoutOutputBilling {
     )]
     pub sandbox_overages: Option<Vec<ConfirmCheckoutOutputBillingSandboxOveragesItem>>,
     pub allowances: Vec<ConfirmCheckoutOutputBillingAllowancesItem>,
+    pub resource_limits: Vec<ConfirmCheckoutOutputBillingResourceLimitsItem>,
     pub held_work: Vec<ConfirmCheckoutOutputBillingHeldWorkItem>,
     pub idle_resources: Vec<ConfirmCheckoutOutputBillingIdleResourcesItem>,
     pub entitlements: ConfirmCheckoutOutputBillingEntitlements,
@@ -8368,6 +8761,7 @@ crate::response_enum::response_enum! {
 pub struct CreateDatabaseOutputCompaction {
     pub state: CreateDatabaseOutputCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -8412,6 +8806,78 @@ pub struct CreateDatabaseOutput {
     pub sql_write_preview: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sql_changed_rows_limit: Option<f64>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CreateDatabaseUploadInput {
+    pub project_id: String,
+    pub name: String,
+    pub size_bytes: i64,
+}
+impl CreateDatabaseUploadInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, name: impl Into<String>, size_bytes: i64) -> Self {
+        Self {
+            project_id: project_id.into(),
+            name: name.into(),
+            size_bytes: size_bytes,
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    CreateDatabaseUploadOutputState {
+        Open => "open",
+        Queued => "queued",
+        Building => "building",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    CreateDatabaseUploadOutputPhase {
+        Downloading => "downloading",
+        Checking => "checking",
+        Encrypting => "encrypting",
+        Copying => "copying",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CreateDatabaseUploadOutputError {
+    pub code: String,
+    pub message: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct CreateDatabaseUploadOutput {
+    pub id: String,
+    pub project_id: String,
+    pub name: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub database_id: Option<String>,
+    pub size_bytes: f64,
+    pub part_bytes: f64,
+    pub part_count: f64,
+    pub state: CreateDatabaseUploadOutputState,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub phase: Option<CreateDatabaseUploadOutputPhase>,
+    pub bytes_fetched: f64,
+    pub waiting_for_room: bool,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<CreateDatabaseUploadOutputError>,
+    pub created_at: String,
+    pub deadline_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub received_at: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -9861,10 +10327,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -9921,8 +10389,7 @@ pub struct CreateKnowledgeBaseOutput {
     pub name: String,
     pub language: String,
     pub chunk_tokens: f64,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub question_log_retention_days: Option<f64>,
+    pub question_log_retention_days: f64,
     pub created_at: String,
     pub created_by: CreateKnowledgeBaseOutputCreatedBy,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -10227,6 +10694,7 @@ crate::response_enum::response_enum! {
     CreateOrganizationOutputRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -10285,6 +10753,7 @@ crate::response_enum::response_enum! {
     CreateProjectOutputRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -10836,6 +11305,12 @@ pub struct CreateTableInputColumnsItem {
         deserialize_with = "crate::serde_fields::double_option"
     )]
     pub references: Option<Option<CreateTableInputColumnsItemReferences>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::double_option"
+    )]
+    pub check: Option<Option<String>>,
 }
 impl CreateTableInputColumnsItem {
     #[must_use]
@@ -10848,6 +11323,7 @@ impl CreateTableInputColumnsItem {
             primary_key: None,
             unique: None,
             references: None,
+            check: None,
         }
     }
     #[must_use]
@@ -10873,6 +11349,11 @@ impl CreateTableInputColumnsItem {
     #[must_use]
     pub fn references(mut self, value: Option<CreateTableInputColumnsItemReferences>) -> Self {
         self.references = Some(value);
+        self
+    }
+    #[must_use]
+    pub fn check(mut self, value: Option<String>) -> Self {
+        self.check = Some(value);
         self
     }
 }
@@ -11179,6 +11660,38 @@ pub struct CreateUploadOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct DeleteAccountInput {
+    pub password: String,
+    pub code: String,
+}
+impl DeleteAccountInput {
+    #[must_use]
+    pub fn new(password: impl Into<String>, code: impl Into<String>) -> Self {
+        Self {
+            password: password.into(),
+            code: code.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    DeleteAccountOutputStatus {
+        Pending => "pending",
+        Completed => "completed",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct DeleteAccountOutput {
+    pub status: DeleteAccountOutputStatus,
+    pub requested_at: String,
+    pub deadline_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DeleteDatabaseInput {
     pub project_id: String,
     pub database_id: String,
@@ -11259,6 +11772,7 @@ crate::response_enum::response_enum! {
 pub struct DeleteDatabaseOutputCompaction {
     pub state: DeleteDatabaseOutputCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -11602,10 +12116,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -11662,8 +12178,7 @@ pub struct DeleteKnowledgeBaseOutput {
     pub name: String,
     pub language: String,
     pub chunk_tokens: f64,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub question_log_retention_days: Option<f64>,
+    pub question_log_retention_days: f64,
     pub created_at: String,
     pub created_by: DeleteKnowledgeBaseOutputCreatedBy,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -11791,23 +12306,45 @@ pub struct DeleteMemoryOutputSettings {
     pub knowledge_base_choice: DeleteMemoryOutputSettingsKnowledgeBaseChoice,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub checked_knowledge_base_ids: Option<Vec<String>>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub what_to_remember: Option<String>,
     pub subjects: Vec<DeleteMemoryOutputSettingsSubjectsItem>,
     pub sources_for_likely: f64,
     pub agent_permissions: DeleteMemoryOutputSettingsAgentPermissions,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub dropped_list_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub replaced_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub message_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub personal_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub recall_log_retention_days: Option<f64>,
+    pub dropped_list_days: f64,
+    pub replaced_retention_days: f64,
+    pub message_retention_days: f64,
+    pub personal_retention_days: f64,
+    pub recall_log_retention_days: f64,
     pub ready_set_size: f64,
     pub recall_depth: f64,
+    pub save_after_quiet_seconds: f64,
+    pub save_after_waiting_messages: f64,
     pub cue_weights: DeleteMemoryOutputSettingsCueWeights,
     pub recall_checked_memories: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct DeleteMemoryOutputSaveLimitsSaveAfterQuietSeconds {
+    pub minimum: f64,
+    pub maximum: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct DeleteMemoryOutputSaveLimitsSaveAfterWaitingMessages {
+    pub minimum: f64,
+    pub maximum: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct DeleteMemoryOutputSaveLimits {
+    pub save_after_quiet_seconds: DeleteMemoryOutputSaveLimitsSaveAfterQuietSeconds,
+    pub save_after_waiting_messages: DeleteMemoryOutputSaveLimitsSaveAfterWaitingMessages,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub people_saved_after_every_message: Option<f64>,
 }
 
 crate::response_enum::response_enum! {
@@ -11858,10 +12395,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -11907,6 +12446,7 @@ pub struct DeleteMemoryOutput {
     pub project_id: String,
     pub language: String,
     pub settings: DeleteMemoryOutputSettings,
+    pub save_limits: DeleteMemoryOutputSaveLimits,
     pub checked_knowledge_bases: DeleteMemoryOutputCheckedKnowledgeBases,
     pub created_at: String,
     pub created_by: DeleteMemoryOutputCreatedBy,
@@ -12123,6 +12663,7 @@ crate::response_enum::response_enum! {
     DeleteOrganizationOutputRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -12179,6 +12720,7 @@ crate::response_enum::response_enum! {
     DeleteProjectOutputRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -14476,6 +15018,12 @@ pub struct EnableMemoryInput {
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::double_option"
+    )]
+    pub what_to_remember: Option<Option<String>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::serde_fields::present"
     )]
     pub subjects: Option<Vec<EnableMemoryInputSubjectsItem>>,
@@ -14538,6 +15086,18 @@ pub struct EnableMemoryInput {
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::serde_fields::present"
     )]
+    pub save_after_quiet_seconds: Option<IntegerOrText>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub save_after_waiting_messages: Option<IntegerOrText>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
     pub cue_weights: Option<EnableMemoryInputCueWeights>,
 }
 impl EnableMemoryInput {
@@ -14553,6 +15113,7 @@ impl EnableMemoryInput {
             agreeing_authors_for_confirmed: None,
             first_pack_tokens: None,
             recall_fade_days: None,
+            what_to_remember: None,
             subjects: None,
             sources_for_likely: None,
             agent_permissions: None,
@@ -14563,6 +15124,8 @@ impl EnableMemoryInput {
             recall_log_retention_days: None,
             ready_set_size: None,
             recall_depth: None,
+            save_after_quiet_seconds: None,
+            save_after_waiting_messages: None,
             cue_weights: None,
         }
     }
@@ -14604,6 +15167,11 @@ impl EnableMemoryInput {
     #[must_use]
     pub fn recall_fade_days(mut self, value: impl Into<NumberOrText>) -> Self {
         self.recall_fade_days = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn what_to_remember(mut self, value: Option<String>) -> Self {
+        self.what_to_remember = Some(value);
         self
     }
     #[must_use]
@@ -14654,6 +15222,16 @@ impl EnableMemoryInput {
     #[must_use]
     pub fn recall_depth(mut self, value: impl Into<IntegerOrText>) -> Self {
         self.recall_depth = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn save_after_quiet_seconds(mut self, value: impl Into<IntegerOrText>) -> Self {
+        self.save_after_quiet_seconds = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn save_after_waiting_messages(mut self, value: impl Into<IntegerOrText>) -> Self {
+        self.save_after_waiting_messages = Some(value.into());
         self
     }
     #[must_use]
@@ -14757,23 +15335,45 @@ pub struct EnableMemoryOutputSettings {
     pub knowledge_base_choice: EnableMemoryOutputSettingsKnowledgeBaseChoice,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub checked_knowledge_base_ids: Option<Vec<String>>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub what_to_remember: Option<String>,
     pub subjects: Vec<EnableMemoryOutputSettingsSubjectsItem>,
     pub sources_for_likely: f64,
     pub agent_permissions: EnableMemoryOutputSettingsAgentPermissions,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub dropped_list_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub replaced_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub message_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub personal_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub recall_log_retention_days: Option<f64>,
+    pub dropped_list_days: f64,
+    pub replaced_retention_days: f64,
+    pub message_retention_days: f64,
+    pub personal_retention_days: f64,
+    pub recall_log_retention_days: f64,
     pub ready_set_size: f64,
     pub recall_depth: f64,
+    pub save_after_quiet_seconds: f64,
+    pub save_after_waiting_messages: f64,
     pub cue_weights: EnableMemoryOutputSettingsCueWeights,
     pub recall_checked_memories: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct EnableMemoryOutputSaveLimitsSaveAfterQuietSeconds {
+    pub minimum: f64,
+    pub maximum: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct EnableMemoryOutputSaveLimitsSaveAfterWaitingMessages {
+    pub minimum: f64,
+    pub maximum: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct EnableMemoryOutputSaveLimits {
+    pub save_after_quiet_seconds: EnableMemoryOutputSaveLimitsSaveAfterQuietSeconds,
+    pub save_after_waiting_messages: EnableMemoryOutputSaveLimitsSaveAfterWaitingMessages,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub people_saved_after_every_message: Option<f64>,
 }
 
 crate::response_enum::response_enum! {
@@ -14824,10 +15424,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -14873,6 +15475,7 @@ pub struct EnableMemoryOutput {
     pub project_id: String,
     pub language: String,
     pub settings: EnableMemoryOutputSettings,
+    pub save_limits: EnableMemoryOutputSaveLimits,
     pub checked_knowledge_bases: EnableMemoryOutputCheckedKnowledgeBases,
     pub created_at: String,
     pub created_by: EnableMemoryOutputCreatedBy,
@@ -14976,6 +15579,92 @@ impl ExportMemoriesInput {
     #[must_use]
     pub fn after(mut self, value: impl Into<String>) -> Self {
         self.after = Some(value.into());
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ExportOrganizationAuditEventsInput {
+    pub organization_id: String,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub actions: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub outcomes: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub actor_id: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub project_id: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub from: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub until: Option<String>,
+}
+impl ExportOrganizationAuditEventsInput {
+    #[must_use]
+    pub fn new(organization_id: impl Into<String>) -> Self {
+        Self {
+            organization_id: organization_id.into(),
+            actions: None,
+            outcomes: None,
+            actor_id: None,
+            project_id: None,
+            from: None,
+            until: None,
+        }
+    }
+    #[must_use]
+    pub fn actions(mut self, value: impl Into<String>) -> Self {
+        self.actions = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn outcomes(mut self, value: impl Into<String>) -> Self {
+        self.outcomes = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn actor_id(mut self, value: impl Into<String>) -> Self {
+        self.actor_id = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn project_id(mut self, value: impl Into<String>) -> Self {
+        self.project_id = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn from(mut self, value: impl Into<String>) -> Self {
+        self.from = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn until(mut self, value: impl Into<String>) -> Self {
+        self.until = Some(value.into());
         self
     }
 }
@@ -15583,7 +16272,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -15656,9 +16344,9 @@ pub struct ForgetMemoryOutput {
     pub memory_id: String,
     pub r#type: ForgetMemoryOutputType,
     pub scope: ForgetMemoryOutputScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub trust_level: ForgetMemoryOutputTrustLevel,
     pub text: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -15823,6 +16511,69 @@ pub struct GetAccountPhotoOutput {
     pub jpeg: Option<String>,
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetAuditStreamInput {
+    pub organization_id: String,
+}
+impl GetAuditStreamInput {
+    #[must_use]
+    pub fn new(organization_id: impl Into<String>) -> Self {
+        Self {
+            organization_id: organization_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetAuditStreamOutputKind {
+        Https => "https",
+        S3 => "s3",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetAuditStreamOutputState {
+        Active => "active",
+        Paused => "paused",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetAuditStreamOutput {
+    pub organization_id: String,
+    pub kind: GetAuditStreamOutputKind,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub url: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub bucket: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub region: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub endpoint: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub prefix: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub access_key_id: Option<String>,
+    pub state: GetAuditStreamOutputState,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub delivered_through: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_delivered_at: Option<String>,
+    pub failures: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_error: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_failed_at: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub paused_at: Option<String>,
+    pub created_at: String,
+    pub updated_at: String,
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum GetBillingInputPreviewTier {
@@ -15937,6 +16688,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -16038,6 +16790,54 @@ pub struct GetBillingOutputBillingAllowancesItem {
 }
 
 crate::response_enum::response_enum! {
+    GetBillingOutputBillingResourceLimitsItemResource {
+        EndUsers => "end_users",
+        EndUserGroups => "end_user_groups",
+        EndUserOrganizations => "end_user_organizations",
+        Devices => "devices",
+        ApiKeysPerProject => "api_keys_per_project",
+        UnfinishedDatabaseUploadsPerProject => "unfinished_database_uploads_per_project",
+        MigrationsPerDatabase => "migrations_per_database",
+        SavedQueriesPerDatabase => "saved_queries_per_database",
+        IndexDocuments => "index_documents",
+        SourcesPerKnowledgeBase => "sources_per_knowledge_base",
+        SavedQuestionsPerKnowledgeBase => "saved_questions_per_knowledge_base",
+        CorrectionsPerKnowledgeBase => "corrections_per_knowledge_base",
+        SavedQuestionsPerMemory => "saved_questions_per_memory",
+        FeedbackPerStoredMemory => "feedback_per_stored_memory",
+        GroupsPerEndUser => "groups_per_end_user",
+        OpenUploadsPerProject => "open_uploads_per_project",
+        SyncsPerSource => "syncs_per_source",
+        SignInsPerSource => "sign_ins_per_source",
+        FollowUpsPerQuestion => "follow_ups_per_question",
+        ScorecardsPerKnowledgeBase => "scorecards_per_knowledge_base",
+        OnDemandBackupsPerIndex => "on_demand_backups_per_index",
+        RevokedApiKeysPerProject => "revoked_api_keys_per_project",
+        ClosedInvitationsPerOrganization => "closed_invitations_per_organization",
+        CorrectionPassesPerKnowledgeBase => "correction_passes_per_knowledge_base",
+        LearnedChangesPerMemory => "learned_changes_per_memory",
+        VersionsPerSourceItem => "versions_per_source_item",
+        DecisionsPerStoredMemory => "decisions_per_stored_memory",
+        RestoreWindowDays => "restore_window_days",
+        AuditLogVisibleDays => "audit_log_visible_days",
+        QuestionLogRetentionDays => "question_log_retention_days",
+        MemoryRetentionDays => "memory_retention_days",
+        IdlePauseDays => "idle_pause_days",
+        IdleDeleteDays => "idle_delete_days",
+        ChangedPassagesRetentionDays => "changed_passages_retention_days",
+        ErasureReceiptsRetentionDays => "erasure_receipts_retention_days",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetBillingOutputBillingResourceLimitsItem {
+    pub resource: GetBillingOutputBillingResourceLimitsItemResource,
+    pub limit: f64,
+}
+
+crate::response_enum::response_enum! {
     GetBillingOutputBillingHeldWorkItemProduct {
         KnowledgeBase => "knowledge_base",
         Memory => "memory",
@@ -16050,10 +16850,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -16135,10 +16937,8 @@ pub struct GetBillingOutputBillingEntitlements {
     pub replicas: bool,
     pub pauses_idle_resources: bool,
     pub support: GetBillingOutputBillingEntitlementsSupport,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub member_limit: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub project_limit: Option<f64>,
+    pub member_limit: f64,
+    pub project_limit: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -16165,12 +16965,7 @@ pub struct GetBillingOutputBilling {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fee_waiver: Option<GetBillingOutputBillingFeeWaiver>,
     pub unit_caps: Vec<GetBillingOutputBillingUnitCapsItem>,
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::serde_fields::present"
-    )]
-    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    pub monthly_limits: BTreeMap<String, i64>,
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
@@ -16178,6 +16973,7 @@ pub struct GetBillingOutputBilling {
     )]
     pub sandbox_overages: Option<Vec<GetBillingOutputBillingSandboxOveragesItem>>,
     pub allowances: Vec<GetBillingOutputBillingAllowancesItem>,
+    pub resource_limits: Vec<GetBillingOutputBillingResourceLimitsItem>,
     pub held_work: Vec<GetBillingOutputBillingHeldWorkItem>,
     pub idle_resources: Vec<GetBillingOutputBillingIdleResourcesItem>,
     pub entitlements: GetBillingOutputBillingEntitlements,
@@ -16981,6 +17777,153 @@ pub struct GetCorrectionPassOutput {
     pub finished_at: Option<String>,
 }
 
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetCurrentApiKeyInput {}
+impl GetCurrentApiKeyInput {
+    #[must_use]
+    pub fn new() -> Self {
+        Self {}
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetCurrentApiKeyOutputPermissionsAccess {
+        Full => "full",
+        Restricted => "restricted",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetCurrentApiKeyOutputPermissionsDatabasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetCurrentApiKeyOutputPermissionsDatabases {
+    pub level: GetCurrentApiKeyOutputPermissionsDatabasesLevel,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub resource_ids: Option<Vec<String>>,
+}
+
+crate::response_enum::response_enum! {
+    GetCurrentApiKeyOutputPermissionsIndexesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetCurrentApiKeyOutputPermissionsIndexes {
+    pub level: GetCurrentApiKeyOutputPermissionsIndexesLevel,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub resource_ids: Option<Vec<String>>,
+}
+
+crate::response_enum::response_enum! {
+    GetCurrentApiKeyOutputPermissionsKnowledgeBasesLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetCurrentApiKeyOutputPermissionsKnowledgeBases {
+    pub level: GetCurrentApiKeyOutputPermissionsKnowledgeBasesLevel,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub resource_ids: Option<Vec<String>>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetCurrentApiKeyOutputPermissionsDevices {
+    pub list: bool,
+    pub revoke: bool,
+}
+
+crate::response_enum::response_enum! {
+    GetCurrentApiKeyOutputPermissionsMemoryLevel {
+        None => "none",
+        Read => "read",
+        Write => "write",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetCurrentApiKeyOutputPermissionsMemory {
+    pub level: GetCurrentApiKeyOutputPermissionsMemoryLevel,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetCurrentApiKeyOutputPermissions {
+    pub access: GetCurrentApiKeyOutputPermissionsAccess,
+    pub databases: GetCurrentApiKeyOutputPermissionsDatabases,
+    pub indexes: GetCurrentApiKeyOutputPermissionsIndexes,
+    pub knowledge_bases: GetCurrentApiKeyOutputPermissionsKnowledgeBases,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub devices: Option<GetCurrentApiKeyOutputPermissionsDevices>,
+    pub memory: GetCurrentApiKeyOutputPermissionsMemory,
+}
+
+crate::response_enum::response_enum! {
+    GetCurrentApiKeyOutputProjectRole {
+        Owner => "owner",
+        Member => "member",
+        Viewer => "viewer",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetCurrentApiKeyOutputProject {
+    pub organization_id: String,
+    pub id: String,
+    pub name: String,
+    pub region: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub role: Option<GetCurrentApiKeyOutputProjectRole>,
+    pub created_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub deleted_at: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub purge_after: Option<String>,
+    pub sirannon_url: String,
+    pub narsil_url: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetCurrentApiKeyOutput {
+    pub id: String,
+    pub name: String,
+    pub display_prefix: String,
+    pub permissions: GetCurrentApiKeyOutputPermissions,
+    pub created_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub expires_at: Option<String>,
+    pub project: GetCurrentApiKeyOutputProject,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct GetDatabaseInput {
@@ -17063,6 +18006,7 @@ crate::response_enum::response_enum! {
 pub struct GetDatabaseOutputCompaction {
     pub state: GetDatabaseOutputCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -17111,6 +18055,68 @@ pub struct GetDatabaseOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct GetDatabaseRestoreInput {
+    pub project_id: String,
+    pub database_id: String,
+}
+impl GetDatabaseRestoreInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, database_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            database_id: database_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetDatabaseRestoreOutputState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetDatabaseRestoreOutputPhase {
+        Starting => "starting",
+        FullCopy => "full_copy",
+        Changes => "changes",
+        Finishing => "finishing",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetDatabaseRestoreOutputError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetDatabaseRestoreOutput {
+    pub database_id: String,
+    pub source_database_id: String,
+    pub moment: String,
+    pub state: GetDatabaseRestoreOutputState,
+    pub phase: GetDatabaseRestoreOutputPhase,
+    pub pieces_fetched: f64,
+    pub bytes_fetched: f64,
+    pub changes_applied: f64,
+    pub changes_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<GetDatabaseRestoreOutputError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct GetDatabaseSyncAccessInput {
     pub project_id: String,
     pub database_id: String,
@@ -17155,6 +18161,76 @@ crate::response_enum::response_enum! {
 #[non_exhaustive]
 pub struct GetDatabaseSyncAccessOutput {
     pub access: GetDatabaseSyncAccessOutputAccess,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetDatabaseUploadInput {
+    pub project_id: String,
+    pub upload_id: String,
+}
+impl GetDatabaseUploadInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, upload_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            upload_id: upload_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetDatabaseUploadOutputState {
+        Open => "open",
+        Queued => "queued",
+        Building => "building",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetDatabaseUploadOutputPhase {
+        Downloading => "downloading",
+        Checking => "checking",
+        Encrypting => "encrypting",
+        Copying => "copying",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetDatabaseUploadOutputError {
+    pub code: String,
+    pub message: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetDatabaseUploadOutput {
+    pub id: String,
+    pub project_id: String,
+    pub name: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub database_id: Option<String>,
+    pub size_bytes: f64,
+    pub part_bytes: f64,
+    pub part_count: f64,
+    pub state: GetDatabaseUploadOutputState,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub phase: Option<GetDatabaseUploadOutputPhase>,
+    pub bytes_fetched: f64,
+    pub waiting_for_room: bool,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<GetDatabaseUploadOutputError>,
+    pub created_at: String,
+    pub deadline_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub received_at: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -18319,6 +19395,109 @@ pub struct GetIndexOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct GetIndexBackupActivityInput {
+    pub project_id: String,
+    pub index_id: String,
+}
+impl GetIndexBackupActivityInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, index_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            index_id: index_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetIndexBackupActivityOutputBackUpState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetIndexBackupActivityOutputBackUpError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetIndexBackupActivityOutputBackUp {
+    pub index_id: String,
+    pub backup_id: String,
+    pub state: GetIndexBackupActivityOutputBackUpState,
+    pub steps_done: f64,
+    pub steps_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<GetIndexBackupActivityOutputBackUpError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+crate::response_enum::response_enum! {
+    GetIndexBackupActivityOutputRestoreState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    GetIndexBackupActivityOutputRestorePhase {
+        Restoring => "restoring",
+        Checking => "checking",
+        Switching => "switching",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetIndexBackupActivityOutputRestoreError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetIndexBackupActivityOutputRestore {
+    pub index_id: String,
+    pub backup_id: String,
+    pub state: GetIndexBackupActivityOutputRestoreState,
+    pub phase: GetIndexBackupActivityOutputRestorePhase,
+    pub steps_done: f64,
+    pub steps_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub record_count: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<GetIndexBackupActivityOutputRestoreError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetIndexBackupActivityOutput {
+    pub index_id: String,
+    pub back_up_running: bool,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub back_up: Option<GetIndexBackupActivityOutputBackUp>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restore: Option<GetIndexBackupActivityOutputRestore>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct GetIndexRecordInput {
     pub project_id: String,
     pub index_id: String,
@@ -18439,10 +19618,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -18512,8 +19693,7 @@ pub struct GetKnowledgeBaseOutput {
     pub name: String,
     pub language: String,
     pub chunk_tokens: f64,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub question_log_retention_days: Option<f64>,
+    pub question_log_retention_days: f64,
     pub created_at: String,
     pub created_by: GetKnowledgeBaseOutputCreatedBy,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -18671,23 +19851,45 @@ pub struct GetMemoryOutputSettings {
     pub knowledge_base_choice: GetMemoryOutputSettingsKnowledgeBaseChoice,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub checked_knowledge_base_ids: Option<Vec<String>>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub what_to_remember: Option<String>,
     pub subjects: Vec<GetMemoryOutputSettingsSubjectsItem>,
     pub sources_for_likely: f64,
     pub agent_permissions: GetMemoryOutputSettingsAgentPermissions,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub dropped_list_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub replaced_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub message_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub personal_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub recall_log_retention_days: Option<f64>,
+    pub dropped_list_days: f64,
+    pub replaced_retention_days: f64,
+    pub message_retention_days: f64,
+    pub personal_retention_days: f64,
+    pub recall_log_retention_days: f64,
     pub ready_set_size: f64,
     pub recall_depth: f64,
+    pub save_after_quiet_seconds: f64,
+    pub save_after_waiting_messages: f64,
     pub cue_weights: GetMemoryOutputSettingsCueWeights,
     pub recall_checked_memories: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetMemoryOutputSaveLimitsSaveAfterQuietSeconds {
+    pub minimum: f64,
+    pub maximum: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetMemoryOutputSaveLimitsSaveAfterWaitingMessages {
+    pub minimum: f64,
+    pub maximum: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetMemoryOutputSaveLimits {
+    pub save_after_quiet_seconds: GetMemoryOutputSaveLimitsSaveAfterQuietSeconds,
+    pub save_after_waiting_messages: GetMemoryOutputSaveLimitsSaveAfterWaitingMessages,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub people_saved_after_every_message: Option<f64>,
 }
 
 crate::response_enum::response_enum! {
@@ -18738,10 +19940,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -18797,6 +20001,7 @@ pub struct GetMemoryOutput {
     pub project_id: String,
     pub language: String,
     pub settings: GetMemoryOutputSettings,
+    pub save_limits: GetMemoryOutputSaveLimits,
     pub checked_knowledge_bases: GetMemoryOutputCheckedKnowledgeBases,
     pub created_at: String,
     pub created_by: GetMemoryOutputCreatedBy,
@@ -18849,6 +20054,12 @@ pub struct GetMemoryContextInput {
         deserialize_with = "crate::serde_fields::present"
     )]
     pub as_of: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub minimum_importance: Option<IntegerOrText>,
 }
 impl GetMemoryContextInput {
     #[must_use]
@@ -18861,6 +20072,7 @@ impl GetMemoryContextInput {
             group_id: None,
             agent_id: None,
             as_of: None,
+            minimum_importance: None,
         }
     }
     #[must_use]
@@ -18888,6 +20100,11 @@ impl GetMemoryContextInput {
         self.as_of = Some(value.into());
         self
     }
+    #[must_use]
+    pub fn minimum_importance(mut self, value: impl Into<IntegerOrText>) -> Self {
+        self.minimum_importance = Some(value.into());
+        self
+    }
 }
 
 crate::response_enum::response_enum! {
@@ -18905,7 +20122,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -19242,9 +20458,9 @@ pub struct GetMemoryContextOutputMemoriesItem {
     pub memory_id: String,
     pub r#type: GetMemoryContextOutputMemoriesItemType,
     pub scope: GetMemoryContextOutputMemoriesItemScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub subject: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub subject_owner_id: Option<String>,
@@ -19278,6 +20494,38 @@ pub struct GetMemoryContextOutput {
     pub recall_id: Option<String>,
     pub duration_ms: f64,
     pub memories: Vec<GetMemoryContextOutputMemoriesItem>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetMemoryRulesInput {
+    pub project_id: String,
+    pub memory_id: String,
+    pub end_user_organization_id: String,
+}
+impl GetMemoryRulesInput {
+    #[must_use]
+    pub fn new(
+        project_id: impl Into<String>,
+        memory_id: impl Into<String>,
+        end_user_organization_id: impl Into<String>,
+    ) -> Self {
+        Self {
+            project_id: project_id.into(),
+            memory_id: memory_id.into(),
+            end_user_organization_id: end_user_organization_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetMemoryRulesOutput {
+    pub end_user_organization_id: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub what_to_remember: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub updated_at: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -19624,6 +20872,26 @@ pub struct GetMessageOutputMemoriesItem {
     pub replaced_by: Option<String>,
 }
 
+crate::response_enum::response_enum! {
+    GetMessageOutputWrittenFactsItemOutcome {
+        Kept => "kept",
+        Repeated => "repeated",
+        Unsupported => "unsupported",
+        LeftOut => "left_out",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetMessageOutputWrittenFactsItem {
+    pub turn: f64,
+    pub text: String,
+    pub subject: String,
+    pub importance: f64,
+    pub outcome: GetMessageOutputWrittenFactsItemOutcome,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct GetMessageOutput {
@@ -19653,6 +20921,7 @@ pub struct GetMessageOutput {
     pub private: bool,
     pub memories: Vec<GetMessageOutputMemoriesItem>,
     pub memory_count: f64,
+    pub written_facts: Vec<GetMessageOutputWrittenFactsItem>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -19673,6 +20942,7 @@ crate::response_enum::response_enum! {
     GetOrganizationOutputRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -19713,6 +20983,30 @@ pub struct GetOrganizationOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct GetOrganizationAuditSettingsInput {
+    pub organization_id: String,
+}
+impl GetOrganizationAuditSettingsInput {
+    #[must_use]
+    pub fn new(organization_id: impl Into<String>) -> Self {
+        Self {
+            organization_id: organization_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GetOrganizationAuditSettingsOutput {
+    pub organization_id: String,
+    pub available: bool,
+    pub adjustable: bool,
+    pub visible_days: f64,
+    pub maximum_days: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct GetProjectInput {
     pub project_id: String,
 }
@@ -19729,6 +21023,7 @@ crate::response_enum::response_enum! {
     GetProjectOutputRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -23432,7 +24727,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -23640,9 +24934,9 @@ pub struct InspectMemoryOutput {
     pub memory_id: String,
     pub r#type: InspectMemoryOutputType,
     pub scope: InspectMemoryOutputScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub trust_level: InspectMemoryOutputTrustLevel,
     pub text: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -23685,6 +24979,8 @@ pub enum InviteMemberInputRole {
     Owner,
     #[serde(rename = "member")]
     Member,
+    #[serde(rename = "viewer")]
+    Viewer,
 }
 impl InviteMemberInputRole {
     #[must_use]
@@ -23692,6 +24988,7 @@ impl InviteMemberInputRole {
         match self {
             Self::Owner => "owner",
             Self::Member => "member",
+            Self::Viewer => "viewer",
         }
     }
 }
@@ -23707,6 +25004,12 @@ pub struct InviteMemberInput {
         deserialize_with = "crate::serde_fields::present"
     )]
     pub role: Option<InviteMemberInputRole>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::double_option"
+    )]
+    pub project_ids: Option<Option<Vec<String>>>,
 }
 impl InviteMemberInput {
     #[must_use]
@@ -23715,11 +25018,17 @@ impl InviteMemberInput {
             organization_id: organization_id.into(),
             email: email.into(),
             role: None,
+            project_ids: None,
         }
     }
     #[must_use]
     pub fn role(mut self, value: InviteMemberInputRole) -> Self {
         self.role = Some(value);
+        self
+    }
+    #[must_use]
+    pub fn project_ids(mut self, value: Option<Vec<String>>) -> Self {
+        self.project_ids = Some(value);
         self
     }
 }
@@ -23728,6 +25037,7 @@ crate::response_enum::response_enum! {
     InviteMemberOutputInvitationRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -23740,6 +25050,8 @@ pub struct InviteMemberOutputInvitation {
     pub organization_name: String,
     pub email: String,
     pub role: InviteMemberOutputInvitationRole,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_ids: Option<Vec<String>>,
     pub created_at: String,
     pub expires_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -23752,6 +25064,114 @@ pub struct InviteMemberOutputInvitation {
 #[non_exhaustive]
 pub struct InviteMemberOutput {
     pub invitation: InviteMemberOutputInvitation,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListAccountSecurityEventsInput {
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub cursor: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub limit: Option<String>,
+}
+impl ListAccountSecurityEventsInput {
+    #[must_use]
+    pub fn new() -> Self {
+        Self {
+            cursor: None,
+            limit: None,
+        }
+    }
+    #[must_use]
+    pub fn cursor(mut self, value: impl Into<String>) -> Self {
+        self.cursor = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn limit(mut self, value: impl Into<String>) -> Self {
+        self.limit = Some(value.into());
+        self
+    }
+}
+
+crate::response_enum::response_enum! {
+    ListAccountSecurityEventsOutputEventsItemOutcome {
+        Succeeded => "succeeded",
+        Refused => "refused",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ListAccountSecurityEventsOutputEventsItemActorKind {
+        Account => "account",
+        Key => "key",
+        Staff => "staff",
+        Anonymous => "anonymous",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListAccountSecurityEventsOutputEventsItemActor {
+    pub kind: ListAccountSecurityEventsOutputEventsItemActorKind,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub name: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub email: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListAccountSecurityEventsOutputEventsItemTarget {
+    pub kind: String,
+    pub id: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub name: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListAccountSecurityEventsOutputEventsItem {
+    pub id: String,
+    pub occurred_at: String,
+    pub action: String,
+    pub outcome: ListAccountSecurityEventsOutputEventsItemOutcome,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error_code: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub organization_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_id: Option<String>,
+    pub actor: ListAccountSecurityEventsOutputEventsItemActor,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub target: Option<ListAccountSecurityEventsOutputEventsItemTarget>,
+    pub request_id: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub ip_address: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub user_agent: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListAccountSecurityEventsOutput {
+    pub events: Vec<ListAccountSecurityEventsOutputEventsItem>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub next_cursor: Option<String>,
+    pub visible_from: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -25274,6 +26694,95 @@ pub struct ListCorrectionsOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct ListDatabaseBackupsInput {
+    pub project_id: String,
+    pub database_id: String,
+}
+impl ListDatabaseBackupsInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, database_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            database_id: database_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabaseBackupsOutputChainsItem {
+    pub chain_id: String,
+    pub full_copy_finished_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_change_captured_at: Option<String>,
+    pub change_count: f64,
+}
+
+crate::response_enum::response_enum! {
+    ListDatabaseBackupsOutputRestoreState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ListDatabaseBackupsOutputRestorePhase {
+        Starting => "starting",
+        FullCopy => "full_copy",
+        Changes => "changes",
+        Finishing => "finishing",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabaseBackupsOutputRestoreError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabaseBackupsOutputRestore {
+    pub database_id: String,
+    pub source_database_id: String,
+    pub moment: String,
+    pub state: ListDatabaseBackupsOutputRestoreState,
+    pub phase: ListDatabaseBackupsOutputRestorePhase,
+    pub pieces_fetched: f64,
+    pub bytes_fetched: f64,
+    pub changes_applied: f64,
+    pub changes_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<ListDatabaseBackupsOutputRestoreError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabaseBackupsOutput {
+    pub database_id: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restore_window_ms: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restorable_from: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restorable_until: Option<String>,
+    pub back_up_running: bool,
+    pub stored_bytes: f64,
+    pub chains: Vec<ListDatabaseBackupsOutputChainsItem>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restore: Option<ListDatabaseBackupsOutputRestore>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ListDatabaseMigrationsInput {
     pub project_id: String,
     pub database_id: String,
@@ -25375,6 +26884,111 @@ pub struct ListDatabaseTablesOutputTablesItem {
 #[non_exhaustive]
 pub struct ListDatabaseTablesOutput {
     pub tables: Vec<ListDatabaseTablesOutputTablesItem>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabaseUploadPartsInput {
+    pub project_id: String,
+    pub upload_id: String,
+}
+impl ListDatabaseUploadPartsInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, upload_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            upload_id: upload_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabaseUploadPartsOutputPartsItem {
+    pub part_number: f64,
+    pub size_bytes: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub sha256: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabaseUploadPartsOutput {
+    pub parts: Vec<ListDatabaseUploadPartsOutputPartsItem>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabaseUploadsInput {
+    pub project_id: String,
+}
+impl ListDatabaseUploadsInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    ListDatabaseUploadsOutputUploadsItemState {
+        Open => "open",
+        Queued => "queued",
+        Building => "building",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ListDatabaseUploadsOutputUploadsItemPhase {
+        Downloading => "downloading",
+        Checking => "checking",
+        Encrypting => "encrypting",
+        Copying => "copying",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabaseUploadsOutputUploadsItemError {
+    pub code: String,
+    pub message: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabaseUploadsOutputUploadsItem {
+    pub id: String,
+    pub project_id: String,
+    pub name: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub database_id: Option<String>,
+    pub size_bytes: f64,
+    pub part_bytes: f64,
+    pub part_count: f64,
+    pub state: ListDatabaseUploadsOutputUploadsItemState,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub phase: Option<ListDatabaseUploadsOutputUploadsItemPhase>,
+    pub bytes_fetched: f64,
+    pub waiting_for_room: bool,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<ListDatabaseUploadsOutputUploadsItemError>,
+    pub created_at: String,
+    pub deadline_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub received_at: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListDatabaseUploadsOutput {
+    pub uploads: Vec<ListDatabaseUploadsOutputUploadsItem>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -25622,6 +27236,7 @@ crate::response_enum::response_enum! {
 pub struct ListDatabasesOutputDatabasesItemCompaction {
     pub state: ListDatabasesOutputDatabasesItemCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -27067,7 +28682,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -27140,9 +28754,9 @@ pub struct ListForgettingSuggestionsOutputMemoriesItem {
     pub memory_id: String,
     pub r#type: ListForgettingSuggestionsOutputMemoriesItemType,
     pub scope: ListForgettingSuggestionsOutputMemoriesItemScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub trust_level: ListForgettingSuggestionsOutputMemoriesItemTrustLevel,
     pub text: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -27181,6 +28795,123 @@ pub struct ListForgettingSuggestionsOutput {
     pub total_count: f64,
     pub limit: f64,
     pub offset: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexBackupsInput {
+    pub project_id: String,
+    pub index_id: String,
+}
+impl ListIndexBackupsInput {
+    #[must_use]
+    pub fn new(project_id: impl Into<String>, index_id: impl Into<String>) -> Self {
+        Self {
+            project_id: project_id.into(),
+            index_id: index_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    ListIndexBackupsOutputBackUpState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexBackupsOutputBackUpError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexBackupsOutputBackUp {
+    pub index_id: String,
+    pub backup_id: String,
+    pub state: ListIndexBackupsOutputBackUpState,
+    pub steps_done: f64,
+    pub steps_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<ListIndexBackupsOutputBackUpError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+crate::response_enum::response_enum! {
+    ListIndexBackupsOutputRestoreState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ListIndexBackupsOutputRestorePhase {
+        Restoring => "restoring",
+        Checking => "checking",
+        Switching => "switching",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexBackupsOutputRestoreError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexBackupsOutputRestore {
+    pub index_id: String,
+    pub backup_id: String,
+    pub state: ListIndexBackupsOutputRestoreState,
+    pub phase: ListIndexBackupsOutputRestorePhase,
+    pub steps_done: f64,
+    pub steps_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub record_count: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<ListIndexBackupsOutputRestoreError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexBackupsOutputBackupsItem {
+    pub backup_id: String,
+    pub on_demand: bool,
+    pub started_at: String,
+    pub completed_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub bytes: Option<f64>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListIndexBackupsOutput {
+    pub index_id: String,
+    pub back_up_running: bool,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub back_up: Option<ListIndexBackupsOutputBackUp>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restore: Option<ListIndexBackupsOutputRestore>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub restore_window_ms: Option<f64>,
+    pub backups: Vec<ListIndexBackupsOutputBackupsItem>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -27690,6 +29421,7 @@ crate::response_enum::response_enum! {
     ListInvitationsOutputInvitationsItemRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -27702,6 +29434,8 @@ pub struct ListInvitationsOutputInvitationsItem {
     pub organization_name: String,
     pub email: String,
     pub role: ListInvitationsOutputInvitationsItemRole,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_ids: Option<Vec<String>>,
     pub created_at: String,
     pub expires_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -27928,10 +29662,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -27988,8 +29724,7 @@ pub struct ListKnowledgeBasesOutputKnowledgeBasesItem {
     pub name: String,
     pub language: String,
     pub chunk_tokens: f64,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub question_log_retention_days: Option<f64>,
+    pub question_log_retention_days: f64,
     pub created_at: String,
     pub created_by: ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -28237,6 +29972,7 @@ crate::response_enum::response_enum! {
     ListMembersOutputMembersItemRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -28248,6 +29984,8 @@ pub struct ListMembersOutputMembersItem {
     pub email: String,
     pub name: String,
     pub role: ListMembersOutputMembersItemRole,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_ids: Option<Vec<String>>,
     pub added_at: String,
 }
 
@@ -28360,6 +30098,12 @@ pub struct ListMemoriesInput {
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::serde_fields::present"
     )]
+    pub minimum_importance: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
     pub include_replaced: Option<ListMemoriesInputIncludeReplaced>,
     #[serde(
         default,
@@ -28395,6 +30139,7 @@ impl ListMemoriesInput {
             r#type: None,
             trust_level: None,
             plan_state: None,
+            minimum_importance: None,
             include_replaced: None,
             forgotten: None,
             limit: None,
@@ -28447,6 +30192,11 @@ impl ListMemoriesInput {
         self
     }
     #[must_use]
+    pub fn minimum_importance(mut self, value: impl Into<String>) -> Self {
+        self.minimum_importance = Some(value.into());
+        self
+    }
+    #[must_use]
     pub fn include_replaced(mut self, value: ListMemoriesInputIncludeReplaced) -> Self {
         self.include_replaced = Some(value);
         self
@@ -28483,7 +30233,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -28556,9 +30305,9 @@ pub struct ListMemoriesOutputMemoriesItem {
     pub memory_id: String,
     pub r#type: ListMemoriesOutputMemoriesItemType,
     pub scope: ListMemoriesOutputMemoriesItemScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub trust_level: ListMemoriesOutputMemoriesItemTrustLevel,
     pub text: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -28758,7 +30507,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -28831,9 +30579,9 @@ pub struct ListMemoryDecisionsOutputDecisionsItemMemory {
     pub memory_id: String,
     pub r#type: ListMemoryDecisionsOutputDecisionsItemMemoryType,
     pub scope: ListMemoryDecisionsOutputDecisionsItemMemoryScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub trust_level: ListMemoryDecisionsOutputDecisionsItemMemoryTrustLevel,
     pub text: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -29184,7 +30932,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -29257,9 +31004,9 @@ pub struct ListMemoryReviewsOutputReviewsItemMemory {
     pub memory_id: String,
     pub r#type: ListMemoryReviewsOutputReviewsItemMemoryType,
     pub scope: ListMemoryReviewsOutputReviewsItemMemoryScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub trust_level: ListMemoryReviewsOutputReviewsItemMemoryTrustLevel,
     pub text: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -30055,6 +31802,188 @@ pub struct ListOperationsOutput {
     pub operations: Vec<ListOperationsOutputOperationsItem>,
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListOrganizationAuditEventsInput {
+    pub organization_id: String,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub actions: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub outcomes: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub actor_id: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub project_id: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub from: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub until: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub cursor: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub limit: Option<String>,
+}
+impl ListOrganizationAuditEventsInput {
+    #[must_use]
+    pub fn new(organization_id: impl Into<String>) -> Self {
+        Self {
+            organization_id: organization_id.into(),
+            actions: None,
+            outcomes: None,
+            actor_id: None,
+            project_id: None,
+            from: None,
+            until: None,
+            cursor: None,
+            limit: None,
+        }
+    }
+    #[must_use]
+    pub fn actions(mut self, value: impl Into<String>) -> Self {
+        self.actions = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn outcomes(mut self, value: impl Into<String>) -> Self {
+        self.outcomes = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn actor_id(mut self, value: impl Into<String>) -> Self {
+        self.actor_id = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn project_id(mut self, value: impl Into<String>) -> Self {
+        self.project_id = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn from(mut self, value: impl Into<String>) -> Self {
+        self.from = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn until(mut self, value: impl Into<String>) -> Self {
+        self.until = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn cursor(mut self, value: impl Into<String>) -> Self {
+        self.cursor = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn limit(mut self, value: impl Into<String>) -> Self {
+        self.limit = Some(value.into());
+        self
+    }
+}
+
+crate::response_enum::response_enum! {
+    ListOrganizationAuditEventsOutputEventsItemOutcome {
+        Succeeded => "succeeded",
+        Refused => "refused",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    ListOrganizationAuditEventsOutputEventsItemActorKind {
+        Account => "account",
+        Key => "key",
+        Staff => "staff",
+        Anonymous => "anonymous",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListOrganizationAuditEventsOutputEventsItemActor {
+    pub kind: ListOrganizationAuditEventsOutputEventsItemActorKind,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub name: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub email: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListOrganizationAuditEventsOutputEventsItemTarget {
+    pub kind: String,
+    pub id: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub name: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListOrganizationAuditEventsOutputEventsItem {
+    pub id: String,
+    pub occurred_at: String,
+    pub action: String,
+    pub outcome: ListOrganizationAuditEventsOutputEventsItemOutcome,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error_code: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub organization_id: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_id: Option<String>,
+    pub actor: ListOrganizationAuditEventsOutputEventsItemActor,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub target: Option<ListOrganizationAuditEventsOutputEventsItemTarget>,
+    pub request_id: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub ip_address: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub user_agent: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ListOrganizationAuditEventsOutput {
+    pub events: Vec<ListOrganizationAuditEventsOutputEventsItem>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub next_cursor: Option<String>,
+    pub visible_from: String,
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct ListOrganizationsInput {
@@ -30095,6 +32024,7 @@ crate::response_enum::response_enum! {
     ListOrganizationsOutputOrganizationsItemRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -30338,6 +32268,7 @@ crate::response_enum::response_enum! {
     ListProjectsOutputProjectsItemRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -33863,6 +35794,7 @@ crate::response_enum::response_enum! {
     MoveProjectOutputRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -34216,6 +36148,12 @@ pub struct PreviewCreateTableInputColumnsItem {
         deserialize_with = "crate::serde_fields::double_option"
     )]
     pub references: Option<Option<PreviewCreateTableInputColumnsItemReferences>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::double_option"
+    )]
+    pub check: Option<Option<String>>,
 }
 impl PreviewCreateTableInputColumnsItem {
     #[must_use]
@@ -34228,6 +36166,7 @@ impl PreviewCreateTableInputColumnsItem {
             primary_key: None,
             unique: None,
             references: None,
+            check: None,
         }
     }
     #[must_use]
@@ -34256,6 +36195,11 @@ impl PreviewCreateTableInputColumnsItem {
         value: Option<PreviewCreateTableInputColumnsItemReferences>,
     ) -> Self {
         self.references = Some(value);
+        self
+    }
+    #[must_use]
+    pub fn check(mut self, value: Option<String>) -> Self {
+        self.check = Some(value);
         self
     }
 }
@@ -36799,7 +38743,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -36872,9 +38815,9 @@ pub struct PromoteMemoryOutput {
     pub memory_id: String,
     pub r#type: PromoteMemoryOutputType,
     pub scope: PromoteMemoryOutputScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub trust_level: PromoteMemoryOutputTrustLevel,
     pub text: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -37092,6 +39035,12 @@ pub struct RecallMemoriesInput {
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::serde_fields::present"
     )]
+    pub minimum_importance: Option<IntegerOrText>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
     pub r#type: Option<RecallMemoriesInputType>,
     #[serde(
         default,
@@ -37122,6 +39071,7 @@ impl RecallMemoriesInput {
             group_id: None,
             agent_id: None,
             as_of: None,
+            minimum_importance: None,
             r#type: None,
             limit: None,
             trial: None,
@@ -37150,6 +39100,11 @@ impl RecallMemoriesInput {
     #[must_use]
     pub fn as_of(mut self, value: impl Into<String>) -> Self {
         self.as_of = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn minimum_importance(mut self, value: impl Into<IntegerOrText>) -> Self {
+        self.minimum_importance = Some(value.into());
         self
     }
     #[must_use]
@@ -37184,7 +39139,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -37521,9 +39475,9 @@ pub struct RecallMemoriesOutputMemoriesItem {
     pub memory_id: String,
     pub r#type: RecallMemoriesOutputMemoriesItemType,
     pub scope: RecallMemoriesOutputMemoriesItemScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub subject: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub subject_owner_id: Option<String>,
@@ -37774,7 +39728,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -37847,9 +39800,9 @@ pub struct RecoverMemoryOutput {
     pub memory_id: String,
     pub r#type: RecoverMemoryOutputType,
     pub scope: RecoverMemoryOutputScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub trust_level: RecoverMemoryOutputTrustLevel,
     pub text: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -37918,6 +39871,69 @@ impl RemoveAccountPhotoInput {
 pub struct RemoveAccountPhotoOutput {
     #[serde(deserialize_with = "crate::serde_fields::boolean_constant::<_, _, true>")]
     pub saved: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveAuditStreamInput {
+    pub organization_id: String,
+}
+impl RemoveAuditStreamInput {
+    #[must_use]
+    pub fn new(organization_id: impl Into<String>) -> Self {
+        Self {
+            organization_id: organization_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    RemoveAuditStreamOutputKind {
+        Https => "https",
+        S3 => "s3",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    RemoveAuditStreamOutputState {
+        Active => "active",
+        Paused => "paused",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveAuditStreamOutput {
+    pub organization_id: String,
+    pub kind: RemoveAuditStreamOutputKind,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub url: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub bucket: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub region: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub endpoint: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub prefix: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub access_key_id: Option<String>,
+    pub state: RemoveAuditStreamOutputState,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub delivered_through: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_delivered_at: Option<String>,
+    pub failures: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_error: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_failed_at: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub paused_at: Option<String>,
+    pub created_at: String,
+    pub updated_at: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -38065,6 +40081,8 @@ pub enum RemoveUnitCapInputUnit {
     DatabaseOpenHours,
     #[serde(rename = "database_storage_byte_months")]
     DatabaseStorageByteMonths,
+    #[serde(rename = "database_restore_history_byte_months")]
+    DatabaseRestoreHistoryByteMonths,
     #[serde(rename = "database_internet_bytes")]
     DatabaseInternetBytes,
     #[serde(rename = "database_change_proposals")]
@@ -38114,6 +40132,7 @@ impl RemoveUnitCapInputUnit {
             Self::DatabaseRowsWritten => "database_rows_written",
             Self::DatabaseOpenHours => "database_open_hours",
             Self::DatabaseStorageByteMonths => "database_storage_byte_months",
+            Self::DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
             Self::DatabaseInternetBytes => "database_internet_bytes",
             Self::DatabaseChangeProposals => "database_change_proposals",
             Self::SearchSearches => "search_searches",
@@ -38226,6 +40245,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -38327,6 +40347,54 @@ pub struct RemoveUnitCapOutputBillingAllowancesItem {
 }
 
 crate::response_enum::response_enum! {
+    RemoveUnitCapOutputBillingResourceLimitsItemResource {
+        EndUsers => "end_users",
+        EndUserGroups => "end_user_groups",
+        EndUserOrganizations => "end_user_organizations",
+        Devices => "devices",
+        ApiKeysPerProject => "api_keys_per_project",
+        UnfinishedDatabaseUploadsPerProject => "unfinished_database_uploads_per_project",
+        MigrationsPerDatabase => "migrations_per_database",
+        SavedQueriesPerDatabase => "saved_queries_per_database",
+        IndexDocuments => "index_documents",
+        SourcesPerKnowledgeBase => "sources_per_knowledge_base",
+        SavedQuestionsPerKnowledgeBase => "saved_questions_per_knowledge_base",
+        CorrectionsPerKnowledgeBase => "corrections_per_knowledge_base",
+        SavedQuestionsPerMemory => "saved_questions_per_memory",
+        FeedbackPerStoredMemory => "feedback_per_stored_memory",
+        GroupsPerEndUser => "groups_per_end_user",
+        OpenUploadsPerProject => "open_uploads_per_project",
+        SyncsPerSource => "syncs_per_source",
+        SignInsPerSource => "sign_ins_per_source",
+        FollowUpsPerQuestion => "follow_ups_per_question",
+        ScorecardsPerKnowledgeBase => "scorecards_per_knowledge_base",
+        OnDemandBackupsPerIndex => "on_demand_backups_per_index",
+        RevokedApiKeysPerProject => "revoked_api_keys_per_project",
+        ClosedInvitationsPerOrganization => "closed_invitations_per_organization",
+        CorrectionPassesPerKnowledgeBase => "correction_passes_per_knowledge_base",
+        LearnedChangesPerMemory => "learned_changes_per_memory",
+        VersionsPerSourceItem => "versions_per_source_item",
+        DecisionsPerStoredMemory => "decisions_per_stored_memory",
+        RestoreWindowDays => "restore_window_days",
+        AuditLogVisibleDays => "audit_log_visible_days",
+        QuestionLogRetentionDays => "question_log_retention_days",
+        MemoryRetentionDays => "memory_retention_days",
+        IdlePauseDays => "idle_pause_days",
+        IdleDeleteDays => "idle_delete_days",
+        ChangedPassagesRetentionDays => "changed_passages_retention_days",
+        ErasureReceiptsRetentionDays => "erasure_receipts_retention_days",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RemoveUnitCapOutputBillingResourceLimitsItem {
+    pub resource: RemoveUnitCapOutputBillingResourceLimitsItemResource,
+    pub limit: f64,
+}
+
+crate::response_enum::response_enum! {
     RemoveUnitCapOutputBillingHeldWorkItemProduct {
         KnowledgeBase => "knowledge_base",
         Memory => "memory",
@@ -38339,10 +40407,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -38424,10 +40494,8 @@ pub struct RemoveUnitCapOutputBillingEntitlements {
     pub replicas: bool,
     pub pauses_idle_resources: bool,
     pub support: RemoveUnitCapOutputBillingEntitlementsSupport,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub member_limit: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub project_limit: Option<f64>,
+    pub member_limit: f64,
+    pub project_limit: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -38454,12 +40522,7 @@ pub struct RemoveUnitCapOutputBilling {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fee_waiver: Option<RemoveUnitCapOutputBillingFeeWaiver>,
     pub unit_caps: Vec<RemoveUnitCapOutputBillingUnitCapsItem>,
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::serde_fields::present"
-    )]
-    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    pub monthly_limits: BTreeMap<String, i64>,
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
@@ -38467,6 +40530,7 @@ pub struct RemoveUnitCapOutputBilling {
     )]
     pub sandbox_overages: Option<Vec<RemoveUnitCapOutputBillingSandboxOveragesItem>>,
     pub allowances: Vec<RemoveUnitCapOutputBillingAllowancesItem>,
+    pub resource_limits: Vec<RemoveUnitCapOutputBillingResourceLimitsItem>,
     pub held_work: Vec<RemoveUnitCapOutputBillingHeldWorkItem>,
     pub idle_resources: Vec<RemoveUnitCapOutputBillingIdleResourcesItem>,
     pub entitlements: RemoveUnitCapOutputBillingEntitlements,
@@ -38561,6 +40625,7 @@ crate::response_enum::response_enum! {
     RenameOrganizationOutputRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -38771,6 +40836,7 @@ crate::response_enum::response_enum! {
 pub struct RestoreDatabaseOutputCompaction {
     pub state: RestoreDatabaseOutputCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -38815,6 +40881,86 @@ pub struct RestoreDatabaseOutput {
     pub sql_write_preview: bool,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub sql_changed_rows_limit: Option<f64>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreDatabaseToMomentInput {
+    pub project_id: String,
+    pub database_id: String,
+    pub moment: String,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub name: Option<String>,
+}
+impl RestoreDatabaseToMomentInput {
+    #[must_use]
+    pub fn new(
+        project_id: impl Into<String>,
+        database_id: impl Into<String>,
+        moment: impl Into<String>,
+    ) -> Self {
+        Self {
+            project_id: project_id.into(),
+            database_id: database_id.into(),
+            moment: moment.into(),
+            name: None,
+        }
+    }
+    #[must_use]
+    pub fn name(mut self, value: impl Into<String>) -> Self {
+        self.name = Some(value.into());
+        self
+    }
+}
+
+crate::response_enum::response_enum! {
+    RestoreDatabaseToMomentOutputState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    RestoreDatabaseToMomentOutputPhase {
+        Starting => "starting",
+        FullCopy => "full_copy",
+        Changes => "changes",
+        Finishing => "finishing",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreDatabaseToMomentOutputError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreDatabaseToMomentOutput {
+    pub database_id: String,
+    pub source_database_id: String,
+    pub moment: String,
+    pub state: RestoreDatabaseToMomentOutputState,
+    pub phase: RestoreDatabaseToMomentOutputPhase,
+    pub pieces_fetched: f64,
+    pub bytes_fetched: f64,
+    pub changes_applied: f64,
+    pub changes_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<RestoreDatabaseToMomentOutputError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -38998,6 +41144,72 @@ pub struct RestoreIndexOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct RestoreIndexFromBackupInput {
+    pub project_id: String,
+    pub index_id: String,
+    pub backup_id: String,
+}
+impl RestoreIndexFromBackupInput {
+    #[must_use]
+    pub fn new(
+        project_id: impl Into<String>,
+        index_id: impl Into<String>,
+        backup_id: impl Into<String>,
+    ) -> Self {
+        Self {
+            project_id: project_id.into(),
+            index_id: index_id.into(),
+            backup_id: backup_id.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    RestoreIndexFromBackupOutputState {
+        Running => "running",
+        Done => "done",
+        Failed => "failed",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    RestoreIndexFromBackupOutputPhase {
+        Restoring => "restoring",
+        Checking => "checking",
+        Switching => "switching",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreIndexFromBackupOutputError {
+    pub code: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub message: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreIndexFromBackupOutput {
+    pub index_id: String,
+    pub backup_id: String,
+    pub state: RestoreIndexFromBackupOutputState,
+    pub phase: RestoreIndexFromBackupOutputPhase,
+    pub steps_done: f64,
+    pub steps_total: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub record_count: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<RestoreIndexFromBackupOutputError>,
+    pub started_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub finished_at: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct RestoreIndexSnapshotInput {
     pub project_id: String,
     pub index_id: String,
@@ -39126,10 +41338,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -39186,8 +41400,7 @@ pub struct RestoreKnowledgeBaseOutput {
     pub name: String,
     pub language: String,
     pub chunk_tokens: f64,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub question_log_retention_days: Option<f64>,
+    pub question_log_retention_days: f64,
     pub created_at: String,
     pub created_by: RestoreKnowledgeBaseOutputCreatedBy,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -39315,23 +41528,45 @@ pub struct RestoreMemoryOutputSettings {
     pub knowledge_base_choice: RestoreMemoryOutputSettingsKnowledgeBaseChoice,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub checked_knowledge_base_ids: Option<Vec<String>>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub what_to_remember: Option<String>,
     pub subjects: Vec<RestoreMemoryOutputSettingsSubjectsItem>,
     pub sources_for_likely: f64,
     pub agent_permissions: RestoreMemoryOutputSettingsAgentPermissions,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub dropped_list_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub replaced_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub message_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub personal_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub recall_log_retention_days: Option<f64>,
+    pub dropped_list_days: f64,
+    pub replaced_retention_days: f64,
+    pub message_retention_days: f64,
+    pub personal_retention_days: f64,
+    pub recall_log_retention_days: f64,
     pub ready_set_size: f64,
     pub recall_depth: f64,
+    pub save_after_quiet_seconds: f64,
+    pub save_after_waiting_messages: f64,
     pub cue_weights: RestoreMemoryOutputSettingsCueWeights,
     pub recall_checked_memories: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreMemoryOutputSaveLimitsSaveAfterQuietSeconds {
+    pub minimum: f64,
+    pub maximum: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreMemoryOutputSaveLimitsSaveAfterWaitingMessages {
+    pub minimum: f64,
+    pub maximum: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RestoreMemoryOutputSaveLimits {
+    pub save_after_quiet_seconds: RestoreMemoryOutputSaveLimitsSaveAfterQuietSeconds,
+    pub save_after_waiting_messages: RestoreMemoryOutputSaveLimitsSaveAfterWaitingMessages,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub people_saved_after_every_message: Option<f64>,
 }
 
 crate::response_enum::response_enum! {
@@ -39382,10 +41617,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -39431,6 +41668,7 @@ pub struct RestoreMemoryOutput {
     pub project_id: String,
     pub language: String,
     pub settings: RestoreMemoryOutputSettings,
+    pub save_limits: RestoreMemoryOutputSaveLimits,
     pub checked_knowledge_bases: RestoreMemoryOutputCheckedKnowledgeBases,
     pub created_at: String,
     pub created_by: RestoreMemoryOutputCreatedBy,
@@ -39464,6 +41702,7 @@ crate::response_enum::response_enum! {
     RestoreProjectOutputRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -39574,6 +41813,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -39675,6 +41915,54 @@ pub struct ResumeIdleResourceOutputBillingAllowancesItem {
 }
 
 crate::response_enum::response_enum! {
+    ResumeIdleResourceOutputBillingResourceLimitsItemResource {
+        EndUsers => "end_users",
+        EndUserGroups => "end_user_groups",
+        EndUserOrganizations => "end_user_organizations",
+        Devices => "devices",
+        ApiKeysPerProject => "api_keys_per_project",
+        UnfinishedDatabaseUploadsPerProject => "unfinished_database_uploads_per_project",
+        MigrationsPerDatabase => "migrations_per_database",
+        SavedQueriesPerDatabase => "saved_queries_per_database",
+        IndexDocuments => "index_documents",
+        SourcesPerKnowledgeBase => "sources_per_knowledge_base",
+        SavedQuestionsPerKnowledgeBase => "saved_questions_per_knowledge_base",
+        CorrectionsPerKnowledgeBase => "corrections_per_knowledge_base",
+        SavedQuestionsPerMemory => "saved_questions_per_memory",
+        FeedbackPerStoredMemory => "feedback_per_stored_memory",
+        GroupsPerEndUser => "groups_per_end_user",
+        OpenUploadsPerProject => "open_uploads_per_project",
+        SyncsPerSource => "syncs_per_source",
+        SignInsPerSource => "sign_ins_per_source",
+        FollowUpsPerQuestion => "follow_ups_per_question",
+        ScorecardsPerKnowledgeBase => "scorecards_per_knowledge_base",
+        OnDemandBackupsPerIndex => "on_demand_backups_per_index",
+        RevokedApiKeysPerProject => "revoked_api_keys_per_project",
+        ClosedInvitationsPerOrganization => "closed_invitations_per_organization",
+        CorrectionPassesPerKnowledgeBase => "correction_passes_per_knowledge_base",
+        LearnedChangesPerMemory => "learned_changes_per_memory",
+        VersionsPerSourceItem => "versions_per_source_item",
+        DecisionsPerStoredMemory => "decisions_per_stored_memory",
+        RestoreWindowDays => "restore_window_days",
+        AuditLogVisibleDays => "audit_log_visible_days",
+        QuestionLogRetentionDays => "question_log_retention_days",
+        MemoryRetentionDays => "memory_retention_days",
+        IdlePauseDays => "idle_pause_days",
+        IdleDeleteDays => "idle_delete_days",
+        ChangedPassagesRetentionDays => "changed_passages_retention_days",
+        ErasureReceiptsRetentionDays => "erasure_receipts_retention_days",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ResumeIdleResourceOutputBillingResourceLimitsItem {
+    pub resource: ResumeIdleResourceOutputBillingResourceLimitsItemResource,
+    pub limit: f64,
+}
+
+crate::response_enum::response_enum! {
     ResumeIdleResourceOutputBillingHeldWorkItemProduct {
         KnowledgeBase => "knowledge_base",
         Memory => "memory",
@@ -39687,10 +41975,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -39772,10 +42062,8 @@ pub struct ResumeIdleResourceOutputBillingEntitlements {
     pub replicas: bool,
     pub pauses_idle_resources: bool,
     pub support: ResumeIdleResourceOutputBillingEntitlementsSupport,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub member_limit: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub project_limit: Option<f64>,
+    pub member_limit: f64,
+    pub project_limit: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -39802,12 +42090,7 @@ pub struct ResumeIdleResourceOutputBilling {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fee_waiver: Option<ResumeIdleResourceOutputBillingFeeWaiver>,
     pub unit_caps: Vec<ResumeIdleResourceOutputBillingUnitCapsItem>,
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::serde_fields::present"
-    )]
-    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    pub monthly_limits: BTreeMap<String, i64>,
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
@@ -39815,6 +42098,7 @@ pub struct ResumeIdleResourceOutputBilling {
     )]
     pub sandbox_overages: Option<Vec<ResumeIdleResourceOutputBillingSandboxOveragesItem>>,
     pub allowances: Vec<ResumeIdleResourceOutputBillingAllowancesItem>,
+    pub resource_limits: Vec<ResumeIdleResourceOutputBillingResourceLimitsItem>,
     pub held_work: Vec<ResumeIdleResourceOutputBillingHeldWorkItem>,
     pub idle_resources: Vec<ResumeIdleResourceOutputBillingIdleResourcesItem>,
     pub entitlements: ResumeIdleResourceOutputBillingEntitlements,
@@ -40070,6 +42354,7 @@ crate::response_enum::response_enum! {
     RevokeInvitationOutputRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -40082,6 +42367,8 @@ pub struct RevokeInvitationOutput {
     pub organization_name: String,
     pub email: String,
     pub role: RevokeInvitationOutputRole,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_ids: Option<Vec<String>>,
     pub created_at: String,
     pub expires_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -40325,10 +42612,80 @@ impl RunDatabaseSqlOutputAppliedOutcome {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct RunDatabaseSqlOutputAppliedResultsItemColumnsItem {
+    pub name: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub declared_type: Option<String>,
+}
+
+crate::response_enum::response_enum! {
+    RunDatabaseSqlOutputAppliedResultsItemRowsItemItemObjectType {
+        Integer => "integer",
+        Real => "real",
+        Text => "text",
+        Blob => "blob",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RunDatabaseSqlOutputAppliedResultsItemRowsItemItemObject {
+    pub r#type: RunDatabaseSqlOutputAppliedResultsItemRowsItemItemObjectType,
+    pub text: String,
+    pub size: f64,
+    pub truncated: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+#[non_exhaustive]
+pub enum RunDatabaseSqlOutputAppliedResultsItemRowsItemItem {
+    Object(RunDatabaseSqlOutputAppliedResultsItemRowsItemItemObject),
+    Number(f64),
+    Text(String),
+}
+impl From<RunDatabaseSqlOutputAppliedResultsItemRowsItemItemObject>
+    for RunDatabaseSqlOutputAppliedResultsItemRowsItemItem
+{
+    fn from(value: RunDatabaseSqlOutputAppliedResultsItemRowsItemItemObject) -> Self {
+        Self::Object(value)
+    }
+}
+impl From<f64> for RunDatabaseSqlOutputAppliedResultsItemRowsItemItem {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<String> for RunDatabaseSqlOutputAppliedResultsItemRowsItemItem {
+    fn from(value: String) -> Self {
+        Self::Text(value)
+    }
+}
+impl From<&str> for RunDatabaseSqlOutputAppliedResultsItemRowsItemItem {
+    fn from(value: &str) -> Self {
+        Self::Text(value.to_owned())
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RunDatabaseSqlOutputAppliedResultsItem {
+    pub columns: Vec<RunDatabaseSqlOutputAppliedResultsItemColumnsItem>,
+    pub rows: Vec<Vec<Option<RunDatabaseSqlOutputAppliedResultsItemRowsItemItem>>>,
+    pub truncated: bool,
+    pub changes: f64,
+    pub writes: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct RunDatabaseSqlOutputApplied {
     pub outcome: RunDatabaseSqlOutputAppliedOutcome,
     pub changes: f64,
     pub statement_count: f64,
+    pub results: Vec<RunDatabaseSqlOutputAppliedResultsItem>,
+    pub elapsed_ms: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -40353,6 +42710,39 @@ impl From<RunDatabaseSqlOutputApplied> for RunDatabaseSqlOutput {
     fn from(value: RunDatabaseSqlOutputApplied) -> Self {
         Self::Applied(value)
     }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SaveConversationInput {
+    pub project_id: String,
+    pub memory_id: String,
+    pub source_id: String,
+    pub conversation_id: String,
+}
+impl SaveConversationInput {
+    #[must_use]
+    pub fn new(
+        project_id: impl Into<String>,
+        memory_id: impl Into<String>,
+        source_id: impl Into<String>,
+        conversation_id: impl Into<String>,
+    ) -> Self {
+        Self {
+            project_id: project_id.into(),
+            memory_id: memory_id.into(),
+            source_id: source_id.into(),
+            conversation_id: conversation_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SaveConversationOutput {
+    #[serde(deserialize_with = "crate::serde_fields::boolean_constant::<_, _, true>")]
+    pub received: bool,
+    pub waiting_messages: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -41370,6 +43760,12 @@ pub struct SearchKnowledgeBaseInput {
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::serde_fields::present"
     )]
+    pub minimum_importance: Option<IntegerOrText>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
     pub end_user_organization_id: Option<String>,
     #[serde(
         default,
@@ -41401,6 +43797,7 @@ impl SearchKnowledgeBaseInput {
             end_user_id: None,
             call_id: None,
             with_memories: None,
+            minimum_importance: None,
             end_user_organization_id: None,
             group_id: None,
             agent_id: None,
@@ -41437,6 +43834,11 @@ impl SearchKnowledgeBaseInput {
     #[must_use]
     pub fn with_memories(mut self, value: bool) -> Self {
         self.with_memories = Some(value);
+        self
+    }
+    #[must_use]
+    pub fn minimum_importance(mut self, value: impl Into<IntegerOrText>) -> Self {
+        self.minimum_importance = Some(value.into());
         self
     }
     #[must_use]
@@ -42006,7 +44408,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -42344,9 +44745,9 @@ pub struct SearchKnowledgeBaseOutputMemoriesItem {
     pub memory_id: String,
     pub r#type: SearchKnowledgeBaseOutputMemoriesItemType,
     pub scope: SearchKnowledgeBaseOutputMemoriesItemScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub subject: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub subject_owner_id: Option<String>,
@@ -42475,6 +44876,194 @@ impl SetAccountPhotoInput {
 pub struct SetAccountPhotoOutput {
     #[serde(deserialize_with = "crate::serde_fields::boolean_constant::<_, _, true>")]
     pub saved: bool,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SetAuditStreamInputDestinationHttpsKind {
+    #[default]
+    #[serde(rename = "https")]
+    Https,
+}
+impl SetAuditStreamInputDestinationHttpsKind {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Https => "https",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetAuditStreamInputDestinationHttps {
+    pub kind: SetAuditStreamInputDestinationHttpsKind,
+    pub url: String,
+}
+impl SetAuditStreamInputDestinationHttps {
+    #[must_use]
+    pub fn new(kind: SetAuditStreamInputDestinationHttpsKind, url: impl Into<String>) -> Self {
+        Self {
+            kind: kind,
+            url: url.into(),
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SetAuditStreamInputDestinationS3Kind {
+    #[default]
+    #[serde(rename = "s3")]
+    S3,
+}
+impl SetAuditStreamInputDestinationS3Kind {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::S3 => "s3",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetAuditStreamInputDestinationS3 {
+    pub kind: SetAuditStreamInputDestinationS3Kind,
+    pub bucket: String,
+    pub region: String,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub endpoint: Option<String>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub prefix: Option<String>,
+    pub access_key_id: String,
+    pub secret_access_key: String,
+}
+impl SetAuditStreamInputDestinationS3 {
+    #[must_use]
+    pub fn new(
+        kind: SetAuditStreamInputDestinationS3Kind,
+        bucket: impl Into<String>,
+        region: impl Into<String>,
+        access_key_id: impl Into<String>,
+        secret_access_key: impl Into<String>,
+    ) -> Self {
+        Self {
+            kind: kind,
+            bucket: bucket.into(),
+            region: region.into(),
+            endpoint: None,
+            prefix: None,
+            access_key_id: access_key_id.into(),
+            secret_access_key: secret_access_key.into(),
+        }
+    }
+    #[must_use]
+    pub fn endpoint(mut self, value: impl Into<String>) -> Self {
+        self.endpoint = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn prefix(mut self, value: impl Into<String>) -> Self {
+        self.prefix = Some(value.into());
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+#[non_exhaustive]
+pub enum SetAuditStreamInputDestination {
+    Https(SetAuditStreamInputDestinationHttps),
+    S3(SetAuditStreamInputDestinationS3),
+}
+impl From<SetAuditStreamInputDestinationHttps> for SetAuditStreamInputDestination {
+    fn from(value: SetAuditStreamInputDestinationHttps) -> Self {
+        Self::Https(value)
+    }
+}
+impl From<SetAuditStreamInputDestinationS3> for SetAuditStreamInputDestination {
+    fn from(value: SetAuditStreamInputDestinationS3) -> Self {
+        Self::S3(value)
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetAuditStreamInput {
+    pub organization_id: String,
+    pub destination: SetAuditStreamInputDestination,
+}
+impl SetAuditStreamInput {
+    #[must_use]
+    pub fn new(
+        organization_id: impl Into<String>,
+        destination: impl Into<SetAuditStreamInputDestination>,
+    ) -> Self {
+        Self {
+            organization_id: organization_id.into(),
+            destination: destination.into(),
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetAuditStreamOutputKind {
+        Https => "https",
+        S3 => "s3",
+        _ => Unknown
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetAuditStreamOutputState {
+        Active => "active",
+        Paused => "paused",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetAuditStreamOutput {
+    pub organization_id: String,
+    pub kind: SetAuditStreamOutputKind,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub url: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub bucket: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub region: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub endpoint: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub prefix: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub access_key_id: Option<String>,
+    pub state: SetAuditStreamOutputState,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub delivered_through: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_delivered_at: Option<String>,
+    pub failures: f64,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_error: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub last_failed_at: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub paused_at: Option<String>,
+    pub created_at: String,
+    pub updated_at: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub signing_secret: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -42867,6 +45456,86 @@ pub struct SetMemoryWebhookOutput {
     pub signing_secret: String,
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetOrganizationAuditSettingsInput {
+    pub organization_id: String,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub visible_days: Option<IntegerOrText>,
+}
+impl SetOrganizationAuditSettingsInput {
+    #[must_use]
+    pub fn new(organization_id: impl Into<String>) -> Self {
+        Self {
+            organization_id: organization_id.into(),
+            visible_days: None,
+        }
+    }
+    #[must_use]
+    pub fn visible_days(mut self, value: impl Into<IntegerOrText>) -> Self {
+        self.visible_days = Some(value.into());
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetOrganizationAuditSettingsOutput {
+    pub organization_id: String,
+    pub available: bool,
+    pub adjustable: bool,
+    pub visible_days: f64,
+    pub maximum_days: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetOrganizationMemberProjectsInput {
+    pub organization_id: String,
+    pub account_id: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_ids: Option<Vec<String>>,
+}
+impl SetOrganizationMemberProjectsInput {
+    #[must_use]
+    pub fn new(
+        organization_id: impl Into<String>,
+        account_id: impl Into<String>,
+        project_ids: Option<Vec<String>>,
+    ) -> Self {
+        Self {
+            organization_id: organization_id.into(),
+            account_id: account_id.into(),
+            project_ids: project_ids,
+        }
+    }
+}
+
+crate::response_enum::response_enum! {
+    SetOrganizationMemberProjectsOutputRole {
+        Owner => "owner",
+        Member => "member",
+        Viewer => "viewer",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetOrganizationMemberProjectsOutput {
+    pub account_id: String,
+    pub email: String,
+    pub name: String,
+    pub role: SetOrganizationMemberProjectsOutputRole,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_ids: Option<Vec<String>>,
+    pub added_at: String,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum SetOrganizationMemberRoleInputRole {
@@ -42874,6 +45543,8 @@ pub enum SetOrganizationMemberRoleInputRole {
     Owner,
     #[serde(rename = "member")]
     Member,
+    #[serde(rename = "viewer")]
+    Viewer,
 }
 impl SetOrganizationMemberRoleInputRole {
     #[must_use]
@@ -42881,6 +45552,7 @@ impl SetOrganizationMemberRoleInputRole {
         match self {
             Self::Owner => "owner",
             Self::Member => "member",
+            Self::Viewer => "viewer",
         }
     }
 }
@@ -42911,6 +45583,7 @@ crate::response_enum::response_enum! {
     SetOrganizationMemberRoleOutputRole {
         Owner => "owner",
         Member => "member",
+        Viewer => "viewer",
         _ => Unknown
     }
 }
@@ -42922,6 +45595,8 @@ pub struct SetOrganizationMemberRoleOutput {
     pub email: String,
     pub name: String,
     pub role: SetOrganizationMemberRoleOutputRole,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub project_ids: Option<Vec<String>>,
     pub added_at: String,
 }
 
@@ -43125,6 +45800,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -43226,6 +45902,54 @@ pub struct SetSpendBudgetOutputBillingAllowancesItem {
 }
 
 crate::response_enum::response_enum! {
+    SetSpendBudgetOutputBillingResourceLimitsItemResource {
+        EndUsers => "end_users",
+        EndUserGroups => "end_user_groups",
+        EndUserOrganizations => "end_user_organizations",
+        Devices => "devices",
+        ApiKeysPerProject => "api_keys_per_project",
+        UnfinishedDatabaseUploadsPerProject => "unfinished_database_uploads_per_project",
+        MigrationsPerDatabase => "migrations_per_database",
+        SavedQueriesPerDatabase => "saved_queries_per_database",
+        IndexDocuments => "index_documents",
+        SourcesPerKnowledgeBase => "sources_per_knowledge_base",
+        SavedQuestionsPerKnowledgeBase => "saved_questions_per_knowledge_base",
+        CorrectionsPerKnowledgeBase => "corrections_per_knowledge_base",
+        SavedQuestionsPerMemory => "saved_questions_per_memory",
+        FeedbackPerStoredMemory => "feedback_per_stored_memory",
+        GroupsPerEndUser => "groups_per_end_user",
+        OpenUploadsPerProject => "open_uploads_per_project",
+        SyncsPerSource => "syncs_per_source",
+        SignInsPerSource => "sign_ins_per_source",
+        FollowUpsPerQuestion => "follow_ups_per_question",
+        ScorecardsPerKnowledgeBase => "scorecards_per_knowledge_base",
+        OnDemandBackupsPerIndex => "on_demand_backups_per_index",
+        RevokedApiKeysPerProject => "revoked_api_keys_per_project",
+        ClosedInvitationsPerOrganization => "closed_invitations_per_organization",
+        CorrectionPassesPerKnowledgeBase => "correction_passes_per_knowledge_base",
+        LearnedChangesPerMemory => "learned_changes_per_memory",
+        VersionsPerSourceItem => "versions_per_source_item",
+        DecisionsPerStoredMemory => "decisions_per_stored_memory",
+        RestoreWindowDays => "restore_window_days",
+        AuditLogVisibleDays => "audit_log_visible_days",
+        QuestionLogRetentionDays => "question_log_retention_days",
+        MemoryRetentionDays => "memory_retention_days",
+        IdlePauseDays => "idle_pause_days",
+        IdleDeleteDays => "idle_delete_days",
+        ChangedPassagesRetentionDays => "changed_passages_retention_days",
+        ErasureReceiptsRetentionDays => "erasure_receipts_retention_days",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetSpendBudgetOutputBillingResourceLimitsItem {
+    pub resource: SetSpendBudgetOutputBillingResourceLimitsItemResource,
+    pub limit: f64,
+}
+
+crate::response_enum::response_enum! {
     SetSpendBudgetOutputBillingHeldWorkItemProduct {
         KnowledgeBase => "knowledge_base",
         Memory => "memory",
@@ -43238,10 +45962,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -43323,10 +46049,8 @@ pub struct SetSpendBudgetOutputBillingEntitlements {
     pub replicas: bool,
     pub pauses_idle_resources: bool,
     pub support: SetSpendBudgetOutputBillingEntitlementsSupport,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub member_limit: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub project_limit: Option<f64>,
+    pub member_limit: f64,
+    pub project_limit: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -43353,12 +46077,7 @@ pub struct SetSpendBudgetOutputBilling {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fee_waiver: Option<SetSpendBudgetOutputBillingFeeWaiver>,
     pub unit_caps: Vec<SetSpendBudgetOutputBillingUnitCapsItem>,
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::serde_fields::present"
-    )]
-    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    pub monthly_limits: BTreeMap<String, i64>,
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
@@ -43366,6 +46085,7 @@ pub struct SetSpendBudgetOutputBilling {
     )]
     pub sandbox_overages: Option<Vec<SetSpendBudgetOutputBillingSandboxOveragesItem>>,
     pub allowances: Vec<SetSpendBudgetOutputBillingAllowancesItem>,
+    pub resource_limits: Vec<SetSpendBudgetOutputBillingResourceLimitsItem>,
     pub held_work: Vec<SetSpendBudgetOutputBillingHeldWorkItem>,
     pub idle_resources: Vec<SetSpendBudgetOutputBillingIdleResourcesItem>,
     pub entitlements: SetSpendBudgetOutputBillingEntitlements,
@@ -43388,6 +46108,8 @@ pub enum SetUnitCapInputUnit {
     DatabaseOpenHours,
     #[serde(rename = "database_storage_byte_months")]
     DatabaseStorageByteMonths,
+    #[serde(rename = "database_restore_history_byte_months")]
+    DatabaseRestoreHistoryByteMonths,
     #[serde(rename = "database_internet_bytes")]
     DatabaseInternetBytes,
     #[serde(rename = "database_change_proposals")]
@@ -43437,6 +46159,7 @@ impl SetUnitCapInputUnit {
             Self::DatabaseRowsWritten => "database_rows_written",
             Self::DatabaseOpenHours => "database_open_hours",
             Self::DatabaseStorageByteMonths => "database_storage_byte_months",
+            Self::DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
             Self::DatabaseInternetBytes => "database_internet_bytes",
             Self::DatabaseChangeProposals => "database_change_proposals",
             Self::SearchSearches => "search_searches",
@@ -43576,6 +46299,7 @@ crate::response_enum::response_enum! {
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -43677,6 +46401,54 @@ pub struct SetUnitCapOutputBillingAllowancesItem {
 }
 
 crate::response_enum::response_enum! {
+    SetUnitCapOutputBillingResourceLimitsItemResource {
+        EndUsers => "end_users",
+        EndUserGroups => "end_user_groups",
+        EndUserOrganizations => "end_user_organizations",
+        Devices => "devices",
+        ApiKeysPerProject => "api_keys_per_project",
+        UnfinishedDatabaseUploadsPerProject => "unfinished_database_uploads_per_project",
+        MigrationsPerDatabase => "migrations_per_database",
+        SavedQueriesPerDatabase => "saved_queries_per_database",
+        IndexDocuments => "index_documents",
+        SourcesPerKnowledgeBase => "sources_per_knowledge_base",
+        SavedQuestionsPerKnowledgeBase => "saved_questions_per_knowledge_base",
+        CorrectionsPerKnowledgeBase => "corrections_per_knowledge_base",
+        SavedQuestionsPerMemory => "saved_questions_per_memory",
+        FeedbackPerStoredMemory => "feedback_per_stored_memory",
+        GroupsPerEndUser => "groups_per_end_user",
+        OpenUploadsPerProject => "open_uploads_per_project",
+        SyncsPerSource => "syncs_per_source",
+        SignInsPerSource => "sign_ins_per_source",
+        FollowUpsPerQuestion => "follow_ups_per_question",
+        ScorecardsPerKnowledgeBase => "scorecards_per_knowledge_base",
+        OnDemandBackupsPerIndex => "on_demand_backups_per_index",
+        RevokedApiKeysPerProject => "revoked_api_keys_per_project",
+        ClosedInvitationsPerOrganization => "closed_invitations_per_organization",
+        CorrectionPassesPerKnowledgeBase => "correction_passes_per_knowledge_base",
+        LearnedChangesPerMemory => "learned_changes_per_memory",
+        VersionsPerSourceItem => "versions_per_source_item",
+        DecisionsPerStoredMemory => "decisions_per_stored_memory",
+        RestoreWindowDays => "restore_window_days",
+        AuditLogVisibleDays => "audit_log_visible_days",
+        QuestionLogRetentionDays => "question_log_retention_days",
+        MemoryRetentionDays => "memory_retention_days",
+        IdlePauseDays => "idle_pause_days",
+        IdleDeleteDays => "idle_delete_days",
+        ChangedPassagesRetentionDays => "changed_passages_retention_days",
+        ErasureReceiptsRetentionDays => "erasure_receipts_retention_days",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SetUnitCapOutputBillingResourceLimitsItem {
+    pub resource: SetUnitCapOutputBillingResourceLimitsItemResource,
+    pub limit: f64,
+}
+
+crate::response_enum::response_enum! {
     SetUnitCapOutputBillingHeldWorkItemProduct {
         KnowledgeBase => "knowledge_base",
         Memory => "memory",
@@ -43689,10 +46461,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -43774,10 +46548,8 @@ pub struct SetUnitCapOutputBillingEntitlements {
     pub replicas: bool,
     pub pauses_idle_resources: bool,
     pub support: SetUnitCapOutputBillingEntitlementsSupport,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub member_limit: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub project_limit: Option<f64>,
+    pub member_limit: f64,
+    pub project_limit: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -43804,12 +46576,7 @@ pub struct SetUnitCapOutputBilling {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fee_waiver: Option<SetUnitCapOutputBillingFeeWaiver>,
     pub unit_caps: Vec<SetUnitCapOutputBillingUnitCapsItem>,
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::serde_fields::present"
-    )]
-    pub sandbox_monthly_units: Option<BTreeMap<String, i64>>,
+    pub monthly_limits: BTreeMap<String, i64>,
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
@@ -43817,6 +46584,7 @@ pub struct SetUnitCapOutputBilling {
     )]
     pub sandbox_overages: Option<Vec<SetUnitCapOutputBillingSandboxOveragesItem>>,
     pub allowances: Vec<SetUnitCapOutputBillingAllowancesItem>,
+    pub resource_limits: Vec<SetUnitCapOutputBillingResourceLimitsItem>,
     pub held_work: Vec<SetUnitCapOutputBillingHeldWorkItem>,
     pub idle_resources: Vec<SetUnitCapOutputBillingIdleResourcesItem>,
     pub entitlements: SetUnitCapOutputBillingEntitlements,
@@ -44738,7 +47506,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -44811,9 +47578,9 @@ pub struct SettleMemoryOutput {
     pub memory_id: String,
     pub r#type: SettleMemoryOutputType,
     pub scope: SettleMemoryOutputScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub trust_level: SettleMemoryOutputTrustLevel,
     pub text: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -45055,7 +47822,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -45128,9 +47894,9 @@ pub struct SettleMemoryReviewOutputMemory {
     pub memory_id: String,
     pub r#type: SettleMemoryReviewOutputMemoryType,
     pub scope: SettleMemoryReviewOutputMemoryScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub trust_level: SettleMemoryReviewOutputMemoryTrustLevel,
     pub text: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -45185,6 +47951,77 @@ pub struct SettleMemoryReviewOutput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct SignDatabaseUploadPartsInputPartsItem {
+    pub part_number: i64,
+    pub sha256: String,
+}
+impl SignDatabaseUploadPartsInputPartsItem {
+    #[must_use]
+    pub fn new(part_number: i64, sha256: impl Into<String>) -> Self {
+        Self {
+            part_number: part_number,
+            sha256: sha256.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SignDatabaseUploadPartsInput {
+    pub project_id: String,
+    pub upload_id: String,
+    pub parts: Vec<SignDatabaseUploadPartsInputPartsItem>,
+}
+impl SignDatabaseUploadPartsInput {
+    #[must_use]
+    pub fn new(
+        project_id: impl Into<String>,
+        upload_id: impl Into<String>,
+        parts: Vec<SignDatabaseUploadPartsInputPartsItem>,
+    ) -> Self {
+        Self {
+            project_id: project_id.into(),
+            upload_id: upload_id.into(),
+            parts: parts,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SignDatabaseUploadPartsOutputPartsItemMethod {
+    #[default]
+    #[serde(rename = "PUT")]
+    PUT,
+}
+impl SignDatabaseUploadPartsOutputPartsItemMethod {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::PUT => "PUT",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SignDatabaseUploadPartsOutputPartsItem {
+    pub part_number: f64,
+    pub size_bytes: f64,
+    pub method: SignDatabaseUploadPartsOutputPartsItemMethod,
+    pub url: String,
+    pub headers: BTreeMap<String, String>,
+    pub expires_at: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SignDatabaseUploadPartsOutput {
+    pub parts: Vec<SignDatabaseUploadPartsOutputPartsItem>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct SignInInput {
     pub email: String,
     pub password: String,
@@ -45232,7 +48069,9 @@ impl SignInOutputSecondFactorRequiredState {
 pub struct SignInOutputSecondFactorRequired {
     pub state: SignInOutputSecondFactorRequiredState,
     pub challenge_token: String,
+    pub challenge_expires_at: String,
     pub known_device_token: String,
+    pub known_device_expires_at: String,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -45256,7 +48095,9 @@ impl SignInOutputSecondFactorSetupRequiredState {
 pub struct SignInOutputSecondFactorSetupRequired {
     pub state: SignInOutputSecondFactorSetupRequiredState,
     pub session_token: String,
+    pub challenge_expires_at: String,
     pub known_device_token: String,
+    pub known_device_expires_at: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -45620,7 +48461,6 @@ crate::response_enum::response_enum! {
         EndUser => "end_user",
         Group => "group",
         EndUserOrganization => "end_user_organization",
-        Company => "company",
         _ => Unknown
     }
 }
@@ -45679,9 +48519,9 @@ crate::response_enum::response_enum! {
 pub struct SortMessageOutputMemoriesItem {
     pub r#type: SortMessageOutputMemoriesItemType,
     pub scope: SortMessageOutputMemoriesItemScope,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub owner_id: Option<String>,
+    pub owner_id: String,
     pub personal: bool,
+    pub importance: f64,
     pub trust_level: SortMessageOutputMemoriesItemTrustLevel,
     pub text: String,
     pub subject: String,
@@ -45699,10 +48539,31 @@ pub struct SortMessageOutputMemoriesItem {
     pub agrees_with: Vec<String>,
 }
 
+crate::response_enum::response_enum! {
+    SortMessageOutputWrittenFactsItemOutcome {
+        Kept => "kept",
+        Repeated => "repeated",
+        Unsupported => "unsupported",
+        LeftOut => "left_out",
+        _ => Unknown
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SortMessageOutputWrittenFactsItem {
+    pub turn: f64,
+    pub text: String,
+    pub subject: String,
+    pub importance: f64,
+    pub outcome: SortMessageOutputWrittenFactsItemOutcome,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct SortMessageOutput {
     pub memories: Vec<SortMessageOutputMemoriesItem>,
+    pub written_facts: Vec<SortMessageOutputWrittenFactsItem>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -46145,6 +49006,30 @@ pub struct SyncSourceOutput {
     pub next_sync_at: Option<String>,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub last_error: Option<SyncSourceOutputLastError>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct TestAuditStreamInput {
+    pub organization_id: String,
+}
+impl TestAuditStreamInput {
+    #[must_use]
+    pub fn new(organization_id: impl Into<String>) -> Self {
+        Self {
+            organization_id: organization_id.into(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct TestAuditStreamOutput {
+    pub delivered: bool,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub status: Option<f64>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub error: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -46963,6 +49848,7 @@ crate::response_enum::response_enum! {
 pub struct UpdateDatabaseOutputCompaction {
     pub state: UpdateDatabaseOutputCompactionState,
     pub started_at: String,
+    pub next_allowed_at: String,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub finished_at: Option<String>,
     pub file_bytes_before: i64,
@@ -47908,10 +50794,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -47968,8 +50856,7 @@ pub struct UpdateKnowledgeBaseOutput {
     pub name: String,
     pub language: String,
     pub chunk_tokens: f64,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub question_log_retention_days: Option<f64>,
+    pub question_log_retention_days: f64,
     pub created_at: String,
     pub created_by: UpdateKnowledgeBaseOutputCreatedBy,
     #[serde(deserialize_with = "crate::serde_fields::required")]
@@ -48432,6 +51319,12 @@ pub struct UpdateMemoryInput {
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::double_option"
+    )]
+    pub what_to_remember: Option<Option<String>>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::serde_fields::present"
     )]
     pub subjects: Option<Vec<UpdateMemoryInputSubjectsItem>>,
@@ -48494,6 +51387,18 @@ pub struct UpdateMemoryInput {
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::serde_fields::present"
     )]
+    pub save_after_quiet_seconds: Option<IntegerOrText>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
+    pub save_after_waiting_messages: Option<IntegerOrText>,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::serde_fields::present"
+    )]
     pub cue_weights: Option<UpdateMemoryInputCueWeights>,
 }
 impl UpdateMemoryInput {
@@ -48509,6 +51414,7 @@ impl UpdateMemoryInput {
             agreeing_authors_for_confirmed: None,
             first_pack_tokens: None,
             recall_fade_days: None,
+            what_to_remember: None,
             subjects: None,
             sources_for_likely: None,
             agent_permissions: None,
@@ -48519,6 +51425,8 @@ impl UpdateMemoryInput {
             recall_log_retention_days: None,
             ready_set_size: None,
             recall_depth: None,
+            save_after_quiet_seconds: None,
+            save_after_waiting_messages: None,
             cue_weights: None,
         }
     }
@@ -48555,6 +51463,11 @@ impl UpdateMemoryInput {
     #[must_use]
     pub fn recall_fade_days(mut self, value: impl Into<NumberOrText>) -> Self {
         self.recall_fade_days = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn what_to_remember(mut self, value: Option<String>) -> Self {
+        self.what_to_remember = Some(value);
         self
     }
     #[must_use]
@@ -48605,6 +51518,16 @@ impl UpdateMemoryInput {
     #[must_use]
     pub fn recall_depth(mut self, value: impl Into<IntegerOrText>) -> Self {
         self.recall_depth = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn save_after_quiet_seconds(mut self, value: impl Into<IntegerOrText>) -> Self {
+        self.save_after_quiet_seconds = Some(value.into());
+        self
+    }
+    #[must_use]
+    pub fn save_after_waiting_messages(mut self, value: impl Into<IntegerOrText>) -> Self {
+        self.save_after_waiting_messages = Some(value.into());
         self
     }
     #[must_use]
@@ -48708,23 +51631,45 @@ pub struct UpdateMemoryOutputSettings {
     pub knowledge_base_choice: UpdateMemoryOutputSettingsKnowledgeBaseChoice,
     #[serde(deserialize_with = "crate::serde_fields::required")]
     pub checked_knowledge_base_ids: Option<Vec<String>>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub what_to_remember: Option<String>,
     pub subjects: Vec<UpdateMemoryOutputSettingsSubjectsItem>,
     pub sources_for_likely: f64,
     pub agent_permissions: UpdateMemoryOutputSettingsAgentPermissions,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub dropped_list_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub replaced_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub message_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub personal_retention_days: Option<f64>,
-    #[serde(deserialize_with = "crate::serde_fields::required")]
-    pub recall_log_retention_days: Option<f64>,
+    pub dropped_list_days: f64,
+    pub replaced_retention_days: f64,
+    pub message_retention_days: f64,
+    pub personal_retention_days: f64,
+    pub recall_log_retention_days: f64,
     pub ready_set_size: f64,
     pub recall_depth: f64,
+    pub save_after_quiet_seconds: f64,
+    pub save_after_waiting_messages: f64,
     pub cue_weights: UpdateMemoryOutputSettingsCueWeights,
     pub recall_checked_memories: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UpdateMemoryOutputSaveLimitsSaveAfterQuietSeconds {
+    pub minimum: f64,
+    pub maximum: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UpdateMemoryOutputSaveLimitsSaveAfterWaitingMessages {
+    pub minimum: f64,
+    pub maximum: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UpdateMemoryOutputSaveLimits {
+    pub save_after_quiet_seconds: UpdateMemoryOutputSaveLimitsSaveAfterQuietSeconds,
+    pub save_after_waiting_messages: UpdateMemoryOutputSaveLimitsSaveAfterWaitingMessages,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub people_saved_after_every_message: Option<f64>,
 }
 
 crate::response_enum::response_enum! {
@@ -48775,10 +51720,12 @@ crate::response_enum::response_enum! {
         SpendBudget => "spend_budget",
         Payment => "payment",
         SandboxAllowance => "sandbox_allowance",
+        ResourceLimit => "resource_limit",
         DatabaseRowsRead => "database_rows_read",
         DatabaseRowsWritten => "database_rows_written",
         DatabaseOpenHours => "database_open_hours",
         DatabaseStorageByteMonths => "database_storage_byte_months",
+        DatabaseRestoreHistoryByteMonths => "database_restore_history_byte_months",
         DatabaseInternetBytes => "database_internet_bytes",
         DatabaseChangeProposals => "database_change_proposals",
         SearchSearches => "search_searches",
@@ -48824,6 +51771,7 @@ pub struct UpdateMemoryOutput {
     pub project_id: String,
     pub language: String,
     pub settings: UpdateMemoryOutputSettings,
+    pub save_limits: UpdateMemoryOutputSaveLimits,
     pub checked_knowledge_bases: UpdateMemoryOutputCheckedKnowledgeBases,
     pub created_at: String,
     pub created_by: UpdateMemoryOutputCreatedBy,
@@ -48837,6 +51785,42 @@ pub struct UpdateMemoryOutput {
     pub billing_hold: Option<UpdateMemoryOutputBillingHold>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idle_pause: Option<UpdateMemoryOutputIdlePause>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UpdateMemoryRulesInput {
+    pub project_id: String,
+    pub memory_id: String,
+    pub end_user_organization_id: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub what_to_remember: Option<String>,
+}
+impl UpdateMemoryRulesInput {
+    #[must_use]
+    pub fn new(
+        project_id: impl Into<String>,
+        memory_id: impl Into<String>,
+        end_user_organization_id: impl Into<String>,
+        what_to_remember: Option<String>,
+    ) -> Self {
+        Self {
+            project_id: project_id.into(),
+            memory_id: memory_id.into(),
+            end_user_organization_id: end_user_organization_id.into(),
+            what_to_remember: what_to_remember,
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct UpdateMemoryRulesOutput {
+    pub end_user_organization_id: String,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub what_to_remember: Option<String>,
+    #[serde(deserialize_with = "crate::serde_fields::required")]
+    pub updated_at: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
