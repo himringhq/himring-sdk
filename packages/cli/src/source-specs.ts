@@ -2,7 +2,7 @@ import type { HimringOperationId } from '@himring/sdk'
 
 export const SOURCE_RESOURCE_DESCRIPTIONS: Readonly<Record<string, string>> = {
   sources:
-    'Connect the systems that feed a knowledge base, such as call platforms, Zendesk, S3 buckets, Slack, Notion, Confluence, and Google Drive, and sign in to them, sync, change, or disconnect them.',
+    'Connect the systems that feed a knowledge base, such as call platforms, Zendesk, S3 buckets, Slack, Notion, Confluence, Google Drive, Gmail, and Google Calendar, and sign in to them, sync, change, or disconnect them.',
   'source-sign-ins': 'Finish the sign-in of a source with the state and the code that the platform returned.',
   'source-items':
     'Send conversations, messages, and records from any system to a push source, and list their receipts.',

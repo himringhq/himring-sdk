@@ -1,10 +1,14 @@
 import type { HimringOperationId } from '@himring/sdk'
+import { AUDIT_EXAMPLES, AUDIT_RESOURCE_DESCRIPTIONS } from './audit-specs.js'
+import { BACKUP_EXAMPLES, BACKUP_RESOURCE_DESCRIPTIONS } from './backup-specs.js'
 import { DATABASE_WORKSPACE_EXAMPLES, DATABASE_WORKSPACE_RESOURCE_DESCRIPTIONS } from './database-workspace-specs.js'
+import { EMAIL_FORWARDING_EXAMPLES, EMAIL_FORWARDING_RESOURCE_DESCRIPTIONS } from './email-forwarding-specs.js'
 import { FLAGGED_QUESTION_EXAMPLES, FLAGGED_QUESTION_RESOURCE_DESCRIPTIONS } from './flagged-question-specs.js'
 import { INDEX_RECORD_EXAMPLES, INDEX_RECORD_RESOURCE_DESCRIPTIONS } from './index-record-specs.js'
 import { KNOWLEDGE_BASE_EXAMPLES, KNOWLEDGE_BASE_RESOURCE_DESCRIPTIONS } from './knowledge-base-specs.js'
 import { MEMORY_REVIEW_EXAMPLES, MEMORY_REVIEW_RESOURCE_DESCRIPTIONS } from './memory-review-specs.js'
 import { MEMORY_EXAMPLES, MEMORY_RESOURCE_DESCRIPTIONS } from './memory-specs.js'
+import { ORGANIZATION_ACCESS_EXAMPLES, ORGANIZATION_ACCESS_RESOURCE_DESCRIPTIONS } from './organization-access-specs.js'
 import { QUESTION_SET_EXAMPLES, QUESTION_SET_RESOURCE_DESCRIPTIONS } from './question-set-specs.js'
 import { SOURCE_EXAMPLES, SOURCE_RESOURCE_DESCRIPTIONS } from './source-specs.js'
 
@@ -14,7 +18,7 @@ export const RESOURCE_DESCRIPTIONS: Readonly<Record<string, string>> = {
   operations: 'List the operations of the Himring API.',
   organizations: 'Create, list, read, rename, and delete the organizations that hold your projects and subscription.',
   billing:
-    'Read the pricing tier and the spend, change the tier, set the spend budget and unit caps, add a payment method, and resume paused Sandbox resources.',
+    'Read the pricing tier, the spend, and the Enterprise contract, change the tier, set the spend budget and unit caps, add a payment method, and resume paused Sandbox resources.',
   'billing-webhooks': 'Send billing alerts to your URL, read or remove that URL, and list the deliveries.',
   'end-user-organizations':
     'Register, list, read, and rename the end-user organizations of a project, and delete one, which erases its end users first.',
@@ -22,12 +26,13 @@ export const RESOURCE_DESCRIPTIONS: Readonly<Record<string, string>> = {
     'Create, list, read, rename, and delete the groups of an end-user organization, and add or remove their end users and child groups.',
   auth: 'Sign up, sign in, set up your second factor, and sign out.',
   projects: 'Create, read, delete, and restore projects.',
-  members: 'List and remove the members of a project.',
   invitations: 'Invite people to a project, and accept invitations.',
-  'api-keys': 'Create, list, and revoke the API keys of a project.',
-  databases: 'Create, read, change, delete, restore, and compact the SQLite databases of a project.',
+  'api-keys': 'Create, list, and revoke the API keys of a project, and read the key that a request uses.',
   migrations: 'List and add the migrations of a database.',
-  indexes: 'Create, read, change, delete, restore, download, and preview searches of the search indexes of a project.',
+  ...BACKUP_RESOURCE_DESCRIPTIONS,
+  ...ORGANIZATION_ACCESS_RESOURCE_DESCRIPTIONS,
+  ...AUDIT_RESOURCE_DESCRIPTIONS,
+  ...EMAIL_FORWARDING_RESOURCE_DESCRIPTIONS,
   ...DATABASE_WORKSPACE_RESOURCE_DESCRIPTIONS,
   ...INDEX_RECORD_RESOURCE_DESCRIPTIONS,
   ...KNOWLEDGE_BASE_RESOURCE_DESCRIPTIONS,
@@ -100,6 +105,10 @@ export const OPERATION_EXAMPLES = {
     'himring api-keys list --search hmr_3f9a --created-from 2026-10-01 --output json',
   ],
   revoke_api_key: [`himring api-keys revoke ${KEY} --yes`, `himring api-keys revoke ${KEY} --dry-run`],
+  get_current_api_key: [
+    'HIMRING_API_KEY="$(cat support-agent.key)" himring api-keys current',
+    'himring api-keys current --output json',
+  ],
   create_database: [
     'himring databases create --name orders',
     'himring databases create --name orders --migrations-file migrations.json',
@@ -136,6 +145,10 @@ export const OPERATION_EXAMPLES = {
   delete_index: [`himring indexes delete ${INDEX} --yes`, `himring indexes delete ${INDEX} --dry-run`],
   restore_index: [`himring indexes restore ${INDEX}`, `himring indexes restore ${INDEX} --output json`],
   download_index: [`himring indexes download ${INDEX}`, `himring indexes download ${INDEX} --out backup.nrsl --force`],
+  ...BACKUP_EXAMPLES,
+  ...ORGANIZATION_ACCESS_EXAMPLES,
+  ...AUDIT_EXAMPLES,
+  ...EMAIL_FORWARDING_EXAMPLES,
   ...DATABASE_WORKSPACE_EXAMPLES,
   ...INDEX_RECORD_EXAMPLES,
   ...KNOWLEDGE_BASE_EXAMPLES,
