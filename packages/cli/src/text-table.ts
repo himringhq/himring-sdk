@@ -1,3 +1,4 @@
+import { FIRST_IMPORT_FIELD, firstImportText } from './first-import-text.js'
 import { KEY_PERMISSION_FIELDS, keyPermissionsText } from './key-permissions-text.js'
 import { cellText, displayWidth, isScalar, type JsonRecord, labelOf, padEnd } from './text-cells.js'
 import { UNREAD_PARTS_FIELD, unreadPartsText } from './unread-parts-text.js'
@@ -51,11 +52,24 @@ const COLUMN_PREFERENCES: Readonly<Record<string, readonly string[]>> = {
   blocks: ['position', 'kind', 'text'],
   questions: ['id', 'asked_at', 'end_user_id', 'question'],
   passages: [],
+  sources: [
+    'id',
+    'name',
+    'kind',
+    'sorting',
+    'status',
+    FIRST_IMPORT_FIELD,
+    'last_synced_at',
+    'next_sync_at',
+    'webhook_url',
+    'created_at',
+  ],
   uploads: ['path', 'outcome', 'size_bytes', 'file_id', 'detail'],
 }
 
 function cellOf(column: string, value: unknown): string {
   if (KEY_PERMISSION_FIELDS.has(column)) return keyPermissionsText(value) ?? cellText(value)
+  if (column === FIRST_IMPORT_FIELD) return firstImportText(value) ?? cellText(value)
   if (column !== UNREAD_PARTS_FIELD) return cellText(value)
   return unreadPartsText(value) ?? cellText(value)
 }
