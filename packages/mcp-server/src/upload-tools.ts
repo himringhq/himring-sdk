@@ -1,5 +1,6 @@
 import { stat } from 'node:fs/promises'
 import { describeError, type FileMetadata, fileKindOf, type HimringClient } from '@himring/sdk'
+import { HIMRING_OPERATION_CATALOGUE } from '@himring/sdk/catalogue'
 import {
   ATTEMPTS_PER_REQUEST,
   type FileRetryNotice,
@@ -110,6 +111,7 @@ function folderSegmentsOf(path: string): string[] {
 }
 
 export function registerUploadTools(server: McpServer, options: UploadToolOptions): void {
+  if (!HIMRING_OPERATION_CATALOGUE.create_upload.mcp) return
   const { client, uploadDirectory } = options
   const logRetry = retryLoggerOf(options.log)
   server.registerTool(
@@ -146,6 +148,7 @@ export function registerUploadTools(server: McpServer, options: UploadToolOption
     },
   )
 
+  if (!HIMRING_OPERATION_CATALOGUE.list_files.mcp) return
   server.registerTool(
     'upload_folder',
     {
