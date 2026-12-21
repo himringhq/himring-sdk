@@ -17,6 +17,14 @@ Set `HIMRING_API_KEY` to the key of a project, and every command sends it. To si
 printf '%s' "$PASSWORD" | himring auth sign-in --email owner@example.com --password-stdin --code 123456
 ```
 
+With a client release that includes device authorization, you can sign in through your browser. This also works when your company signs you in.
+
+```bash
+himring auth sign-in --web
+```
+
+The CLI opens the dashboard and prints a code. Check that the dashboard shows the same code, approve the sign-in there, and the CLI receives the session. On a machine without a browser, add `--no-browser`, then open the printed address on any device where you can sign in to the dashboard.
+
 The CLI keeps the session in `credentials.json` inside `HIMRING_CONFIG_DIR`, or inside `$XDG_CONFIG_HOME/himring` or `~/.config/himring` when that variable is unset. It writes the file readable only by you, and it files each session under the API address that issued it, so it never sends a stored session to another address. `himring auth sign-out` ends the session and removes it from the file.
 
 ## Run a command

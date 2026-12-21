@@ -1,6 +1,6 @@
 # @himring/mcp-server
 
-`@himring/mcp-server` gives an AI agent every operation of the [Himring](https://himring.ai) API as a tool, over the stdio transport of the Model Context Protocol. Your agent can search a knowledge base, send files and folders to it, manage databases and indexes, and read the Memory of a project.
+`@himring/mcp-server` gives an AI agent access to the [Himring](https://himring.ai) API as a tool, over the stdio transport of the Model Context Protocol. Your agent can search a knowledge base, send files and folders to it, manage databases and indexes, and read the Memory of a project.
 
 ```bash
 npm install --global @himring/mcp-server
@@ -38,9 +38,17 @@ The server reads these environment variables when it starts, and it refuses to s
 | `HIMRING_UPLOAD_DIRECTORY`   | The absolute path of the only folder that the file tools read from, by default the folder where the server starts.      |
 | `HIMRING_DOWNLOAD_DIRECTORY` | The absolute path of the only folder that the download tools write into, by default the folder where the server starts. |
 
+## Sign in through a browser
+
+If your organization uses company sign-in, leave `HIMRING_API_KEY` and `HIMRING_SESSION_TOKEN` unset. In a terminal, enter `himring-mcp auth sign-in --web`. Open the address that the terminal prints. Approve access for the MCP server only if the dashboard shows the same code.
+
+Add `"args": ["--web"]` next to `"command": "himring-mcp"` in your MCP client. Use the same API address and configuration directory in both places. The server reads its session from `mcp-credentials.json` in `HIMRING_CONFIG_DIR`, which defaults to `$XDG_CONFIG_HOME/himring` or `~/.config/himring`. Keep that directory outside the folders that the agent can read and write.
+
+To end the session, enter `himring-mcp auth sign-out`. Browser sign-in requires a client release that includes device authorization.
+
 ## The tools
 
-The server offers one tool for each operation in the OpenAPI documents that this repository publishes, under the operation's ID, such as `search_knowledge_base` or `list_databases`. Each tool takes the operation's path parameters, query parameters, and body fields together in their snake_case names, and its description says which credential it needs and which permission an API key needs for it. The server leaves out the sign-in steps, because an agent should never handle a password, and it marks the tools that delete or replace data as destructive.
+The server offers a tool for each operation that the API makes available to agents, under the operation's ID, such as `search_knowledge_base` or `list_databases`. Each tool takes the operation's path parameters, query parameters, and body fields together in their snake_case names, and its description says which credential it needs and which permission an API key needs for it. The server leaves out the sign-in steps, because an agent should never handle a password, and it marks the tools that delete or replace data as destructive.
 
 A list field such as `state` takes an array or the comma-separated text that the API documents, and a number field such as `limit` takes a number or its text. The server checks every argument against the JSON Schema of the operation before it sends a request, and it refuses an argument that breaks the schema without calling the API.
 

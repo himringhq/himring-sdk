@@ -55,6 +55,16 @@
         "default": "./dist/cjs/answers/index.cjs"
       }
     },
+    "./device": {
+      "import": {
+        "types": "./dist/device/index.d.ts",
+        "default": "./dist/device/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/device/index.d.ts",
+        "default": "./dist/cjs/device/index.cjs"
+      }
+    },
     "./folders": {
       "import": {
         "types": "./dist/folders/index.d.ts",
