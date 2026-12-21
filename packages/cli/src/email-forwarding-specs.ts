@@ -1,4 +1,4 @@
-import type { HimringOperationId } from '@himring/sdk'
+import { availableExamples } from './available-examples.js'
 
 export const EMAIL_FORWARDING_RESOURCE_DESCRIPTIONS: Readonly<Record<string, string>> = {
   'forwarding-address':
@@ -12,7 +12,7 @@ export const EMAIL_FORWARDING_RESOURCE_DESCRIPTIONS: Readonly<Record<string, str
 const KB = '--knowledge-base kb_3f9a0c1e2d4b6a8c0e2f4a6b8c0d2e4f'
 const EMAIL = '--email eml_7c9e1a3c5e7a9c1e3a5c7e9a1c3e5a7c9e1a3c5e7a9c1e3a5c7e9a1c3e5a7c9e'
 
-export const EMAIL_FORWARDING_EXAMPLES = {
+export const EMAIL_FORWARDING_EXAMPLES = availableExamples({
   get_forwarding_address: [
     `himring forwarding-address get ${KB}`,
     `himring forwarding-address get ${KB} --output json`,
@@ -47,4 +47,4 @@ export const EMAIL_FORWARDING_EXAMPLES = {
     `himring held-emails accept ${KB} ${EMAIL}`,
     `himring held-emails accept ${KB} ${EMAIL} --output json`,
   ],
-} as const satisfies Partial<Record<HimringOperationId, readonly string[]>>
+})

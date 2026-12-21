@@ -1,4 +1,4 @@
-import type { HimringOperationId } from '@himring/sdk'
+import { availableExamples } from './available-examples.js'
 
 export const BACKUP_RESOURCE_DESCRIPTIONS: Readonly<Record<string, string>> = {
   databases:
@@ -14,7 +14,7 @@ const INDEX = '--index ix_8c4b2a0f1e3d5c7b9a8f6e4d2c0b1a3f'
 const BACKUP = '--backup ix_8c4b2a0f1e3d5c7b9a8f6e4d2c0b1a3f.20261210T030000Z'
 const UPLOAD = '--upload dbu_5b7d9f1a3c5e7b9d1f3a5c7e9b1d3f5a'
 
-export const BACKUP_EXAMPLES = {
+export const BACKUP_EXAMPLES = availableExamples({
   list_database_backups: [
     `himring databases backups ${DATABASE}`,
     `himring databases backups ${DATABASE} --output json`,
@@ -59,4 +59,4 @@ export const BACKUP_EXAMPLES = {
     `himring database-uploads cancel ${UPLOAD} --yes`,
     `himring database-uploads cancel ${UPLOAD} --dry-run`,
   ],
-} as const satisfies Partial<Record<HimringOperationId, readonly string[]>>
+})

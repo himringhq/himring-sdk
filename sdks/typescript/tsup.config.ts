@@ -9,6 +9,7 @@ const sharedOptions: Options = {
     index: 'src/index.ts',
     catalogue: 'src/catalogue.ts',
     'answers/index': 'src/answers/index.ts',
+    'device/index': 'src/device/index.ts',
     'folders/index': 'src/folders/index.ts',
   },
   platform: 'node',

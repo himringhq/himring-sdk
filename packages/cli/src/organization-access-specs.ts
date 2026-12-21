@@ -1,4 +1,4 @@
-import type { HimringOperationId } from '@himring/sdk'
+import { availableExamples } from './available-examples.js'
 
 export const ORGANIZATION_ACCESS_RESOURCE_DESCRIPTIONS: Readonly<Record<string, string>> = {
   members:
@@ -17,7 +17,7 @@ const ROLE = '--custom-role rol_4e6a8c0e2a4c6e8a0c2e4a6c8e0a2c4e'
 const DEFAULT_ROLE = '--default-custom-role rol_4e6a8c0e2a4c6e8a0c2e4a6c8e0a2c4e'
 const GROUP = '--company-directory-group cdg_8a0c2e4a6c8e0a2c4e6a8c0e2a4c6e8a'
 
-export const ORGANIZATION_ACCESS_EXAMPLES = {
+export const ORGANIZATION_ACCESS_EXAMPLES = availableExamples({
   set_organization_member_projects: [
     `echo '["prj_6d2f0c1e9a8b4c7d5e3f2a1b0c9d8e7f"]' | himring members projects ${ORGANIZATION} ${ACCOUNT} --project-ids-file -`,
     `echo 'null' | himring members projects ${ORGANIZATION} ${ACCOUNT} --project-ids-file - --output json`,
@@ -68,6 +68,14 @@ export const ORGANIZATION_ACCESS_EXAMPLES = {
     `himring sign-on connect ${ORGANIZATION} --metadata-xml-file provider-metadata.xml`,
     `himring sign-on connect ${ORGANIZATION} --entry-point https://login.example.com/saml --issuer https://login.example.com --certificate-file provider.pem --default-role viewer`,
   ],
+  add_sign_on_certificate: [
+    `himring sign-on add-certificate ${ORGANIZATION} --certificate-file provider.pem`,
+    `himring sign-on add-certificate ${ORGANIZATION} --certificate-file provider.pem --dry-run`,
+  ],
+  remove_sign_on_certificate: [
+    `himring sign-on remove-certificate ${ORGANIZATION} --sha256-fingerprint "$FINGERPRINT" --dry-run`,
+    `himring sign-on remove-certificate ${ORGANIZATION} --sha256-fingerprint "$FINGERPRINT" --yes`,
+  ],
   disconnect_sign_on: [
     `himring sign-on disconnect ${ORGANIZATION} --yes`,
     `himring sign-on disconnect ${ORGANIZATION} --dry-run`,
@@ -109,4 +117,4 @@ export const ORGANIZATION_ACCESS_EXAMPLES = {
     `himring directory unmatch-group ${ORGANIZATION} ${GROUP} --yes`,
     `himring directory unmatch-group ${ORGANIZATION} ${GROUP} --dry-run`,
   ],
-} as const satisfies Partial<Record<HimringOperationId, readonly string[]>>
+})

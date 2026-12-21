@@ -1,5 +1,6 @@
 import type { HimringOperationId } from '@himring/sdk'
 import { AUDIT_EXAMPLES, AUDIT_RESOURCE_DESCRIPTIONS } from './audit-specs.js'
+import { availableExamples } from './available-examples.js'
 import { BACKUP_EXAMPLES, BACKUP_RESOURCE_DESCRIPTIONS } from './backup-specs.js'
 import { DATABASE_WORKSPACE_EXAMPLES, DATABASE_WORKSPACE_RESOURCE_DESCRIPTIONS } from './database-workspace-specs.js'
 import { EMAIL_FORWARDING_EXAMPLES, EMAIL_FORWARDING_RESOURCE_DESCRIPTIONS } from './email-forwarding-specs.js'
@@ -105,10 +106,12 @@ export const OPERATION_EXAMPLES = {
     'himring api-keys list --search hmr_3f9a --created-from 2026-10-01 --output json',
   ],
   revoke_api_key: [`himring api-keys revoke ${KEY} --yes`, `himring api-keys revoke ${KEY} --dry-run`],
-  get_current_api_key: [
-    'HIMRING_API_KEY="$(cat support-agent.key)" himring api-keys current',
-    'himring api-keys current --output json',
-  ],
+  ...availableExamples({
+    get_current_api_key: [
+      'HIMRING_API_KEY="$(cat support-agent.key)" himring api-keys current',
+      'himring api-keys current --output json',
+    ],
+  }),
   create_database: [
     'himring databases create --name orders',
     'himring databases create --name orders --migrations-file migrations.json',

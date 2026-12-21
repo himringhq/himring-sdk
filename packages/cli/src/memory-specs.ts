@@ -1,4 +1,5 @@
 import type { HimringOperationId } from '@himring/sdk'
+import { availableExamples } from './available-examples.js'
 
 export const MEMORY_RESOURCE_DESCRIPTIONS: Readonly<Record<string, string>> = {
   memory:
@@ -93,18 +94,20 @@ export const MEMORY_EXAMPLES = {
     `himring messages get ${MEMORY} ${SOURCE} --external-id ticket-88-reply-3`,
     `himring messages get ${MEMORY} ${SOURCE} --external-id ticket-88-reply-3 --version 2 --output json`,
   ],
-  save_conversation: [
-    `himring messages save-conversation ${MEMORY} ${SOURCE} --conversation ticket-88`,
-    `himring messages save-conversation ${MEMORY} ${SOURCE} --conversation ticket-88 --output json`,
-  ],
-  get_memory_rules: [
-    `himring memory-rules get ${MEMORY} ${END_USER_ORGANIZATION}`,
-    `himring memory-rules get ${MEMORY} ${END_USER_ORGANIZATION} --output json`,
-  ],
-  update_memory_rules: [
-    `himring memory-rules update ${MEMORY} ${END_USER_ORGANIZATION} --what-to-remember "Remember the delivery depot of each store."`,
-    `himring memory-rules update ${MEMORY} ${END_USER_ORGANIZATION} --what-to-remember-file store-chain-204-rules.txt --output json`,
-  ],
+  ...availableExamples({
+    save_conversation: [
+      `himring messages save-conversation ${MEMORY} ${SOURCE} --conversation ticket-88`,
+      `himring messages save-conversation ${MEMORY} ${SOURCE} --conversation ticket-88 --output json`,
+    ],
+    get_memory_rules: [
+      `himring memory-rules get ${MEMORY} ${END_USER_ORGANIZATION}`,
+      `himring memory-rules get ${MEMORY} ${END_USER_ORGANIZATION} --output json`,
+    ],
+    update_memory_rules: [
+      `himring memory-rules update ${MEMORY} ${END_USER_ORGANIZATION} --what-to-remember "Remember the delivery depot of each store."`,
+      `himring memory-rules update ${MEMORY} ${END_USER_ORGANIZATION} --what-to-remember-file store-chain-204-rules.txt --output json`,
+    ],
+  }),
   export_memories: [
     `himring memories export ${MEMORY} --end-user customer-1042 --out customer-1042-memories.json`,
     `himring memories export ${MEMORY} --after mm_9b1d3f5a7c9e1b3d5f7a9c1e3b5d7f9a --out memories-part-2.json --force`,

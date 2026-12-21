@@ -1,4 +1,4 @@
-import type { HimringOperationId } from '@himring/sdk'
+import { availableExamples } from './available-examples.js'
 
 export const AUDIT_RESOURCE_DESCRIPTIONS: Readonly<Record<string, string>> = {
   audit:
@@ -10,7 +10,7 @@ export const AUDIT_RESOURCE_DESCRIPTIONS: Readonly<Record<string, string>> = {
 
 const ORGANIZATION = '--organization org_1c3e5a7c9e1b3d5f7a9c1e3b5d7f9a1c'
 
-export const AUDIT_EXAMPLES = {
+export const AUDIT_EXAMPLES = availableExamples({
   list_organization_audit_events: [
     `himring audit list ${ORGANIZATION} --outcomes refused,failed`,
     `himring audit list ${ORGANIZATION} --from 2026-12-01T00:00:00.000Z --until 2026-12-08T00:00:00.000Z --limit 100 --output json`,
@@ -48,4 +48,4 @@ export const AUDIT_EXAMPLES = {
     `himring audit-stream test ${ORGANIZATION} --output json`,
   ],
   get_contract: [`himring billing contract ${ORGANIZATION}`, `himring billing contract ${ORGANIZATION} --output json`],
-} as const satisfies Partial<Record<HimringOperationId, readonly string[]>>
+})
