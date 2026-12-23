@@ -163,6 +163,40 @@ pub static OPERATIONS: &[OperationDescription] = &[
         },
     },
     OperationDescription {
+        operation_id: "back_up_database",
+        method: HttpMethod::Post,
+        path: "/v1/projects/{project_id}/databases/{database_id}/backups",
+        path_parameters: &["project_id", "database_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "back_up_index",
+        method: HttpMethod::Post,
+        path: "/v1/projects/{project_id}/indexes/{index_id}/backups",
+        path_parameters: &["project_id", "index_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
         operation_id: "begin_authenticator_replacement",
         method: HttpMethod::Post,
         path: "/v1/account/authenticator",
@@ -204,6 +238,40 @@ pub static OPERATIONS: &[OperationDescription] = &[
         query_parameters: &[],
         body_kind: BodyKind::Json,
         body_fields: &["password"],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "cancel_database_upload",
+        method: HttpMethod::Delete,
+        path: "/v1/projects/{project_id}/database-uploads/{upload_id}",
+        path_parameters: &["project_id", "upload_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "cancel_pricing_tier_change",
+        method: HttpMethod::Delete,
+        path: "/v1/organizations/{organization_id}/billing/tier",
+        path_parameters: &["organization_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
         maximum_body_bytes: None,
         nullable_fields: &[],
         response: ResponseDescription {
@@ -344,6 +412,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
             "bm25",
             "limit",
         ],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "complete_database_upload",
+        method: HttpMethod::Post,
+        path: "/v1/projects/{project_id}/database-uploads/{upload_id}/complete",
+        path_parameters: &["project_id", "upload_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
         maximum_body_bytes: None,
         nullable_fields: &[],
         response: ResponseDescription {
@@ -509,6 +594,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         ],
         maximum_body_bytes: None,
         nullable_fields: &["sql_changed_rows_limit"],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 201,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "create_database_upload",
+        method: HttpMethod::Post,
+        path: "/v1/projects/{project_id}/database-uploads",
+        path_parameters: &["project_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::Json,
+        body_fields: &["name", "size_bytes"],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
         response: ResponseDescription {
             kind: ResponseKind::Json,
             status: 201,
@@ -724,6 +826,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         response: ResponseDescription {
             kind: ResponseKind::Json,
             status: 201,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "delete_account",
+        method: HttpMethod::Post,
+        path: "/v1/account/delete",
+        path_parameters: &[],
+        query_parameters: &[],
+        body_kind: BodyKind::Json,
+        body_fields: &["password", "code"],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
             content_types: &["application/json"],
             file_extension: None,
         },
@@ -1087,6 +1206,7 @@ pub static OPERATIONS: &[OperationDescription] = &[
             "agreeing_authors_for_confirmed",
             "first_pack_tokens",
             "recall_fade_days",
+            "what_to_remember",
             "subjects",
             "sources_for_likely",
             "agent_permissions",
@@ -1097,6 +1217,8 @@ pub static OPERATIONS: &[OperationDescription] = &[
             "recall_log_retention_days",
             "ready_set_size",
             "recall_depth",
+            "save_after_quiet_seconds",
+            "save_after_waiting_messages",
             "cue_weights",
         ],
         maximum_body_bytes: None,
@@ -1106,6 +1228,7 @@ pub static OPERATIONS: &[OperationDescription] = &[
             "personal_retention_days",
             "recall_log_retention_days",
             "replaced_retention_days",
+            "what_to_remember",
         ],
         response: ResponseDescription {
             kind: ResponseKind::Json,
@@ -1163,6 +1286,30 @@ pub static OPERATIONS: &[OperationDescription] = &[
             status: 200,
             content_types: &["application/json"],
             file_extension: Some(".json"),
+        },
+    },
+    OperationDescription {
+        operation_id: "export_organization_audit_events",
+        method: HttpMethod::Get,
+        path: "/v1/organizations/{organization_id}/audit-events/export",
+        path_parameters: &["organization_id"],
+        query_parameters: &[
+            "actions",
+            "outcomes",
+            "actor_id",
+            "project_id",
+            "from",
+            "until",
+        ],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Download,
+            status: 200,
+            content_types: &["text/csv"],
+            file_extension: Some(".csv"),
         },
     },
     OperationDescription {
@@ -1251,6 +1398,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         },
     },
     OperationDescription {
+        operation_id: "get_audit_stream",
+        method: HttpMethod::Get,
+        path: "/v1/organizations/{organization_id}/audit-stream",
+        path_parameters: &["organization_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
         operation_id: "get_billing",
         method: HttpMethod::Get,
         path: "/v1/organizations/{organization_id}/billing",
@@ -1319,9 +1483,43 @@ pub static OPERATIONS: &[OperationDescription] = &[
         },
     },
     OperationDescription {
+        operation_id: "get_current_api_key",
+        method: HttpMethod::Get,
+        path: "/v1/api-key",
+        path_parameters: &[],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
         operation_id: "get_database",
         method: HttpMethod::Get,
         path: "/v1/projects/{project_id}/databases/{database_id}",
+        path_parameters: &["project_id", "database_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "get_database_restore",
+        method: HttpMethod::Get,
+        path: "/v1/projects/{project_id}/databases/{database_id}/restore",
         path_parameters: &["project_id", "database_id"],
         query_parameters: &[],
         body_kind: BodyKind::None,
@@ -1341,6 +1539,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         path: "/v1/projects/{project_id}/databases/{database_id}/sync/access",
         path_parameters: &["project_id", "database_id"],
         query_parameters: &["end_user_id", "end_user_organization_id"],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "get_database_upload",
+        method: HttpMethod::Get,
+        path: "/v1/projects/{project_id}/database-uploads/{upload_id}",
+        path_parameters: &["project_id", "upload_id"],
+        query_parameters: &[],
         body_kind: BodyKind::None,
         body_fields: &[],
         maximum_body_bytes: None,
@@ -1494,6 +1709,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         },
     },
     OperationDescription {
+        operation_id: "get_index_backup_activity",
+        method: HttpMethod::Get,
+        path: "/v1/projects/{project_id}/indexes/{index_id}/backups/activity",
+        path_parameters: &["project_id", "index_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
         operation_id: "get_index_record",
         method: HttpMethod::Get,
         path: "/v1/projects/{project_id}/indexes/{index_id}/records/{record_id}",
@@ -1574,7 +1806,25 @@ pub static OPERATIONS: &[OperationDescription] = &[
             "group_id",
             "agent_id",
             "as_of",
+            "minimum_importance",
         ],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "get_memory_rules",
+        method: HttpMethod::Get,
+        path: "/v1/projects/{project_id}/memory/{memory_id}/rules/{end_user_organization_id}",
+        path_parameters: &["project_id", "memory_id", "end_user_organization_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
         maximum_body_bytes: None,
         nullable_fields: &[],
         response: ResponseDescription {
@@ -1656,6 +1906,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         operation_id: "get_organization",
         method: HttpMethod::Get,
         path: "/v1/organizations/{organization_id}",
+        path_parameters: &["organization_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "get_organization_audit_settings",
+        method: HttpMethod::Get,
+        path: "/v1/organizations/{organization_id}/audit-settings",
         path_parameters: &["organization_id"],
         query_parameters: &[],
         body_kind: BodyKind::None,
@@ -1931,12 +2198,29 @@ pub static OPERATIONS: &[OperationDescription] = &[
         path_parameters: &["organization_id"],
         query_parameters: &[],
         body_kind: BodyKind::Json,
-        body_fields: &["email", "role"],
+        body_fields: &["email", "role", "project_ids"],
+        maximum_body_bytes: None,
+        nullable_fields: &["project_ids"],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 201,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "list_account_security_events",
+        method: HttpMethod::Get,
+        path: "/v1/account/security-events",
+        path_parameters: &[],
+        query_parameters: &["cursor", "limit"],
+        body_kind: BodyKind::None,
+        body_fields: &[],
         maximum_body_bytes: None,
         nullable_fields: &[],
         response: ResponseDescription {
             kind: ResponseKind::Json,
-            status: 201,
+            status: 200,
             content_types: &["application/json"],
             file_extension: None,
         },
@@ -2036,6 +2320,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         },
     },
     OperationDescription {
+        operation_id: "list_database_backups",
+        method: HttpMethod::Get,
+        path: "/v1/projects/{project_id}/databases/{database_id}/backups",
+        path_parameters: &["project_id", "database_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
         operation_id: "list_database_migrations",
         method: HttpMethod::Get,
         path: "/v1/projects/{project_id}/databases/{database_id}/migrations",
@@ -2057,6 +2358,40 @@ pub static OPERATIONS: &[OperationDescription] = &[
         method: HttpMethod::Get,
         path: "/v1/projects/{project_id}/databases/{database_id}/tables",
         path_parameters: &["project_id", "database_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "list_database_upload_parts",
+        method: HttpMethod::Get,
+        path: "/v1/projects/{project_id}/database-uploads/{upload_id}/parts",
+        path_parameters: &["project_id", "upload_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "list_database_uploads",
+        method: HttpMethod::Get,
+        path: "/v1/projects/{project_id}/database-uploads",
+        path_parameters: &["project_id"],
         query_parameters: &[],
         body_kind: BodyKind::None,
         body_fields: &[],
@@ -2300,6 +2635,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         },
     },
     OperationDescription {
+        operation_id: "list_index_backups",
+        method: HttpMethod::Get,
+        path: "/v1/projects/{project_id}/indexes/{index_id}/backups",
+        path_parameters: &["project_id", "index_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
         operation_id: "list_index_records",
         method: HttpMethod::Get,
         path: "/v1/projects/{project_id}/indexes/{index_id}/records",
@@ -2455,6 +2807,7 @@ pub static OPERATIONS: &[OperationDescription] = &[
             "type",
             "trust_level",
             "plan_state",
+            "minimum_importance",
             "include_replaced",
             "forgotten",
             "limit",
@@ -2637,6 +2990,32 @@ pub static OPERATIONS: &[OperationDescription] = &[
         path: "/v1/operations",
         path_parameters: &[],
         query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "list_organization_audit_events",
+        method: HttpMethod::Get,
+        path: "/v1/organizations/{organization_id}/audit-events",
+        path_parameters: &["organization_id"],
+        query_parameters: &[
+            "actions",
+            "outcomes",
+            "actor_id",
+            "project_id",
+            "from",
+            "until",
+            "cursor",
+            "limit",
+        ],
         body_kind: BodyKind::None,
         body_fields: &[],
         maximum_body_bytes: None,
@@ -3114,6 +3493,7 @@ pub static OPERATIONS: &[OperationDescription] = &[
             "group_id",
             "agent_id",
             "as_of",
+            "minimum_importance",
             "type",
             "limit",
             "trial",
@@ -3200,6 +3580,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         method: HttpMethod::Delete,
         path: "/v1/account/photo",
         path_parameters: &[],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "remove_audit_stream",
+        method: HttpMethod::Delete,
+        path: "/v1/organizations/{organization_id}/audit-stream",
+        path_parameters: &["organization_id"],
         query_parameters: &[],
         body_kind: BodyKind::None,
         body_fields: &[],
@@ -3400,6 +3797,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         },
     },
     OperationDescription {
+        operation_id: "restore_database_to_moment",
+        method: HttpMethod::Post,
+        path: "/v1/projects/{project_id}/databases/{database_id}/restores",
+        path_parameters: &["project_id", "database_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::Json,
+        body_fields: &["moment", "name"],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
         operation_id: "restore_file",
         method: HttpMethod::Post,
         path: "/v1/projects/{project_id}/knowledge-bases/{knowledge_base_id}/files/{file_id}/restore",
@@ -3421,6 +3835,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         method: HttpMethod::Post,
         path: "/v1/projects/{project_id}/indexes/{index_id}/restore",
         path_parameters: &["project_id", "index_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "restore_index_from_backup",
+        method: HttpMethod::Post,
+        path: "/v1/projects/{project_id}/indexes/{index_id}/backups/{backup_id}/restore",
+        path_parameters: &["project_id", "index_id", "backup_id"],
         query_parameters: &[],
         body_kind: BodyKind::None,
         body_fields: &[],
@@ -3638,6 +4069,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         },
     },
     OperationDescription {
+        operation_id: "save_conversation",
+        method: HttpMethod::Post,
+        path: "/v1/projects/{project_id}/memory/{memory_id}/sources/{source_id}/save-conversation",
+        path_parameters: &["project_id", "memory_id", "source_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::Json,
+        body_fields: &["conversation_id"],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
         operation_id: "save_index_record",
         method: HttpMethod::Post,
         path: "/v1/projects/{project_id}/indexes/{index_id}/records/{record_id}",
@@ -3770,6 +4218,7 @@ pub static OPERATIONS: &[OperationDescription] = &[
             "end_user_id",
             "call_id",
             "with_memories",
+            "minimum_importance",
             "end_user_organization_id",
             "group_id",
             "agent_id",
@@ -3813,6 +4262,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         response: ResponseDescription {
             kind: ResponseKind::Json,
             status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "set_audit_stream",
+        method: HttpMethod::Post,
+        path: "/v1/organizations/{organization_id}/audit-stream",
+        path_parameters: &["organization_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::Json,
+        body_fields: &["destination"],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 201,
             content_types: &["application/json"],
             file_extension: None,
         },
@@ -3964,6 +4430,40 @@ pub static OPERATIONS: &[OperationDescription] = &[
         },
     },
     OperationDescription {
+        operation_id: "set_organization_audit_settings",
+        method: HttpMethod::Post,
+        path: "/v1/organizations/{organization_id}/audit-settings",
+        path_parameters: &["organization_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::Json,
+        body_fields: &["visible_days"],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "set_organization_member_projects",
+        method: HttpMethod::Post,
+        path: "/v1/organizations/{organization_id}/members/{account_id}/projects",
+        path_parameters: &["organization_id", "account_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::Json,
+        body_fields: &["project_ids"],
+        maximum_body_bytes: None,
+        nullable_fields: &["project_ids"],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
         operation_id: "set_organization_member_role",
         method: HttpMethod::Post,
         path: "/v1/organizations/{organization_id}/members/{account_id}/role",
@@ -4103,6 +4603,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         query_parameters: &[],
         body_kind: BodyKind::Json,
         body_fields: &["trust_level", "type", "scope", "owner_id"],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "sign_database_upload_parts",
+        method: HttpMethod::Post,
+        path: "/v1/projects/{project_id}/database-uploads/{upload_id}/parts",
+        path_parameters: &["project_id", "upload_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::Json,
+        body_fields: &["parts"],
         maximum_body_bytes: None,
         nullable_fields: &[],
         response: ResponseDescription {
@@ -4328,6 +4845,23 @@ pub static OPERATIONS: &[OperationDescription] = &[
         },
     },
     OperationDescription {
+        operation_id: "test_audit_stream",
+        method: HttpMethod::Post,
+        path: "/v1/organizations/{organization_id}/audit-stream/test",
+        path_parameters: &["organization_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::None,
+        body_fields: &[],
+        maximum_body_bytes: None,
+        nullable_fields: &[],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
         operation_id: "try_corrections",
         method: HttpMethod::Post,
         path: "/v1/projects/{project_id}/knowledge-bases/{knowledge_base_id}/corrections/try",
@@ -4490,6 +5024,7 @@ pub static OPERATIONS: &[OperationDescription] = &[
             "agreeing_authors_for_confirmed",
             "first_pack_tokens",
             "recall_fade_days",
+            "what_to_remember",
             "subjects",
             "sources_for_likely",
             "agent_permissions",
@@ -4500,6 +5035,8 @@ pub static OPERATIONS: &[OperationDescription] = &[
             "recall_log_retention_days",
             "ready_set_size",
             "recall_depth",
+            "save_after_quiet_seconds",
+            "save_after_waiting_messages",
             "cue_weights",
         ],
         maximum_body_bytes: None,
@@ -4509,7 +5046,25 @@ pub static OPERATIONS: &[OperationDescription] = &[
             "personal_retention_days",
             "recall_log_retention_days",
             "replaced_retention_days",
+            "what_to_remember",
         ],
+        response: ResponseDescription {
+            kind: ResponseKind::Json,
+            status: 200,
+            content_types: &["application/json"],
+            file_extension: None,
+        },
+    },
+    OperationDescription {
+        operation_id: "update_memory_rules",
+        method: HttpMethod::Post,
+        path: "/v1/projects/{project_id}/memory/{memory_id}/rules/{end_user_organization_id}",
+        path_parameters: &["project_id", "memory_id", "end_user_organization_id"],
+        query_parameters: &[],
+        body_kind: BodyKind::Json,
+        body_fields: &["what_to_remember"],
+        maximum_body_bytes: None,
+        nullable_fields: &["what_to_remember"],
         response: ResponseDescription {
             kind: ResponseKind::Json,
             status: 200,
@@ -4651,6 +5206,16 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("api_key_expired", 401),
     ("api_key_not_found", 404),
     ("api_key_permission_missing", 403),
+    ("api_key_required", 403),
+    ("audit_cursor_invalid", 400),
+    ("audit_log_not_in_plan", 403),
+    ("audit_setting_not_in_plan", 403),
+    ("audit_stream_destination_refused", 400),
+    ("audit_stream_not_in_plan", 403),
+    ("audit_stream_not_set", 404),
+    ("backup_needs_paid_tier", 403),
+    ("backup_running", 409),
+    ("backup_too_soon", 429),
     ("billing_provider_unavailable", 503),
     ("billing_unavailable", 503),
     ("billing_webhook_not_set", 404),
@@ -4687,12 +5252,16 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("database_access_denied", 403),
     ("database_assistant_declined", 422),
     ("database_assistant_unavailable", 503),
+    ("database_build_failed", 500),
     ("database_change_too_large", 422),
     ("database_changed_since_proposal", 409),
     ("database_compaction_disk_short", 503),
     ("database_compaction_too_soon", 429),
     ("database_confirmation_invalid", 409),
     ("database_deleted", 409),
+    ("database_file_invalid", 422),
+    ("database_file_refused", 422),
+    ("database_file_too_large", 413),
     ("database_key_unavailable", 503),
     ("database_migration_conflict", 409),
     ("database_migration_failed", 422),
@@ -4701,6 +5270,7 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("database_name_taken", 409),
     ("database_not_found", 404),
     ("database_query_timed_out", 422),
+    ("database_restore_failed", 500),
     ("database_result_too_large", 422),
     ("database_schema_change_needs_migration", 422),
     ("database_schema_changed", 409),
@@ -4708,6 +5278,12 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("database_size_limit_reached", 403),
     ("database_sql_failed", 400),
     ("database_sql_refused", 403),
+    ("database_upload_cancelled", 409),
+    ("database_upload_closed", 409),
+    ("database_upload_expired", 409),
+    ("database_upload_incomplete", 409),
+    ("database_upload_not_found", 404),
+    ("database_upload_part_out_of_range", 400),
     ("database_workspace_busy", 429),
     ("database_write_timed_out", 422),
     ("database_writes_busy", 503),
@@ -4719,7 +5295,10 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("email_confirmation_expired", 410),
     ("email_disposable", 422),
     ("email_not_confirmed", 403),
+    ("email_not_found", 404),
+    ("email_template_refused", 422),
     ("email_unavailable", 409),
+    ("embedding_model_without_host", 422),
     ("embedding_unavailable", 503),
     ("end_user_group_not_found", 404),
     ("end_user_not_found", 404),
@@ -4741,6 +5320,8 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("flagged_question_saved", 409),
     ("handler_timeout", 503),
     ("idle_resource_not_found", 404),
+    ("index_backup_not_found", 404),
+    ("index_backup_schema_mismatch", 409),
     ("index_config_invalid", 422),
     ("index_cursor_invalid", 400),
     ("index_deleted", 409),
@@ -4789,6 +5370,7 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("memory_not_found", 404),
     ("memory_not_personal", 409),
     ("memory_not_ready", 409),
+    ("memory_owner_missing", 422),
     ("memory_owner_scope_missing", 422),
     ("memory_replaced", 409),
     ("memory_review_not_found", 404),
@@ -4796,6 +5378,9 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("memory_saved_question_not_found", 404),
     ("memory_saved_questions_over_limit", 422),
     ("memory_scope_invalid", 422),
+    ("memory_source_owner_fixed", 409),
+    ("memory_source_owner_missing", 422),
+    ("memory_source_owner_not_offered", 422),
     ("memory_tuning_has_no_new_input", 409),
     ("memory_webhook_not_set", 404),
     ("memory_webhook_url_refused", 422),
@@ -4809,6 +5394,7 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("not_found", 404),
     ("organization_deleted", 409),
     ("organization_not_found", 404),
+    ("owners_reach_every_project", 409),
     ("paid_tier_required", 409),
     ("passage_already_confirmed", 409),
     ("passage_choice_invalid", 422),
@@ -4824,9 +5410,11 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("photo_invalid", 400),
     ("pricing_tier_change_in_progress", 409),
     ("pricing_tier_change_needs_payment", 409),
+    ("pricing_tier_set_by_contract", 409),
     ("project_deleted", 409),
     ("project_key_changed", 409),
     ("project_key_rotating", 409),
+    ("project_limits_need_team", 409),
     ("project_not_found", 404),
     ("purge_not_due", 409),
     ("question_already_saved", 409),
@@ -4839,6 +5427,10 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("recall_reader_missing", 422),
     ("record_fixed", 409),
     ("region_not_in_tier", 403),
+    ("resource_limit_above_maximum", 422),
+    ("resource_limit_changed", 409),
+    ("resource_limit_override_not_found", 404),
+    ("restore_moment_outside_window", 422),
     ("sandbox_allowances_exceeded", 409),
     ("saved_queries_full", 409),
     ("saved_query_not_found", 404),
@@ -4853,6 +5445,7 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("second_factor_setup_required", 403),
     ("session_required", 403),
     ("sign_in_failed", 401),
+    ("sole_owner_of_shared_organization", 409),
     ("sorting_not_offered", 422),
     ("sorting_unavailable", 503),
     ("source_changed", 409),
@@ -4918,6 +5511,7 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
     ("uploads_busy", 429),
     ("usage_log_unavailable", 503),
     ("validation_failed", 400),
+    ("viewer_read_only", 403),
     ("webhook_not_expected", 404),
     ("webhook_not_understood", 422),
     ("webhook_signature_invalid", 401),
@@ -4928,7 +5522,7 @@ pub const ERROR_STATUSES: &[(&str, u16)] = &[
 pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     (
         "account_already_decided",
-        "An operator has already decided this account the other way, and Himring keeps that first decision. Leave the account as it is; an engineer whom an operator rejected can sign up again with another email address.",
+        "An operator already made the opposite decision, so Himring can't change it. If an operator rejected the request, the engineer can sign up again with a different email address.",
     ),
     (
         "account_change_invalid",
@@ -4936,7 +5530,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "account_email_failed",
-        "Himring could not send both confirmation codes. Start the email change again.",
+        "Himring couldn't send both confirmation codes. Start the email change again.",
     ),
     (
         "account_identity_fixed",
@@ -4952,27 +5546,27 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "account_pending_approval",
-        "Your account is waiting for approval. Himring lets you in once an operator approves it.",
+        "You can create organizations once a Himring operator approves your request.",
     ),
     (
         "account_rejected",
-        "An operator rejected your account. Contact Himring if you think that this is a mistake.",
+        "A Himring operator rejected your request to create organizations. Contact Himring if you think this was a mistake.",
     ),
     (
         "allowance_reached",
-        "This work would take the pricing tier past one of its allowances. The details name the allowance and the pricing tier that has a higher limit.",
+        "Himring can't complete this request within the organization's resource limits. Check get_billing for the limits.",
     ),
     (
         "already_a_member",
-        "This person is already a member of the project. Open the project from their list of projects.",
+        "This person already belongs to the organization. They can open it from their list of organizations.",
     ),
     (
         "annual_billing_not_in_tier",
-        "Pro and Team can be paid annually. Choose billing_interval month for Sandbox and Enterprise.",
+        "You can pay annually on Pro and Team. For Sandbox and Enterprise, set billing_interval to month.",
     ),
     (
         "answer_log_invalid",
-        "Himring could not read the log of answers. The place where reading failed is in details. Correct it, then send it again.",
+        "Himring couldn't process the answer log. Check details for the location of the error, then correct the log and send it again.",
     ),
     (
         "api_key_already_revoked",
@@ -4980,7 +5574,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "api_key_expired",
-        "The API key passed its expiry date. Create a new API key in Himring, or ask a member of the project for one.",
+        "This API key has expired. Create a new key in Himring or ask a project member for one.",
     ),
     (
         "api_key_not_found",
@@ -4988,19 +5582,59 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "api_key_permission_missing",
-        "The permissions of this API key leave out what this request needs. The missing permission is in missing_permission. Ask a member of the project to give the key that permission, or use another key.",
+        "This API key lacks a required permission. Check missing_permission for the permission to request from a project member, or use another key.",
+    ),
+    (
+        "api_key_required",
+        "Send a project API key as the bearer token, because Himring identifies the project of this request from the key.",
+    ),
+    (
+        "audit_cursor_invalid",
+        "Use the exact cursor from the previous page and keep the same filters.",
+    ),
+    (
+        "audit_log_not_in_plan",
+        "Move this organization to Team or Enterprise to read its audit log.",
+    ),
+    (
+        "audit_setting_not_in_plan",
+        "Move this organization to Enterprise to choose how long its audit log stays visible.",
+    ),
+    (
+        "audit_stream_destination_refused",
+        "Use a public HTTPS address for your endpoint or bucket. Himring rejects HTTP addresses and addresses that resolve to private, local, or reserved networks.",
+    ),
+    (
+        "audit_stream_not_in_plan",
+        "Move this organization to Enterprise to stream audit events to your endpoint or bucket.",
+    ),
+    (
+        "audit_stream_not_set",
+        "This organization has no audit stream destination. Use set_audit_stream to add one.",
+    ),
+    (
+        "backup_needs_paid_tier",
+        "Move the organization to Pro, Team, or Enterprise to back up and restore data. On Sandbox, Himring keeps one backup for recovery after a machine failure.",
+    ),
+    (
+        "backup_running",
+        "A backup or a restore of this resource is in progress. Wait until it finishes, then try again.",
+    ),
+    (
+        "backup_too_soon",
+        "Wait before you request another backup of this resource. Check details for the next available time or Retry-After for the number of seconds to wait.",
     ),
     (
         "billing_provider_unavailable",
-        "Himring could not reach the billing provider. Try again after 10 seconds.",
+        "Himring couldn't reach the billing provider. Try again after 10 seconds.",
     ),
     (
         "billing_unavailable",
-        "Himring could not read the spend counter, so it refused the paid work. Try again after 2 seconds.",
+        "Himring couldn't check your spending, so it refused this request. Try again after 2 seconds.",
     ),
     (
         "billing_webhook_not_set",
-        "The organization sends its billing alerts to no webhook. Set one with set_billing_webhook.",
+        "This organization has no webhook for billing alerts. Use set_billing_webhook to add one.",
     ),
     (
         "billing_webhook_refused",
@@ -5008,7 +5642,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "billing_webhook_url_refused",
-        "Himring sends webhooks to public https addresses alone, and this URL leads to a private, local, or reserved one, or uses http. Send the public https URL of your endpoint.",
+        "Use a public HTTPS URL for the billing webhook. Himring rejects HTTP URLs and URLs that resolve to private, local, or reserved networks.",
     ),
     (
         "cell_mismatch",
@@ -5016,43 +5650,43 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "cell_unavailable",
-        "The database server or the search server of this region did not answer. Try again after 10 seconds.",
+        "Himring could not confirm the result from the database or search server. Retry a read after 10 seconds. A write can finish later, so repeating it can create a duplicate.",
     ),
     (
         "challenge_invalid",
-        "The sign-in challenge is unknown or expired. Sign in with your password again.",
+        "Sign in with your password again because the sign-in challenge is invalid or has expired.",
     ),
     (
         "change_proposal_too_large_for_tier",
-        "Sandbox writes a change proposal from one model try of a limited size, and this schema and request are larger. Move to Pro with change_pricing_tier to propose changes to larger schemas.",
+        "The schema and request together exceed the size limit for a single change proposal on Sandbox. Use change_pricing_tier to move to Pro for larger schemas.",
     ),
     (
         "checked_knowledge_bases_over_limit",
-        "A Memory checks at most 10 knowledge bases while it sorts. Shorten checked_knowledge_base_ids to the ones whose files matter most.",
+        "Himring checks up to 10 knowledge bases during sorting. Keep only the most relevant IDs in checked_knowledge_base_ids.",
     ),
     (
         "checkout_in_progress",
-        "A payment for this organization is still going through at the billing provider. Wait until the billing page shows the new plan, then change the pricing tier.",
+        "The billing provider is processing a payment for this organization. Wait until the billing page shows the new pricing tier before you change it again.",
     ),
     (
         "column_change_invalid",
-        "The changes contradict each other or the table, such as two changes to one column. The contradiction is in details. Correct the changes and send them again.",
+        "Check details for conflicting changes, such as two changes to the same column. Resolve the conflict and try again.",
     ),
     (
         "column_change_refused",
-        "The change would lose data or break an index, view, trigger, constraint, or key that uses the column. That object is in details. Change or remove that object first, or write the migration yourself.",
+        "This change can cause data loss or break an index, view, trigger, constraint, or key that uses the column. Change or remove the object in details first, or write a migration.",
     ),
     (
         "column_change_rows_fail",
-        "Some rows hold values that the changed column refuses, such as NULL in a column that becomes NOT NULL. The count of those rows is in details. Correct those rows, then make the change again.",
+        "Some rows violate the new column rules. For example, a row may contain NULL in a column that requires NOT NULL. Check details for the number of affected rows. Correct those rows and try again.",
     ),
     (
         "column_name_taken",
-        "Another column of the table already has the name, and SQLite compares column names without regard to letter case. Choose another name.",
+        "Another column already has this name. Choose a different name because SQLite ignores capitalization in column names.",
     ),
     (
         "column_not_found",
-        "The table has no column with a name that the request gives. The missing name is in details. Read the columns with list_database_tables.",
+        "Check details for the missing column name. Use list_database_tables to find the current columns.",
     ),
     (
         "confirmation_email_failed",
@@ -5060,7 +5694,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "control_database_unavailable",
-        "The API could not reach its control database. Try again after 10 seconds.",
+        "The API could not confirm the result from its control database. Retry a read after 10 seconds. Check whether a write took effect before you repeat it.",
     ),
     (
         "correction_decided",
@@ -5068,11 +5702,11 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "correction_kinds_clash",
-        "A pass builds at most two second indexes, so send at most two corrections that change the index, each of a different kind. Try the others in a later pass.",
+        "Send at most two corrections that change the index per pass. Choose a different kind for each correction because Himring can build only two additional indexes per pass.",
     ),
     (
         "correction_lowers_held_back",
-        "The correction broke held-back questions or moved their passages further from first, so Himring refuses to promote it. Discard it.",
+        "Discard this correction. Himring can't promote it because it lowered the score or the mean reciprocal rank on held-back questions.",
     ),
     (
         "correction_not_found",
@@ -5080,7 +5714,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "correction_not_tried",
-        "Himring promotes a correction only after it has tried it. Try the correction first.",
+        "Try the correction before you promote it.",
     ),
     (
         "correction_pass_not_found",
@@ -5092,11 +5726,11 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "correction_passes_exhausted",
-        "The project has used every correction pass that it gets today. Try again after midnight UTC.",
+        "This project has reached its daily limit for correction passes. Try again after midnight UTC.",
     ),
     (
         "correction_settings_moved",
-        "The search settings changed after Himring tried this correction, so its score no longer holds. Try the correction again.",
+        "The search settings changed after Himring tested the correction. Try the correction again to calculate a new score.",
     ),
     (
         "credential_invalid",
@@ -5116,51 +5750,67 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "customer_key_refused",
-        "AWS KMS refused to let Himring use this key, and details names the AWS error. Check that the key is a symmetric encryption key, that it is enabled, and that its key policy grants Himring kms:Encrypt, kms:Decrypt, and kms:DescribeKey for the encryption context of this project.",
+        "AWS KMS denied Himring access to this key. Check details for the AWS error. Verify that the symmetric encryption key is active and that its policy grants Himring kms:Encrypt, kms:Decrypt, and kms:DescribeKey for this project's encryption context.",
     ),
     (
         "customer_key_unavailable",
-        "The AWS KMS key of this project is disabled, deleted, or no longer grants Himring access, so Himring keeps the databases of the project closed. Restore the access of Himring to the key.",
+        "Himring keeps this project's databases closed because the AWS KMS key is inactive, missing, or inaccessible. Restore Himring's access to the key.",
     ),
     (
         "database_access_denied",
-        "Your role in the project does not allow this kind of database work. The access that the work needs is in details. Ask an owner of the project.",
+        "Ask a project owner for the access that this operation requires. Check details for the required permission.",
     ),
     (
         "database_assistant_declined",
-        "The assistant could not write a migration that passes the checks of Himring for this request. The reason is in details. Rephrase the request, or write the migration yourself.",
+        "The assistant couldn't write a migration that passed Himring's checks. Check details for the reason. Rephrase your request or write the migration yourself.",
     ),
     (
         "database_assistant_unavailable",
-        "The assistant that writes migrations did not answer, and Himring charged nothing. Try again after 10 seconds.",
+        "The migration assistant didn't respond, so Himring didn't charge you. Try again after 10 seconds.",
+    ),
+    (
+        "database_build_failed",
+        "Himring deleted the file after several tries to create the database failed. Upload the file again. If the problem persists, contact support.",
     ),
     (
         "database_change_too_large",
-        "The SQL changes more rows than the sql_changed_rows_limit of the database, so Himring changed nothing. The numbers are in details. Split it into smaller changes, or raise or remove the limit with update_database.",
+        "Himring made no changes because the SQL exceeds sql_changed_rows_limit. Check details for the row counts. Split the changes into smaller groups or use update_database to raise or remove the limit.",
     ),
     (
         "database_changed_since_proposal",
-        "Another migration reached the database after you read the expected_migration_version that this migration sent, so Himring left the database alone. Read the schema again, check that the migration fits it, and send the migration again with the new migration_version, or ask propose_database_change again for a proposed change.",
+        "Another migration changed the database, so expected_migration_version no longer matches. Check the current schema before you resubmit the migration with the new migration_version. You can also request a new proposal with propose_database_change.",
     ),
     (
         "database_compaction_disk_short",
-        "The disk of the database server lacks the free space that a compaction needs, which is twice the size of the database file, so Himring did not start it. Report the code to Himring, because only Himring can free space on that disk.",
+        "The server needs twice the database file size in free disk space to start compaction. Report this error code to Himring because only Himring can free space on the server.",
     ),
     (
         "database_compaction_too_soon",
-        "A compaction of this database is running or started less than an hour ago, and Himring runs one compaction for each database in an hour. Read the compaction field of the database to see when the last one started, and send the request again an hour after that.",
+        "Himring is compacting this database or started a compaction less than an hour ago. Check compaction for the start time. Try again once the compaction finishes and an hour has passed since it started.",
     ),
     (
         "database_confirmation_invalid",
-        "The confirmation token expired or was used, or the SQL, schema, or number of changed rows differs from the preview. Run the SQL again without a token for a new count and confirmation.",
+        "The confirmation token expired or someone used it, or the SQL, schema, or row count differs from the preview. Submit the SQL without a token to get a new count and confirmation.",
     ),
     (
         "database_deleted",
         "The database is deleted. Restore it first.",
     ),
     (
+        "database_file_invalid",
+        "Himring couldn't create a database because the file is invalid or damaged. Close all programs that write to the file. Check the file with PRAGMA wal_checkpoint(TRUNCATE) and PRAGMA integrity_check before you upload it again.",
+    ),
+    (
+        "database_file_refused",
+        "Himring couldn't create the database because it doesn't support part of the schema. Check details for the reason. Update the schema and upload the file again.",
+    ),
+    (
+        "database_file_too_large",
+        "The file exceeds the database size limit for this project. Check details for the limit. Remove unneeded rows and tables, use VACUUM to compact the file, and upload it again.",
+    ),
+    (
         "database_key_unavailable",
-        "Himring could not get the key that opens this database, because its key service did not answer or the AWS KMS key of the project refused Himring. Read the encryption of the project for the state of its key, and try again after 10 seconds.",
+        "Himring couldn't get the database key because the key service didn't respond or AWS KMS denied access. Check the key status in the project's encryption settings and try again after 10 seconds.",
     ),
     (
         "database_migration_conflict",
@@ -5168,15 +5818,15 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "database_migration_failed",
-        "SQLite failed to apply the migration. Its error is in details. Correct the SQL, then send it again.",
+        "SQLite couldn't apply the migration. Check the error in details, correct the SQL, and submit it again.",
     ),
     (
         "database_migration_pending",
-        "Himring is still applying an earlier migration to this database. Send yours again after 10 seconds.",
+        "Himring is applying an earlier migration to this database. Send yours again after 10 seconds.",
     ),
     (
         "database_migration_refused",
-        "Himring refuses a statement in the migration. Remove the statement quoted in the details, then send it again.",
+        "Himring rejected a statement in the migration. Remove the statement in details and submit the migration again.",
     ),
     (
         "database_name_taken",
@@ -5188,47 +5838,75 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "database_query_timed_out",
-        "The query read for longer than the workspace allows, so Himring stopped it. Narrow it with a WHERE clause or an index, or read fewer rows.",
+        "Himring stopped the query because it exceeded the time limit. Use a WHERE clause or an index, or request fewer rows.",
+    ),
+    (
+        "database_restore_failed",
+        "Himring couldn't finish the restore, so it removed the new database and kept the original intact. Try again. If the restore fails again, contact support.",
     ),
     (
         "database_result_too_large",
-        "The rows of the query come to more than the workspace sends at once. Read fewer rows or fewer columns.",
+        "The query returned too much data for one response. Request fewer rows or columns.",
     ),
     (
         "database_schema_change_needs_migration",
-        "The SQL changes the schema, and Himring changes a schema only through a migration, so that every copy of the database applies the same change. Add it with add_database_migration, or ask propose_database_change to write one.",
+        "Use a migration to change the schema so that Himring applies the same change to every copy. Submit it with add_database_migration or use propose_database_change to draft one.",
     ),
     (
         "database_schema_changed",
-        "Another migration reached the database after you read its columns, so Himring left it alone. Read the table again with list_database_tables, then make the change on what it holds now.",
+        "Another migration changed the database after you requested the columns, so Himring skipped your change. Use list_database_tables to check the current columns before you try again.",
     ),
     (
         "database_server_disk_full",
-        "The disk of the database server is full, so the server refused the write. Send the write again after one minute, and report the code to Himring if it repeats.",
+        "The database server refused the write because its disk is full. Try again after one minute. If the write fails again, report the error code to Himring.",
     ),
     (
         "database_size_limit_reached",
-        "The database has reached its size limit, so Himring refuses every write that needs more space. The limit is in details. Reads, deletes, and DROP TABLE work as usual. DROP TABLE and a delete that empties whole pages free space at once, while compact_database returns the free space that deletes leave inside partly filled pages, so delete what you no longer need, compact the database, and send the write again.",
+        "The database has reached its size limit, so Himring refuses writes that need more space. Check details for the limit. You can read data, delete rows, and use DROP TABLE. Dropping a table or emptying entire pages frees space immediately. Use compact_database to reclaim space on partly empty pages before you retry the write.",
     ),
     (
         "database_sql_failed",
-        "SQLite could not run a statement. Its error is in details. Correct the statement and run it again.",
+        "SQLite couldn't execute a statement. Check details for the error, then correct the statement and try again.",
     ),
     (
         "database_sql_refused",
-        "Himring refuses a statement that reaches outside the database, changes its settings, or touches the tables that Sirannon keeps. The refused statement and the reason are in details. Change the statement, then send it again.",
+        "Himring rejects statements that access another database, change database settings, or access reserved Sirannon tables. Check details for the statement and the reason. Revise the statement and send it again.",
+    ),
+    (
+        "database_upload_cancelled",
+        "Himring didn't create a database because someone canceled the upload. Start a new upload with create_database_upload.",
+    ),
+    (
+        "database_upload_closed",
+        "Himring has received the entire file or closed the upload. Check its status with get_database_upload.",
+    ),
+    (
+        "database_upload_expired",
+        "The upload expired before Himring received every part. Start a new upload with create_database_upload.",
+    ),
+    (
+        "database_upload_incomplete",
+        "Check details for missing or incomplete parts. Send those parts and try to complete the upload again.",
+    ),
+    (
+        "database_upload_not_found",
+        "This project has no database upload with this ID. Start a new upload with create_database_upload.",
+    ),
+    (
+        "database_upload_part_out_of_range",
+        "Use part numbers from 1 through part_count.",
     ),
     (
         "database_workspace_busy",
-        "The database is answering as many workspace queries as it allows at once. Try again after 1 second.",
+        "The database has reached its limit for simultaneous workspace queries. Try again after 1 second.",
     ),
     (
         "database_write_timed_out",
-        "Himring stopped the SQL at its time limit and changed nothing. Narrow it with a WHERE clause or an index, split it into smaller changes, or apply it as a migration.",
+        "Himring stopped the SQL at its time limit without changing any data. Narrow the query with a WHERE clause or an index, split it into smaller changes, or apply it as a migration.",
     ),
     (
         "database_writes_busy",
-        "Other writes to the database kept running while Himring waited to pause them for a write preview or an import check. Try again after 10 seconds.",
+        "Himring couldn't pause other writes to preview a write or check an import. Try again after 10 seconds.",
     ),
     (
         "device_not_eligible",
@@ -5249,17 +5927,29 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "email_confirmation_expired",
-        "The confirmation link has expired, was already used, or took five wrong passwords. Sign in to get a new link.",
+        "The confirmation link expired, someone used it, or someone entered the wrong password five times. Sign in to get a new link.",
     ),
     (
         "email_disposable",
-        "Himring accepts no disposable email address. Use an address that you keep, such as your work email.",
+        "Use a permanent email address, such as your work address. Himring rejects disposable addresses.",
     ),
     (
         "email_not_confirmed",
         "Confirm your email address before you sign in. Open the link in the newest confirmation email that Himring sent to this address.",
     ),
+    (
+        "email_not_found",
+        "The API doesn't send an email with this key. Check the key on the Emails page of the internal app.",
+    ),
+    (
+        "email_template_refused",
+        "The template fails the checks for this email. Check details for the problems, correct the draft, and publish it again.",
+    ),
     ("email_unavailable", "Choose a different email address."),
+    (
+        "embedding_model_without_host",
+        "Himring can't embed documents with this model in this region. Omit the embedding model to use the default.",
+    ),
     (
         "embedding_unavailable",
         "The embedding service did not turn the question into a vector. Try again after 10 seconds.",
@@ -5286,11 +5976,11 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "fee_waiver_needs_paid_tier",
-        "Sandbox has no monthly minimum to waive. Move the organization to a paid pricing tier with the fee waiver.",
+        "Sandbox has no monthly minimum to waive. Choose a paid pricing tier to apply the fee waiver.",
     ),
     (
         "fee_waiver_not_found",
-        "The organization holds no fee waiver that is still running.",
+        "This organization has no active fee waiver.",
     ),
     (
         "file_deleted",
@@ -5306,7 +5996,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "file_path_reserved",
-        "Himring keeps the folder sources/ for the files that sources write. Send the file under another folder, or send it to a push source with ingest_items.",
+        "Himring reserves sources/ for files from connected sources. Choose a different folder or use ingest_items to send the file to a push source.",
     ),
     (
         "file_path_taken",
@@ -5314,7 +6004,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "file_rendition_missing",
-        "Himring keeps a PDF only of a Word file or a slide deck that it has read. Download the original of this version instead.",
+        "Himring keeps PDFs only for Word files and slide decks that it has processed. Download the original file for this version.",
     ),
     (
         "file_too_large",
@@ -5326,7 +6016,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "first_payment_pending",
-        "The first payment for this subscription is still being collected, so Himring holds paid work beyond the monthly minimum that the payment covers. Paid work resumes in full once the payment clears.",
+        "Your first payment is pending, so Himring limits work to the amount that the monthly minimum covers. You can resume all paid work once the payment clears.",
     ),
     (
         "flagged_question_not_found",
@@ -5338,15 +6028,23 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "handler_timeout",
-        "The API took too long to answer. Try the request again.",
+        "The API took too long to answer. You can retry a read. A write can finish after this timeout, so check the result before you repeat it.",
     ),
     (
         "idle_resource_not_found",
-        "The organization has no paused Sandbox resource with this ID. Read idle_resources in get_billing for the resources that wait.",
+        "This ID doesn't match a paused Sandbox resource in this organization. Check idle_resources in get_billing for paused resources.",
+    ),
+    (
+        "index_backup_not_found",
+        "This index has no backup with this ID inside its restore window. Choose a backup from the list.",
+    ),
+    (
+        "index_backup_schema_mismatch",
+        "The index schema changed after the backup. Check details for the fields that differ.",
     ),
     (
         "index_config_invalid",
-        "The search server refused the index config. Its reason is in details. Correct the config, then send it again.",
+        "Check details to see why the search server rejected the index configuration. Correct it and try again.",
     ),
     (
         "index_cursor_invalid",
@@ -5355,11 +6053,11 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ("index_deleted", "The index is deleted. Restore it first."),
     (
         "index_embedding_model_unknown",
-        "This index records no embedding model that Himring offers, so it can search by keyword alone. Search it in keyword mode.",
+        "Use keyword search for this index because Himring doesn't support its embedding model or the index has none.",
     ),
     (
         "index_filters_invalid",
-        "The search server refused the filters or the search. Its reason is in details. Filter only on the fields of the schema, with tests that their types take.",
+        "Check details to see why the search server rejected the search or filters. Use only schema fields and operators that match their types.",
     ),
     (
         "index_name_taken",
@@ -5371,7 +6069,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "index_record_invalid",
-        "The search server refused the record. Its reason is in details. Correct the record, then send it again.",
+        "Check details to see why the search server rejected the record. Correct it and try again.",
     ),
     (
         "index_record_not_found",
@@ -5379,7 +6077,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "index_records_file_invalid",
-        "Himring could not read the file of records. The reason is in details. Correct it, then send it again.",
+        "Check details to see why Himring couldn't process the records file. Correct the file and try again.",
     ),
     (
         "index_restore_running",
@@ -5391,31 +6089,31 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "index_settings_invalid",
-        "The search server refused the settings. Its reason is in details. Correct them, then send them again.",
+        "Check details to see why the search server rejected the settings. Correct them and try again.",
     ),
     (
         "index_settings_pending",
-        "The search server is applying the settings, and the saved change will continue after this request. Read the index before retrying the change.",
+        "The search server will continue applying the saved settings after this request. Check the index before you retry.",
     ),
     (
         "index_snapshot_invalid",
-        "The search server could not read the snapshot. Its reason is in details. Send a snapshot that you downloaded from a Himring index.",
+        "The search server couldn't load the snapshot. Check details for the reason. Send a snapshot that you downloaded from a Himring index.",
     ),
     (
         "index_snapshot_model_mismatch",
-        "The vectors in the snapshot differ from the vectors that the embedding model of this index makes for the same text, so a search by meaning would return the wrong records. Restore a snapshot that the same model embedded.",
+        "The snapshot vectors don't match the vectors that this index's embedding model generates for the same text. Restore a snapshot from the same model so that searches by meaning can find the right records.",
     ),
     (
         "index_snapshot_schema_mismatch",
-        "The fields of the snapshot differ from the schema of this index. The difference is in details. Restore the snapshot into an index with the same schema.",
+        "The snapshot fields differ from the index schema. Check details for the differences and restore the snapshot to an index with a matching schema.",
     ),
     (
         "index_synonym_stop_word",
-        "A synonym rule uses a stop word, which search leaves out of every record and every query, so the rule can never match. The rule and the word are in each issue. Take the word out of the rule, or out of the stop words.",
+        "A synonym rule can't match because Himring removes a stop word from records and queries. Check each issue for the rule and word. Remove the word from the rule or the stop word list.",
     ),
     (
         "internal_error",
-        "The API failed to handle the request. Try again, and report the problem if it keeps failing.",
+        "The API failed to handle the request. Check whether a write took effect before you repeat it. Report the problem if it keeps happening.",
     ),
     (
         "invalid_json",
@@ -5423,31 +6121,31 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "invalid_path_parameter",
-        "A part of the path is not valid percent-encoding. Encode the IDs in the path correctly.",
+        "Check the percent encoding of the IDs in the request path.",
     ),
     (
         "invitation_already_open",
-        "An open invitation already exists for this email address. Revoke it before you invite again.",
+        "This email address already has an open invitation. Revoke it before you send another.",
     ),
     (
         "invitation_closed",
-        "The invitation was already accepted or revoked. Ask an owner of the project for a new one.",
+        "Someone already accepted or revoked this invitation. Ask an organization owner for a new one.",
     ),
     (
         "invitation_email_failed",
-        "Himring could not send the invitation email, so it kept no invitation. Send the invitation again after one minute.",
+        "Himring couldn't email the invitation. Try sending a new invitation after one minute.",
     ),
     (
         "invitation_expired",
-        "The invitation has expired. Ask an owner of the project for a new one.",
+        "This invitation has expired. Ask an organization owner for a new one.",
     ),
     (
         "invitation_for_another_email",
-        "The invitation is for another email address. Sign in with the address that the owner invited.",
+        "Sign in with the email address that received this invitation.",
     ),
     (
         "invitation_not_found",
-        "Himring has no invitation with this token or ID. Check it, or ask an owner of the project for a new one.",
+        "Himring couldn't find an invitation with this token or ID. Check it or ask an organization owner for a new invitation.",
     ),
     (
         "knowledge_base_deleted",
@@ -5455,7 +6153,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "knowledge_base_in_another_cell",
-        "This knowledge base is in another region from the Memory, so the Memory cannot check it. Remove its ID, which is in details, from checked_knowledge_base_ids.",
+        "Himring can check knowledge bases only in the same region as Memory. Remove the ID in details from checked_knowledge_base_ids.",
     ),
     (
         "knowledge_base_name_taken",
@@ -5467,11 +6165,11 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "knowledge_base_not_ready",
-        "Himring is still creating this knowledge base. Try again after 10 seconds.",
+        "Himring is creating this knowledge base. Try again after 10 seconds.",
     ),
     (
         "last_owner",
-        "The project needs at least one owner. Invite another owner before the last one leaves.",
+        "Each organization needs at least one owner. Make another member an owner before the last owner leaves.",
     ),
     (
         "learned_change_not_found",
@@ -5483,11 +6181,11 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "member_not_found",
-        "This account is not a member of the project. Check the account ID.",
+        "This account doesn't belong to the organization. Check the account ID.",
     ),
     (
         "memory_already_enabled",
-        "This project has a live Memory already, and a project holds one. Read it with get_memory.",
+        "Each project can have one live Memory. Use get_memory to open the existing Memory.",
     ),
     (
         "memory_decision_not_found",
@@ -5516,7 +6214,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "memory_not_forgotten",
-        "Nobody forgot this memory, so there is nothing to recover. Read it with inspect_memory.",
+        "This memory doesn't need recovery. Use inspect_memory to view it.",
     ),
     (
         "memory_not_found",
@@ -5524,11 +6222,15 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "memory_not_personal",
-        "This memory came from a source that is not private, so it already has the scope that its source gave.",
+        "This memory already uses the scope of its nonprivate source.",
     ),
     (
         "memory_not_ready",
-        "Himring is still creating this Memory. Try again after 10 seconds.",
+        "Himring is creating this Memory. Try again after 10 seconds.",
+    ),
+    (
+        "memory_owner_missing",
+        "Send the end_user_id, group_id, or end_user_organization_id that the memories belong to. A private item needs end_user_id. Himring stored nothing from this request.",
     ),
     (
         "memory_owner_scope_missing",
@@ -5552,31 +6254,43 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "memory_saved_questions_over_limit",
-        "A Memory keeps at most 2,000 saved questions. Delete one with delete_memory_saved_question first.",
+        "You've reached the limit for saved questions in this Memory. Delete one with delete_memory_saved_question first.",
     ),
     (
         "memory_scope_invalid",
-        "Send the group or end-user organization ID for that scope. Omit the owner ID for company memory.",
+        "Send the scope end_user, group, or end_user_organization together with the ID of that owner. No memory belongs to the whole company.",
+    ),
+    (
+        "memory_source_owner_fixed",
+        "The end_user_organization_id of a source stays as it is, since the source has given memories to that organization. Connect a new source for the other organization.",
+    ),
+    (
+        "memory_source_owner_missing",
+        "Send end_user_organization_id in the settings of the source, since its memories need an owner. A database source can name the column of the owner in end_user_column or end_user_organization_column instead.",
+    ),
+    (
+        "memory_source_owner_not_offered",
+        "Only a source of the Memory takes end_user_organization_id or end_user_organization_column. Leave both out for a source of a knowledge base.",
     ),
     (
         "memory_tuning_has_no_new_input",
-        "A tuning run would use nothing new, since no labelled decision, saved question, or memory changed since the last run. Read tuning in get_memory_scores to see when Himring tunes again by itself.",
+        "Himring has no new labeled decisions, saved questions, or memory changes to use for tuning. Check tuning in get_memory_scores for the next automatic update.",
     ),
     (
         "memory_webhook_not_set",
-        "The Memory sends its decisions to no webhook. Set one with set_memory_webhook.",
+        "This Memory has no webhook for decisions. Add one with set_memory_webhook.",
     ),
     (
         "memory_webhook_url_refused",
-        "Himring sends webhooks to public https addresses alone, and this URL leads to a private, local, or reserved one, or uses http. Send the public https URL of your endpoint.",
+        "Use a public HTTPS URL for the webhook. Himring rejects HTTP URLs and URLs that resolve to private, local, or reserved networks.",
     ),
     (
         "method_not_allowed",
-        "The path does not take this method. Read GET /v1/operations for the method of each route.",
+        "The API doesn't support this method for the requested path. Check GET /v1/operations for the correct method.",
     ),
     (
         "migration_fixed",
-        "Himring keeps a migration as it was written once the database has it. Add a new migration.",
+        "You can't edit a migration after you add it to the database. Add a new migration.",
     ),
     (
         "no_cell_accepts_projects",
@@ -5584,7 +6298,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "no_held_back_questions",
-        "Himring checks a correction on held-back questions, and none passed through it. Save more questions first.",
+        "Save more questions so that Himring can check this correction against held-back questions.",
     ),
     (
         "not_a_project_owner",
@@ -5592,7 +6306,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "not_an_operator",
-        "Only a Himring operator can do this. Ask an operator to do it.",
+        "Ask a Himring operator to do this for you. Only operators have permission.",
     ),
     (
         "not_an_organization_owner",
@@ -5608,29 +6322,30 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
         "This account cannot access the requested organization.",
     ),
     (
+        "owners_reach_every_project",
+        "Owners can access every project. Change their role to member or viewer before limiting project access.",
+    ),
+    (
         "paid_tier_required",
         "Choose a paid pricing tier for this organization.",
     ),
     (
         "passage_already_confirmed",
-        "The passage of this saved question waits for no confirmation. Give a new passage to change it.",
+        "This passage needs no confirmation. Provide a new passage to change the answer.",
     ),
     (
         "passage_choice_invalid",
-        "Give one passage, either by chunk_id or by file_id with first_position and last_position. To keep the passage that a saved question already holds, send confirm with no passage.",
+        "Specify one passage with chunk_id or with file_id, first_position, and last_position. To keep the current passage, send confirm without a passage.",
     ),
     (
         "passage_not_found",
-        "Himring found no passage at that place in a current version of a live file. Give a chunk that search returned, or a block range of the current version.",
+        "Himring couldn't find that passage in the current version of a live file. Choose a chunk from the search results or a range of blocks from the current version.",
     ),
     (
         "password_reset_invalid",
-        "The reset link has expired, was already used, or a newer reset email replaced it. Ask for a new link from the sign-in page.",
+        "Your reset link may have expired, or someone may have used it. A newer reset link also replaces the previous one. Request a new link on the sign-in page.",
     ),
-    (
-        "password_wrong",
-        "The password is wrong. Send the password of your account.",
-    ),
+    ("password_wrong", "Enter your current account password."),
     (
         "payload_too_large",
         "The request body is larger than this operation accepts. Send a smaller body.",
@@ -5641,7 +6356,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "payment_method_not_in_tier",
-        "The pricing tier accepts other payment methods. Read payment_methods in get_billing for the methods of each tier.",
+        "Choose a payment method that your pricing tier accepts. Check payment_methods in get_billing for the options.",
     ),
     (
         "payment_method_required",
@@ -5649,20 +6364,24 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "payment_overdue",
-        "A charge for this subscription failed, so Himring holds paid work beyond what the subscription has paid for. Update the payment method in the billing page to resume.",
+        "A payment failed, so Himring limits work to the amount that you've paid for. Update your payment method on the billing page to continue.",
     ),
     (
         "payment_suspended",
-        "A charge for this subscription stayed unpaid past the retry period, so Himring stopped all paid work and keeps the data. Pay the open invoice in the billing page to resume at once.",
+        "Himring suspended paid work because a charge remains unpaid after retries. Himring keeps your data during the suspension. Pay the open invoice on the billing page to resume paid work.",
     ),
     ("photo_invalid", "Choose a valid square profile photo."),
     (
         "pricing_tier_change_in_progress",
-        "Another change to the pricing tier of this organization is still finishing. Try again after 1 minute. Himring finishes or undoes an interrupted change within 15 minutes.",
+        "Himring is updating this organization's pricing tier. Try again after 1 minute. If the change stops before it finishes, Himring will complete or reverse it within 15 minutes.",
     ),
     (
         "pricing_tier_change_needs_payment",
-        "The monthly minimum of this billing period is unpaid, so the organization can move to a lower pricing tier or to Sandbox alone. Pay the open invoice in the billing page, then send the request again.",
+        "Your organization can only move to a lower pricing tier or Sandbox until you pay this period's monthly minimum. Pay the open invoice on the billing page, then try again.",
+    ),
+    (
+        "pricing_tier_set_by_contract",
+        "Your Enterprise contract sets this organization's pricing tier, so only Himring can change it. Email support@himring.ai to change the contract.",
     ),
     (
         "project_deleted",
@@ -5674,23 +6393,27 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "project_key_rotating",
-        "Himring is still moving the databases of this project to its last new key. Wait until the rotation in the encryption of the project ends.",
+        "Wait for Himring to finish rotating the project key. Check progress in the project's encryption settings.",
+    ),
+    (
+        "project_limits_need_team",
+        "Only organizations on Team and Enterprise can add or widen project limits. Remove the limit or change pricing tiers.",
     ),
     (
         "project_not_found",
-        "No project that you can reach has this ID. Check the ID in your list of projects.",
+        "This ID doesn't match a project that you can access. Check the ID in your list of projects.",
     ),
     (
         "purge_not_due",
-        "The record is still recoverable, so Himring keeps it. Wait until its purge time passes.",
+        "You can recover this record until its purge time. Wait until then to remove it permanently.",
     ),
     (
         "question_already_saved",
-        "The knowledge base already holds a saved question with this text. Update that question instead.",
+        "The knowledge base already has a saved question with this text. Update that question.",
     ),
     (
         "question_file_invalid",
-        "Himring could not read the file of questions. The place where reading failed is in details. Correct it, then send it again.",
+        "Himring couldn't process the questions file. Check details for the location of the error, then correct the file and send it again.",
     ),
     (
         "question_log_not_found",
@@ -5698,15 +6421,15 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "question_set_empty",
-        "The knowledge base holds no saved question to score. Save a question with the passage that answers it.",
+        "Save a question with the passage that answers it before you score this knowledge base.",
     ),
     (
         "question_set_full",
-        "The knowledge base holds as many saved questions as Himring keeps. Delete some before you save more.",
+        "You've reached the limit for saved questions in this knowledge base. Delete some questions before you save more.",
     ),
     (
         "rate_limited",
-        "Too many requests came from this client. Wait for the seconds in Retry-After, then try again.",
+        "You've reached the request limit. Wait the number of seconds in Retry-After before you try again.",
     ),
     (
         "recall_date_in_future",
@@ -5714,23 +6437,39 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "recall_reader_missing",
-        "Send end_user_id or group_id, since the context belongs to one end user or group.",
+        "Send the end_user_id, group_id, or end_user_organization_id that the agent serves, since Himring returns memories to one reader at a time.",
     ),
     (
         "record_fixed",
-        "Himring keeps this part of the record as it was first written. Create a new record.",
+        "You can't edit this part of the record. Create a new record.",
     ),
     (
         "region_not_in_tier",
-        "Sandbox offers the US region alone. Move to Pro to use every region that Himring operates.",
+        "Choose the US region on Sandbox or move to Pro to use any region that Himring offers.",
+    ),
+    (
+        "resource_limit_above_maximum",
+        "Choose a limit at or below the resource's platform maximum. Check platform_maximum in get_organization_limits for the highest value.",
+    ),
+    (
+        "resource_limit_changed",
+        "Another change to this limit arrived first. Read the limits again with get_organization_limits, then send the new revision as expected_revision.",
+    ),
+    (
+        "resource_limit_override_not_found",
+        "This organization has no override for this resource, so it already uses the pricing tier default.",
+    ),
+    (
+        "restore_moment_outside_window",
+        "Choose a time between restorable_from and restorable_until in list_database_backups. Himring can't restore this database to the time that you requested.",
     ),
     (
         "sandbox_allowances_exceeded",
-        "Reduce the listed resources to the Sandbox limits before changing tiers.",
+        "Reduce usage to the listed Sandbox limits before you change pricing tiers.",
     ),
     (
         "saved_queries_full",
-        "A database keeps at most 200 saved queries. Delete one with delete_saved_query first.",
+        "This database has reached the organization's limit of saved queries. Delete one with delete_saved_query first.",
     ),
     (
         "saved_query_not_found",
@@ -5754,11 +6493,11 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "second_factor_already_enabled",
-        "Your second factor is already set up. Sign in with it.",
+        "You already have a second factor. Use it to sign in.",
     ),
     (
         "second_factor_invalid",
-        "The code is wrong or expired. Send the code that your authenticator app shows now.",
+        "The code is incorrect or has expired. Enter the current code from your authenticator app.",
     ),
     (
         "second_factor_required",
@@ -5766,39 +6505,43 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "second_factor_setup_not_started",
-        "No second-factor setup is waiting for a code. Begin the setup first.",
+        "Start setting up your second factor before you send a code.",
     ),
     (
         "second_factor_setup_required",
-        "Set up your second factor before you use Himring. Begin the setup, then confirm it with a code.",
+        "Set up your second factor and confirm it with a code before you use Himring.",
     ),
     (
         "session_required",
-        "This operation needs a signed-in engineer, not an API key. Sign in and send the session token.",
+        "Sign in and send your session token. Only signed-in engineers can use this operation.",
     ),
     (
         "sign_in_failed",
-        "The email address or the password is wrong. Check both and try again.",
+        "Check your email address and password, then try again.",
+    ),
+    (
+        "sole_owner_of_shared_organization",
+        "You're the only owner of an organization with other members. Before you delete your account, make another member an owner or delete the organization.",
     ),
     (
         "sorting_not_offered",
-        "Sorting applies to sources of the Memory alone. Leave sorting out for a source of a knowledge base.",
+        "Omit sorting for knowledge base sources. Only Memory sources support sorting.",
     ),
     (
         "sorting_unavailable",
-        "Himring could not sort the message, because a part of sorting did not answer. Try again after 10 seconds.",
+        "Himring couldn't sort this message because a service didn't respond. Try again after 10 seconds.",
     ),
     (
         "source_changed",
-        "Another change to this source arrived at the same moment. Read the source, then send your change again.",
+        "Someone else changed this source. Check the latest settings and try again.",
     ),
     (
         "source_credentials_refused",
-        "The platform refused the credentials, or they cannot read the bucket, the account, or the prefix in the settings. Check them with the platform, then send them again.",
+        "The platform rejected the credentials or denied access to the selected bucket, account, or prefix. Check access on the platform and send the credentials again.",
     ),
     (
         "source_credentials_unreadable",
-        "Himring cannot open the stored credentials of this source, so it keeps them unchanged. Send every credential of the source again under credentials.",
+        "Himring couldn't decrypt the saved credentials for this source, so it left them unchanged. Send all the credentials again in credentials.",
     ),
     (
         "source_deleting",
@@ -5806,7 +6549,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "source_endpoint_refused",
-        "Himring reads buckets only at public addresses. Send the public https endpoint of the bucket, or leave it out for Amazon S3.",
+        "Enter a public HTTPS endpoint for the bucket or omit it for Amazon S3.",
     ),
     (
         "source_has_no_webhook_secret",
@@ -5814,15 +6557,15 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "source_kind_knowledge_base_only",
-        "This connector holds documents, so connect it with create_source to a knowledge base that this Memory checks. The Memory checks its memories against that knowledge base while it sorts.",
+        "Connect this document source to a knowledge base with create_source. When you select that knowledge base in Memory, Himring can check memories against its files during sorting.",
     ),
     (
         "source_kind_memory_only",
-        "An agent source feeds the Memory alone. Connect it with create_memory_source, or send your agents' calls to a push source of the knowledge base.",
+        "Connect an agent source to Memory with create_memory_source. For a knowledge base, send your agents' calls to a push source.",
     ),
     (
         "source_limit_reached",
-        "The knowledge base holds as many sources as it can. Delete a source that you no longer need first.",
+        "This knowledge base has reached its source limit. Delete a source that you no longer need.",
     ),
     (
         "source_not_found",
@@ -5830,7 +6573,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "source_not_pushable",
-        "Himring feeds this source from its platform, so it takes no items from your code. Send them to a push source.",
+        "Himring gets items for this source directly from the platform. Send items from your code to a push source.",
     ),
     (
         "source_not_syncable",
@@ -5838,23 +6581,23 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "source_platform_not_configured",
-        "The operator of this Himring has not registered an app with this platform, so nobody can sign in to it yet.",
+        "A Himring operator must register an app with this platform before you can sign in.",
     ),
     (
         "source_settings_invalid",
-        "The settings or the credentials do not fit this kind of source. Correct the fields listed under issues.",
+        "Correct the settings or credentials under issues for this source type.",
     ),
     (
         "source_sign_in_invalid",
-        "The sign-in has expired, was used already, or belongs to a project that your account cannot use. Start it again with start_source_sign_in.",
+        "The sign-in expired, someone used it, or you lack access to its project. Use start_source_sign_in to try again.",
     ),
     (
         "source_sign_in_not_used",
-        "This source reads with the keys under its credentials, so it has no sign-in to start.",
+        "This source uses keys for access, so you don't need to sign in.",
     ),
     (
         "source_sign_in_refused",
-        "The platform refused to finish the sign-in, or the account that signed in cannot read what the source needs. Start the sign-in again and approve every permission that the platform asks for.",
+        "The platform declined the sign-in, or the account lacks the permissions that the source needs. Sign in again and approve each permission that the platform requests.",
     ),
     (
         "source_table_unreadable",
@@ -5866,7 +6609,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "source_workspace_in_another_project",
-        "A source in another project reads this Slack workspace already, and one workspace feeds one project only. Sign in to another workspace, or add the source to the project that reads this one.",
+        "Each Slack workspace can supply data to only one project. Sign in to another workspace or add this source to the project that already uses this workspace.",
     ),
     (
         "spend_budget_below_minimum",
@@ -5874,11 +6617,11 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "spend_budget_reached",
-        "This work would take the subscription past its spend budget, so Himring stopped it. Raise the budget with set_spend_budget to resume paid work at once.",
+        "Himring can't complete this request within your subscription's spend budget. Use set_spend_budget to raise the budget and resume paid work.",
     ),
     (
         "storage_event_not_understood",
-        "The storage event holds no records of a created object that Himring can read. Send the object-created records of the bucket in the S3 event format.",
+        "Himring couldn't find a valid object creation record in the event. Send the bucket's object creation records in S3 event format.",
     ),
     (
         "storage_event_signature_invalid",
@@ -5886,7 +6629,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "storage_event_timestamp_invalid",
-        "The timestamp of the storage event is missing or more than five minutes from the time now. Send the event with the time of sending in webhook-timestamp.",
+        "The storage event timestamp is missing or differs from the current time by more than five minutes. Set webhook-timestamp to the time when you send the event.",
     ),
     (
         "storage_event_too_large",
@@ -5906,31 +6649,31 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "table_columns_fixed",
-        "Himring changes the columns of an ordinary table, and this is a view or a virtual table. Change it with a migration in add_database_migration.",
+        "You can edit columns here only for ordinary tables. Use add_database_migration to change a view or virtual table.",
     ),
     (
         "table_definition_invalid",
-        "The columns of the new table contradict each other or the database, such as two columns with one name or a foreign key to a column that is neither a primary key nor unique. The contradiction is in details. Correct the columns and send them again.",
+        "Check details for conflicting columns, such as duplicate column names or a foreign key that references a column without a primary key or unique constraint. Correct the columns and try again.",
     ),
     (
         "table_export_value_too_large",
-        "A value in the rows to export is longer than the 1,048,576 characters, or the 524,288 bytes of a blob, that one export carries. Filter that row out, or read it with SQL in parts with substr.",
+        "A value exceeds the export limit of 1,048,576 characters or 524,288 bytes for a blob. Exclude that row with a filter or use substr in SQL to retrieve the value in parts.",
     ),
     (
         "table_import_changed",
-        "The table, the column mapping, or the failing rows changed after the check. The change is in details. Check the import again, then apply it.",
+        "The table, column mapping, or list of failing rows changed after the check. Review the change in details and check the import again before you apply it.",
     ),
     (
         "table_import_check_failed",
-        "Himring could not try the rows against the table, for example because a mapped column is missing or generated. The reason is in details. Change the columns and check again.",
+        "Himring couldn't check the rows against the table. Check details for the reason, such as a missing or generated column. Update the column mapping and try again.",
     ),
     (
         "table_import_database_full",
-        "The database, its pending imports, and room for two copies of the file would pass the size limit of the database. The sizes are in details. Delete rows or discard a pending import first.",
+        "The database needs room for pending imports and two copies of this file. Check details for the sizes. Delete rows or discard a pending import to free space.",
     ),
     (
         "table_import_file_invalid",
-        "Himring could not read the file as CSV or as an XLSX workbook, or the workbook holds formulas, macros, or links to other files. The reason is in details. Save the sheet as values only, or as CSV, and upload it again.",
+        "Check details for the file error. Himring accepts CSV files and XLSX workbooks without formulas, macros, or external links. Save the sheet as values only or export it as CSV before uploading it again.",
     ),
     (
         "table_import_not_checked",
@@ -5938,27 +6681,27 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "table_import_not_found",
-        "The import does not exist, or its 24 hours passed and Himring dropped its rows. Upload the file again.",
+        "Himring couldn't find this import. It removes staged rows after 24 hours. Upload the file again.",
     ),
     (
         "table_import_pending",
-        "Another import into this table waits to be applied or discarded. Apply or discard it, or wait 24 hours for Himring to drop it.",
+        "Apply or discard the pending import for this table. Himring removes pending imports after 24 hours.",
     ),
     (
         "table_import_too_large",
-        "An import holds at most 1000000 rows and 200 columns. The limit that the file passes is in details. Split the file and import each part.",
+        "Limit each import to 1000000 rows and 200 columns. Check details for the limit that the file exceeds. Split the file and import each part.",
     ),
     (
         "table_import_too_many_failures",
-        "More than 10,000 rows of the file fail, so the import cannot be applied. Correct the file and upload it again.",
+        "Himring can't apply this import because more than 10,000 rows failed the check. Correct the file and upload it again.",
     ),
     (
         "table_name_reserved",
-        "Names that start with sqlite_, _sirannon, or _himring belong to SQLite, Sirannon, and Himring. Choose a name that starts another way.",
+        "Choose a name without the reserved prefixes sqlite_, _sirannon, or _himring.",
     ),
     (
         "table_name_taken",
-        "A table, view, index, or trigger of the database already has the name, and SQLite compares names without regard to letter case. Choose another name.",
+        "A table, view, index, or trigger already uses this name. Choose a different name because SQLite ignores capitalization.",
     ),
     (
         "table_not_found",
@@ -5966,15 +6709,15 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "table_read_only",
-        "Himring edits rows only in a table with a primary key or a rowid, so this view or table takes no edits here. Change it with SQL in run_database_sql.",
+        "You can edit rows here only in tables with a primary key or rowid. Use run_database_sql to change this view or table.",
     ),
     (
         "table_row_changed",
-        "Someone changed or deleted this row after you read it, so Himring left it alone. Read the row again with get_table_row, then make your change on what it holds now.",
+        "Someone changed or deleted the row after you retrieved it, so Himring skipped your edit. Use get_table_row to check the row before you try again.",
     ),
     (
         "table_row_invalid",
-        "SQLite refused the row. Its reason, such as a broken NOT NULL, UNIQUE, CHECK, or foreign key rule, is in details. Correct the values and send them again.",
+        "SQLite rejected the row. Check details for the constraint that failed, such as NOT NULL, UNIQUE, CHECK, or a foreign key. Correct the values and send them again.",
     ),
     (
         "table_row_not_found",
@@ -5982,35 +6725,35 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "table_too_large_to_rebuild",
-        "The change copies the table into a new one, and Himring copies at most 100000 rows this way. Rename, add at the end, and drop are available on this table.",
+        "Himring needs to copy the table for this change, but it can copy at most 100000 rows. You can rename columns, add a column at the end, or drop columns.",
     ),
     (
         "unit_cap_reached",
-        "This work would take a unit past the monthly cap that you set, so Himring stopped it. The details name the cap. Raise or remove it with set_unit_cap or remove_unit_cap.",
+        "Himring can't complete this request within the monthly cap for a billing unit. Check the cap in the error details. Use set_unit_cap to raise it or remove_unit_cap to remove it.",
     ),
     (
         "unsupported_media_type",
-        "The request body is not uncompressed JSON. Send it with the content type application/json.",
+        "Send uncompressed JSON with the content type application/json.",
     ),
     (
         "upload_cancelled",
-        "The upload was cancelled. Start a new upload with create_upload.",
+        "Someone canceled this upload. Start a new upload with create_upload.",
     ),
     (
         "upload_checksum_mismatch",
-        "The bytes in storage do not match the SHA-256 of the upload, so Himring deleted them. Hash the file again, then start a new upload.",
+        "Himring discarded the upload because the data in storage didn't match the SHA-256 digest. Calculate the file's digest again and start a new upload.",
     ),
     (
         "upload_closed",
-        "The upload is complete or failed, so it takes no more parts. Read it with get_upload.",
+        "The upload has finished or failed. Check its status with get_upload.",
     ),
     (
         "upload_expired",
-        "The upload passed its deadline before every byte arrived. Start a new upload with create_upload.",
+        "The upload expired before Himring received the entire file. Start a new upload with create_upload.",
     ),
     (
         "upload_incomplete",
-        "Storage holds only some of the bytes of the upload. The missing parts are in details. Send those parts, then complete the upload again.",
+        "Send the missing parts listed in details, then try to complete the upload again.",
     ),
     (
         "upload_not_found",
@@ -6018,19 +6761,19 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "upload_part_mismatch",
-        "The SHA-256 of a single upload belongs to the whole file. Sign part 1 with the content_sha256 of the upload.",
+        "For a single upload, sign part 1 with the entire file's content_sha256.",
     ),
     (
         "upload_part_out_of_range",
-        "The upload has fewer parts than this part number. Number the parts from 1 up to part_count.",
+        "Number the parts from 1 through part_count.",
     ),
     (
         "upload_size_mismatch",
-        "Storage received a different number of bytes from the size of the upload, so Himring deleted them. Start a new upload with the size of the file.",
+        "Himring discarded the upload because the number of bytes in storage differed from the file size. Start a new upload with the correct size.",
     ),
     (
         "uploads_busy",
-        "This project has as many uploads open as Himring allows. The limit is in details. Complete or cancel an upload, or try again after 30 seconds.",
+        "This project has reached its open upload limit. Check details for the limit. Complete or cancel an upload or try again after 30 seconds.",
     ),
     (
         "usage_log_unavailable",
@@ -6038,12 +6781,16 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "validation_failed",
-        "The API refused some fields of the request. Correct the fields listed under issues, then send it again.",
+        "Correct the request fields listed under issues and send the request again.",
+    ),
+    (
+        "viewer_read_only",
+        "Viewers can view projects and ask questions. Ask an organization owner for the member role to make changes.",
     ),
     ("webhook_not_expected", "This source takes no webhooks."),
     (
         "webhook_not_understood",
-        "The webhook carries no ID of a call, a conversation, or a ticket that Himring can read.",
+        "Himring couldn't find a valid call, conversation, or ticket ID in the webhook.",
     ),
     (
         "webhook_signature_invalid",
@@ -6051,7 +6798,7 @@ pub const ERROR_MESSAGES: &[(&str, &str)] = &[
     ),
     (
         "webhook_timestamp_invalid",
-        "The timestamp of the webhook is missing or too far from the time now, so Himring treats it as a replay.",
+        "Himring treats the webhook as a replay because its timestamp is missing or outside the allowed time range.",
     ),
     (
         "webhook_too_large",
