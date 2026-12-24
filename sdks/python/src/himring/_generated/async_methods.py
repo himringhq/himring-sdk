@@ -18,9 +18,13 @@ from himring._generated.types import (
     ApplyTableImportInputColumnsItem,
     ApplyTableImportInputNewTableColumnsItem,
     ApplyTableImportOutput,
+    BackUpDatabaseOutput,
+    BackUpIndexOutput,
     BeginAuthenticatorReplacementOutput,
     BeginEmailChangeOutput,
     BeginSecondFactorSetupOutput,
+    CancelDatabaseUploadOutput,
+    CancelPricingTierChangeOutput,
     CancelUploadOutput,
     ChangeAccountPasswordOutput,
     ChangePricingTierOutput,
@@ -36,6 +40,7 @@ from himring._generated.types import (
     CompactDatabaseOutput,
     CompareIndexSearchInputBm25,
     CompareIndexSearchOutput,
+    CompleteDatabaseUploadOutput,
     CompleteUploadOutput,
     ConfirmAuthenticatorReplacementOutput,
     ConfirmCheckoutOutput,
@@ -58,6 +63,7 @@ from himring._generated.types import (
     CreateCorrectionOutput,
     CreateDatabaseInputMigrationsItem,
     CreateDatabaseOutput,
+    CreateDatabaseUploadOutput,
     CreateEndUserGroupOutput,
     CreateEndUserOrganizationOutput,
     CreateEndUserOutput,
@@ -71,6 +77,7 @@ from himring._generated.types import (
     CreateTableInputColumnsItem,
     CreateTableOutput,
     CreateUploadOutput,
+    DeleteAccountOutput,
     DeleteDatabaseOutput,
     DeleteEndUserGroupOutput,
     DeleteEndUserOrganizationOutput,
@@ -103,12 +110,16 @@ from himring._generated.types import (
     ForgetMemoryOutput,
     ForgetOwnerMemoriesOutput,
     GetAccountPhotoOutput,
+    GetAuditStreamOutput,
     GetBillingOutput,
     GetBillingWebhookOutput,
     GetCorrectionOutput,
     GetCorrectionPassOutput,
+    GetCurrentApiKeyOutput,
     GetDatabaseOutput,
+    GetDatabaseRestoreOutput,
     GetDatabaseSyncAccessOutput,
+    GetDatabaseUploadOutput,
     GetDownloadLinkOutput,
     GetEndUserErasureOutput,
     GetEndUserGroupOutput,
@@ -116,16 +127,19 @@ from himring._generated.types import (
     GetEndUserOutput,
     GetFileOutput,
     GetFlaggedQuestionOutput,
+    GetIndexBackupActivityOutput,
     GetIndexOutput,
     GetIndexRecordOutput,
     GetIndexStatsOutput,
     GetKnowledgeBaseOutput,
     GetMemoryContextOutput,
     GetMemoryOutput,
+    GetMemoryRulesOutput,
     GetMemoryScoresOutput,
     GetMemorySourceOutput,
     GetMemoryWebhookOutput,
     GetMessageOutput,
+    GetOrganizationAuditSettingsOutput,
     GetOrganizationOutput,
     GetProjectEncryptionOutput,
     GetProjectOutput,
@@ -151,14 +165,18 @@ from himring._generated.types import (
     InsertTableRowOutput,
     InspectMemoryOutput,
     InviteMemberOutput,
+    ListAccountSecurityEventsOutput,
     ListApiKeyPermissionChangesOutput,
     ListApiKeysOutput,
     ListBillingWebhookDeliveriesOutput,
     ListCorrectionPassesOutput,
     ListCorrectionsOutput,
+    ListDatabaseBackupsOutput,
     ListDatabaseMigrationsOutput,
     ListDatabasesOutput,
     ListDatabaseTablesOutput,
+    ListDatabaseUploadPartsOutput,
+    ListDatabaseUploadsOutput,
     ListDevicesOutput,
     ListEndUserGroupMembersOutput,
     ListEndUserGroupsOutput,
@@ -170,6 +188,7 @@ from himring._generated.types import (
     ListFlaggedQuestionsOutput,
     ListFolderOutput,
     ListForgettingSuggestionsOutput,
+    ListIndexBackupsOutput,
     ListIndexesOutput,
     ListIndexRecordsOutput,
     ListInvitationsOutput,
@@ -187,6 +206,7 @@ from himring._generated.types import (
     ListMetadataKeysOutput,
     ListMetadataValuesOutput,
     ListOperationsOutput,
+    ListOrganizationAuditEventsOutput,
     ListOrganizationsOutput,
     ListProjectsOutput,
     ListQuestionsOutput,
@@ -230,6 +250,7 @@ from himring._generated.types import (
     RecoverMemoryOutput,
     RegenerateBackupCodesOutput,
     RemoveAccountPhotoOutput,
+    RemoveAuditStreamOutput,
     RemoveBillingWebhookOutput,
     RemoveMemberOutput,
     RemoveMemoryWebhookOutput,
@@ -241,7 +262,9 @@ from himring._generated.types import (
     RequestPasswordResetOutput,
     ResetPasswordOutput,
     RestoreDatabaseOutput,
+    RestoreDatabaseToMomentOutput,
     RestoreFileOutput,
+    RestoreIndexFromBackupOutput,
     RestoreIndexOutput,
     RestoreIndexSnapshotOutput,
     RestoreKnowledgeBaseOutput,
@@ -255,6 +278,7 @@ from himring._generated.types import (
     RevokeInvitationOutput,
     RotateProjectKeyOutput,
     RunDatabaseSqlOutput,
+    SaveConversationOutput,
     SaveIndexRecordOutput,
     SaveMemoryQuestionOutput,
     SaveQueryOutput,
@@ -264,6 +288,9 @@ from himring._generated.types import (
     SearchKnowledgeBaseOutput,
     SendMemoryFeedbackOutput,
     SetAccountPhotoOutput,
+    SetAuditStreamInputDestinationHttps,
+    SetAuditStreamInputDestinationS3,
+    SetAuditStreamOutput,
     SetBillingWebhookOutput,
     SetDatabaseSyncAccessOutput,
     SetDatabaseSyncOutput,
@@ -272,6 +299,8 @@ from himring._generated.types import (
     SetFileGrantOutput,
     SetIndexSyncOutput,
     SetMemoryWebhookOutput,
+    SetOrganizationAuditSettingsOutput,
+    SetOrganizationMemberProjectsOutput,
     SetOrganizationMemberRoleOutput,
     SetProjectCustomerKeyOutput,
     SetSourceEndUserIdentityOutput,
@@ -280,6 +309,8 @@ from himring._generated.types import (
     SettleMemoryOutput,
     SettleMemoryReviewOutput,
     SetUnitCapOutput,
+    SignDatabaseUploadPartsInputPartsItem,
+    SignDatabaseUploadPartsOutput,
     SignInOutput,
     SignOutOtherSessionsOutput,
     SignOutOutput,
@@ -293,6 +324,7 @@ from himring._generated.types import (
     SuggestIndexTermsOutput,
     SyncMemorySourceOutput,
     SyncSourceOutput,
+    TestAuditStreamOutput,
     TryCorrectionsOutput,
     TuneMemoryOutput,
     UndoLearnedChangeOutput,
@@ -311,6 +343,7 @@ from himring._generated.types import (
     UpdateMemoryInputCueWeights,
     UpdateMemoryInputSubjectsItem,
     UpdateMemoryOutput,
+    UpdateMemoryRulesOutput,
     UpdateMemorySourceOutput,
     UpdateSavedQuestionOutput,
     UpdateSourceOutput,
@@ -466,6 +499,36 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def back_up_database(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        timeout_seconds: float | None = None,
+    ) -> BackUpDatabaseOutput:
+        return cast(
+            "BackUpDatabaseOutput",
+            await self._call_operation(
+                "back_up_database",
+                {"project_id": project_id, "database_id": database_id},
+                timeout_seconds,
+            ),
+        )
+
+    async def back_up_index(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        timeout_seconds: float | None = None,
+    ) -> BackUpIndexOutput:
+        return cast(
+            "BackUpIndexOutput",
+            await self._call_operation(
+                "back_up_index", {"project_id": project_id, "index_id": index_id}, timeout_seconds
+            ),
+        )
+
     async def begin_authenticator_replacement(
         self,
         *,
@@ -509,6 +572,35 @@ class AsyncOperationMethods(ABC):
             "BeginSecondFactorSetupOutput",
             await self._call_operation(
                 "begin_second_factor_setup", {"password": password}, timeout_seconds
+            ),
+        )
+
+    async def cancel_database_upload(
+        self,
+        *,
+        project_id: str,
+        upload_id: str,
+        timeout_seconds: float | None = None,
+    ) -> CancelDatabaseUploadOutput:
+        return cast(
+            "CancelDatabaseUploadOutput",
+            await self._call_operation(
+                "cancel_database_upload",
+                {"project_id": project_id, "upload_id": upload_id},
+                timeout_seconds,
+            ),
+        )
+
+    async def cancel_pricing_tier_change(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> CancelPricingTierChangeOutput:
+        return cast(
+            "CancelPricingTierChangeOutput",
+            await self._call_operation(
+                "cancel_pricing_tier_change", {"organization_id": organization_id}, timeout_seconds
             ),
         )
 
@@ -706,6 +798,22 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def complete_database_upload(
+        self,
+        *,
+        project_id: str,
+        upload_id: str,
+        timeout_seconds: float | None = None,
+    ) -> CompleteDatabaseUploadOutput:
+        return cast(
+            "CompleteDatabaseUploadOutput",
+            await self._call_operation(
+                "complete_database_upload",
+                {"project_id": project_id, "upload_id": upload_id},
+                timeout_seconds,
+            ),
+        )
+
     async def complete_upload(
         self,
         *,
@@ -896,6 +1004,23 @@ class AsyncOperationMethods(ABC):
                     "sql_write_preview": sql_write_preview,
                     "sql_changed_rows_limit": sql_changed_rows_limit,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    async def create_database_upload(
+        self,
+        *,
+        project_id: str,
+        name: str,
+        size_bytes: int,
+        timeout_seconds: float | None = None,
+    ) -> CreateDatabaseUploadOutput:
+        return cast(
+            "CreateDatabaseUploadOutput",
+            await self._call_operation(
+                "create_database_upload",
+                {"project_id": project_id, "name": name, "size_bytes": size_bytes},
                 timeout_seconds,
             ),
         )
@@ -1164,6 +1289,8 @@ class AsyncOperationMethods(ABC):
             "database",
         ],
         sorting: Literal["full", "rules_only", "as_given"] | None = None,
+        search_conversations: bool | None = None,
+        knowledge_base_ids: Sequence[str] | Omitted | None = OMITTED,
         settings: Mapping[str, object] | None = None,
         credentials: Mapping[str, object] | None = None,
         timeout_seconds: float | None = None,
@@ -1178,6 +1305,8 @@ class AsyncOperationMethods(ABC):
                     "name": name,
                     "kind": kind,
                     "sorting": sorting,
+                    "search_conversations": search_conversations,
+                    "knowledge_base_ids": knowledge_base_ids,
                     "settings": settings,
                     "credentials": credentials,
                 },
@@ -1307,6 +1436,20 @@ class AsyncOperationMethods(ABC):
                     "metadata": metadata,
                 },
                 timeout_seconds,
+            ),
+        )
+
+    async def delete_account(
+        self,
+        *,
+        password: str,
+        code: str,
+        timeout_seconds: float | None = None,
+    ) -> DeleteAccountOutput:
+        return cast(
+            "DeleteAccountOutput",
+            await self._call_operation(
+                "delete_account", {"password": password, "code": code}, timeout_seconds
             ),
         )
 
@@ -1794,6 +1937,7 @@ class AsyncOperationMethods(ABC):
         agreeing_authors_for_confirmed: int | str | None = None,
         first_pack_tokens: int | str | None = None,
         recall_fade_days: float | str | None = None,
+        what_to_remember: str | Omitted | None = OMITTED,
         subjects: Sequence[EnableMemoryInputSubjectsItem] | None = None,
         sources_for_likely: int | str | None = None,
         agent_permissions: EnableMemoryInputAgentPermissions | None = None,
@@ -1804,6 +1948,8 @@ class AsyncOperationMethods(ABC):
         recall_log_retention_days: int | str | Omitted | None = OMITTED,
         ready_set_size: int | str | None = None,
         recall_depth: int | str | None = None,
+        save_after_quiet_seconds: int | str | None = None,
+        save_after_waiting_messages: int | str | None = None,
         cue_weights: EnableMemoryInputCueWeights | None = None,
         timeout_seconds: float | None = None,
     ) -> EnableMemoryOutput:
@@ -1821,6 +1967,7 @@ class AsyncOperationMethods(ABC):
                     "agreeing_authors_for_confirmed": agreeing_authors_for_confirmed,
                     "first_pack_tokens": first_pack_tokens,
                     "recall_fade_days": recall_fade_days,
+                    "what_to_remember": what_to_remember,
                     "subjects": subjects,
                     "sources_for_likely": sources_for_likely,
                     "agent_permissions": agent_permissions,
@@ -1831,6 +1978,8 @@ class AsyncOperationMethods(ABC):
                     "recall_log_retention_days": recall_log_retention_days,
                     "ready_set_size": ready_set_size,
                     "recall_depth": recall_depth,
+                    "save_after_quiet_seconds": save_after_quiet_seconds,
+                    "save_after_waiting_messages": save_after_waiting_messages,
                     "cue_weights": cue_weights,
                 },
                 timeout_seconds,
@@ -1887,6 +2036,35 @@ class AsyncOperationMethods(ABC):
                     "memory_id": memory_id,
                     "end_user_id": end_user_id,
                     "after": after,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    async def export_organization_audit_events(
+        self,
+        *,
+        organization_id: str,
+        actions: str | None = None,
+        outcomes: str | None = None,
+        actor_id: str | None = None,
+        project_id: str | None = None,
+        from_: str | None = None,
+        until: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> AsyncDownload:
+        return cast(
+            "AsyncDownload",
+            await self._call_operation(
+                "export_organization_audit_events",
+                {
+                    "organization_id": organization_id,
+                    "actions": actions,
+                    "outcomes": outcomes,
+                    "actor_id": actor_id,
+                    "project_id": project_id,
+                    "from": from_,
+                    "until": until,
                 },
                 timeout_seconds,
             ),
@@ -1993,6 +2171,19 @@ class AsyncOperationMethods(ABC):
             await self._call_operation("get_account_photo", {}, timeout_seconds),
         )
 
+    async def get_audit_stream(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetAuditStreamOutput:
+        return cast(
+            "GetAuditStreamOutput",
+            await self._call_operation(
+                "get_audit_stream", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
     async def get_billing(
         self,
         *,
@@ -2064,6 +2255,16 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def get_current_api_key(
+        self,
+        *,
+        timeout_seconds: float | None = None,
+    ) -> GetCurrentApiKeyOutput:
+        return cast(
+            "GetCurrentApiKeyOutput",
+            await self._call_operation("get_current_api_key", {}, timeout_seconds),
+        )
+
     async def get_database(
         self,
         *,
@@ -2075,6 +2276,22 @@ class AsyncOperationMethods(ABC):
             "GetDatabaseOutput",
             await self._call_operation(
                 "get_database",
+                {"project_id": project_id, "database_id": database_id},
+                timeout_seconds,
+            ),
+        )
+
+    async def get_database_restore(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetDatabaseRestoreOutput:
+        return cast(
+            "GetDatabaseRestoreOutput",
+            await self._call_operation(
+                "get_database_restore",
                 {"project_id": project_id, "database_id": database_id},
                 timeout_seconds,
             ),
@@ -2099,6 +2316,22 @@ class AsyncOperationMethods(ABC):
                     "end_user_id": end_user_id,
                     "end_user_organization_id": end_user_organization_id,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    async def get_database_upload(
+        self,
+        *,
+        project_id: str,
+        upload_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetDatabaseUploadOutput:
+        return cast(
+            "GetDatabaseUploadOutput",
+            await self._call_operation(
+                "get_database_upload",
+                {"project_id": project_id, "upload_id": upload_id},
                 timeout_seconds,
             ),
         )
@@ -2254,6 +2487,22 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def get_index_backup_activity(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetIndexBackupActivityOutput:
+        return cast(
+            "GetIndexBackupActivityOutput",
+            await self._call_operation(
+                "get_index_backup_activity",
+                {"project_id": project_id, "index_id": index_id},
+                timeout_seconds,
+            ),
+        )
+
     async def get_index_record(
         self,
         *,
@@ -2325,6 +2574,7 @@ class AsyncOperationMethods(ABC):
         group_id: str | None = None,
         agent_id: str | None = None,
         as_of: str | None = None,
+        minimum_importance: int | str | None = None,
         timeout_seconds: float | None = None,
     ) -> GetMemoryContextOutput:
         return cast(
@@ -2339,6 +2589,28 @@ class AsyncOperationMethods(ABC):
                     "group_id": group_id,
                     "agent_id": agent_id,
                     "as_of": as_of,
+                    "minimum_importance": minimum_importance,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    async def get_memory_rules(
+        self,
+        *,
+        project_id: str,
+        memory_id: str,
+        end_user_organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetMemoryRulesOutput:
+        return cast(
+            "GetMemoryRulesOutput",
+            await self._call_operation(
+                "get_memory_rules",
+                {
+                    "project_id": project_id,
+                    "memory_id": memory_id,
+                    "end_user_organization_id": end_user_organization_id,
                 },
                 timeout_seconds,
             ),
@@ -2428,6 +2700,21 @@ class AsyncOperationMethods(ABC):
             "GetOrganizationOutput",
             await self._call_operation(
                 "get_organization", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
+    async def get_organization_audit_settings(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetOrganizationAuditSettingsOutput:
+        return cast(
+            "GetOrganizationAuditSettingsOutput",
+            await self._call_operation(
+                "get_organization_audit_settings",
+                {"organization_id": organization_id},
+                timeout_seconds,
             ),
         )
 
@@ -2740,15 +3027,35 @@ class AsyncOperationMethods(ABC):
         *,
         organization_id: str,
         email: str,
-        role: Literal["owner", "member"] | None = None,
+        role: Literal["owner", "member", "viewer"] | None = None,
+        project_ids: Sequence[str] | Omitted | None = OMITTED,
         timeout_seconds: float | None = None,
     ) -> InviteMemberOutput:
         return cast(
             "InviteMemberOutput",
             await self._call_operation(
                 "invite_member",
-                {"organization_id": organization_id, "email": email, "role": role},
+                {
+                    "organization_id": organization_id,
+                    "email": email,
+                    "role": role,
+                    "project_ids": project_ids,
+                },
                 timeout_seconds,
+            ),
+        )
+
+    async def list_account_security_events(
+        self,
+        *,
+        cursor: str | None = None,
+        limit: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListAccountSecurityEventsOutput:
+        return cast(
+            "ListAccountSecurityEventsOutput",
+            await self._call_operation(
+                "list_account_security_events", {"cursor": cursor, "limit": limit}, timeout_seconds
             ),
         )
 
@@ -2874,6 +3181,22 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def list_database_backups(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListDatabaseBackupsOutput:
+        return cast(
+            "ListDatabaseBackupsOutput",
+            await self._call_operation(
+                "list_database_backups",
+                {"project_id": project_id, "database_id": database_id},
+                timeout_seconds,
+            ),
+        )
+
     async def list_database_migrations(
         self,
         *,
@@ -2903,6 +3226,35 @@ class AsyncOperationMethods(ABC):
                 "list_database_tables",
                 {"project_id": project_id, "database_id": database_id},
                 timeout_seconds,
+            ),
+        )
+
+    async def list_database_upload_parts(
+        self,
+        *,
+        project_id: str,
+        upload_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListDatabaseUploadPartsOutput:
+        return cast(
+            "ListDatabaseUploadPartsOutput",
+            await self._call_operation(
+                "list_database_upload_parts",
+                {"project_id": project_id, "upload_id": upload_id},
+                timeout_seconds,
+            ),
+        )
+
+    async def list_database_uploads(
+        self,
+        *,
+        project_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListDatabaseUploadsOutput:
+        return cast(
+            "ListDatabaseUploadsOutput",
+            await self._call_operation(
+                "list_database_uploads", {"project_id": project_id}, timeout_seconds
             ),
         )
 
@@ -3222,6 +3574,22 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def list_index_backups(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListIndexBackupsOutput:
+        return cast(
+            "ListIndexBackupsOutput",
+            await self._call_operation(
+                "list_index_backups",
+                {"project_id": project_id, "index_id": index_id},
+                timeout_seconds,
+            ),
+        )
+
     async def list_index_records(
         self,
         *,
@@ -3426,6 +3794,7 @@ class AsyncOperationMethods(ABC):
         type: str | None = None,
         trust_level: str | None = None,
         plan_state: str | None = None,
+        minimum_importance: str | None = None,
         include_replaced: Literal["true", "false"] | None = None,
         forgotten: Literal["true", "false"] | None = None,
         limit: str | None = None,
@@ -3448,6 +3817,7 @@ class AsyncOperationMethods(ABC):
                     "type": type,
                     "trust_level": trust_level,
                     "plan_state": plan_state,
+                    "minimum_importance": minimum_importance,
                     "include_replaced": include_replaced,
                     "forgotten": forgotten,
                     "limit": limit,
@@ -3706,6 +4076,39 @@ class AsyncOperationMethods(ABC):
         return cast(
             "ListOperationsOutput",
             await self._call_operation("list_operations", {}, timeout_seconds),
+        )
+
+    async def list_organization_audit_events(
+        self,
+        *,
+        organization_id: str,
+        actions: str | None = None,
+        outcomes: str | None = None,
+        actor_id: str | None = None,
+        project_id: str | None = None,
+        from_: str | None = None,
+        until: str | None = None,
+        cursor: str | None = None,
+        limit: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListOrganizationAuditEventsOutput:
+        return cast(
+            "ListOrganizationAuditEventsOutput",
+            await self._call_operation(
+                "list_organization_audit_events",
+                {
+                    "organization_id": organization_id,
+                    "actions": actions,
+                    "outcomes": outcomes,
+                    "actor_id": actor_id,
+                    "project_id": project_id,
+                    "from": from_,
+                    "until": until,
+                    "cursor": cursor,
+                    "limit": limit,
+                },
+                timeout_seconds,
+            ),
         )
 
     async def list_organizations(
@@ -4344,11 +4747,14 @@ class AsyncOperationMethods(ABC):
         project_id: str,
         memory_id: str,
         query: str,
+        with_messages: bool | None = None,
+        rerank_messages: bool | None = None,
         end_user_id: str | None = None,
         end_user_organization_id: str | None = None,
         group_id: str | None = None,
         agent_id: str | None = None,
         as_of: str | None = None,
+        minimum_importance: int | str | None = None,
         type: str | Sequence[str] | None = None,
         limit: int | str | None = None,
         trial: bool | None = None,
@@ -4362,11 +4768,14 @@ class AsyncOperationMethods(ABC):
                     "project_id": project_id,
                     "memory_id": memory_id,
                     "query": query,
+                    "with_messages": with_messages,
+                    "rerank_messages": rerank_messages,
                     "end_user_id": end_user_id,
                     "end_user_organization_id": end_user_organization_id,
                     "group_id": group_id,
                     "agent_id": agent_id,
                     "as_of": as_of,
+                    "minimum_importance": minimum_importance,
                     "type": type,
                     "limit": limit,
                     "trial": trial,
@@ -4456,6 +4865,19 @@ class AsyncOperationMethods(ABC):
             await self._call_operation("remove_account_photo", {}, timeout_seconds),
         )
 
+    async def remove_audit_stream(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RemoveAuditStreamOutput:
+        return cast(
+            "RemoveAuditStreamOutput",
+            await self._call_operation(
+                "remove_audit_stream", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
     async def remove_billing_webhook(
         self,
         *,
@@ -4523,6 +4945,7 @@ class AsyncOperationMethods(ABC):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -4530,6 +4953,7 @@ class AsyncOperationMethods(ABC):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -4541,6 +4965,8 @@ class AsyncOperationMethods(ABC):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ],
@@ -4653,6 +5079,29 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def restore_database_to_moment(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        moment: str,
+        name: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> RestoreDatabaseToMomentOutput:
+        return cast(
+            "RestoreDatabaseToMomentOutput",
+            await self._call_operation(
+                "restore_database_to_moment",
+                {
+                    "project_id": project_id,
+                    "database_id": database_id,
+                    "moment": moment,
+                    "name": name,
+                },
+                timeout_seconds,
+            ),
+        )
+
     async def restore_file(
         self,
         *,
@@ -4685,6 +5134,23 @@ class AsyncOperationMethods(ABC):
             "RestoreIndexOutput",
             await self._call_operation(
                 "restore_index", {"project_id": project_id, "index_id": index_id}, timeout_seconds
+            ),
+        )
+
+    async def restore_index_from_backup(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        backup_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RestoreIndexFromBackupOutput:
+        return cast(
+            "RestoreIndexFromBackupOutput",
+            await self._call_operation(
+                "restore_index_from_backup",
+                {"project_id": project_id, "index_id": index_id, "backup_id": backup_id},
+                timeout_seconds,
             ),
         )
 
@@ -4882,6 +5348,29 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def save_conversation(
+        self,
+        *,
+        project_id: str,
+        memory_id: str,
+        source_id: str,
+        conversation_id: str,
+        timeout_seconds: float | None = None,
+    ) -> SaveConversationOutput:
+        return cast(
+            "SaveConversationOutput",
+            await self._call_operation(
+                "save_conversation",
+                {
+                    "project_id": project_id,
+                    "memory_id": memory_id,
+                    "source_id": source_id,
+                    "conversation_id": conversation_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
     async def save_index_record(
         self,
         *,
@@ -5048,7 +5537,11 @@ class AsyncOperationMethods(ABC):
         metadata: Mapping[str, str | Sequence[str]] | None = None,
         end_user_id: str | None = None,
         call_id: str | None = None,
+        with_messages: bool | None = None,
+        rerank_messages: bool | None = None,
+        trial: bool | None = None,
         with_memories: bool | None = None,
+        minimum_importance: int | str | None = None,
         end_user_organization_id: str | None = None,
         group_id: str | None = None,
         agent_id: str | None = None,
@@ -5067,7 +5560,11 @@ class AsyncOperationMethods(ABC):
                     "metadata": metadata,
                     "end_user_id": end_user_id,
                     "call_id": call_id,
+                    "with_messages": with_messages,
+                    "rerank_messages": rerank_messages,
+                    "trial": trial,
                     "with_memories": with_memories,
+                    "minimum_importance": minimum_importance,
                     "end_user_organization_id": end_user_organization_id,
                     "group_id": group_id,
                     "agent_id": agent_id,
@@ -5110,6 +5607,22 @@ class AsyncOperationMethods(ABC):
         return cast(
             "SetAccountPhotoOutput",
             await self._call_operation("set_account_photo", {"photo": photo}, timeout_seconds),
+        )
+
+    async def set_audit_stream(
+        self,
+        *,
+        organization_id: str,
+        destination: SetAuditStreamInputDestinationHttps | SetAuditStreamInputDestinationS3,
+        timeout_seconds: float | None = None,
+    ) -> SetAuditStreamOutput:
+        return cast(
+            "SetAuditStreamOutput",
+            await self._call_operation(
+                "set_audit_stream",
+                {"organization_id": organization_id, "destination": destination},
+                timeout_seconds,
+            ),
         )
 
     async def set_billing_webhook(
@@ -5297,12 +5810,49 @@ class AsyncOperationMethods(ABC):
             ),
         )
 
+    async def set_organization_audit_settings(
+        self,
+        *,
+        organization_id: str,
+        visible_days: int | str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> SetOrganizationAuditSettingsOutput:
+        return cast(
+            "SetOrganizationAuditSettingsOutput",
+            await self._call_operation(
+                "set_organization_audit_settings",
+                {"organization_id": organization_id, "visible_days": visible_days},
+                timeout_seconds,
+            ),
+        )
+
+    async def set_organization_member_projects(
+        self,
+        *,
+        organization_id: str,
+        account_id: str,
+        project_ids: Sequence[str] | None,
+        timeout_seconds: float | None = None,
+    ) -> SetOrganizationMemberProjectsOutput:
+        return cast(
+            "SetOrganizationMemberProjectsOutput",
+            await self._call_operation(
+                "set_organization_member_projects",
+                {
+                    "organization_id": organization_id,
+                    "account_id": account_id,
+                    "project_ids": project_ids,
+                },
+                timeout_seconds,
+            ),
+        )
+
     async def set_organization_member_role(
         self,
         *,
         organization_id: str,
         account_id: str,
-        role: Literal["owner", "member"],
+        role: Literal["owner", "member", "viewer"],
         timeout_seconds: float | None = None,
     ) -> SetOrganizationMemberRoleOutput:
         return cast(
@@ -5380,6 +5930,7 @@ class AsyncOperationMethods(ABC):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -5387,6 +5938,7 @@ class AsyncOperationMethods(ABC):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -5398,6 +5950,8 @@ class AsyncOperationMethods(ABC):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ],
@@ -5508,6 +6062,23 @@ class AsyncOperationMethods(ABC):
                     "scope": scope,
                     "owner_id": owner_id,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    async def sign_database_upload_parts(
+        self,
+        *,
+        project_id: str,
+        upload_id: str,
+        parts: Sequence[SignDatabaseUploadPartsInputPartsItem],
+        timeout_seconds: float | None = None,
+    ) -> SignDatabaseUploadPartsOutput:
+        return cast(
+            "SignDatabaseUploadPartsOutput",
+            await self._call_operation(
+                "sign_database_upload_parts",
+                {"project_id": project_id, "upload_id": upload_id, "parts": parts},
                 timeout_seconds,
             ),
         )
@@ -5747,6 +6318,19 @@ class AsyncOperationMethods(ABC):
                     "source_id": source_id,
                 },
                 timeout_seconds,
+            ),
+        )
+
+    async def test_audit_stream(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> TestAuditStreamOutput:
+        return cast(
+            "TestAuditStreamOutput",
+            await self._call_operation(
+                "test_audit_stream", {"organization_id": organization_id}, timeout_seconds
             ),
         )
 
@@ -6037,6 +6621,7 @@ class AsyncOperationMethods(ABC):
         agreeing_authors_for_confirmed: int | str | None = None,
         first_pack_tokens: int | str | None = None,
         recall_fade_days: float | str | None = None,
+        what_to_remember: str | Omitted | None = OMITTED,
         subjects: Sequence[UpdateMemoryInputSubjectsItem] | None = None,
         sources_for_likely: int | str | None = None,
         agent_permissions: UpdateMemoryInputAgentPermissions | None = None,
@@ -6047,6 +6632,8 @@ class AsyncOperationMethods(ABC):
         recall_log_retention_days: int | str | Omitted | None = OMITTED,
         ready_set_size: int | str | None = None,
         recall_depth: int | str | None = None,
+        save_after_quiet_seconds: int | str | None = None,
+        save_after_waiting_messages: int | str | None = None,
         cue_weights: UpdateMemoryInputCueWeights | None = None,
         timeout_seconds: float | None = None,
     ) -> UpdateMemoryOutput:
@@ -6064,6 +6651,7 @@ class AsyncOperationMethods(ABC):
                     "agreeing_authors_for_confirmed": agreeing_authors_for_confirmed,
                     "first_pack_tokens": first_pack_tokens,
                     "recall_fade_days": recall_fade_days,
+                    "what_to_remember": what_to_remember,
                     "subjects": subjects,
                     "sources_for_likely": sources_for_likely,
                     "agent_permissions": agent_permissions,
@@ -6074,7 +6662,32 @@ class AsyncOperationMethods(ABC):
                     "recall_log_retention_days": recall_log_retention_days,
                     "ready_set_size": ready_set_size,
                     "recall_depth": recall_depth,
+                    "save_after_quiet_seconds": save_after_quiet_seconds,
+                    "save_after_waiting_messages": save_after_waiting_messages,
                     "cue_weights": cue_weights,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    async def update_memory_rules(
+        self,
+        *,
+        project_id: str,
+        memory_id: str,
+        end_user_organization_id: str,
+        what_to_remember: str | None,
+        timeout_seconds: float | None = None,
+    ) -> UpdateMemoryRulesOutput:
+        return cast(
+            "UpdateMemoryRulesOutput",
+            await self._call_operation(
+                "update_memory_rules",
+                {
+                    "project_id": project_id,
+                    "memory_id": memory_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "what_to_remember": what_to_remember,
                 },
                 timeout_seconds,
             ),
@@ -6088,6 +6701,8 @@ class AsyncOperationMethods(ABC):
         source_id: str,
         name: str | None = None,
         sorting: Literal["full", "rules_only", "as_given"] | None = None,
+        search_conversations: bool | None = None,
+        knowledge_base_ids: Sequence[str] | Omitted | None = OMITTED,
         settings: Mapping[str, object] | None = None,
         credentials: Mapping[str, object] | None = None,
         rotate_webhook_secret: bool | None = None,
@@ -6103,6 +6718,8 @@ class AsyncOperationMethods(ABC):
                     "source_id": source_id,
                     "name": name,
                     "sorting": sorting,
+                    "search_conversations": search_conversations,
+                    "knowledge_base_ids": knowledge_base_ids,
                     "settings": settings,
                     "credentials": credentials,
                     "rotate_webhook_secret": rotate_webhook_secret,
