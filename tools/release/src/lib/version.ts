@@ -68,6 +68,16 @@ export function compareVersions(left: string, right: string): number {
   return 0
 }
 
+export function firstVersionWithSameMinor(version: string): string {
+  const { major, minor } = parseStableVersion(version)
+  return `${major}.${minor}.0`
+}
+
+export function nextBreakingVersion(version: string): string {
+  const { major, minor } = parseStableVersion(version)
+  return major === 0 ? `0.${minor + 1}.0` : `${major + 1}.0.0`
+}
+
 export interface VersionRules {
   allowPrerelease: boolean
 }
