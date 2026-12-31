@@ -1,7 +1,7 @@
 import type { HimringOperationShapes, HimringShape } from '../core/shape-check.js'
 import type { HimringOperationId } from './operations.js'
 
-export const HIMRING_SHAPES: readonly HimringShape[] = [
+const SHAPE_GROUP_0: readonly HimringShape[] = [
   {"type":"string","pattern":"^[A-Za-z0-9_-]+$"},
   {"type":"object","properties":{"token":0},"required":["token"],"additional":false},
   {"type":"string"},
@@ -252,6 +252,9 @@ export const HIMRING_SHAPES: readonly HimringShape[] = [
   {"anyOf":[246,3]},
   {"type":"object","properties":{"level":239,"resource_ids":247},"required":["level"],"additional":false},
   {"type":"object","properties":{"level":239},"required":["level"],"additional":false},
+]
+
+const SHAPE_GROUP_1: readonly HimringShape[] = [
   {"type":"object","properties":{"list":25,"revoke":25},"additional":false},
   {"type":"object","properties":{"access":238,"databases":242,"indexes":245,"knowledge_bases":248,"memory":249,"devices":250},"required":["access"],"additional":false},
   {"anyOf":[237,251]},
@@ -502,6 +505,9 @@ export const HIMRING_SHAPES: readonly HimringShape[] = [
   {"type":"object","properties":{"file_count":13,"queued_count":13,"processing_count":13,"indexing_count":13,"ready_count":13,"failed_count":13,"last_read_at":4},"required":["file_count","queued_count","processing_count","indexing_count","ready_count","failed_count","last_read_at"]},
   {"anyOf":[497,3]},
   {"type":"object","properties":{"group_id":4,"end_user_organization_id":4,"end_user_id":4,"device_sync":25,"sync_limit_bytes":64,"embed":338,"id":2,"project_id":2,"name":2,"language":2,"chunk_tokens":13,"question_log_retention_days":64,"created_at":2,"created_by":174,"deleted_at":4,"purge_after":4,"database_id":2,"live_index_id":2,"sirannon_url":2,"search_pending_since":4,"billing_hold":345,"idle_pause":173,"file_progress":498},"required":["group_id","end_user_organization_id","end_user_id","device_sync","sync_limit_bytes","embed","id","project_id","name","language","chunk_tokens","question_log_retention_days","created_at","created_by","deleted_at","purge_after","database_id","live_index_id","sirannon_url","search_pending_since","billing_hold","file_progress"]},
+]
+
+const SHAPE_GROUP_2: readonly HimringShape[] = [
   {"type":"string","enum":["live","deleted"]},
   {"type":"object","properties":{"project_id":6,"state":500},"required":["project_id"],"additional":false},
   {"type":"object","properties":{"waiting_count":13,"sorted_count":13,"failed_count":13,"memory_count":13,"open_review_count":13},"required":["waiting_count","sorted_count","failed_count","memory_count","open_review_count"]},
@@ -752,6 +758,9 @@ export const HIMRING_SHAPES: readonly HimringShape[] = [
   {"type":"object","properties":{"organizations":746,"total_count":13,"limit":13,"offset":13},"required":["organizations","total_count","limit","offset"]},
   {"type":"string","enum":["created_at","name","purge_after","last_changed_at"]},
   {"type":"object","properties":{"organization_id":121,"state":500,"role":2,"created_from":2,"created_to":2,"search":2,"sort":748,"direction":448,"limit":10,"offset":10},"additional":false},
+]
+
+const SHAPE_GROUP_3: readonly HimringShape[] = [
   {"type":"object","properties":{"organization_id":2,"id":2,"name":2,"region":2,"role":4,"created_at":2,"deleted_at":4,"purge_after":4,"sirannon_url":2,"narsil_url":2,"database_count":13,"index_count":13,"knowledge_base_count":13,"memory_enabled":25,"member_count":13,"last_changed_at":2},"required":["organization_id","id","name","region","role","created_at","deleted_at","purge_after","sirannon_url","narsil_url","database_count","index_count","knowledge_base_count","memory_enabled","member_count","last_changed_at"]},
   {"type":"array","items":750},
   {"type":"object","properties":{"projects":751,"total_count":13,"limit":13,"offset":13},"required":["projects","total_count","limit","offset"]},
@@ -973,6 +982,13 @@ export const HIMRING_SHAPES: readonly HimringShape[] = [
   {"type":"object","properties":{"table_import":967},"required":["table_import"]},
   {"type":"string","enum":["totp","backup_code"]},
   {"type":"object","properties":{"account_invitation":2,"challenge_token":0,"method":969,"code":101},"required":["challenge_token","code"],"additional":false},
+]
+
+export const HIMRING_SHAPES: readonly HimringShape[] = [
+  ...SHAPE_GROUP_0,
+  ...SHAPE_GROUP_1,
+  ...SHAPE_GROUP_2,
+  ...SHAPE_GROUP_3,
 ]
 
 export const HIMRING_OPERATION_SHAPES: Readonly<Record<HimringOperationId, HimringOperationShapes>> = {
