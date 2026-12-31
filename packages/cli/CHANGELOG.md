@@ -1,3 +1,16 @@
+## 0.9.0 (2026-12-31)
+
+### Features
+
+- **cli:** show database uploads, member key counts, and audit events as readable tables ([1a4dd6c](https://github.com/himringhq/himring-sdk/commit/1a4dd6c39386f95860bdc2ea308627d527be0252))
+- **cli:** document the commands for email forwarding, roles, company sign-on, audit logs, backups, and database uploads ([b480ff3](https://github.com/himringhq/himring-sdk/commit/b480ff399d195e0a19c34010064256750909eae9))
+- **cli:** show the progress of a first import in the source list ([e358c83](https://github.com/himringhq/himring-sdk/commit/e358c832262373034620b8c120e65eb9ad9d8b6a))
+
+### Fixes
+
+- **clients:** match examples to the API and share browser sign-in across the CLI and MCP ([b4e1299](https://github.com/himringhq/himring-sdk/commit/b4e1299f992bf43e1261ee093bb8f413808a227d))
+- **cli:** read sign-on and memory rule text from files and keep HIMRING\_PROJECT out of optional filters ([a545b61](https://github.com/himringhq/himring-sdk/commit/a545b61bbbeca9bafa9c374a43c8c4bf8dd54585))
+
 ## 0.8.0 (2026-12-13)
 
 ### Features
