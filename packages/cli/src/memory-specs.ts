@@ -1,4 +1,5 @@
 import type { HimringOperationId } from '@himring/sdk'
+import { availableExamples } from './available-examples.js'
 
 export const MEMORY_RESOURCE_DESCRIPTIONS: Readonly<Record<string, string>> = {
   memory:
@@ -10,13 +11,15 @@ export const MEMORY_RESOURCE_DESCRIPTIONS: Readonly<Record<string, string>> = {
   'memory-sources':
     "Connect your agents' conversations, your code, a database table, or a connected tool to the Memory, and sync, change, or disconnect them.",
   messages:
-    'Send messages to an agent or push source of the Memory, list their receipts, and read one with the memories that it wrote.',
+    'Send messages to an agent or push source of the Memory, list their receipts, read one with the memories that it wrote, and save a conversation without waiting for it to go quiet.',
+  'memory-rules': 'Read and set what one end-user organization wants the Memory to remember, in plain words.',
 }
 
 const MEMORY = '--memory mem_3f9a0c1e2d4b6a8c0e2f4a6b8c0d2e4f'
 const STORED = '--stored-memory mm_9b1d3f5a7c9e1b3d5f7a9c1e3b5d7f9a'
 const REVIEW = '--review rev_2c4e6a8c0e2a4c6e8a0c2e4a6c8e0a2c'
 const SOURCE = '--source src_6d8f0a2c4e1b3d5f7a9c0e2b4d6f8a1c'
+const END_USER_ORGANIZATION = '--end-user-organization store-chain-204'
 
 export const MEMORY_EXAMPLES = {
   enable_memory: ['himring memory enable', 'himring memory enable --language french --confidence-threshold 0.9'],
@@ -91,6 +94,20 @@ export const MEMORY_EXAMPLES = {
     `himring messages get ${MEMORY} ${SOURCE} --external-id ticket-88-reply-3`,
     `himring messages get ${MEMORY} ${SOURCE} --external-id ticket-88-reply-3 --version 2 --output json`,
   ],
+  ...availableExamples({
+    save_conversation: [
+      `himring messages save-conversation ${MEMORY} ${SOURCE} --conversation ticket-88`,
+      `himring messages save-conversation ${MEMORY} ${SOURCE} --conversation ticket-88 --output json`,
+    ],
+    get_memory_rules: [
+      `himring memory-rules get ${MEMORY} ${END_USER_ORGANIZATION}`,
+      `himring memory-rules get ${MEMORY} ${END_USER_ORGANIZATION} --output json`,
+    ],
+    update_memory_rules: [
+      `himring memory-rules update ${MEMORY} ${END_USER_ORGANIZATION} --what-to-remember "Remember the delivery depot of each store."`,
+      `himring memory-rules update ${MEMORY} ${END_USER_ORGANIZATION} --what-to-remember-file store-chain-204-rules.txt --output json`,
+    ],
+  }),
   export_memories: [
     `himring memories export ${MEMORY} --end-user customer-1042 --out customer-1042-memories.json`,
     `himring memories export ${MEMORY} --after mm_9b1d3f5a7c9e1b3d5f7a9c1e3b5d7f9a --out memories-part-2.json --force`,

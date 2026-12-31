@@ -3,143 +3,221 @@ use crate::download::Download;
 use crate::file_content::FileContent;
 use crate::operation_call::OperationCall;
 use crate::types::{
-    AcceptInvitationInput, AcceptInvitationOutput, AddDatabaseMigrationInput,
-    AddDatabaseMigrationOutput, AddMessagesInput, AddMessagesOutput, AnswerQuestionInput,
-    AnswerQuestionOutput, ApplyTableImportInput, ApplyTableImportOutput,
-    BeginAuthenticatorReplacementInput, BeginAuthenticatorReplacementOutput, BeginEmailChangeInput,
-    BeginEmailChangeOutput, BeginSecondFactorSetupInput, BeginSecondFactorSetupOutput,
+    AcceptHeldEmailInput, AcceptHeldEmailOutput, AcceptInvitationInput, AcceptInvitationOutput,
+    AddDatabaseMigrationInput, AddDatabaseMigrationOutput, AddForwardingSenderInput,
+    AddForwardingSenderOutput, AddMessagesInput, AddMessagesOutput, AddOrganizationDomainInput,
+    AddOrganizationDomainOutput, AddSignOnCertificateInput, AddSignOnCertificateOutput,
+    AnswerQuestionInput, AnswerQuestionOutput, ApplyTableImportInput, ApplyTableImportOutput,
+    ApproveDeviceAuthorizationInput, ApproveDeviceAuthorizationOutput, BackUpDatabaseInput,
+    BackUpDatabaseOutput, BackUpIndexInput, BackUpIndexOutput, BeginAuthenticatorReplacementInput,
+    BeginAuthenticatorReplacementOutput, BeginEmailChangeInput, BeginEmailChangeOutput,
+    BeginSecondFactorSetupInput, BeginSecondFactorSetupOutput, CancelDatabaseUploadInput,
+    CancelDatabaseUploadOutput, CancelPricingTierChangeInput, CancelPricingTierChangeOutput,
     CancelUploadInput, CancelUploadOutput, ChangeAccountPasswordInput, ChangeAccountPasswordOutput,
     ChangePricingTierInput, ChangePricingTierOutput, ChangeTableColumnsInput,
     ChangeTableColumnsOutput, CheckTableImportInput, CheckTableImportOutput, CompactDatabaseInput,
-    CompactDatabaseOutput, CompareIndexSearchInput, CompareIndexSearchOutput, CompleteUploadInput,
+    CompactDatabaseOutput, CompareIndexSearchInput, CompareIndexSearchOutput,
+    CompleteDatabaseUploadInput, CompleteDatabaseUploadOutput, CompleteEmailConnectExportInput,
+    CompleteEmailConnectExportOutput, CompleteEmailExportInput, CompleteEmailExportOutput,
+    CompleteMemoryEmailExportInput, CompleteMemoryEmailExportOutput, CompleteUploadInput,
     CompleteUploadOutput, ConfirmAuthenticatorReplacementInput,
     ConfirmAuthenticatorReplacementOutput, ConfirmCheckoutInput, ConfirmCheckoutOutput,
     ConfirmEmailChangeInput, ConfirmEmailChangeOutput, ConfirmEmailInput, ConfirmEmailOutput,
-    ConfirmSecondFactorSetupInput, ConfirmSecondFactorSetupOutput, CreateApiKeyInput,
-    CreateApiKeyOutput, CreateCorrectionInput, CreateCorrectionOutput, CreateDatabaseInput,
-    CreateDatabaseOutput, CreateEndUserGroupInput, CreateEndUserGroupOutput, CreateEndUserInput,
+    ConfirmSecondFactorSetupInput, ConfirmSecondFactorSetupOutput, ConnectEmailWithForwardingInput,
+    ConnectEmailWithForwardingOutput, ConnectEmailWithPasswordInput,
+    ConnectEmailWithPasswordOutput, ConnectSignOnInput, ConnectSignOnOutput, CopyCustomRoleInput,
+    CopyCustomRoleOutput, CreateApiKeyInput, CreateApiKeyOutput, CreateConnectLinkInput,
+    CreateConnectLinkOutput, CreateCorrectionInput, CreateCorrectionOutput, CreateCustomRoleInput,
+    CreateCustomRoleOutput, CreateDatabaseInput, CreateDatabaseOutput, CreateDatabaseUploadInput,
+    CreateDatabaseUploadOutput, CreateEmailConnectExportInput, CreateEmailConnectExportOutput,
+    CreateEmailConnectLinkInput, CreateEmailConnectLinkOutput, CreateEmailExportInput,
+    CreateEmailExportOutput, CreateEndUserGroupInput, CreateEndUserGroupOutput, CreateEndUserInput,
     CreateEndUserOrganizationInput, CreateEndUserOrganizationOutput, CreateEndUserOutput,
     CreateIndexInput, CreateIndexOutput, CreateKnowledgeBaseInput, CreateKnowledgeBaseOutput,
-    CreateMemorySourceInput, CreateMemorySourceOutput, CreateOrganizationInput,
-    CreateOrganizationOutput, CreateProjectInput, CreateProjectOutput, CreateSourceInput,
-    CreateSourceOutput, CreateTableInput, CreateTableOutput, CreateUploadInput, CreateUploadOutput,
-    DeleteDatabaseInput, DeleteDatabaseOutput, DeleteEndUserGroupInput, DeleteEndUserGroupOutput,
+    CreateMemoryConnectLinkInput, CreateMemoryConnectLinkOutput, CreateMemoryEmailConnectLinkInput,
+    CreateMemoryEmailConnectLinkOutput, CreateMemoryEmailExportInput,
+    CreateMemoryEmailExportOutput, CreateMemorySourceInput, CreateMemorySourceOutput,
+    CreateOrganizationInput, CreateOrganizationOutput, CreateProjectInput, CreateProjectOutput,
+    CreateSourceInput, CreateSourceOutput, CreateTableInput, CreateTableOutput, CreateUploadInput,
+    CreateUploadOutput, DeclineInvitationInput, DeclineInvitationOutput, DeleteAccountInput,
+    DeleteAccountOutput, DeleteCustomRoleInput, DeleteCustomRoleOutput, DeleteDatabaseInput,
+    DeleteDatabaseOutput, DeleteEndUserGroupInput, DeleteEndUserGroupOutput,
     DeleteEndUserOrganizationInput, DeleteEndUserOrganizationOutput, DeleteFileInput,
-    DeleteFileOutput, DeleteIndexInput, DeleteIndexOutput, DeleteIndexRecordInput,
-    DeleteIndexRecordOutput, DeleteKnowledgeBaseInput, DeleteKnowledgeBaseOutput,
-    DeleteMemoryInput, DeleteMemoryOutput, DeleteMemorySavedQuestionInput,
-    DeleteMemorySavedQuestionOutput, DeleteMemorySourceInput, DeleteMemorySourceOutput,
-    DeleteOrganizationInput, DeleteOrganizationOutput, DeleteProjectInput, DeleteProjectOutput,
-    DeleteSavedQueryInput, DeleteSavedQueryOutput, DeleteSavedQuestionInput,
-    DeleteSavedQuestionOutput, DeleteSourceInput, DeleteSourceOutput, DeleteTableRowsInput,
-    DeleteTableRowsOutput, DiscardCorrectionInput, DiscardCorrectionOutput,
-    DiscardTableImportInput, DiscardTableImportOutput, DismissFlaggedQuestionInput,
-    DismissFlaggedQuestionOutput, DownloadIndexInput, EnableMemoryInput, EnableMemoryOutput,
-    EraseEndUserInput, EraseEndUserOutput, ExportIndexRecordsInput, ExportMemoriesInput,
-    ExportTableRowsInput, FinishSourceSignInInput, FinishSourceSignInOutput, ForgetMemoryInput,
-    ForgetMemoryOutput, ForgetOwnerMemoriesInput, ForgetOwnerMemoriesOutput, GetAccountPhotoInput,
-    GetAccountPhotoOutput, GetBillingInput, GetBillingOutput, GetBillingWebhookInput,
-    GetBillingWebhookOutput, GetCorrectionInput, GetCorrectionOutput, GetCorrectionPassInput,
-    GetCorrectionPassOutput, GetDatabaseInput, GetDatabaseOutput, GetDatabaseSyncAccessInput,
-    GetDatabaseSyncAccessOutput, GetDownloadLinkInput, GetDownloadLinkOutput,
-    GetEndUserErasureInput, GetEndUserErasureOutput, GetEndUserGroupInput, GetEndUserGroupOutput,
-    GetEndUserInput, GetEndUserOrganizationInput, GetEndUserOrganizationOutput, GetEndUserOutput,
-    GetFileInput, GetFileOutput, GetFlaggedQuestionInput, GetFlaggedQuestionOutput, GetIndexInput,
-    GetIndexOutput, GetIndexRecordInput, GetIndexRecordOutput, GetIndexStatsInput,
-    GetIndexStatsOutput, GetKnowledgeBaseInput, GetKnowledgeBaseOutput, GetMemoryContextInput,
-    GetMemoryContextOutput, GetMemoryInput, GetMemoryOutput, GetMemoryScoresInput,
-    GetMemoryScoresOutput, GetMemorySourceInput, GetMemorySourceOutput, GetMemoryWebhookInput,
-    GetMemoryWebhookOutput, GetMessageInput, GetMessageOutput, GetOrganizationInput,
-    GetOrganizationOutput, GetProjectEncryptionInput, GetProjectEncryptionOutput, GetProjectInput,
-    GetProjectOutput, GetQuestionSetInput, GetQuestionSetOutput, GetSavedQuestionInput,
-    GetSavedQuestionOutput, GetScorecardInput, GetScorecardOutput, GetSessionInput,
-    GetSessionOutput, GetSourceInput, GetSourceOutput, GetTableRowInput, GetTableRowOutput,
-    GetUploadInput, GetUploadOutput, ImportAnswerLogInput, ImportAnswerLogOutput,
-    ImportIndexRecordsInput, ImportIndexRecordsOutput, ImportSavedQuestionsInput,
-    ImportSavedQuestionsOutput, IngestItemsInput, IngestItemsOutput, InsertTableRowInput,
-    InsertTableRowOutput, InspectMemoryInput, InspectMemoryOutput, InviteMemberInput,
-    InviteMemberOutput, ListApiKeyPermissionChangesInput, ListApiKeyPermissionChangesOutput,
-    ListApiKeysInput, ListApiKeysOutput, ListBillingWebhookDeliveriesInput,
-    ListBillingWebhookDeliveriesOutput, ListCorrectionPassesInput, ListCorrectionPassesOutput,
-    ListCorrectionsInput, ListCorrectionsOutput, ListDatabaseMigrationsInput,
-    ListDatabaseMigrationsOutput, ListDatabaseTablesInput, ListDatabaseTablesOutput,
-    ListDatabasesInput, ListDatabasesOutput, ListDevicesInput, ListDevicesOutput,
+    DeleteFileOutput, DeleteHeldEmailInput, DeleteHeldEmailOutput, DeleteIndexInput,
+    DeleteIndexOutput, DeleteIndexRecordInput, DeleteIndexRecordOutput, DeleteKnowledgeBaseInput,
+    DeleteKnowledgeBaseOutput, DeleteMemoryInput, DeleteMemoryOutput,
+    DeleteMemorySavedQuestionInput, DeleteMemorySavedQuestionOutput, DeleteMemorySourceInput,
+    DeleteMemorySourceOutput, DeleteOrganizationInput, DeleteOrganizationOutput,
+    DeleteProjectInput, DeleteProjectOutput, DeleteSavedQueryInput, DeleteSavedQueryOutput,
+    DeleteSavedQuestionInput, DeleteSavedQuestionOutput, DeleteSourceEndUserIdentityInput,
+    DeleteSourceEndUserIdentityOutput, DeleteSourceInput, DeleteSourceOutput, DeleteTableRowsInput,
+    DeleteTableRowsOutput, DenyDeviceAuthorizationInput, DenyDeviceAuthorizationOutput,
+    DiscardCorrectionInput, DiscardCorrectionOutput, DiscardTableImportInput,
+    DiscardTableImportOutput, DisconnectSignOnInput, DisconnectSignOnOutput,
+    DismissFlaggedQuestionInput, DismissFlaggedQuestionOutput, DownloadIndexInput,
+    EnableMemoryInput, EnableMemoryOutput, EraseEndUserInput, EraseEndUserOutput,
+    ExportIndexRecordsInput, ExportMemoriesInput, ExportOrganizationAuditEventsInput,
+    ExportTableRowsInput, FindEmailProviderInput, FindEmailProviderOutput,
+    FinishCompanySignInInput, FinishCompanySignInOutput, FinishConnectLinkSignInInput,
+    FinishConnectLinkSignInOutput, FinishEmailConnectSignInInput, FinishEmailConnectSignInOutput,
+    FinishSourceSignInInput, FinishSourceSignInOutput, ForgetMemoryInput, ForgetMemoryOutput,
+    ForgetOwnerMemoriesInput, ForgetOwnerMemoriesOutput, GetAccountPhotoInput,
+    GetAccountPhotoOutput, GetAuditStreamInput, GetAuditStreamOutput, GetBillingInput,
+    GetBillingOutput, GetBillingWebhookInput, GetBillingWebhookOutput, GetCompanyDirectoryInput,
+    GetCompanyDirectoryOutput, GetContractInput, GetContractOutput, GetCorrectionInput,
+    GetCorrectionOutput, GetCorrectionPassInput, GetCorrectionPassOutput, GetCurrentApiKeyInput,
+    GetCurrentApiKeyOutput, GetCustomRoleInput, GetCustomRoleOutput, GetDatabaseInput,
+    GetDatabaseOutput, GetDatabaseRestoreInput, GetDatabaseRestoreOutput,
+    GetDatabaseSyncAccessInput, GetDatabaseSyncAccessOutput, GetDatabaseUploadInput,
+    GetDatabaseUploadOutput, GetDeviceAuthorizationInput, GetDeviceAuthorizationOutput,
+    GetDownloadLinkInput, GetDownloadLinkOutput, GetEndUserErasureInput, GetEndUserErasureOutput,
+    GetEndUserGroupInput, GetEndUserGroupOutput, GetEndUserInput, GetEndUserOrganizationInput,
+    GetEndUserOrganizationOutput, GetEndUserOutput, GetFileInput, GetFileOutput,
+    GetFlaggedQuestionInput, GetFlaggedQuestionOutput, GetForwardingAddressInput,
+    GetForwardingAddressOutput, GetHeldEmailInput, GetHeldEmailOutput, GetIndexBackupActivityInput,
+    GetIndexBackupActivityOutput, GetIndexInput, GetIndexOutput, GetIndexRecordInput,
+    GetIndexRecordOutput, GetIndexStatsInput, GetIndexStatsOutput, GetKnowledgeBaseInput,
+    GetKnowledgeBaseOutput, GetMemberApiKeysInput, GetMemberApiKeysOutput, GetMemoryContextInput,
+    GetMemoryContextOutput, GetMemoryInput, GetMemoryOutput, GetMemoryRulesInput,
+    GetMemoryRulesOutput, GetMemoryScoresInput, GetMemoryScoresOutput, GetMemorySourceInput,
+    GetMemorySourceOutput, GetMemoryWebhookInput, GetMemoryWebhookOutput, GetMessageInput,
+    GetMessageOutput, GetOrganizationAuditSettingsInput, GetOrganizationAuditSettingsOutput,
+    GetOrganizationInput, GetOrganizationOutput, GetProjectEncryptionInput,
+    GetProjectEncryptionOutput, GetProjectInput, GetProjectOutput, GetQuestionSetInput,
+    GetQuestionSetOutput, GetSavedQuestionInput, GetSavedQuestionOutput, GetScorecardInput,
+    GetScorecardOutput, GetSessionInput, GetSessionOutput, GetSignOnInput, GetSignOnOutput,
+    GetSourceInput, GetSourceOutput, GetTableRowInput, GetTableRowOutput, GetUploadInput,
+    GetUploadOutput, ImportAnswerLogInput, ImportAnswerLogOutput, ImportIndexRecordsInput,
+    ImportIndexRecordsOutput, ImportSavedQuestionsInput, ImportSavedQuestionsOutput,
+    IngestItemsInput, IngestItemsOutput, InsertTableRowInput, InsertTableRowOutput,
+    InspectMemoryInput, InspectMemoryOutput, InviteMemberInput, InviteMemberOutput,
+    ListAccountSecurityEventsInput, ListAccountSecurityEventsOutput,
+    ListApiKeyPermissionChangesInput, ListApiKeyPermissionChangesOutput, ListApiKeysInput,
+    ListApiKeysOutput, ListBillingWebhookDeliveriesInput, ListBillingWebhookDeliveriesOutput,
+    ListCompanyDirectoryGroupsInput, ListCompanyDirectoryGroupsOutput, ListCorrectionPassesInput,
+    ListCorrectionPassesOutput, ListCorrectionsInput, ListCorrectionsOutput, ListCustomRolesInput,
+    ListCustomRolesOutput, ListDatabaseBackupsInput, ListDatabaseBackupsOutput,
+    ListDatabaseMigrationsInput, ListDatabaseMigrationsOutput, ListDatabaseTablesInput,
+    ListDatabaseTablesOutput, ListDatabaseUploadPartsInput, ListDatabaseUploadPartsOutput,
+    ListDatabaseUploadsInput, ListDatabaseUploadsOutput, ListDatabasesInput, ListDatabasesOutput,
+    ListDevicesInput, ListDevicesOutput, ListEmailExportsInput, ListEmailExportsOutput,
     ListEndUserGroupMembersInput, ListEndUserGroupMembersOutput, ListEndUserGroupsInput,
     ListEndUserGroupsOutput, ListEndUserOrganizationsInput, ListEndUserOrganizationsOutput,
     ListEndUsersInput, ListEndUsersOutput, ListFileGrantsInput, ListFileGrantsOutput,
     ListFileVersionsInput, ListFileVersionsOutput, ListFilesInput, ListFilesOutput,
     ListFlaggedQuestionsInput, ListFlaggedQuestionsOutput, ListFolderInput, ListFolderOutput,
-    ListForgettingSuggestionsInput, ListForgettingSuggestionsOutput, ListIndexRecordsInput,
-    ListIndexRecordsOutput, ListIndexesInput, ListIndexesOutput, ListInvitationsInput,
-    ListInvitationsOutput, ListKnowledgeBasesInput, ListKnowledgeBasesOutput,
-    ListLearnedChangesInput, ListLearnedChangesOutput, ListMembersInput, ListMembersOutput,
-    ListMemoriesInput, ListMemoriesOutput, ListMemoryDecisionsInput, ListMemoryDecisionsOutput,
+    ListForgettingSuggestionsInput, ListForgettingSuggestionsOutput, ListForwardingSendersInput,
+    ListForwardingSendersOutput, ListHeldEmailsInput, ListHeldEmailsOutput, ListIndexBackupsInput,
+    ListIndexBackupsOutput, ListIndexRecordsInput, ListIndexRecordsOutput, ListIndexesInput,
+    ListIndexesOutput, ListInvitationsInput, ListInvitationsOutput, ListKnowledgeBasesInput,
+    ListKnowledgeBasesOutput, ListLearnedChangesInput, ListLearnedChangesOutput, ListMembersInput,
+    ListMembersOutput, ListMemoriesInput, ListMemoriesOutput, ListMemoryDecisionsInput,
+    ListMemoryDecisionsOutput, ListMemoryEmailExportsInput, ListMemoryEmailExportsOutput,
     ListMemoryOwnersInput, ListMemoryOwnersOutput, ListMemoryReviewsInput, ListMemoryReviewsOutput,
     ListMemorySavedQuestionsInput, ListMemorySavedQuestionsOutput, ListMemorySourcesInput,
     ListMemorySourcesOutput, ListMemoryWebhookDeliveriesInput, ListMemoryWebhookDeliveriesOutput,
     ListMessagesInput, ListMessagesOutput, ListMetadataKeysInput, ListMetadataKeysOutput,
     ListMetadataValuesInput, ListMetadataValuesOutput, ListOperationsInput, ListOperationsOutput,
-    ListOrganizationsInput, ListOrganizationsOutput, ListProjectsInput, ListProjectsOutput,
-    ListQuestionsInput, ListQuestionsOutput, ListSavedQueriesInput, ListSavedQueriesOutput,
-    ListSavedQuestionsInput, ListSavedQuestionsOutput, ListScorecardResultsInput,
-    ListScorecardResultsOutput, ListScorecardsInput, ListScorecardsOutput,
+    ListOrganizationAuditEventsInput, ListOrganizationAuditEventsOutput,
+    ListOrganizationDomainsInput, ListOrganizationDomainsOutput, ListOrganizationsInput,
+    ListOrganizationsOutput, ListPickedFilesInput, ListPickedFilesOutput, ListProjectsInput,
+    ListProjectsOutput, ListQuestionsInput, ListQuestionsOutput, ListSavedQueriesInput,
+    ListSavedQueriesOutput, ListSavedQuestionsInput, ListSavedQuestionsOutput,
+    ListScorecardResultsInput, ListScorecardResultsOutput, ListScorecardsInput,
+    ListScorecardsOutput, ListSignInAppsInput, ListSignInAppsOutput,
     ListSourceEndUserIdentitiesInput, ListSourceEndUserIdentitiesOutput, ListSourceItemsInput,
     ListSourceItemsOutput, ListSourceSyncsInput, ListSourceSyncsOutput, ListSourcesInput,
     ListSourcesOutput, ListTableRowsInput, ListTableRowsOutput, ListVersionBlocksInput,
-    ListVersionBlocksOutput, MintDeviceTokenInput, MintDeviceTokenOutput, MoveProjectInput,
-    MoveProjectOutput, PreviewCreateTableInput, PreviewCreateTableOutput, PreviewIndexSearchInput,
-    PreviewIndexSearchOutput, PreviewTableColumnChangesInput, PreviewTableColumnChangesOutput,
-    PromoteCorrectionInput, PromoteCorrectionOutput, PromoteMemoryInput, PromoteMemoryOutput,
-    ProposeCorrectionsInput, ProposeCorrectionsOutput, ProposeDatabaseChangeInput,
-    ProposeDatabaseChangeOutput, RecallMemoriesInput, RecallMemoriesOutput,
-    ReceiveBillingWebhookInput, ReceiveBillingWebhookOutput, RecordAnswerEventsInput,
-    RecordAnswerEventsOutput, RecoverMemoryInput, RecoverMemoryOutput, RegenerateBackupCodesInput,
-    RegenerateBackupCodesOutput, RemoveAccountPhotoInput, RemoveAccountPhotoOutput,
-    RemoveBillingWebhookInput, RemoveBillingWebhookOutput, RemoveMemberInput, RemoveMemberOutput,
-    RemoveMemoryWebhookInput, RemoveMemoryWebhookOutput, RemoveProjectCustomerKeyInput,
-    RemoveProjectCustomerKeyOutput, RemoveUnitCapInput, RemoveUnitCapOutput,
-    RenameEndUserGroupInput, RenameEndUserGroupOutput, RenameEndUserOrganizationInput,
-    RenameEndUserOrganizationOutput, RenameOrganizationInput, RenameOrganizationOutput,
-    RequestPasswordResetInput, RequestPasswordResetOutput, ResetPasswordInput, ResetPasswordOutput,
-    RestoreDatabaseInput, RestoreDatabaseOutput, RestoreFileInput, RestoreFileOutput,
-    RestoreIndexInput, RestoreIndexOutput, RestoreIndexSnapshotInput, RestoreIndexSnapshotOutput,
+    ListVersionBlocksOutput, MatchCompanyDirectoryGroupInput, MatchCompanyDirectoryGroupOutput,
+    MintDeviceTokenInput, MintDeviceTokenOutput, MoveProjectInput, MoveProjectOutput,
+    PickConnectLinkFilesInput, PickConnectLinkFilesOutput, PollDeviceAuthorizationInput,
+    PollDeviceAuthorizationOutput, PreviewConnectLinkInput, PreviewConnectLinkOutput,
+    PreviewCreateTableInput, PreviewCreateTableOutput, PreviewEmailConnectLinkInput,
+    PreviewEmailConnectLinkOutput, PreviewIndexSearchInput, PreviewIndexSearchOutput,
+    PreviewInvitationInput, PreviewInvitationOutput, PreviewTableColumnChangesInput,
+    PreviewTableColumnChangesOutput, PromoteCorrectionInput, PromoteCorrectionOutput,
+    PromoteMemoryInput, PromoteMemoryOutput, ProposeCorrectionsInput, ProposeCorrectionsOutput,
+    ProposeDatabaseChangeInput, ProposeDatabaseChangeOutput, RecallMemoriesInput,
+    RecallMemoriesOutput, ReceiveBillingWebhookInput, ReceiveBillingWebhookOutput,
+    RecordAnswerEventsInput, RecordAnswerEventsOutput, RecoverMemoryInput, RecoverMemoryOutput,
+    RegenerateBackupCodesInput, RegenerateBackupCodesOutput, RemoveAccountPhotoInput,
+    RemoveAccountPhotoOutput, RemoveAuditStreamInput, RemoveAuditStreamOutput,
+    RemoveBillingWebhookInput, RemoveBillingWebhookOutput, RemoveCompanyDirectoryTokenInput,
+    RemoveCompanyDirectoryTokenOutput, RemoveForwardingAddressInput, RemoveForwardingAddressOutput,
+    RemoveForwardingSenderInput, RemoveForwardingSenderOutput, RemoveMemberInput,
+    RemoveMemberOutput, RemoveMemoryWebhookInput, RemoveMemoryWebhookOutput,
+    RemoveOrganizationDomainInput, RemoveOrganizationDomainOutput, RemoveProjectCustomerKeyInput,
+    RemoveProjectCustomerKeyOutput, RemoveSignInAppInput, RemoveSignInAppOutput,
+    RemoveSignOnCertificateInput, RemoveSignOnCertificateOutput, RemoveUnitCapInput,
+    RemoveUnitCapOutput, RenameEndUserGroupInput, RenameEndUserGroupOutput,
+    RenameEndUserOrganizationInput, RenameEndUserOrganizationOutput, RenameOrganizationInput,
+    RenameOrganizationOutput, RequestPasswordResetInput, RequestPasswordResetOutput,
+    RequireSignOnInput, RequireSignOnOutput, ResetPasswordInput, ResetPasswordOutput,
+    RestoreDatabaseInput, RestoreDatabaseOutput, RestoreDatabaseToMomentInput,
+    RestoreDatabaseToMomentOutput, RestoreFileInput, RestoreFileOutput,
+    RestoreIndexFromBackupInput, RestoreIndexFromBackupOutput, RestoreIndexInput,
+    RestoreIndexOutput, RestoreIndexSnapshotInput, RestoreIndexSnapshotOutput,
     RestoreKnowledgeBaseInput, RestoreKnowledgeBaseOutput, RestoreMemoryInput, RestoreMemoryOutput,
     RestoreProjectInput, RestoreProjectOutput, ResumeIdleResourceInput, ResumeIdleResourceOutput,
     ReviewFlaggedQuestionsInput, ReviewFlaggedQuestionsOutput, RevokeApiKeyInput,
     RevokeApiKeyOutput, RevokeDatabaseSyncAccessInput, RevokeDatabaseSyncAccessOutput,
     RevokeDeviceInput, RevokeDeviceOutput, RevokeInvitationInput, RevokeInvitationOutput,
     RotateProjectKeyInput, RotateProjectKeyOutput, RunDatabaseSqlInput, RunDatabaseSqlOutput,
-    SaveIndexRecordInput, SaveIndexRecordOutput, SaveMemoryQuestionInput, SaveMemoryQuestionOutput,
-    SaveQueryInput, SaveQueryOutput, SaveQuestionInput, SaveQuestionOutput, ScoreQuestionSetInput,
-    ScoreQuestionSetOutput, SearchFoldersInput, SearchFoldersOutput, SearchKnowledgeBaseInput,
-    SearchKnowledgeBaseOutput, SendMemoryFeedbackInput, SendMemoryFeedbackOutput,
-    SetAccountPhotoInput, SetAccountPhotoOutput, SetBillingWebhookInput, SetBillingWebhookOutput,
-    SetDatabaseSyncAccessInput, SetDatabaseSyncAccessOutput, SetDatabaseSyncInput,
-    SetDatabaseSyncOutput, SetEndUserGroupChildInput, SetEndUserGroupChildOutput,
-    SetEndUserGroupMemberInput, SetEndUserGroupMemberOutput, SetFileGrantInput, SetFileGrantOutput,
-    SetIndexSyncInput, SetIndexSyncOutput, SetMemoryWebhookInput, SetMemoryWebhookOutput,
+    SaveConversationInput, SaveConversationOutput, SaveIndexRecordInput, SaveIndexRecordOutput,
+    SaveMemoryQuestionInput, SaveMemoryQuestionOutput, SaveQueryInput, SaveQueryOutput,
+    SaveQuestionInput, SaveQuestionOutput, ScoreQuestionSetInput, ScoreQuestionSetOutput,
+    SearchFoldersInput, SearchFoldersOutput, SearchKnowledgeBaseInput, SearchKnowledgeBaseOutput,
+    SearchSourcePeopleInput, SearchSourcePeopleOutput, SendMemoryFeedbackInput,
+    SendMemoryFeedbackOutput, SetAccountPhotoInput, SetAccountPhotoOutput, SetAuditStreamInput,
+    SetAuditStreamOutput, SetBillingWebhookInput, SetBillingWebhookOutput,
+    SetCompanyDirectoryTokenInput, SetCompanyDirectoryTokenOutput, SetDatabaseSyncAccessInput,
+    SetDatabaseSyncAccessOutput, SetDatabaseSyncInput, SetDatabaseSyncOutput,
+    SetEndUserGroupChildInput, SetEndUserGroupChildOutput, SetEndUserGroupMemberInput,
+    SetEndUserGroupMemberOutput, SetFileGrantInput, SetFileGrantOutput, SetForwardingAddressInput,
+    SetForwardingAddressOutput, SetIndexSyncInput, SetIndexSyncOutput, SetMemoryWebhookInput,
+    SetMemoryWebhookOutput, SetOrganizationAuditSettingsInput, SetOrganizationAuditSettingsOutput,
+    SetOrganizationMemberProjectsInput, SetOrganizationMemberProjectsOutput,
     SetOrganizationMemberRoleInput, SetOrganizationMemberRoleOutput, SetProjectCustomerKeyInput,
-    SetProjectCustomerKeyOutput, SetSourceEndUserIdentityInput, SetSourceEndUserIdentityOutput,
+    SetProjectCustomerKeyOutput, SetSignInAppInput, SetSignInAppOutput, SetSignOnDefaultRoleInput,
+    SetSignOnDefaultRoleOutput, SetSourceEndUserIdentityInput, SetSourceEndUserIdentityOutput,
     SetSpendBudgetInput, SetSpendBudgetOutput, SetUnitCapInput, SetUnitCapOutput,
     SettleFlaggedQuestionInput, SettleFlaggedQuestionOutput, SettleMemoryInput, SettleMemoryOutput,
-    SettleMemoryReviewInput, SettleMemoryReviewOutput, SignInInput, SignInOutput, SignOutInput,
-    SignOutOtherSessionsInput, SignOutOtherSessionsOutput, SignOutOutput, SignUpInput,
-    SignUpOutput, SignUploadPartsInput, SignUploadPartsOutput, SortMessageInput, SortMessageOutput,
-    StartMemorySourceSignInInput, StartMemorySourceSignInOutput, StartPaymentSetupInput,
-    StartPaymentSetupOutput, StartSourceSignInInput, StartSourceSignInOutput,
-    SuggestIndexTermsInput, SuggestIndexTermsOutput, SyncMemorySourceInput, SyncMemorySourceOutput,
-    SyncSourceInput, SyncSourceOutput, TryCorrectionsInput, TryCorrectionsOutput, TuneMemoryInput,
-    TuneMemoryOutput, UndoLearnedChangeInput, UndoLearnedChangeOutput, UpdateAccountNameInput,
-    UpdateAccountNameOutput, UpdateApiKeyInput, UpdateApiKeyOutput, UpdateDatabaseInput,
-    UpdateDatabaseOutput, UpdateIndexInput, UpdateIndexOutput, UpdateKnowledgeBaseInput,
-    UpdateKnowledgeBaseOutput, UpdateMemoryInput, UpdateMemoryOutput, UpdateMemorySourceInput,
+    SettleMemoryReviewInput, SettleMemoryReviewOutput, SignDatabaseUploadPartsInput,
+    SignDatabaseUploadPartsOutput, SignEmailConnectExportPartsInput,
+    SignEmailConnectExportPartsOutput, SignEmailExportPartsInput, SignEmailExportPartsOutput,
+    SignInInput, SignInOutput, SignMemoryEmailExportPartsInput, SignMemoryEmailExportPartsOutput,
+    SignOutInput, SignOutOtherSessionsInput, SignOutOtherSessionsOutput, SignOutOutput,
+    SignUpInput, SignUpOutput, SignUploadPartsInput, SignUploadPartsOutput, SortMessageInput,
+    SortMessageOutput, StartCompanySignInInput, StartCompanySignInOutput,
+    StartConnectLinkSignInInput, StartConnectLinkSignInOutput, StartDeviceAuthorizationInput,
+    StartDeviceAuthorizationOutput, StartEmailConnectSignInInput, StartEmailConnectSignInOutput,
+    StartFilePickInput, StartFilePickOutput, StartMemorySourceSignInInput,
+    StartMemorySourceSignInOutput, StartPaymentSetupInput, StartPaymentSetupOutput,
+    StartSourceSignInInput, StartSourceSignInOutput, StopRequiringSignOnInput,
+    StopRequiringSignOnOutput, SuggestIndexTermsInput, SuggestIndexTermsOutput,
+    SyncMemorySourceInput, SyncMemorySourceOutput, SyncSourceInput, SyncSourceOutput,
+    TestAuditStreamInput, TestAuditStreamOutput, TestSignOnInput, TestSignOnOutput,
+    TryCorrectionsInput, TryCorrectionsOutput, TuneMemoryInput, TuneMemoryOutput,
+    UndoLearnedChangeInput, UndoLearnedChangeOutput, UnmatchCompanyDirectoryGroupInput,
+    UnmatchCompanyDirectoryGroupOutput, UpdateAccountNameInput, UpdateAccountNameOutput,
+    UpdateApiKeyInput, UpdateApiKeyOutput, UpdateCustomRoleInput, UpdateCustomRoleOutput,
+    UpdateDatabaseInput, UpdateDatabaseOutput, UpdateIndexInput, UpdateIndexOutput,
+    UpdateKnowledgeBaseInput, UpdateKnowledgeBaseOutput, UpdateMemoryInput, UpdateMemoryOutput,
+    UpdateMemoryRulesInput, UpdateMemoryRulesOutput, UpdateMemorySourceInput,
     UpdateMemorySourceOutput, UpdateSavedQuestionInput, UpdateSavedQuestionOutput,
     UpdateSourceInput, UpdateSourceOutput, UpdateTableRowInput, UpdateTableRowOutput,
-    UploadTableImportInput, UploadTableImportOutput, VerifySecondFactorInput,
-    VerifySecondFactorOutput,
+    UploadTableImportInput, UploadTableImportOutput, VerifyOrganizationDomainInput,
+    VerifyOrganizationDomainOutput, VerifySecondFactorInput, VerifySecondFactorOutput,
 };
 
 impl Himring {
+    pub fn accept_held_email(
+        &self,
+        input: AcceptHeldEmailInput,
+    ) -> OperationCall<'_, AcceptHeldEmailOutput> {
+        OperationCall::new(self, "accept_held_email", &input)
+    }
+
     pub fn accept_invitation(
         &self,
         input: AcceptInvitationInput,
@@ -154,8 +232,29 @@ impl Himring {
         OperationCall::new(self, "add_database_migration", &input)
     }
 
+    pub fn add_forwarding_sender(
+        &self,
+        input: AddForwardingSenderInput,
+    ) -> OperationCall<'_, AddForwardingSenderOutput> {
+        OperationCall::new(self, "add_forwarding_sender", &input)
+    }
+
     pub fn add_messages(&self, input: AddMessagesInput) -> OperationCall<'_, AddMessagesOutput> {
         OperationCall::new(self, "add_messages", &input)
+    }
+
+    pub fn add_organization_domain(
+        &self,
+        input: AddOrganizationDomainInput,
+    ) -> OperationCall<'_, AddOrganizationDomainOutput> {
+        OperationCall::new(self, "add_organization_domain", &input)
+    }
+
+    pub fn add_sign_on_certificate(
+        &self,
+        input: AddSignOnCertificateInput,
+    ) -> OperationCall<'_, AddSignOnCertificateOutput> {
+        OperationCall::new(self, "add_sign_on_certificate", &input)
     }
 
     pub fn answer_question(
@@ -170,6 +269,24 @@ impl Himring {
         input: ApplyTableImportInput,
     ) -> OperationCall<'_, ApplyTableImportOutput> {
         OperationCall::new(self, "apply_table_import", &input)
+    }
+
+    pub fn approve_device_authorization(
+        &self,
+        input: ApproveDeviceAuthorizationInput,
+    ) -> OperationCall<'_, ApproveDeviceAuthorizationOutput> {
+        OperationCall::new(self, "approve_device_authorization", &input)
+    }
+
+    pub fn back_up_database(
+        &self,
+        input: BackUpDatabaseInput,
+    ) -> OperationCall<'_, BackUpDatabaseOutput> {
+        OperationCall::new(self, "back_up_database", &input)
+    }
+
+    pub fn back_up_index(&self, input: BackUpIndexInput) -> OperationCall<'_, BackUpIndexOutput> {
+        OperationCall::new(self, "back_up_index", &input)
     }
 
     pub fn begin_authenticator_replacement(
@@ -191,6 +308,20 @@ impl Himring {
         input: BeginSecondFactorSetupInput,
     ) -> OperationCall<'_, BeginSecondFactorSetupOutput> {
         OperationCall::new(self, "begin_second_factor_setup", &input)
+    }
+
+    pub fn cancel_database_upload(
+        &self,
+        input: CancelDatabaseUploadInput,
+    ) -> OperationCall<'_, CancelDatabaseUploadOutput> {
+        OperationCall::new(self, "cancel_database_upload", &input)
+    }
+
+    pub fn cancel_pricing_tier_change(
+        &self,
+        input: CancelPricingTierChangeInput,
+    ) -> OperationCall<'_, CancelPricingTierChangeOutput> {
+        OperationCall::new(self, "cancel_pricing_tier_change", &input)
     }
 
     pub fn cancel_upload(&self, input: CancelUploadInput) -> OperationCall<'_, CancelUploadOutput> {
@@ -239,6 +370,34 @@ impl Himring {
         OperationCall::new(self, "compare_index_search", &input)
     }
 
+    pub fn complete_database_upload(
+        &self,
+        input: CompleteDatabaseUploadInput,
+    ) -> OperationCall<'_, CompleteDatabaseUploadOutput> {
+        OperationCall::new(self, "complete_database_upload", &input)
+    }
+
+    pub fn complete_email_connect_export(
+        &self,
+        input: CompleteEmailConnectExportInput,
+    ) -> OperationCall<'_, CompleteEmailConnectExportOutput> {
+        OperationCall::new(self, "complete_email_connect_export", &input)
+    }
+
+    pub fn complete_email_export(
+        &self,
+        input: CompleteEmailExportInput,
+    ) -> OperationCall<'_, CompleteEmailExportOutput> {
+        OperationCall::new(self, "complete_email_export", &input)
+    }
+
+    pub fn complete_memory_email_export(
+        &self,
+        input: CompleteMemoryEmailExportInput,
+    ) -> OperationCall<'_, CompleteMemoryEmailExportOutput> {
+        OperationCall::new(self, "complete_memory_email_export", &input)
+    }
+
     pub fn complete_upload(
         &self,
         input: CompleteUploadInput,
@@ -278,11 +437,46 @@ impl Himring {
         OperationCall::new(self, "confirm_second_factor_setup", &input)
     }
 
+    pub fn connect_email_with_forwarding(
+        &self,
+        input: ConnectEmailWithForwardingInput,
+    ) -> OperationCall<'_, ConnectEmailWithForwardingOutput> {
+        OperationCall::new(self, "connect_email_with_forwarding", &input)
+    }
+
+    pub fn connect_email_with_password(
+        &self,
+        input: ConnectEmailWithPasswordInput,
+    ) -> OperationCall<'_, ConnectEmailWithPasswordOutput> {
+        OperationCall::new(self, "connect_email_with_password", &input)
+    }
+
+    pub fn connect_sign_on(
+        &self,
+        input: ConnectSignOnInput,
+    ) -> OperationCall<'_, ConnectSignOnOutput> {
+        OperationCall::new(self, "connect_sign_on", &input)
+    }
+
+    pub fn copy_custom_role(
+        &self,
+        input: CopyCustomRoleInput,
+    ) -> OperationCall<'_, CopyCustomRoleOutput> {
+        OperationCall::new(self, "copy_custom_role", &input)
+    }
+
     pub fn create_api_key(
         &self,
         input: CreateApiKeyInput,
     ) -> OperationCall<'_, CreateApiKeyOutput> {
         OperationCall::new(self, "create_api_key", &input)
+    }
+
+    pub fn create_connect_link(
+        &self,
+        input: CreateConnectLinkInput,
+    ) -> OperationCall<'_, CreateConnectLinkOutput> {
+        OperationCall::new(self, "create_connect_link", &input)
     }
 
     pub fn create_correction(
@@ -292,11 +486,46 @@ impl Himring {
         OperationCall::new(self, "create_correction", &input)
     }
 
+    pub fn create_custom_role(
+        &self,
+        input: CreateCustomRoleInput,
+    ) -> OperationCall<'_, CreateCustomRoleOutput> {
+        OperationCall::new(self, "create_custom_role", &input)
+    }
+
     pub fn create_database(
         &self,
         input: CreateDatabaseInput,
     ) -> OperationCall<'_, CreateDatabaseOutput> {
         OperationCall::new(self, "create_database", &input)
+    }
+
+    pub fn create_database_upload(
+        &self,
+        input: CreateDatabaseUploadInput,
+    ) -> OperationCall<'_, CreateDatabaseUploadOutput> {
+        OperationCall::new(self, "create_database_upload", &input)
+    }
+
+    pub fn create_email_connect_export(
+        &self,
+        input: CreateEmailConnectExportInput,
+    ) -> OperationCall<'_, CreateEmailConnectExportOutput> {
+        OperationCall::new(self, "create_email_connect_export", &input)
+    }
+
+    pub fn create_email_connect_link(
+        &self,
+        input: CreateEmailConnectLinkInput,
+    ) -> OperationCall<'_, CreateEmailConnectLinkOutput> {
+        OperationCall::new(self, "create_email_connect_link", &input)
+    }
+
+    pub fn create_email_export(
+        &self,
+        input: CreateEmailExportInput,
+    ) -> OperationCall<'_, CreateEmailExportOutput> {
+        OperationCall::new(self, "create_email_export", &input)
     }
 
     pub fn create_end_user(
@@ -329,6 +558,27 @@ impl Himring {
         input: CreateKnowledgeBaseInput,
     ) -> OperationCall<'_, CreateKnowledgeBaseOutput> {
         OperationCall::new(self, "create_knowledge_base", &input)
+    }
+
+    pub fn create_memory_connect_link(
+        &self,
+        input: CreateMemoryConnectLinkInput,
+    ) -> OperationCall<'_, CreateMemoryConnectLinkOutput> {
+        OperationCall::new(self, "create_memory_connect_link", &input)
+    }
+
+    pub fn create_memory_email_connect_link(
+        &self,
+        input: CreateMemoryEmailConnectLinkInput,
+    ) -> OperationCall<'_, CreateMemoryEmailConnectLinkOutput> {
+        OperationCall::new(self, "create_memory_email_connect_link", &input)
+    }
+
+    pub fn create_memory_email_export(
+        &self,
+        input: CreateMemoryEmailExportInput,
+    ) -> OperationCall<'_, CreateMemoryEmailExportOutput> {
+        OperationCall::new(self, "create_memory_email_export", &input)
     }
 
     pub fn create_memory_source(
@@ -364,6 +614,27 @@ impl Himring {
         OperationCall::new(self, "create_upload", &input)
     }
 
+    pub fn decline_invitation(
+        &self,
+        input: DeclineInvitationInput,
+    ) -> OperationCall<'_, DeclineInvitationOutput> {
+        OperationCall::new(self, "decline_invitation", &input)
+    }
+
+    pub fn delete_account(
+        &self,
+        input: DeleteAccountInput,
+    ) -> OperationCall<'_, DeleteAccountOutput> {
+        OperationCall::new(self, "delete_account", &input)
+    }
+
+    pub fn delete_custom_role(
+        &self,
+        input: DeleteCustomRoleInput,
+    ) -> OperationCall<'_, DeleteCustomRoleOutput> {
+        OperationCall::new(self, "delete_custom_role", &input)
+    }
+
     pub fn delete_database(
         &self,
         input: DeleteDatabaseInput,
@@ -387,6 +658,13 @@ impl Himring {
 
     pub fn delete_file(&self, input: DeleteFileInput) -> OperationCall<'_, DeleteFileOutput> {
         OperationCall::new(self, "delete_file", &input)
+    }
+
+    pub fn delete_held_email(
+        &self,
+        input: DeleteHeldEmailInput,
+    ) -> OperationCall<'_, DeleteHeldEmailOutput> {
+        OperationCall::new(self, "delete_held_email", &input)
     }
 
     pub fn delete_index(&self, input: DeleteIndexInput) -> OperationCall<'_, DeleteIndexOutput> {
@@ -457,11 +735,25 @@ impl Himring {
         OperationCall::new(self, "delete_source", &input)
     }
 
+    pub fn delete_source_end_user_identity(
+        &self,
+        input: DeleteSourceEndUserIdentityInput,
+    ) -> OperationCall<'_, DeleteSourceEndUserIdentityOutput> {
+        OperationCall::new(self, "delete_source_end_user_identity", &input)
+    }
+
     pub fn delete_table_rows(
         &self,
         input: DeleteTableRowsInput,
     ) -> OperationCall<'_, DeleteTableRowsOutput> {
         OperationCall::new(self, "delete_table_rows", &input)
+    }
+
+    pub fn deny_device_authorization(
+        &self,
+        input: DenyDeviceAuthorizationInput,
+    ) -> OperationCall<'_, DenyDeviceAuthorizationOutput> {
+        OperationCall::new(self, "deny_device_authorization", &input)
     }
 
     pub fn discard_correction(
@@ -476,6 +768,13 @@ impl Himring {
         input: DiscardTableImportInput,
     ) -> OperationCall<'_, DiscardTableImportOutput> {
         OperationCall::new(self, "discard_table_import", &input)
+    }
+
+    pub fn disconnect_sign_on(
+        &self,
+        input: DisconnectSignOnInput,
+    ) -> OperationCall<'_, DisconnectSignOnOutput> {
+        OperationCall::new(self, "disconnect_sign_on", &input)
     }
 
     pub fn dismiss_flagged_question(
@@ -511,8 +810,43 @@ impl Himring {
         OperationCall::download(self, "export_memories", &input)
     }
 
+    pub fn export_organization_audit_events(
+        &self,
+        input: ExportOrganizationAuditEventsInput,
+    ) -> OperationCall<'_, Download> {
+        OperationCall::download(self, "export_organization_audit_events", &input)
+    }
+
     pub fn export_table_rows(&self, input: ExportTableRowsInput) -> OperationCall<'_, Download> {
         OperationCall::download(self, "export_table_rows", &input)
+    }
+
+    pub fn find_email_provider(
+        &self,
+        input: FindEmailProviderInput,
+    ) -> OperationCall<'_, FindEmailProviderOutput> {
+        OperationCall::new(self, "find_email_provider", &input)
+    }
+
+    pub fn finish_company_sign_in(
+        &self,
+        input: FinishCompanySignInInput,
+    ) -> OperationCall<'_, FinishCompanySignInOutput> {
+        OperationCall::new(self, "finish_company_sign_in", &input)
+    }
+
+    pub fn finish_connect_link_sign_in(
+        &self,
+        input: FinishConnectLinkSignInInput,
+    ) -> OperationCall<'_, FinishConnectLinkSignInOutput> {
+        OperationCall::new(self, "finish_connect_link_sign_in", &input)
+    }
+
+    pub fn finish_email_connect_sign_in(
+        &self,
+        input: FinishEmailConnectSignInInput,
+    ) -> OperationCall<'_, FinishEmailConnectSignInOutput> {
+        OperationCall::new(self, "finish_email_connect_sign_in", &input)
     }
 
     pub fn finish_source_sign_in(
@@ -540,6 +874,13 @@ impl Himring {
         OperationCall::new(self, "get_account_photo", &input)
     }
 
+    pub fn get_audit_stream(
+        &self,
+        input: GetAuditStreamInput,
+    ) -> OperationCall<'_, GetAuditStreamOutput> {
+        OperationCall::new(self, "get_audit_stream", &input)
+    }
+
     pub fn get_billing(&self, input: GetBillingInput) -> OperationCall<'_, GetBillingOutput> {
         OperationCall::new(self, "get_billing", &input)
     }
@@ -549,6 +890,17 @@ impl Himring {
         input: GetBillingWebhookInput,
     ) -> OperationCall<'_, GetBillingWebhookOutput> {
         OperationCall::new(self, "get_billing_webhook", &input)
+    }
+
+    pub fn get_company_directory(
+        &self,
+        input: GetCompanyDirectoryInput,
+    ) -> OperationCall<'_, GetCompanyDirectoryOutput> {
+        OperationCall::new(self, "get_company_directory", &input)
+    }
+
+    pub fn get_contract(&self, input: GetContractInput) -> OperationCall<'_, GetContractOutput> {
+        OperationCall::new(self, "get_contract", &input)
     }
 
     pub fn get_correction(
@@ -565,8 +917,29 @@ impl Himring {
         OperationCall::new(self, "get_correction_pass", &input)
     }
 
+    pub fn get_current_api_key(
+        &self,
+        input: GetCurrentApiKeyInput,
+    ) -> OperationCall<'_, GetCurrentApiKeyOutput> {
+        OperationCall::new(self, "get_current_api_key", &input)
+    }
+
+    pub fn get_custom_role(
+        &self,
+        input: GetCustomRoleInput,
+    ) -> OperationCall<'_, GetCustomRoleOutput> {
+        OperationCall::new(self, "get_custom_role", &input)
+    }
+
     pub fn get_database(&self, input: GetDatabaseInput) -> OperationCall<'_, GetDatabaseOutput> {
         OperationCall::new(self, "get_database", &input)
+    }
+
+    pub fn get_database_restore(
+        &self,
+        input: GetDatabaseRestoreInput,
+    ) -> OperationCall<'_, GetDatabaseRestoreOutput> {
+        OperationCall::new(self, "get_database_restore", &input)
     }
 
     pub fn get_database_sync_access(
@@ -574,6 +947,20 @@ impl Himring {
         input: GetDatabaseSyncAccessInput,
     ) -> OperationCall<'_, GetDatabaseSyncAccessOutput> {
         OperationCall::new(self, "get_database_sync_access", &input)
+    }
+
+    pub fn get_database_upload(
+        &self,
+        input: GetDatabaseUploadInput,
+    ) -> OperationCall<'_, GetDatabaseUploadOutput> {
+        OperationCall::new(self, "get_database_upload", &input)
+    }
+
+    pub fn get_device_authorization(
+        &self,
+        input: GetDeviceAuthorizationInput,
+    ) -> OperationCall<'_, GetDeviceAuthorizationOutput> {
+        OperationCall::new(self, "get_device_authorization", &input)
     }
 
     pub fn get_download_link(
@@ -619,8 +1006,29 @@ impl Himring {
         OperationCall::new(self, "get_flagged_question", &input)
     }
 
+    pub fn get_forwarding_address(
+        &self,
+        input: GetForwardingAddressInput,
+    ) -> OperationCall<'_, GetForwardingAddressOutput> {
+        OperationCall::new(self, "get_forwarding_address", &input)
+    }
+
+    pub fn get_held_email(
+        &self,
+        input: GetHeldEmailInput,
+    ) -> OperationCall<'_, GetHeldEmailOutput> {
+        OperationCall::new(self, "get_held_email", &input)
+    }
+
     pub fn get_index(&self, input: GetIndexInput) -> OperationCall<'_, GetIndexOutput> {
         OperationCall::new(self, "get_index", &input)
+    }
+
+    pub fn get_index_backup_activity(
+        &self,
+        input: GetIndexBackupActivityInput,
+    ) -> OperationCall<'_, GetIndexBackupActivityOutput> {
+        OperationCall::new(self, "get_index_backup_activity", &input)
     }
 
     pub fn get_index_record(
@@ -644,6 +1052,13 @@ impl Himring {
         OperationCall::new(self, "get_knowledge_base", &input)
     }
 
+    pub fn get_member_api_keys(
+        &self,
+        input: GetMemberApiKeysInput,
+    ) -> OperationCall<'_, GetMemberApiKeysOutput> {
+        OperationCall::new(self, "get_member_api_keys", &input)
+    }
+
     pub fn get_memory(&self, input: GetMemoryInput) -> OperationCall<'_, GetMemoryOutput> {
         OperationCall::new(self, "get_memory", &input)
     }
@@ -653,6 +1068,13 @@ impl Himring {
         input: GetMemoryContextInput,
     ) -> OperationCall<'_, GetMemoryContextOutput> {
         OperationCall::new(self, "get_memory_context", &input)
+    }
+
+    pub fn get_memory_rules(
+        &self,
+        input: GetMemoryRulesInput,
+    ) -> OperationCall<'_, GetMemoryRulesOutput> {
+        OperationCall::new(self, "get_memory_rules", &input)
     }
 
     pub fn get_memory_scores(
@@ -687,6 +1109,13 @@ impl Himring {
         OperationCall::new(self, "get_organization", &input)
     }
 
+    pub fn get_organization_audit_settings(
+        &self,
+        input: GetOrganizationAuditSettingsInput,
+    ) -> OperationCall<'_, GetOrganizationAuditSettingsOutput> {
+        OperationCall::new(self, "get_organization_audit_settings", &input)
+    }
+
     pub fn get_project(&self, input: GetProjectInput) -> OperationCall<'_, GetProjectOutput> {
         OperationCall::new(self, "get_project", &input)
     }
@@ -718,6 +1147,10 @@ impl Himring {
 
     pub fn get_session(&self, input: GetSessionInput) -> OperationCall<'_, GetSessionOutput> {
         OperationCall::new(self, "get_session", &input)
+    }
+
+    pub fn get_sign_on(&self, input: GetSignOnInput) -> OperationCall<'_, GetSignOnOutput> {
+        OperationCall::new(self, "get_sign_on", &input)
     }
 
     pub fn get_source(&self, input: GetSourceInput) -> OperationCall<'_, GetSourceOutput> {
@@ -778,6 +1211,13 @@ impl Himring {
         OperationCall::new(self, "invite_member", &input)
     }
 
+    pub fn list_account_security_events(
+        &self,
+        input: ListAccountSecurityEventsInput,
+    ) -> OperationCall<'_, ListAccountSecurityEventsOutput> {
+        OperationCall::new(self, "list_account_security_events", &input)
+    }
+
     pub fn list_api_key_permission_changes(
         &self,
         input: ListApiKeyPermissionChangesInput,
@@ -796,6 +1236,13 @@ impl Himring {
         OperationCall::new(self, "list_billing_webhook_deliveries", &input)
     }
 
+    pub fn list_company_directory_groups(
+        &self,
+        input: ListCompanyDirectoryGroupsInput,
+    ) -> OperationCall<'_, ListCompanyDirectoryGroupsOutput> {
+        OperationCall::new(self, "list_company_directory_groups", &input)
+    }
+
     pub fn list_correction_passes(
         &self,
         input: ListCorrectionPassesInput,
@@ -808,6 +1255,20 @@ impl Himring {
         input: ListCorrectionsInput,
     ) -> OperationCall<'_, ListCorrectionsOutput> {
         OperationCall::new(self, "list_corrections", &input)
+    }
+
+    pub fn list_custom_roles(
+        &self,
+        input: ListCustomRolesInput,
+    ) -> OperationCall<'_, ListCustomRolesOutput> {
+        OperationCall::new(self, "list_custom_roles", &input)
+    }
+
+    pub fn list_database_backups(
+        &self,
+        input: ListDatabaseBackupsInput,
+    ) -> OperationCall<'_, ListDatabaseBackupsOutput> {
+        OperationCall::new(self, "list_database_backups", &input)
     }
 
     pub fn list_database_migrations(
@@ -824,6 +1285,20 @@ impl Himring {
         OperationCall::new(self, "list_database_tables", &input)
     }
 
+    pub fn list_database_upload_parts(
+        &self,
+        input: ListDatabaseUploadPartsInput,
+    ) -> OperationCall<'_, ListDatabaseUploadPartsOutput> {
+        OperationCall::new(self, "list_database_upload_parts", &input)
+    }
+
+    pub fn list_database_uploads(
+        &self,
+        input: ListDatabaseUploadsInput,
+    ) -> OperationCall<'_, ListDatabaseUploadsOutput> {
+        OperationCall::new(self, "list_database_uploads", &input)
+    }
+
     pub fn list_databases(
         &self,
         input: ListDatabasesInput,
@@ -833,6 +1308,13 @@ impl Himring {
 
     pub fn list_devices(&self, input: ListDevicesInput) -> OperationCall<'_, ListDevicesOutput> {
         OperationCall::new(self, "list_devices", &input)
+    }
+
+    pub fn list_email_exports(
+        &self,
+        input: ListEmailExportsInput,
+    ) -> OperationCall<'_, ListEmailExportsOutput> {
+        OperationCall::new(self, "list_email_exports", &input)
     }
 
     pub fn list_end_user_group_members(
@@ -899,6 +1381,27 @@ impl Himring {
         OperationCall::new(self, "list_forgetting_suggestions", &input)
     }
 
+    pub fn list_forwarding_senders(
+        &self,
+        input: ListForwardingSendersInput,
+    ) -> OperationCall<'_, ListForwardingSendersOutput> {
+        OperationCall::new(self, "list_forwarding_senders", &input)
+    }
+
+    pub fn list_held_emails(
+        &self,
+        input: ListHeldEmailsInput,
+    ) -> OperationCall<'_, ListHeldEmailsOutput> {
+        OperationCall::new(self, "list_held_emails", &input)
+    }
+
+    pub fn list_index_backups(
+        &self,
+        input: ListIndexBackupsInput,
+    ) -> OperationCall<'_, ListIndexBackupsOutput> {
+        OperationCall::new(self, "list_index_backups", &input)
+    }
+
     pub fn list_index_records(
         &self,
         input: ListIndexRecordsInput,
@@ -944,6 +1447,13 @@ impl Himring {
         input: ListMemoryDecisionsInput,
     ) -> OperationCall<'_, ListMemoryDecisionsOutput> {
         OperationCall::new(self, "list_memory_decisions", &input)
+    }
+
+    pub fn list_memory_email_exports(
+        &self,
+        input: ListMemoryEmailExportsInput,
+    ) -> OperationCall<'_, ListMemoryEmailExportsOutput> {
+        OperationCall::new(self, "list_memory_email_exports", &input)
     }
 
     pub fn list_memory_owners(
@@ -1006,11 +1516,32 @@ impl Himring {
         OperationCall::new(self, "list_operations", &input)
     }
 
+    pub fn list_organization_audit_events(
+        &self,
+        input: ListOrganizationAuditEventsInput,
+    ) -> OperationCall<'_, ListOrganizationAuditEventsOutput> {
+        OperationCall::new(self, "list_organization_audit_events", &input)
+    }
+
+    pub fn list_organization_domains(
+        &self,
+        input: ListOrganizationDomainsInput,
+    ) -> OperationCall<'_, ListOrganizationDomainsOutput> {
+        OperationCall::new(self, "list_organization_domains", &input)
+    }
+
     pub fn list_organizations(
         &self,
         input: ListOrganizationsInput,
     ) -> OperationCall<'_, ListOrganizationsOutput> {
         OperationCall::new(self, "list_organizations", &input)
+    }
+
+    pub fn list_picked_files(
+        &self,
+        input: ListPickedFilesInput,
+    ) -> OperationCall<'_, ListPickedFilesOutput> {
+        OperationCall::new(self, "list_picked_files", &input)
     }
 
     pub fn list_projects(&self, input: ListProjectsInput) -> OperationCall<'_, ListProjectsOutput> {
@@ -1052,6 +1583,13 @@ impl Himring {
         OperationCall::new(self, "list_scorecards", &input)
     }
 
+    pub fn list_sign_in_apps(
+        &self,
+        input: ListSignInAppsInput,
+    ) -> OperationCall<'_, ListSignInAppsOutput> {
+        OperationCall::new(self, "list_sign_in_apps", &input)
+    }
+
     pub fn list_source_end_user_identities(
         &self,
         input: ListSourceEndUserIdentitiesInput,
@@ -1091,6 +1629,13 @@ impl Himring {
         OperationCall::new(self, "list_version_blocks", &input)
     }
 
+    pub fn match_company_directory_group(
+        &self,
+        input: MatchCompanyDirectoryGroupInput,
+    ) -> OperationCall<'_, MatchCompanyDirectoryGroupOutput> {
+        OperationCall::new(self, "match_company_directory_group", &input)
+    }
+
     pub fn mint_device_token(
         &self,
         input: MintDeviceTokenInput,
@@ -1102,6 +1647,27 @@ impl Himring {
         OperationCall::new(self, "move_project", &input)
     }
 
+    pub fn pick_connect_link_files(
+        &self,
+        input: PickConnectLinkFilesInput,
+    ) -> OperationCall<'_, PickConnectLinkFilesOutput> {
+        OperationCall::new(self, "pick_connect_link_files", &input)
+    }
+
+    pub fn poll_device_authorization(
+        &self,
+        input: PollDeviceAuthorizationInput,
+    ) -> OperationCall<'_, PollDeviceAuthorizationOutput> {
+        OperationCall::new(self, "poll_device_authorization", &input)
+    }
+
+    pub fn preview_connect_link(
+        &self,
+        input: PreviewConnectLinkInput,
+    ) -> OperationCall<'_, PreviewConnectLinkOutput> {
+        OperationCall::new(self, "preview_connect_link", &input)
+    }
+
     pub fn preview_create_table(
         &self,
         input: PreviewCreateTableInput,
@@ -1109,11 +1675,25 @@ impl Himring {
         OperationCall::new(self, "preview_create_table", &input)
     }
 
+    pub fn preview_email_connect_link(
+        &self,
+        input: PreviewEmailConnectLinkInput,
+    ) -> OperationCall<'_, PreviewEmailConnectLinkOutput> {
+        OperationCall::new(self, "preview_email_connect_link", &input)
+    }
+
     pub fn preview_index_search(
         &self,
         input: PreviewIndexSearchInput,
     ) -> OperationCall<'_, PreviewIndexSearchOutput> {
         OperationCall::new(self, "preview_index_search", &input)
+    }
+
+    pub fn preview_invitation(
+        &self,
+        input: PreviewInvitationInput,
+    ) -> OperationCall<'_, PreviewInvitationOutput> {
+        OperationCall::new(self, "preview_invitation", &input)
     }
 
     pub fn preview_table_column_changes(
@@ -1194,11 +1774,39 @@ impl Himring {
         OperationCall::new(self, "remove_account_photo", &input)
     }
 
+    pub fn remove_audit_stream(
+        &self,
+        input: RemoveAuditStreamInput,
+    ) -> OperationCall<'_, RemoveAuditStreamOutput> {
+        OperationCall::new(self, "remove_audit_stream", &input)
+    }
+
     pub fn remove_billing_webhook(
         &self,
         input: RemoveBillingWebhookInput,
     ) -> OperationCall<'_, RemoveBillingWebhookOutput> {
         OperationCall::new(self, "remove_billing_webhook", &input)
+    }
+
+    pub fn remove_company_directory_token(
+        &self,
+        input: RemoveCompanyDirectoryTokenInput,
+    ) -> OperationCall<'_, RemoveCompanyDirectoryTokenOutput> {
+        OperationCall::new(self, "remove_company_directory_token", &input)
+    }
+
+    pub fn remove_forwarding_address(
+        &self,
+        input: RemoveForwardingAddressInput,
+    ) -> OperationCall<'_, RemoveForwardingAddressOutput> {
+        OperationCall::new(self, "remove_forwarding_address", &input)
+    }
+
+    pub fn remove_forwarding_sender(
+        &self,
+        input: RemoveForwardingSenderInput,
+    ) -> OperationCall<'_, RemoveForwardingSenderOutput> {
+        OperationCall::new(self, "remove_forwarding_sender", &input)
     }
 
     pub fn remove_member(&self, input: RemoveMemberInput) -> OperationCall<'_, RemoveMemberOutput> {
@@ -1212,11 +1820,32 @@ impl Himring {
         OperationCall::new(self, "remove_memory_webhook", &input)
     }
 
+    pub fn remove_organization_domain(
+        &self,
+        input: RemoveOrganizationDomainInput,
+    ) -> OperationCall<'_, RemoveOrganizationDomainOutput> {
+        OperationCall::new(self, "remove_organization_domain", &input)
+    }
+
     pub fn remove_project_customer_key(
         &self,
         input: RemoveProjectCustomerKeyInput,
     ) -> OperationCall<'_, RemoveProjectCustomerKeyOutput> {
         OperationCall::new(self, "remove_project_customer_key", &input)
+    }
+
+    pub fn remove_sign_in_app(
+        &self,
+        input: RemoveSignInAppInput,
+    ) -> OperationCall<'_, RemoveSignInAppOutput> {
+        OperationCall::new(self, "remove_sign_in_app", &input)
+    }
+
+    pub fn remove_sign_on_certificate(
+        &self,
+        input: RemoveSignOnCertificateInput,
+    ) -> OperationCall<'_, RemoveSignOnCertificateOutput> {
+        OperationCall::new(self, "remove_sign_on_certificate", &input)
     }
 
     pub fn remove_unit_cap(
@@ -1254,6 +1883,13 @@ impl Himring {
         OperationCall::new(self, "request_password_reset", &input)
     }
 
+    pub fn require_sign_on(
+        &self,
+        input: RequireSignOnInput,
+    ) -> OperationCall<'_, RequireSignOnOutput> {
+        OperationCall::new(self, "require_sign_on", &input)
+    }
+
     pub fn reset_password(
         &self,
         input: ResetPasswordInput,
@@ -1268,12 +1904,26 @@ impl Himring {
         OperationCall::new(self, "restore_database", &input)
     }
 
+    pub fn restore_database_to_moment(
+        &self,
+        input: RestoreDatabaseToMomentInput,
+    ) -> OperationCall<'_, RestoreDatabaseToMomentOutput> {
+        OperationCall::new(self, "restore_database_to_moment", &input)
+    }
+
     pub fn restore_file(&self, input: RestoreFileInput) -> OperationCall<'_, RestoreFileOutput> {
         OperationCall::new(self, "restore_file", &input)
     }
 
     pub fn restore_index(&self, input: RestoreIndexInput) -> OperationCall<'_, RestoreIndexOutput> {
         OperationCall::new(self, "restore_index", &input)
+    }
+
+    pub fn restore_index_from_backup(
+        &self,
+        input: RestoreIndexFromBackupInput,
+    ) -> OperationCall<'_, RestoreIndexFromBackupOutput> {
+        OperationCall::new(self, "restore_index_from_backup", &input)
     }
 
     pub fn restore_index_snapshot(
@@ -1358,6 +2008,13 @@ impl Himring {
         OperationCall::new(self, "run_database_sql", &input)
     }
 
+    pub fn save_conversation(
+        &self,
+        input: SaveConversationInput,
+    ) -> OperationCall<'_, SaveConversationOutput> {
+        OperationCall::new(self, "save_conversation", &input)
+    }
+
     pub fn save_index_record(
         &self,
         input: SaveIndexRecordInput,
@@ -1401,6 +2058,13 @@ impl Himring {
         OperationCall::new(self, "search_knowledge_base", &input)
     }
 
+    pub fn search_source_people(
+        &self,
+        input: SearchSourcePeopleInput,
+    ) -> OperationCall<'_, SearchSourcePeopleOutput> {
+        OperationCall::new(self, "search_source_people", &input)
+    }
+
     pub fn send_memory_feedback(
         &self,
         input: SendMemoryFeedbackInput,
@@ -1415,11 +2079,25 @@ impl Himring {
         OperationCall::new(self, "set_account_photo", &input)
     }
 
+    pub fn set_audit_stream(
+        &self,
+        input: SetAuditStreamInput,
+    ) -> OperationCall<'_, SetAuditStreamOutput> {
+        OperationCall::new(self, "set_audit_stream", &input)
+    }
+
     pub fn set_billing_webhook(
         &self,
         input: SetBillingWebhookInput,
     ) -> OperationCall<'_, SetBillingWebhookOutput> {
         OperationCall::new(self, "set_billing_webhook", &input)
+    }
+
+    pub fn set_company_directory_token(
+        &self,
+        input: SetCompanyDirectoryTokenInput,
+    ) -> OperationCall<'_, SetCompanyDirectoryTokenOutput> {
+        OperationCall::new(self, "set_company_directory_token", &input)
     }
 
     pub fn set_database_sync(
@@ -1457,6 +2135,13 @@ impl Himring {
         OperationCall::new(self, "set_file_grant", &input)
     }
 
+    pub fn set_forwarding_address(
+        &self,
+        input: SetForwardingAddressInput,
+    ) -> OperationCall<'_, SetForwardingAddressOutput> {
+        OperationCall::new(self, "set_forwarding_address", &input)
+    }
+
     pub fn set_index_sync(
         &self,
         input: SetIndexSyncInput,
@@ -1471,6 +2156,20 @@ impl Himring {
         OperationCall::new(self, "set_memory_webhook", &input)
     }
 
+    pub fn set_organization_audit_settings(
+        &self,
+        input: SetOrganizationAuditSettingsInput,
+    ) -> OperationCall<'_, SetOrganizationAuditSettingsOutput> {
+        OperationCall::new(self, "set_organization_audit_settings", &input)
+    }
+
+    pub fn set_organization_member_projects(
+        &self,
+        input: SetOrganizationMemberProjectsInput,
+    ) -> OperationCall<'_, SetOrganizationMemberProjectsOutput> {
+        OperationCall::new(self, "set_organization_member_projects", &input)
+    }
+
     pub fn set_organization_member_role(
         &self,
         input: SetOrganizationMemberRoleInput,
@@ -1483,6 +2182,20 @@ impl Himring {
         input: SetProjectCustomerKeyInput,
     ) -> OperationCall<'_, SetProjectCustomerKeyOutput> {
         OperationCall::new(self, "set_project_customer_key", &input)
+    }
+
+    pub fn set_sign_in_app(
+        &self,
+        input: SetSignInAppInput,
+    ) -> OperationCall<'_, SetSignInAppOutput> {
+        OperationCall::new(self, "set_sign_in_app", &input)
+    }
+
+    pub fn set_sign_on_default_role(
+        &self,
+        input: SetSignOnDefaultRoleInput,
+    ) -> OperationCall<'_, SetSignOnDefaultRoleOutput> {
+        OperationCall::new(self, "set_sign_on_default_role", &input)
     }
 
     pub fn set_source_end_user_identity(
@@ -1521,8 +2234,36 @@ impl Himring {
         OperationCall::new(self, "settle_memory_review", &input)
     }
 
+    pub fn sign_database_upload_parts(
+        &self,
+        input: SignDatabaseUploadPartsInput,
+    ) -> OperationCall<'_, SignDatabaseUploadPartsOutput> {
+        OperationCall::new(self, "sign_database_upload_parts", &input)
+    }
+
+    pub fn sign_email_connect_export_parts(
+        &self,
+        input: SignEmailConnectExportPartsInput,
+    ) -> OperationCall<'_, SignEmailConnectExportPartsOutput> {
+        OperationCall::new(self, "sign_email_connect_export_parts", &input)
+    }
+
+    pub fn sign_email_export_parts(
+        &self,
+        input: SignEmailExportPartsInput,
+    ) -> OperationCall<'_, SignEmailExportPartsOutput> {
+        OperationCall::new(self, "sign_email_export_parts", &input)
+    }
+
     pub fn sign_in(&self, input: SignInInput) -> OperationCall<'_, SignInOutput> {
         OperationCall::new(self, "sign_in", &input)
+    }
+
+    pub fn sign_memory_email_export_parts(
+        &self,
+        input: SignMemoryEmailExportPartsInput,
+    ) -> OperationCall<'_, SignMemoryEmailExportPartsOutput> {
+        OperationCall::new(self, "sign_memory_email_export_parts", &input)
     }
 
     pub fn sign_out(&self, input: SignOutInput) -> OperationCall<'_, SignOutOutput> {
@@ -1551,6 +2292,41 @@ impl Himring {
         OperationCall::new(self, "sort_message", &input)
     }
 
+    pub fn start_company_sign_in(
+        &self,
+        input: StartCompanySignInInput,
+    ) -> OperationCall<'_, StartCompanySignInOutput> {
+        OperationCall::new(self, "start_company_sign_in", &input)
+    }
+
+    pub fn start_connect_link_sign_in(
+        &self,
+        input: StartConnectLinkSignInInput,
+    ) -> OperationCall<'_, StartConnectLinkSignInOutput> {
+        OperationCall::new(self, "start_connect_link_sign_in", &input)
+    }
+
+    pub fn start_device_authorization(
+        &self,
+        input: StartDeviceAuthorizationInput,
+    ) -> OperationCall<'_, StartDeviceAuthorizationOutput> {
+        OperationCall::new(self, "start_device_authorization", &input)
+    }
+
+    pub fn start_email_connect_sign_in(
+        &self,
+        input: StartEmailConnectSignInInput,
+    ) -> OperationCall<'_, StartEmailConnectSignInOutput> {
+        OperationCall::new(self, "start_email_connect_sign_in", &input)
+    }
+
+    pub fn start_file_pick(
+        &self,
+        input: StartFilePickInput,
+    ) -> OperationCall<'_, StartFilePickOutput> {
+        OperationCall::new(self, "start_file_pick", &input)
+    }
+
     pub fn start_memory_source_sign_in(
         &self,
         input: StartMemorySourceSignInInput,
@@ -1572,6 +2348,13 @@ impl Himring {
         OperationCall::new(self, "start_source_sign_in", &input)
     }
 
+    pub fn stop_requiring_sign_on(
+        &self,
+        input: StopRequiringSignOnInput,
+    ) -> OperationCall<'_, StopRequiringSignOnOutput> {
+        OperationCall::new(self, "stop_requiring_sign_on", &input)
+    }
+
     pub fn suggest_index_terms(
         &self,
         input: SuggestIndexTermsInput,
@@ -1588,6 +2371,17 @@ impl Himring {
 
     pub fn sync_source(&self, input: SyncSourceInput) -> OperationCall<'_, SyncSourceOutput> {
         OperationCall::new(self, "sync_source", &input)
+    }
+
+    pub fn test_audit_stream(
+        &self,
+        input: TestAuditStreamInput,
+    ) -> OperationCall<'_, TestAuditStreamOutput> {
+        OperationCall::new(self, "test_audit_stream", &input)
+    }
+
+    pub fn test_sign_on(&self, input: TestSignOnInput) -> OperationCall<'_, TestSignOnOutput> {
+        OperationCall::new(self, "test_sign_on", &input)
     }
 
     pub fn try_corrections(
@@ -1608,6 +2402,13 @@ impl Himring {
         OperationCall::new(self, "undo_learned_change", &input)
     }
 
+    pub fn unmatch_company_directory_group(
+        &self,
+        input: UnmatchCompanyDirectoryGroupInput,
+    ) -> OperationCall<'_, UnmatchCompanyDirectoryGroupOutput> {
+        OperationCall::new(self, "unmatch_company_directory_group", &input)
+    }
+
     pub fn update_account_name(
         &self,
         input: UpdateAccountNameInput,
@@ -1620,6 +2421,13 @@ impl Himring {
         input: UpdateApiKeyInput,
     ) -> OperationCall<'_, UpdateApiKeyOutput> {
         OperationCall::new(self, "update_api_key", &input)
+    }
+
+    pub fn update_custom_role(
+        &self,
+        input: UpdateCustomRoleInput,
+    ) -> OperationCall<'_, UpdateCustomRoleOutput> {
+        OperationCall::new(self, "update_custom_role", &input)
     }
 
     pub fn update_database(
@@ -1642,6 +2450,13 @@ impl Himring {
 
     pub fn update_memory(&self, input: UpdateMemoryInput) -> OperationCall<'_, UpdateMemoryOutput> {
         OperationCall::new(self, "update_memory", &input)
+    }
+
+    pub fn update_memory_rules(
+        &self,
+        input: UpdateMemoryRulesInput,
+    ) -> OperationCall<'_, UpdateMemoryRulesOutput> {
+        OperationCall::new(self, "update_memory_rules", &input)
     }
 
     pub fn update_memory_source(
@@ -1675,6 +2490,13 @@ impl Himring {
         content: FileContent,
     ) -> OperationCall<'_, UploadTableImportOutput> {
         OperationCall::with_file(self, "upload_table_import", &input, content)
+    }
+
+    pub fn verify_organization_domain(
+        &self,
+        input: VerifyOrganizationDomainInput,
+    ) -> OperationCall<'_, VerifyOrganizationDomainOutput> {
+        OperationCall::new(self, "verify_organization_domain", &input)
     }
 
     pub fn verify_second_factor(

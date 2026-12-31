@@ -6,10 +6,20 @@ from typing import Literal, TypeAlias, TypedDict
 from himring._file_content import FileContent
 
 __all__ = [
+    "AcceptHeldEmailInput",
+    "AcceptHeldEmailOutput",
     "AcceptInvitationInput",
     "AcceptInvitationOutput",
+    "AcceptInvitationOutputCustomRole",
+    "AcceptInvitationOutputRolePermissions",
+    "AcceptInvitationOutputRolePermissionsDatabases",
+    "AcceptInvitationOutputRolePermissionsIndexes",
+    "AcceptInvitationOutputRolePermissionsKnowledgeBases",
+    "AcceptInvitationOutputRolePermissionsMemory",
     "AddDatabaseMigrationInput",
     "AddDatabaseMigrationOutput",
+    "AddForwardingSenderInput",
+    "AddForwardingSenderOutput",
     "AddMessagesInput",
     "AddMessagesInputItemsItemConversation",
     "AddMessagesInputItemsItemConversationAccessListItemOption1",
@@ -24,6 +34,13 @@ __all__ = [
     "AddMessagesInputItemsItemRecordAccessListItemOption2",
     "AddMessagesOutput",
     "AddMessagesOutputResultsItem",
+    "AddOrganizationDomainInput",
+    "AddOrganizationDomainOutput",
+    "AddSignOnCertificateInput",
+    "AddSignOnCertificateOutput",
+    "AddSignOnCertificateOutputConnection",
+    "AddSignOnCertificateOutputConnectionCertificatesItem",
+    "AddSignOnCertificateOutputServiceProvider",
     "AnswerQuestionInput",
     "AnswerQuestionOutput",
     "AnswerQuestionOutputAnswer",
@@ -51,6 +68,7 @@ __all__ = [
     "AnswerQuestionOutputPassagesItemMatchCitationSpreadsheet",
     "AnswerQuestionOutputPassagesItemMatchCitationWebPage",
     "AnswerQuestionOutputPassagesItemMatchRange",
+    "AnswerQuestionOutputPassagesItemMatchRangesItem",
     "AnswerQuestionOutputPassagesItemMatchTermsItem",
     "ApplyTableImportInput",
     "ApplyTableImportInputColumnsItem",
@@ -63,12 +81,41 @@ __all__ = [
     "ApplyTableImportOutput",
     "ApplyTableImportOutputImported",
     "ApplyTableImportOutputImportedMigration",
+    "ApproveDeviceAuthorizationInput",
+    "ApproveDeviceAuthorizationOutput",
+    "ApproveDeviceAuthorizationOutputDeviceAuthorization",
+    "BackUpDatabaseInput",
+    "BackUpDatabaseOutput",
+    "BackUpDatabaseOutputChainsItem",
+    "BackUpDatabaseOutputRestore",
+    "BackUpDatabaseOutputRestoreError",
+    "BackUpIndexInput",
+    "BackUpIndexOutput",
+    "BackUpIndexOutputError",
     "BeginAuthenticatorReplacementInput",
     "BeginAuthenticatorReplacementOutput",
     "BeginEmailChangeInput",
     "BeginEmailChangeOutput",
     "BeginSecondFactorSetupInput",
     "BeginSecondFactorSetupOutput",
+    "CancelDatabaseUploadInput",
+    "CancelDatabaseUploadOutput",
+    "CancelDatabaseUploadOutputError",
+    "CancelPricingTierChangeInput",
+    "CancelPricingTierChangeOutput",
+    "CancelPricingTierChangeOutputBilling",
+    "CancelPricingTierChangeOutputBillingAllowancesItem",
+    "CancelPricingTierChangeOutputBillingEntitlements",
+    "CancelPricingTierChangeOutputBillingFeeWaiver",
+    "CancelPricingTierChangeOutputBillingHeldWorkItem",
+    "CancelPricingTierChangeOutputBillingIdleResourcesItem",
+    "CancelPricingTierChangeOutputBillingPendingTierChange",
+    "CancelPricingTierChangeOutputBillingResourceLimitsItem",
+    "CancelPricingTierChangeOutputBillingSandboxOveragesItem",
+    "CancelPricingTierChangeOutputBillingSelfServePrices",
+    "CancelPricingTierChangeOutputBillingSelfServePricesPro",
+    "CancelPricingTierChangeOutputBillingSelfServePricesTeam",
+    "CancelPricingTierChangeOutputBillingUnitCapsItem",
     "CancelUploadInput",
     "CancelUploadOutput",
     "CancelUploadOutputFailure",
@@ -86,6 +133,8 @@ __all__ = [
     "ChangePricingTierOutputBillingFeeWaiver",
     "ChangePricingTierOutputBillingHeldWorkItem",
     "ChangePricingTierOutputBillingIdleResourcesItem",
+    "ChangePricingTierOutputBillingPendingTierChange",
+    "ChangePricingTierOutputBillingResourceLimitsItem",
     "ChangePricingTierOutputBillingSandboxOveragesItem",
     "ChangePricingTierOutputBillingSelfServePrices",
     "ChangePricingTierOutputBillingSelfServePricesPro",
@@ -163,6 +212,18 @@ __all__ = [
     "CompareIndexSearchOutputTunedPreviewResultsItemVector",
     "CompareIndexSearchOutputTunedPreviewSort",
     "CompareIndexSearchOutputTunedPreviewTuning",
+    "CompleteDatabaseUploadInput",
+    "CompleteDatabaseUploadOutput",
+    "CompleteDatabaseUploadOutputError",
+    "CompleteEmailConnectExportInput",
+    "CompleteEmailConnectExportOutput",
+    "CompleteEmailConnectExportOutputError",
+    "CompleteEmailExportInput",
+    "CompleteEmailExportOutput",
+    "CompleteEmailExportOutputError",
+    "CompleteMemoryEmailExportInput",
+    "CompleteMemoryEmailExportOutput",
+    "CompleteMemoryEmailExportOutputError",
     "CompleteUploadInput",
     "CompleteUploadOutput",
     "CompleteUploadOutputFailure",
@@ -180,6 +241,8 @@ __all__ = [
     "ConfirmCheckoutOutputBillingFeeWaiver",
     "ConfirmCheckoutOutputBillingHeldWorkItem",
     "ConfirmCheckoutOutputBillingIdleResourcesItem",
+    "ConfirmCheckoutOutputBillingPendingTierChange",
+    "ConfirmCheckoutOutputBillingResourceLimitsItem",
     "ConfirmCheckoutOutputBillingSandboxOveragesItem",
     "ConfirmCheckoutOutputBillingSelfServePrices",
     "ConfirmCheckoutOutputBillingSelfServePricesPro",
@@ -193,6 +256,30 @@ __all__ = [
     "ConfirmSecondFactorSetupOutput",
     "ConfirmSecondFactorSetupOutputSession",
     "ConfirmSecondFactorSetupOutputSessionAccount",
+    "ConnectEmailWithForwardingInput",
+    "ConnectEmailWithForwardingOutput",
+    "ConnectEmailWithForwardingOutputExportsItem",
+    "ConnectEmailWithForwardingOutputExportsItemError",
+    "ConnectEmailWithForwardingOutputForwarding",
+    "ConnectEmailWithForwardingOutputForwardingConfirmation",
+    "ConnectEmailWithPasswordInput",
+    "ConnectEmailWithPasswordOutput",
+    "ConnectEmailWithPasswordOutputExportsItem",
+    "ConnectEmailWithPasswordOutputExportsItemError",
+    "ConnectEmailWithPasswordOutputForwarding",
+    "ConnectEmailWithPasswordOutputForwardingConfirmation",
+    "ConnectSignOnInput",
+    "ConnectSignOnOutput",
+    "ConnectSignOnOutputConnection",
+    "ConnectSignOnOutputConnectionCertificatesItem",
+    "ConnectSignOnOutputServiceProvider",
+    "CopyCustomRoleInput",
+    "CopyCustomRoleOutput",
+    "CopyCustomRoleOutputPermissions",
+    "CopyCustomRoleOutputPermissionsDatabases",
+    "CopyCustomRoleOutputPermissionsIndexes",
+    "CopyCustomRoleOutputPermissionsKnowledgeBases",
+    "CopyCustomRoleOutputPermissionsMemory",
     "CreateApiKeyInput",
     "CreateApiKeyInputPermissionsFull",
     "CreateApiKeyInputPermissionsRestricted",
@@ -209,6 +296,8 @@ __all__ = [
     "CreateApiKeyOutputApiKeyPermissionsIndexes",
     "CreateApiKeyOutputApiKeyPermissionsKnowledgeBases",
     "CreateApiKeyOutputApiKeyPermissionsMemory",
+    "CreateConnectLinkInput",
+    "CreateConnectLinkOutput",
     "CreateCorrectionInput",
     "CreateCorrectionInputSettingAgentDepth",
     "CreateCorrectionInputSettingBm25",
@@ -243,6 +332,18 @@ __all__ = [
     "CreateCorrectionOutputSettingSynonyms",
     "CreateCorrectionOutputSettingSynonymsRulesItemOption1",
     "CreateCorrectionOutputSettingSynonymsRulesItemOption2",
+    "CreateCustomRoleInput",
+    "CreateCustomRoleInputPermissions",
+    "CreateCustomRoleInputPermissionsDatabases",
+    "CreateCustomRoleInputPermissionsIndexes",
+    "CreateCustomRoleInputPermissionsKnowledgeBases",
+    "CreateCustomRoleInputPermissionsMemory",
+    "CreateCustomRoleOutput",
+    "CreateCustomRoleOutputPermissions",
+    "CreateCustomRoleOutputPermissionsDatabases",
+    "CreateCustomRoleOutputPermissionsIndexes",
+    "CreateCustomRoleOutputPermissionsKnowledgeBases",
+    "CreateCustomRoleOutputPermissionsMemory",
     "CreateDatabaseInput",
     "CreateDatabaseInputMigrationsItem",
     "CreateDatabaseOutput",
@@ -250,6 +351,17 @@ __all__ = [
     "CreateDatabaseOutputCreatedBy",
     "CreateDatabaseOutputIdlePause",
     "CreateDatabaseOutputSize",
+    "CreateDatabaseUploadInput",
+    "CreateDatabaseUploadOutput",
+    "CreateDatabaseUploadOutputError",
+    "CreateEmailConnectExportInput",
+    "CreateEmailConnectExportOutput",
+    "CreateEmailConnectExportOutputError",
+    "CreateEmailConnectLinkInput",
+    "CreateEmailConnectLinkOutput",
+    "CreateEmailExportInput",
+    "CreateEmailExportOutput",
+    "CreateEmailExportOutputError",
     "CreateEndUserGroupInput",
     "CreateEndUserGroupOutput",
     "CreateEndUserInput",
@@ -272,18 +384,38 @@ __all__ = [
     "CreateKnowledgeBaseOutputCreatedBy",
     "CreateKnowledgeBaseOutputEmbed",
     "CreateKnowledgeBaseOutputIdlePause",
+    "CreateMemoryConnectLinkInput",
+    "CreateMemoryConnectLinkOutput",
+    "CreateMemoryEmailConnectLinkInput",
+    "CreateMemoryEmailConnectLinkOutput",
+    "CreateMemoryEmailExportInput",
+    "CreateMemoryEmailExportOutput",
+    "CreateMemoryEmailExportOutputError",
     "CreateMemorySourceInput",
     "CreateMemorySourceOutput",
     "CreateMemorySourceOutputCreatedBy",
+    "CreateMemorySourceOutputFirstImport",
+    "CreateMemorySourceOutputForwarding",
+    "CreateMemorySourceOutputForwardingConfirmation",
     "CreateMemorySourceOutputLastError",
     "CreateMemorySourceOutputSignIn",
     "CreateOrganizationInput",
     "CreateOrganizationOutput",
+    "CreateOrganizationOutputCustomRole",
+    "CreateOrganizationOutputRolePermissions",
+    "CreateOrganizationOutputRolePermissionsDatabases",
+    "CreateOrganizationOutputRolePermissionsIndexes",
+    "CreateOrganizationOutputRolePermissionsKnowledgeBases",
+    "CreateOrganizationOutputRolePermissionsMemory",
     "CreateProjectInput",
     "CreateProjectOutput",
+    "CreateProjectOutputCustomRole",
     "CreateSourceInput",
     "CreateSourceOutput",
     "CreateSourceOutputCreatedBy",
+    "CreateSourceOutputFirstImport",
+    "CreateSourceOutputForwarding",
+    "CreateSourceOutputForwardingConfirmation",
     "CreateSourceOutputLastError",
     "CreateSourceOutputSignIn",
     "CreateTableInput",
@@ -305,6 +437,12 @@ __all__ = [
     "CreateUploadOutputUploadFileFailure",
     "CreateUploadOutputUploadFileUnreadPartsItem",
     "CreateUploadOutputUploadFileUnreadPartsItemFailure",
+    "DeclineInvitationInput",
+    "DeclineInvitationOutput",
+    "DeleteAccountInput",
+    "DeleteAccountOutput",
+    "DeleteCustomRoleInput",
+    "DeleteCustomRoleOutput",
     "DeleteDatabaseInput",
     "DeleteDatabaseOutput",
     "DeleteDatabaseOutputCompaction",
@@ -320,6 +458,8 @@ __all__ = [
     "DeleteFileOutputFailure",
     "DeleteFileOutputUnreadPartsItem",
     "DeleteFileOutputUnreadPartsItemFailure",
+    "DeleteHeldEmailInput",
+    "DeleteHeldEmailOutput",
     "DeleteIndexInput",
     "DeleteIndexOutput",
     "DeleteIndexOutputCreatedBy",
@@ -340,6 +480,9 @@ __all__ = [
     "DeleteMemoryOutputCheckedKnowledgeBasesLeftOutItem",
     "DeleteMemoryOutputCreatedBy",
     "DeleteMemoryOutputIdlePause",
+    "DeleteMemoryOutputSaveLimits",
+    "DeleteMemoryOutputSaveLimitsSaveAfterQuietSeconds",
+    "DeleteMemoryOutputSaveLimitsSaveAfterWaitingMessages",
     "DeleteMemoryOutputSettings",
     "DeleteMemoryOutputSettingsAgentPermissions",
     "DeleteMemoryOutputSettingsCueWeights",
@@ -351,12 +494,22 @@ __all__ = [
     "DeleteMemorySourceInput",
     "DeleteMemorySourceOutput",
     "DeleteMemorySourceOutputCreatedBy",
+    "DeleteMemorySourceOutputFirstImport",
+    "DeleteMemorySourceOutputForwarding",
+    "DeleteMemorySourceOutputForwardingConfirmation",
     "DeleteMemorySourceOutputLastError",
     "DeleteMemorySourceOutputSignIn",
     "DeleteOrganizationInput",
     "DeleteOrganizationOutput",
+    "DeleteOrganizationOutputCustomRole",
+    "DeleteOrganizationOutputRolePermissions",
+    "DeleteOrganizationOutputRolePermissionsDatabases",
+    "DeleteOrganizationOutputRolePermissionsIndexes",
+    "DeleteOrganizationOutputRolePermissionsKnowledgeBases",
+    "DeleteOrganizationOutputRolePermissionsMemory",
     "DeleteProjectInput",
     "DeleteProjectOutput",
+    "DeleteProjectOutputCustomRole",
     "DeleteSavedQueryInput",
     "DeleteSavedQueryOutput",
     "DeleteSavedQuestionInput",
@@ -374,15 +527,23 @@ __all__ = [
     "DeleteSavedQuestionOutputPassageCitationSlides",
     "DeleteSavedQuestionOutputPassageCitationSpreadsheet",
     "DeleteSavedQuestionOutputPassageCitationWebPage",
+    "DeleteSourceEndUserIdentityInput",
+    "DeleteSourceEndUserIdentityOutput",
     "DeleteSourceInput",
     "DeleteSourceOutput",
     "DeleteSourceOutputCreatedBy",
+    "DeleteSourceOutputFirstImport",
+    "DeleteSourceOutputForwarding",
+    "DeleteSourceOutputForwardingConfirmation",
     "DeleteSourceOutputLastError",
     "DeleteSourceOutputSignIn",
     "DeleteTableRowsInput",
     "DeleteTableRowsInputKeysItemItemBlob",
     "DeleteTableRowsInputKeysItemItemInteger",
     "DeleteTableRowsOutput",
+    "DenyDeviceAuthorizationInput",
+    "DenyDeviceAuthorizationOutput",
+    "DenyDeviceAuthorizationOutputDeviceAuthorization",
     "DiscardCorrectionInput",
     "DiscardCorrectionOutput",
     "DiscardCorrectionOutputAfter",
@@ -407,6 +568,11 @@ __all__ = [
     "DiscardCorrectionOutputSettingSynonymsRulesItemOption2",
     "DiscardTableImportInput",
     "DiscardTableImportOutput",
+    "DisconnectSignOnInput",
+    "DisconnectSignOnOutput",
+    "DisconnectSignOnOutputConnection",
+    "DisconnectSignOnOutputConnectionCertificatesItem",
+    "DisconnectSignOnOutputServiceProvider",
     "DismissFlaggedQuestionInput",
     "DismissFlaggedQuestionOutput",
     "DownloadIndexInput",
@@ -422,6 +588,9 @@ __all__ = [
     "EnableMemoryOutputCheckedKnowledgeBasesLeftOutItem",
     "EnableMemoryOutputCreatedBy",
     "EnableMemoryOutputIdlePause",
+    "EnableMemoryOutputSaveLimits",
+    "EnableMemoryOutputSaveLimitsSaveAfterQuietSeconds",
+    "EnableMemoryOutputSaveLimitsSaveAfterWaitingMessages",
     "EnableMemoryOutputSettings",
     "EnableMemoryOutputSettingsAgentPermissions",
     "EnableMemoryOutputSettingsCueWeights",
@@ -432,6 +601,7 @@ __all__ = [
     "EraseEndUserOutput",
     "ExportIndexRecordsInput",
     "ExportMemoriesInput",
+    "ExportOrganizationAuditEventsInput",
     "ExportTableRowsInput",
     "ExportTableRowsInputFiltersItem",
     "ExportTableRowsInputFiltersItemValueBlob",
@@ -439,9 +609,28 @@ __all__ = [
     "ExportTableRowsInputFiltersItemValueItemBlob",
     "ExportTableRowsInputFiltersItemValueItemInteger",
     "ExportTableRowsInputSortsItem",
+    "FindEmailProviderInput",
+    "FindEmailProviderOutput",
+    "FindEmailProviderOutputImapServer",
+    "FinishCompanySignInInput",
+    "FinishCompanySignInOutput",
+    "FinishCompanySignInOutputSession",
+    "FinishCompanySignInOutputSessionAccount",
+    "FinishConnectLinkSignInInput",
+    "FinishConnectLinkSignInOutput",
+    "FinishConnectLinkSignInOutputDrivePicker",
+    "FinishEmailConnectSignInInput",
+    "FinishEmailConnectSignInOutput",
+    "FinishEmailConnectSignInOutputExportsItem",
+    "FinishEmailConnectSignInOutputExportsItemError",
+    "FinishEmailConnectSignInOutputForwarding",
+    "FinishEmailConnectSignInOutputForwardingConfirmation",
     "FinishSourceSignInInput",
     "FinishSourceSignInOutput",
     "FinishSourceSignInOutputCreatedBy",
+    "FinishSourceSignInOutputFirstImport",
+    "FinishSourceSignInOutputForwarding",
+    "FinishSourceSignInOutputForwardingConfirmation",
     "FinishSourceSignInOutputLastError",
     "FinishSourceSignInOutputSignIn",
     "ForgetMemoryInput",
@@ -452,6 +641,8 @@ __all__ = [
     "ForgetOwnerMemoriesOutput",
     "GetAccountPhotoInput",
     "GetAccountPhotoOutput",
+    "GetAuditStreamInput",
+    "GetAuditStreamOutput",
     "GetBillingInput",
     "GetBillingOutput",
     "GetBillingOutputBilling",
@@ -460,6 +651,8 @@ __all__ = [
     "GetBillingOutputBillingFeeWaiver",
     "GetBillingOutputBillingHeldWorkItem",
     "GetBillingOutputBillingIdleResourcesItem",
+    "GetBillingOutputBillingPendingTierChange",
+    "GetBillingOutputBillingResourceLimitsItem",
     "GetBillingOutputBillingSandboxOveragesItem",
     "GetBillingOutputBillingSelfServePrices",
     "GetBillingOutputBillingSelfServePricesPro",
@@ -467,6 +660,11 @@ __all__ = [
     "GetBillingOutputBillingUnitCapsItem",
     "GetBillingWebhookInput",
     "GetBillingWebhookOutput",
+    "GetCompanyDirectoryInput",
+    "GetCompanyDirectoryOutput",
+    "GetContractInput",
+    "GetContractOutput",
+    "GetContractOutputContract",
     "GetCorrectionInput",
     "GetCorrectionOutput",
     "GetCorrectionOutputAfter",
@@ -491,14 +689,40 @@ __all__ = [
     "GetCorrectionOutputSettingSynonymsRulesItemOption2",
     "GetCorrectionPassInput",
     "GetCorrectionPassOutput",
+    "GetCurrentApiKeyInput",
+    "GetCurrentApiKeyOutput",
+    "GetCurrentApiKeyOutputPermissions",
+    "GetCurrentApiKeyOutputPermissionsDatabases",
+    "GetCurrentApiKeyOutputPermissionsDevices",
+    "GetCurrentApiKeyOutputPermissionsIndexes",
+    "GetCurrentApiKeyOutputPermissionsKnowledgeBases",
+    "GetCurrentApiKeyOutputPermissionsMemory",
+    "GetCurrentApiKeyOutputProject",
+    "GetCurrentApiKeyOutputProjectCustomRole",
+    "GetCustomRoleInput",
+    "GetCustomRoleOutput",
+    "GetCustomRoleOutputPermissions",
+    "GetCustomRoleOutputPermissionsDatabases",
+    "GetCustomRoleOutputPermissionsIndexes",
+    "GetCustomRoleOutputPermissionsKnowledgeBases",
+    "GetCustomRoleOutputPermissionsMemory",
     "GetDatabaseInput",
     "GetDatabaseOutput",
     "GetDatabaseOutputCompaction",
     "GetDatabaseOutputCreatedBy",
     "GetDatabaseOutputIdlePause",
     "GetDatabaseOutputSize",
+    "GetDatabaseRestoreInput",
+    "GetDatabaseRestoreOutput",
+    "GetDatabaseRestoreOutputError",
     "GetDatabaseSyncAccessInput",
     "GetDatabaseSyncAccessOutput",
+    "GetDatabaseUploadInput",
+    "GetDatabaseUploadOutput",
+    "GetDatabaseUploadOutputError",
+    "GetDeviceAuthorizationInput",
+    "GetDeviceAuthorizationOutput",
+    "GetDeviceAuthorizationOutputDeviceAuthorization",
     "GetDownloadLinkInput",
     "GetDownloadLinkOutput",
     "GetEndUserErasureInput",
@@ -544,6 +768,16 @@ __all__ = [
     "GetFlaggedQuestionOutputReturnedPassagesItemCitationSpreadsheet",
     "GetFlaggedQuestionOutputReturnedPassagesItemCitationWebPage",
     "GetFlaggedQuestionOutputSignalDetailsItem",
+    "GetForwardingAddressInput",
+    "GetForwardingAddressOutput",
+    "GetHeldEmailInput",
+    "GetHeldEmailOutput",
+    "GetIndexBackupActivityInput",
+    "GetIndexBackupActivityOutput",
+    "GetIndexBackupActivityOutputBackUp",
+    "GetIndexBackupActivityOutputBackUpError",
+    "GetIndexBackupActivityOutputRestore",
+    "GetIndexBackupActivityOutputRestoreError",
     "GetIndexInput",
     "GetIndexOutput",
     "GetIndexOutputCreatedBy",
@@ -562,6 +796,9 @@ __all__ = [
     "GetKnowledgeBaseOutputEmbed",
     "GetKnowledgeBaseOutputFileProgress",
     "GetKnowledgeBaseOutputIdlePause",
+    "GetMemberApiKeysInput",
+    "GetMemberApiKeysOutput",
+    "GetMemberApiKeysOutputProjectsItem",
     "GetMemoryContextInput",
     "GetMemoryContextOutput",
     "GetMemoryContextOutputMemoriesItem",
@@ -570,10 +807,14 @@ __all__ = [
     "GetMemoryContextOutputMemoriesItemConflictsWithItemMemorySourcesItem",
     "GetMemoryContextOutputMemoriesItemConflictsWithItemWaitingMessage",
     "GetMemoryContextOutputMemoriesItemHolds",
+    "GetMemoryContextOutputMemoriesItemPendingMessagesItem",
     "GetMemoryContextOutputMemoriesItemPlan",
     "GetMemoryContextOutputMemoriesItemReplacedBy",
     "GetMemoryContextOutputMemoriesItemReplacesItem",
     "GetMemoryContextOutputMemoriesItemSourcesItem",
+    "GetMemoryContextOutputMessagesItem",
+    "GetMemoryContextOutputMessagesItemAfter",
+    "GetMemoryContextOutputMessagesItemBefore",
     "GetMemoryInput",
     "GetMemoryOutput",
     "GetMemoryOutputBillingHold",
@@ -582,12 +823,17 @@ __all__ = [
     "GetMemoryOutputCreatedBy",
     "GetMemoryOutputIdlePause",
     "GetMemoryOutputProgress",
+    "GetMemoryOutputSaveLimits",
+    "GetMemoryOutputSaveLimitsSaveAfterQuietSeconds",
+    "GetMemoryOutputSaveLimitsSaveAfterWaitingMessages",
     "GetMemoryOutputSettings",
     "GetMemoryOutputSettingsAgentPermissions",
     "GetMemoryOutputSettingsCueWeights",
     "GetMemoryOutputSettingsCueWeightsAuthorKind",
     "GetMemoryOutputSettingsCueWeightsStatementKind",
     "GetMemoryOutputSettingsSubjectsItem",
+    "GetMemoryRulesInput",
+    "GetMemoryRulesOutput",
     "GetMemoryScoresInput",
     "GetMemoryScoresOutput",
     "GetMemoryScoresOutputJudgement",
@@ -597,6 +843,9 @@ __all__ = [
     "GetMemorySourceInput",
     "GetMemorySourceOutput",
     "GetMemorySourceOutputCreatedBy",
+    "GetMemorySourceOutputFirstImport",
+    "GetMemorySourceOutputForwarding",
+    "GetMemorySourceOutputForwardingConfirmation",
     "GetMemorySourceOutputLastError",
     "GetMemorySourceOutputSignIn",
     "GetMemoryWebhookInput",
@@ -605,14 +854,24 @@ __all__ = [
     "GetMessageOutput",
     "GetMessageOutputMemoriesItem",
     "GetMessageOutputTurnsItem",
+    "GetMessageOutputWrittenFactsItem",
+    "GetOrganizationAuditSettingsInput",
+    "GetOrganizationAuditSettingsOutput",
     "GetOrganizationInput",
     "GetOrganizationOutput",
+    "GetOrganizationOutputCustomRole",
+    "GetOrganizationOutputRolePermissions",
+    "GetOrganizationOutputRolePermissionsDatabases",
+    "GetOrganizationOutputRolePermissionsIndexes",
+    "GetOrganizationOutputRolePermissionsKnowledgeBases",
+    "GetOrganizationOutputRolePermissionsMemory",
     "GetProjectEncryptionInput",
     "GetProjectEncryptionOutput",
     "GetProjectEncryptionOutputCustomerKey",
     "GetProjectEncryptionOutputRotation",
     "GetProjectInput",
     "GetProjectOutput",
+    "GetProjectOutputCustomRole",
     "GetQuestionSetInput",
     "GetQuestionSetOutput",
     "GetQuestionSetOutputFlagged",
@@ -669,9 +928,17 @@ __all__ = [
     "GetSessionInput",
     "GetSessionOutput",
     "GetSessionOutputAccount",
+    "GetSignOnInput",
+    "GetSignOnOutput",
+    "GetSignOnOutputConnection",
+    "GetSignOnOutputConnectionCertificatesItem",
+    "GetSignOnOutputServiceProvider",
     "GetSourceInput",
     "GetSourceOutput",
     "GetSourceOutputCreatedBy",
+    "GetSourceOutputFirstImport",
+    "GetSourceOutputForwarding",
+    "GetSourceOutputForwardingConfirmation",
     "GetSourceOutputLastError",
     "GetSourceOutputSignIn",
     "GetTableRowInput",
@@ -748,6 +1015,12 @@ __all__ = [
     "InviteMemberInput",
     "InviteMemberOutput",
     "InviteMemberOutputInvitation",
+    "InviteMemberOutputInvitationCustomRole",
+    "ListAccountSecurityEventsInput",
+    "ListAccountSecurityEventsOutput",
+    "ListAccountSecurityEventsOutputEventsItem",
+    "ListAccountSecurityEventsOutputEventsItemActor",
+    "ListAccountSecurityEventsOutputEventsItemTarget",
     "ListApiKeyPermissionChangesInput",
     "ListApiKeyPermissionChangesOutput",
     "ListApiKeyPermissionChangesOutputChangesItem",
@@ -775,6 +1048,9 @@ __all__ = [
     "ListBillingWebhookDeliveriesInput",
     "ListBillingWebhookDeliveriesOutput",
     "ListBillingWebhookDeliveriesOutputDeliveriesItem",
+    "ListCompanyDirectoryGroupsInput",
+    "ListCompanyDirectoryGroupsOutput",
+    "ListCompanyDirectoryGroupsOutputGroupsItem",
     "ListCorrectionPassesInput",
     "ListCorrectionPassesOutput",
     "ListCorrectionPassesOutputPassesItem",
@@ -801,6 +1077,19 @@ __all__ = [
     "ListCorrectionsOutputCorrectionsItemSettingSynonyms",
     "ListCorrectionsOutputCorrectionsItemSettingSynonymsRulesItemOption1",
     "ListCorrectionsOutputCorrectionsItemSettingSynonymsRulesItemOption2",
+    "ListCustomRolesInput",
+    "ListCustomRolesOutput",
+    "ListCustomRolesOutputCustomRolesItem",
+    "ListCustomRolesOutputCustomRolesItemPermissions",
+    "ListCustomRolesOutputCustomRolesItemPermissionsDatabases",
+    "ListCustomRolesOutputCustomRolesItemPermissionsIndexes",
+    "ListCustomRolesOutputCustomRolesItemPermissionsKnowledgeBases",
+    "ListCustomRolesOutputCustomRolesItemPermissionsMemory",
+    "ListDatabaseBackupsInput",
+    "ListDatabaseBackupsOutput",
+    "ListDatabaseBackupsOutputChainsItem",
+    "ListDatabaseBackupsOutputRestore",
+    "ListDatabaseBackupsOutputRestoreError",
     "ListDatabaseMigrationsInput",
     "ListDatabaseMigrationsOutput",
     "ListDatabaseMigrationsOutputMigrationsItem",
@@ -810,6 +1099,13 @@ __all__ = [
     "ListDatabaseTablesOutputTablesItemColumnsItem",
     "ListDatabaseTablesOutputTablesItemForeignKeysItem",
     "ListDatabaseTablesOutputTablesItemIndexesItem",
+    "ListDatabaseUploadPartsInput",
+    "ListDatabaseUploadPartsOutput",
+    "ListDatabaseUploadPartsOutputPartsItem",
+    "ListDatabaseUploadsInput",
+    "ListDatabaseUploadsOutput",
+    "ListDatabaseUploadsOutputUploadsItem",
+    "ListDatabaseUploadsOutputUploadsItemError",
     "ListDatabasesInput",
     "ListDatabasesOutput",
     "ListDatabasesOutputDatabasesItem",
@@ -820,6 +1116,10 @@ __all__ = [
     "ListDevicesInput",
     "ListDevicesOutput",
     "ListDevicesOutputDevicesItem",
+    "ListEmailExportsInput",
+    "ListEmailExportsOutput",
+    "ListEmailExportsOutputExportsItem",
+    "ListEmailExportsOutputExportsItemError",
     "ListEndUserGroupMembersInput",
     "ListEndUserGroupMembersOutput",
     "ListEndUserGroupsInput",
@@ -863,6 +1163,19 @@ __all__ = [
     "ListForgettingSuggestionsOutputMemoriesItem",
     "ListForgettingSuggestionsOutputMemoriesItemPlan",
     "ListForgettingSuggestionsOutputMemoriesItemSourcesItem",
+    "ListForwardingSendersInput",
+    "ListForwardingSendersOutput",
+    "ListForwardingSendersOutputSendersItem",
+    "ListHeldEmailsInput",
+    "ListHeldEmailsOutput",
+    "ListHeldEmailsOutputEmailsItem",
+    "ListIndexBackupsInput",
+    "ListIndexBackupsOutput",
+    "ListIndexBackupsOutputBackUp",
+    "ListIndexBackupsOutputBackUpError",
+    "ListIndexBackupsOutputBackupsItem",
+    "ListIndexBackupsOutputRestore",
+    "ListIndexBackupsOutputRestoreError",
     "ListIndexRecordsInput",
     "ListIndexRecordsOutput",
     "ListIndexRecordsOutputRecordsItem",
@@ -875,6 +1188,7 @@ __all__ = [
     "ListInvitationsInput",
     "ListInvitationsOutput",
     "ListInvitationsOutputInvitationsItem",
+    "ListInvitationsOutputInvitationsItemCustomRole",
     "ListKnowledgeBasesInput",
     "ListKnowledgeBasesOutput",
     "ListKnowledgeBasesOutputKnowledgeBasesItem",
@@ -888,6 +1202,7 @@ __all__ = [
     "ListMembersInput",
     "ListMembersOutput",
     "ListMembersOutputMembersItem",
+    "ListMembersOutputMembersItemCustomRole",
     "ListMemoriesInput",
     "ListMemoriesOutput",
     "ListMemoriesOutputMemoriesItem",
@@ -901,6 +1216,10 @@ __all__ = [
     "ListMemoryDecisionsOutputDecisionsItemMemoryPlan",
     "ListMemoryDecisionsOutputDecisionsItemMemorySourcesItem",
     "ListMemoryDecisionsOutputDecisionsItemOtherMemory",
+    "ListMemoryEmailExportsInput",
+    "ListMemoryEmailExportsOutput",
+    "ListMemoryEmailExportsOutputExportsItem",
+    "ListMemoryEmailExportsOutputExportsItemError",
     "ListMemoryOwnersInput",
     "ListMemoryOwnersOutput",
     "ListMemoryOwnersOutputOwnersItem",
@@ -919,6 +1238,9 @@ __all__ = [
     "ListMemorySourcesOutput",
     "ListMemorySourcesOutputSourcesItem",
     "ListMemorySourcesOutputSourcesItemCreatedBy",
+    "ListMemorySourcesOutputSourcesItemFirstImport",
+    "ListMemorySourcesOutputSourcesItemForwarding",
+    "ListMemorySourcesOutputSourcesItemForwardingConfirmation",
     "ListMemorySourcesOutputSourcesItemLastError",
     "ListMemorySourcesOutputSourcesItemSignIn",
     "ListMemoryWebhookDeliveriesInput",
@@ -937,12 +1259,30 @@ __all__ = [
     "ListOperationsOutput",
     "ListOperationsOutputOperationsItem",
     "ListOperationsOutputOperationsItemKeyPermissionsItem",
+    "ListOrganizationAuditEventsInput",
+    "ListOrganizationAuditEventsOutput",
+    "ListOrganizationAuditEventsOutputEventsItem",
+    "ListOrganizationAuditEventsOutputEventsItemActor",
+    "ListOrganizationAuditEventsOutputEventsItemTarget",
+    "ListOrganizationDomainsInput",
+    "ListOrganizationDomainsOutput",
+    "ListOrganizationDomainsOutputDomainsItem",
     "ListOrganizationsInput",
     "ListOrganizationsOutput",
     "ListOrganizationsOutputOrganizationsItem",
+    "ListOrganizationsOutputOrganizationsItemCustomRole",
+    "ListOrganizationsOutputOrganizationsItemRolePermissions",
+    "ListOrganizationsOutputOrganizationsItemRolePermissionsDatabases",
+    "ListOrganizationsOutputOrganizationsItemRolePermissionsIndexes",
+    "ListOrganizationsOutputOrganizationsItemRolePermissionsKnowledgeBases",
+    "ListOrganizationsOutputOrganizationsItemRolePermissionsMemory",
+    "ListPickedFilesInput",
+    "ListPickedFilesOutput",
+    "ListPickedFilesOutputPickedFilesItem",
     "ListProjectsInput",
     "ListProjectsOutput",
     "ListProjectsOutputProjectsItem",
+    "ListProjectsOutputProjectsItemCustomRole",
     "ListQuestionsInput",
     "ListQuestionsOutput",
     "ListQuestionsOutputQuestionsItem",
@@ -1020,6 +1360,9 @@ __all__ = [
     "ListScorecardsOutputScorecardsItemConfigurationSettingsSynonymsItemOption2",
     "ListScorecardsOutputScorecardsItemHeldBack",
     "ListScorecardsOutputScorecardsItemTuning",
+    "ListSignInAppsInput",
+    "ListSignInAppsOutput",
+    "ListSignInAppsOutputSignInAppsItem",
     "ListSourceEndUserIdentitiesInput",
     "ListSourceEndUserIdentitiesOutput",
     "ListSourceEndUserIdentitiesOutputIdentitiesItem",
@@ -1034,6 +1377,9 @@ __all__ = [
     "ListSourcesOutput",
     "ListSourcesOutputSourcesItem",
     "ListSourcesOutputSourcesItemCreatedBy",
+    "ListSourcesOutputSourcesItemFirstImport",
+    "ListSourcesOutputSourcesItemForwarding",
+    "ListSourcesOutputSourcesItemForwardingConfirmation",
     "ListSourcesOutputSourcesItemLastError",
     "ListSourcesOutputSourcesItemSignIn",
     "ListTableRowsInput",
@@ -1060,10 +1406,23 @@ __all__ = [
     "ListVersionBlocksOutput",
     "ListVersionBlocksOutputBlocksItem",
     "ListVersionBlocksOutputBlocksItemPlace",
+    "MatchCompanyDirectoryGroupInput",
+    "MatchCompanyDirectoryGroupOutput",
     "MintDeviceTokenInput",
     "MintDeviceTokenOutput",
     "MoveProjectInput",
     "MoveProjectOutput",
+    "MoveProjectOutputCustomRole",
+    "PickConnectLinkFilesInput",
+    "PickConnectLinkFilesOutput",
+    "PickConnectLinkFilesOutputDrivePicker",
+    "PollDeviceAuthorizationInput",
+    "PollDeviceAuthorizationOutput",
+    "PollDeviceAuthorizationOutputSession",
+    "PollDeviceAuthorizationOutputSessionAccount",
+    "PreviewConnectLinkInput",
+    "PreviewConnectLinkOutput",
+    "PreviewConnectLinkOutputDrivePicker",
     "PreviewCreateTableInput",
     "PreviewCreateTableInputColumnsItem",
     "PreviewCreateTableInputColumnsItemDefaultCurrentDate",
@@ -1073,6 +1432,12 @@ __all__ = [
     "PreviewCreateTableInputColumnsItemReferences",
     "PreviewCreateTableOutput",
     "PreviewCreateTableOutputPreview",
+    "PreviewEmailConnectLinkInput",
+    "PreviewEmailConnectLinkOutput",
+    "PreviewEmailConnectLinkOutputExportsItem",
+    "PreviewEmailConnectLinkOutputExportsItemError",
+    "PreviewEmailConnectLinkOutputForwarding",
+    "PreviewEmailConnectLinkOutputForwardingConfirmation",
     "PreviewIndexSearchInput",
     "PreviewIndexSearchInputFacetRangesValueItem",
     "PreviewIndexSearchInputPinnedItem",
@@ -1090,6 +1455,10 @@ __all__ = [
     "PreviewIndexSearchOutputResultsItemVector",
     "PreviewIndexSearchOutputSort",
     "PreviewIndexSearchOutputTuning",
+    "PreviewInvitationInput",
+    "PreviewInvitationOutput",
+    "PreviewInvitationOutputInvitation",
+    "PreviewInvitationOutputInvitationCustomRole",
     "PreviewTableColumnChangesInput",
     "PreviewTableColumnChangesInputChangesItemAdd",
     "PreviewTableColumnChangesInputChangesItemAddDefaultCurrentDate",
@@ -1149,10 +1518,14 @@ __all__ = [
     "RecallMemoriesOutputMemoriesItemConflictsWithItemMemorySourcesItem",
     "RecallMemoriesOutputMemoriesItemConflictsWithItemWaitingMessage",
     "RecallMemoriesOutputMemoriesItemHolds",
+    "RecallMemoriesOutputMemoriesItemPendingMessagesItem",
     "RecallMemoriesOutputMemoriesItemPlan",
     "RecallMemoriesOutputMemoriesItemReplacedBy",
     "RecallMemoriesOutputMemoriesItemReplacesItem",
     "RecallMemoriesOutputMemoriesItemSourcesItem",
+    "RecallMemoriesOutputMessagesItem",
+    "RecallMemoriesOutputMessagesItemAfter",
+    "RecallMemoriesOutputMessagesItemBefore",
     "ReceiveBillingWebhookInput",
     "ReceiveBillingWebhookOutput",
     "RecordAnswerEventsInput",
@@ -1167,16 +1540,33 @@ __all__ = [
     "RegenerateBackupCodesOutput",
     "RemoveAccountPhotoInput",
     "RemoveAccountPhotoOutput",
+    "RemoveAuditStreamInput",
+    "RemoveAuditStreamOutput",
     "RemoveBillingWebhookInput",
     "RemoveBillingWebhookOutput",
+    "RemoveCompanyDirectoryTokenInput",
+    "RemoveCompanyDirectoryTokenOutput",
+    "RemoveForwardingAddressInput",
+    "RemoveForwardingAddressOutput",
+    "RemoveForwardingSenderInput",
+    "RemoveForwardingSenderOutput",
     "RemoveMemberInput",
     "RemoveMemberOutput",
     "RemoveMemoryWebhookInput",
     "RemoveMemoryWebhookOutput",
+    "RemoveOrganizationDomainInput",
+    "RemoveOrganizationDomainOutput",
     "RemoveProjectCustomerKeyInput",
     "RemoveProjectCustomerKeyOutput",
     "RemoveProjectCustomerKeyOutputCustomerKey",
     "RemoveProjectCustomerKeyOutputRotation",
+    "RemoveSignInAppInput",
+    "RemoveSignInAppOutput",
+    "RemoveSignOnCertificateInput",
+    "RemoveSignOnCertificateOutput",
+    "RemoveSignOnCertificateOutputConnection",
+    "RemoveSignOnCertificateOutputConnectionCertificatesItem",
+    "RemoveSignOnCertificateOutputServiceProvider",
     "RemoveUnitCapInput",
     "RemoveUnitCapOutput",
     "RemoveUnitCapOutputBilling",
@@ -1185,6 +1575,8 @@ __all__ = [
     "RemoveUnitCapOutputBillingFeeWaiver",
     "RemoveUnitCapOutputBillingHeldWorkItem",
     "RemoveUnitCapOutputBillingIdleResourcesItem",
+    "RemoveUnitCapOutputBillingPendingTierChange",
+    "RemoveUnitCapOutputBillingResourceLimitsItem",
     "RemoveUnitCapOutputBillingSandboxOveragesItem",
     "RemoveUnitCapOutputBillingSelfServePrices",
     "RemoveUnitCapOutputBillingSelfServePricesPro",
@@ -1196,8 +1588,19 @@ __all__ = [
     "RenameEndUserOrganizationOutput",
     "RenameOrganizationInput",
     "RenameOrganizationOutput",
+    "RenameOrganizationOutputCustomRole",
+    "RenameOrganizationOutputRolePermissions",
+    "RenameOrganizationOutputRolePermissionsDatabases",
+    "RenameOrganizationOutputRolePermissionsIndexes",
+    "RenameOrganizationOutputRolePermissionsKnowledgeBases",
+    "RenameOrganizationOutputRolePermissionsMemory",
     "RequestPasswordResetInput",
     "RequestPasswordResetOutput",
+    "RequireSignOnInput",
+    "RequireSignOnOutput",
+    "RequireSignOnOutputConnection",
+    "RequireSignOnOutputConnectionCertificatesItem",
+    "RequireSignOnOutputServiceProvider",
     "ResetPasswordInput",
     "ResetPasswordOutput",
     "RestoreDatabaseInput",
@@ -1206,11 +1609,17 @@ __all__ = [
     "RestoreDatabaseOutputCreatedBy",
     "RestoreDatabaseOutputIdlePause",
     "RestoreDatabaseOutputSize",
+    "RestoreDatabaseToMomentInput",
+    "RestoreDatabaseToMomentOutput",
+    "RestoreDatabaseToMomentOutputError",
     "RestoreFileInput",
     "RestoreFileOutput",
     "RestoreFileOutputFailure",
     "RestoreFileOutputUnreadPartsItem",
     "RestoreFileOutputUnreadPartsItemFailure",
+    "RestoreIndexFromBackupInput",
+    "RestoreIndexFromBackupOutput",
+    "RestoreIndexFromBackupOutputError",
     "RestoreIndexInput",
     "RestoreIndexOutput",
     "RestoreIndexOutputCreatedBy",
@@ -1235,6 +1644,9 @@ __all__ = [
     "RestoreMemoryOutputCheckedKnowledgeBasesLeftOutItem",
     "RestoreMemoryOutputCreatedBy",
     "RestoreMemoryOutputIdlePause",
+    "RestoreMemoryOutputSaveLimits",
+    "RestoreMemoryOutputSaveLimitsSaveAfterQuietSeconds",
+    "RestoreMemoryOutputSaveLimitsSaveAfterWaitingMessages",
     "RestoreMemoryOutputSettings",
     "RestoreMemoryOutputSettingsAgentPermissions",
     "RestoreMemoryOutputSettingsCueWeights",
@@ -1243,6 +1655,7 @@ __all__ = [
     "RestoreMemoryOutputSettingsSubjectsItem",
     "RestoreProjectInput",
     "RestoreProjectOutput",
+    "RestoreProjectOutputCustomRole",
     "ResumeIdleResourceInput",
     "ResumeIdleResourceOutput",
     "ResumeIdleResourceOutputBilling",
@@ -1251,6 +1664,8 @@ __all__ = [
     "ResumeIdleResourceOutputBillingFeeWaiver",
     "ResumeIdleResourceOutputBillingHeldWorkItem",
     "ResumeIdleResourceOutputBillingIdleResourcesItem",
+    "ResumeIdleResourceOutputBillingPendingTierChange",
+    "ResumeIdleResourceOutputBillingResourceLimitsItem",
     "ResumeIdleResourceOutputBillingSandboxOveragesItem",
     "ResumeIdleResourceOutputBillingSelfServePrices",
     "ResumeIdleResourceOutputBillingSelfServePricesPro",
@@ -1272,6 +1687,7 @@ __all__ = [
     "RevokeDeviceOutput",
     "RevokeInvitationInput",
     "RevokeInvitationOutput",
+    "RevokeInvitationOutputCustomRole",
     "RotateProjectKeyInput",
     "RotateProjectKeyOutput",
     "RotateProjectKeyOutputCustomerKey",
@@ -1279,11 +1695,16 @@ __all__ = [
     "RunDatabaseSqlInput",
     "RunDatabaseSqlOutput",
     "RunDatabaseSqlOutputApplied",
+    "RunDatabaseSqlOutputAppliedResultsItem",
+    "RunDatabaseSqlOutputAppliedResultsItemColumnsItem",
+    "RunDatabaseSqlOutputAppliedResultsItemRowsItemItem",
     "RunDatabaseSqlOutputNeedsConfirmation",
     "RunDatabaseSqlOutputRows",
     "RunDatabaseSqlOutputRowsResultsItem",
     "RunDatabaseSqlOutputRowsResultsItemColumnsItem",
     "RunDatabaseSqlOutputRowsResultsItemRowsItemItem",
+    "SaveConversationInput",
+    "SaveConversationOutput",
     "SaveIndexRecordInput",
     "SaveIndexRecordOutput",
     "SaveMemoryQuestionInput",
@@ -1331,10 +1752,14 @@ __all__ = [
     "SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemMemorySourcesItem",
     "SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemWaitingMessage",
     "SearchKnowledgeBaseOutputMemoriesItemHolds",
+    "SearchKnowledgeBaseOutputMemoriesItemPendingMessagesItem",
     "SearchKnowledgeBaseOutputMemoriesItemPlan",
     "SearchKnowledgeBaseOutputMemoriesItemReplacedBy",
     "SearchKnowledgeBaseOutputMemoriesItemReplacesItem",
     "SearchKnowledgeBaseOutputMemoriesItemSourcesItem",
+    "SearchKnowledgeBaseOutputMessagesItem",
+    "SearchKnowledgeBaseOutputMessagesItemAfter",
+    "SearchKnowledgeBaseOutputMessagesItemBefore",
     "SearchKnowledgeBaseOutputPassagesItem",
     "SearchKnowledgeBaseOutputPassagesItemCitationDocument",
     "SearchKnowledgeBaseOutputPassagesItemCitationDocumentAreasItem",
@@ -1358,13 +1783,23 @@ __all__ = [
     "SearchKnowledgeBaseOutputPassagesItemMatchCitationSpreadsheet",
     "SearchKnowledgeBaseOutputPassagesItemMatchCitationWebPage",
     "SearchKnowledgeBaseOutputPassagesItemMatchRange",
+    "SearchKnowledgeBaseOutputPassagesItemMatchRangesItem",
     "SearchKnowledgeBaseOutputPassagesItemMatchTermsItem",
+    "SearchSourcePeopleInput",
+    "SearchSourcePeopleOutput",
+    "SearchSourcePeopleOutputPeopleItem",
     "SendMemoryFeedbackInput",
     "SendMemoryFeedbackOutput",
     "SetAccountPhotoInput",
     "SetAccountPhotoOutput",
+    "SetAuditStreamInput",
+    "SetAuditStreamInputDestinationHttps",
+    "SetAuditStreamInputDestinationS3",
+    "SetAuditStreamOutput",
     "SetBillingWebhookInput",
     "SetBillingWebhookOutput",
+    "SetCompanyDirectoryTokenInput",
+    "SetCompanyDirectoryTokenOutput",
     "SetDatabaseSyncAccessInput",
     "SetDatabaseSyncAccessOutput",
     "SetDatabaseSyncInput",
@@ -1375,16 +1810,31 @@ __all__ = [
     "SetEndUserGroupMemberOutput",
     "SetFileGrantInput",
     "SetFileGrantOutput",
+    "SetForwardingAddressInput",
+    "SetForwardingAddressOutput",
     "SetIndexSyncInput",
     "SetIndexSyncOutput",
     "SetMemoryWebhookInput",
     "SetMemoryWebhookOutput",
+    "SetOrganizationAuditSettingsInput",
+    "SetOrganizationAuditSettingsOutput",
+    "SetOrganizationMemberProjectsInput",
+    "SetOrganizationMemberProjectsOutput",
+    "SetOrganizationMemberProjectsOutputCustomRole",
     "SetOrganizationMemberRoleInput",
     "SetOrganizationMemberRoleOutput",
+    "SetOrganizationMemberRoleOutputCustomRole",
     "SetProjectCustomerKeyInput",
     "SetProjectCustomerKeyOutput",
     "SetProjectCustomerKeyOutputCustomerKey",
     "SetProjectCustomerKeyOutputRotation",
+    "SetSignInAppInput",
+    "SetSignInAppOutput",
+    "SetSignOnDefaultRoleInput",
+    "SetSignOnDefaultRoleOutput",
+    "SetSignOnDefaultRoleOutputConnection",
+    "SetSignOnDefaultRoleOutputConnectionCertificatesItem",
+    "SetSignOnDefaultRoleOutputServiceProvider",
     "SetSourceEndUserIdentityInput",
     "SetSourceEndUserIdentityOutput",
     "SetSpendBudgetInput",
@@ -1395,6 +1845,8 @@ __all__ = [
     "SetSpendBudgetOutputBillingFeeWaiver",
     "SetSpendBudgetOutputBillingHeldWorkItem",
     "SetSpendBudgetOutputBillingIdleResourcesItem",
+    "SetSpendBudgetOutputBillingPendingTierChange",
+    "SetSpendBudgetOutputBillingResourceLimitsItem",
     "SetSpendBudgetOutputBillingSandboxOveragesItem",
     "SetSpendBudgetOutputBillingSelfServePrices",
     "SetSpendBudgetOutputBillingSelfServePricesPro",
@@ -1408,6 +1860,8 @@ __all__ = [
     "SetUnitCapOutputBillingFeeWaiver",
     "SetUnitCapOutputBillingHeldWorkItem",
     "SetUnitCapOutputBillingIdleResourcesItem",
+    "SetUnitCapOutputBillingPendingTierChange",
+    "SetUnitCapOutputBillingResourceLimitsItem",
     "SetUnitCapOutputBillingSandboxOveragesItem",
     "SetUnitCapOutputBillingSelfServePrices",
     "SetUnitCapOutputBillingSelfServePricesPro",
@@ -1450,10 +1904,26 @@ __all__ = [
     "SettleMemoryReviewOutputMemory",
     "SettleMemoryReviewOutputMemoryPlan",
     "SettleMemoryReviewOutputMemorySourcesItem",
+    "SignDatabaseUploadPartsInput",
+    "SignDatabaseUploadPartsInputPartsItem",
+    "SignDatabaseUploadPartsOutput",
+    "SignDatabaseUploadPartsOutputPartsItem",
+    "SignEmailConnectExportPartsInput",
+    "SignEmailConnectExportPartsInputPartsItem",
+    "SignEmailConnectExportPartsOutput",
+    "SignEmailConnectExportPartsOutputPartsItem",
+    "SignEmailExportPartsInput",
+    "SignEmailExportPartsInputPartsItem",
+    "SignEmailExportPartsOutput",
+    "SignEmailExportPartsOutputPartsItem",
     "SignInInput",
     "SignInOutput",
     "SignInOutputSecondFactorRequired",
     "SignInOutputSecondFactorSetupRequired",
+    "SignMemoryEmailExportPartsInput",
+    "SignMemoryEmailExportPartsInputPartsItem",
+    "SignMemoryEmailExportPartsOutput",
+    "SignMemoryEmailExportPartsOutputPartsItem",
     "SignOutInput",
     "SignOutOtherSessionsInput",
     "SignOutOtherSessionsOutput",
@@ -1468,25 +1938,53 @@ __all__ = [
     "SortMessageOutput",
     "SortMessageOutputMemoriesItem",
     "SortMessageOutputMemoriesItemPlan",
+    "SortMessageOutputMoreMemoriesItem",
+    "SortMessageOutputMoreMemoriesItemPlan",
+    "SortMessageOutputWrittenFactsItem",
+    "StartCompanySignInInput",
+    "StartCompanySignInOutput",
+    "StartConnectLinkSignInInput",
+    "StartConnectLinkSignInOutput",
+    "StartDeviceAuthorizationInput",
+    "StartDeviceAuthorizationOutput",
+    "StartEmailConnectSignInInput",
+    "StartEmailConnectSignInOutput",
+    "StartFilePickInput",
+    "StartFilePickOutput",
     "StartMemorySourceSignInInput",
     "StartMemorySourceSignInOutput",
     "StartPaymentSetupInput",
     "StartPaymentSetupOutput",
     "StartSourceSignInInput",
     "StartSourceSignInOutput",
+    "StopRequiringSignOnInput",
+    "StopRequiringSignOnOutput",
+    "StopRequiringSignOnOutputConnection",
+    "StopRequiringSignOnOutputConnectionCertificatesItem",
+    "StopRequiringSignOnOutputServiceProvider",
     "SuggestIndexTermsInput",
     "SuggestIndexTermsOutput",
     "SuggestIndexTermsOutputTermsItem",
     "SyncMemorySourceInput",
     "SyncMemorySourceOutput",
     "SyncMemorySourceOutputCreatedBy",
+    "SyncMemorySourceOutputFirstImport",
+    "SyncMemorySourceOutputForwarding",
+    "SyncMemorySourceOutputForwardingConfirmation",
     "SyncMemorySourceOutputLastError",
     "SyncMemorySourceOutputSignIn",
     "SyncSourceInput",
     "SyncSourceOutput",
     "SyncSourceOutputCreatedBy",
+    "SyncSourceOutputFirstImport",
+    "SyncSourceOutputForwarding",
+    "SyncSourceOutputForwardingConfirmation",
     "SyncSourceOutputLastError",
     "SyncSourceOutputSignIn",
+    "TestAuditStreamInput",
+    "TestAuditStreamOutput",
+    "TestSignOnInput",
+    "TestSignOnOutput",
     "TryCorrectionsInput",
     "TryCorrectionsOutput",
     "TuneMemoryInput",
@@ -1497,6 +1995,8 @@ __all__ = [
     "TuneMemoryOutputTuning",
     "UndoLearnedChangeInput",
     "UndoLearnedChangeOutput",
+    "UnmatchCompanyDirectoryGroupInput",
+    "UnmatchCompanyDirectoryGroupOutput",
     "UpdateAccountNameInput",
     "UpdateAccountNameOutput",
     "UpdateApiKeyInput",
@@ -1514,6 +2014,18 @@ __all__ = [
     "UpdateApiKeyOutputPermissionsIndexes",
     "UpdateApiKeyOutputPermissionsKnowledgeBases",
     "UpdateApiKeyOutputPermissionsMemory",
+    "UpdateCustomRoleInput",
+    "UpdateCustomRoleInputPermissions",
+    "UpdateCustomRoleInputPermissionsDatabases",
+    "UpdateCustomRoleInputPermissionsIndexes",
+    "UpdateCustomRoleInputPermissionsKnowledgeBases",
+    "UpdateCustomRoleInputPermissionsMemory",
+    "UpdateCustomRoleOutput",
+    "UpdateCustomRoleOutputPermissions",
+    "UpdateCustomRoleOutputPermissionsDatabases",
+    "UpdateCustomRoleOutputPermissionsIndexes",
+    "UpdateCustomRoleOutputPermissionsKnowledgeBases",
+    "UpdateCustomRoleOutputPermissionsMemory",
     "UpdateDatabaseInput",
     "UpdateDatabaseOutput",
     "UpdateDatabaseOutputCompaction",
@@ -1547,15 +2059,23 @@ __all__ = [
     "UpdateMemoryOutputCheckedKnowledgeBasesLeftOutItem",
     "UpdateMemoryOutputCreatedBy",
     "UpdateMemoryOutputIdlePause",
+    "UpdateMemoryOutputSaveLimits",
+    "UpdateMemoryOutputSaveLimitsSaveAfterQuietSeconds",
+    "UpdateMemoryOutputSaveLimitsSaveAfterWaitingMessages",
     "UpdateMemoryOutputSettings",
     "UpdateMemoryOutputSettingsAgentPermissions",
     "UpdateMemoryOutputSettingsCueWeights",
     "UpdateMemoryOutputSettingsCueWeightsAuthorKind",
     "UpdateMemoryOutputSettingsCueWeightsStatementKind",
     "UpdateMemoryOutputSettingsSubjectsItem",
+    "UpdateMemoryRulesInput",
+    "UpdateMemoryRulesOutput",
     "UpdateMemorySourceInput",
     "UpdateMemorySourceOutput",
     "UpdateMemorySourceOutputCreatedBy",
+    "UpdateMemorySourceOutputFirstImport",
+    "UpdateMemorySourceOutputForwarding",
+    "UpdateMemorySourceOutputForwardingConfirmation",
     "UpdateMemorySourceOutputLastError",
     "UpdateMemorySourceOutputSignIn",
     "UpdateSavedQuestionInput",
@@ -1576,6 +2096,9 @@ __all__ = [
     "UpdateSourceInput",
     "UpdateSourceOutput",
     "UpdateSourceOutputCreatedBy",
+    "UpdateSourceOutputFirstImport",
+    "UpdateSourceOutputForwarding",
+    "UpdateSourceOutputForwardingConfirmation",
     "UpdateSourceOutputLastError",
     "UpdateSourceOutputSignIn",
     "UpdateTableRowInput",
@@ -1596,6 +2119,8 @@ __all__ = [
     "UploadTableImportOutput",
     "UploadTableImportOutputTableImport",
     "UploadTableImportOutputTableImportColumnsItem",
+    "VerifyOrganizationDomainInput",
+    "VerifyOrganizationDomainOutput",
     "VerifySecondFactorInput",
     "VerifySecondFactorOutput",
     "VerifySecondFactorOutputSession",
@@ -1603,14 +2128,67 @@ __all__ = [
 ]
 
 
+class AcceptHeldEmailInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    email_id: str
+
+
+class AcceptHeldEmailOutput(TypedDict):
+    sender: str
+    kind: Literal["address", "domain"] | str
+    forwarded_by: Literal["gmail", "microsoft"] | str | None
+    forwarding_confirmed_at: str | None
+    created_at: str
+
+
 class AcceptInvitationInput(TypedDict):
     token: str
+
+
+class AcceptInvitationOutputCustomRole(TypedDict):
+    id: str
+    name: str
+
+
+class AcceptInvitationOutputRolePermissionsDatabases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class AcceptInvitationOutputRolePermissionsIndexes(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class AcceptInvitationOutputRolePermissionsKnowledgeBases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class AcceptInvitationOutputRolePermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
+class AcceptInvitationOutputRolePermissions(TypedDict):
+    databases: AcceptInvitationOutputRolePermissionsDatabases
+    indexes: AcceptInvitationOutputRolePermissionsIndexes
+    knowledge_bases: AcceptInvitationOutputRolePermissionsKnowledgeBases
+    memory: AcceptInvitationOutputRolePermissionsMemory
+    project_ids: list[str] | None
+    manage_members: bool
+    manage_api_keys: bool
+    view_billing: bool
+    change_billing: bool
+    read_audit_log: bool
 
 
 class AcceptInvitationOutput(TypedDict):
     id: str
     name: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer", "custom"] | str | None
+    custom_role: AcceptInvitationOutputCustomRole | None
+    role_permissions: AcceptInvitationOutputRolePermissions | None
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
@@ -1633,6 +2211,20 @@ class AddDatabaseMigrationOutput(TypedDict):
     name: str
     sql: str
     added_at: str
+
+
+class AddForwardingSenderInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    sender: str
+
+
+class AddForwardingSenderOutput(TypedDict):
+    sender: str
+    kind: Literal["address", "domain"] | str
+    forwarded_by: Literal["gmail", "microsoft"] | str | None
+    forwarding_confirmed_at: str | None
+    created_at: str
 
 
 class AddMessagesInputItemsItemConversationAccessListItemOption1(TypedDict):
@@ -1670,6 +2262,7 @@ class _AddMessagesInputItemsItemConversationRequired(TypedDict):
 class AddMessagesInputItemsItemConversation(
     _AddMessagesInputItemsItemConversationRequired, total=False
 ):
+    knowledge_base_ids: Sequence[str]
     access_list: Sequence[
         AddMessagesInputItemsItemConversationAccessListItemOption1
         | AddMessagesInputItemsItemConversationAccessListItemOption2
@@ -1705,6 +2298,7 @@ class _AddMessagesInputItemsItemMessageRequired(TypedDict):
 
 
 class AddMessagesInputItemsItemMessage(_AddMessagesInputItemsItemMessageRequired, total=False):
+    knowledge_base_ids: Sequence[str]
     access_list: Sequence[
         AddMessagesInputItemsItemMessageAccessListItemOption1
         | AddMessagesInputItemsItemMessageAccessListItemOption2
@@ -1779,6 +2373,53 @@ class AddMessagesOutput(TypedDict):
     results: list[AddMessagesOutputResultsItem]
 
 
+class AddOrganizationDomainInput(TypedDict):
+    organization_id: str
+    domain: str
+
+
+class AddOrganizationDomainOutput(TypedDict):
+    domain: str
+    dns_record_name: str
+    dns_record_type: Literal["TXT"]
+    dns_record_value: str
+    added_at: str
+    verified_at: str | None
+
+
+class AddSignOnCertificateInput(TypedDict):
+    organization_id: str
+    certificate: str
+
+
+class AddSignOnCertificateOutputServiceProvider(TypedDict):
+    entity_id: str
+    assertion_consumer_service_url: str
+
+
+class AddSignOnCertificateOutputConnectionCertificatesItem(TypedDict):
+    sha256_fingerprint: str
+    expires_at: str
+
+
+class AddSignOnCertificateOutputConnection(TypedDict):
+    entry_point: str
+    issuer: str
+    certificates: list[AddSignOnCertificateOutputConnectionCertificatesItem]
+    default_role: Literal["member", "viewer", "custom"] | str
+    default_custom_role_id: str | None
+    connected_at: str
+    tested_at: str | None
+    required_at: str | None
+
+
+class AddSignOnCertificateOutput(TypedDict):
+    organization_id: str
+    available: bool
+    service_provider: AddSignOnCertificateOutputServiceProvider
+    connection: AddSignOnCertificateOutputConnection | None
+
+
 class _AnswerQuestionInputRequired(TypedDict):
     project_id: str
     knowledge_base_id: str
@@ -1815,11 +2456,17 @@ class AnswerQuestionOutputPassagesItemCitationDocument(TypedDict):
     page_sizes: list[AnswerQuestionOutputPassagesItemCitationDocumentPageSizesItem]
 
 
-class AnswerQuestionOutputPassagesItemCitationSpreadsheet(TypedDict):
+class _AnswerQuestionOutputPassagesItemCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class AnswerQuestionOutputPassagesItemCitationSpreadsheet(
+    _AnswerQuestionOutputPassagesItemCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class AnswerQuestionOutputPassagesItemCitationSlides(TypedDict):
@@ -1882,11 +2529,17 @@ class AnswerQuestionOutputPassagesItemMatchCitationDocument(TypedDict):
     page_sizes: list[AnswerQuestionOutputPassagesItemMatchCitationDocumentPageSizesItem]
 
 
-class AnswerQuestionOutputPassagesItemMatchCitationSpreadsheet(TypedDict):
+class _AnswerQuestionOutputPassagesItemMatchCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class AnswerQuestionOutputPassagesItemMatchCitationSpreadsheet(
+    _AnswerQuestionOutputPassagesItemMatchCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class AnswerQuestionOutputPassagesItemMatchCitationSlides(TypedDict):
@@ -1933,6 +2586,11 @@ class AnswerQuestionOutputPassagesItemMatchRange(TypedDict):
     end: float
 
 
+class AnswerQuestionOutputPassagesItemMatchRangesItem(TypedDict):
+    start: float
+    end: float
+
+
 class AnswerQuestionOutputPassagesItemMatchTermsItem(TypedDict):
     start: float
     end: float
@@ -1948,6 +2606,7 @@ class AnswerQuestionOutputPassagesItemMatch(TypedDict):
         | AnswerQuestionOutputPassagesItemMatchCitationRecording
     )
     range: AnswerQuestionOutputPassagesItemMatchRange
+    ranges: list[AnswerQuestionOutputPassagesItemMatchRangesItem]
     terms: list[AnswerQuestionOutputPassagesItemMatchTermsItem]
 
 
@@ -1975,6 +2634,7 @@ class AnswerQuestionOutputPassagesItem(TypedDict):
 
 
 class AnswerQuestionOutputAnswerStatementsItem(TypedDict):
+    paragraph: float
     text: str
     passages: list[float]
 
@@ -1982,6 +2642,7 @@ class AnswerQuestionOutputAnswerStatementsItem(TypedDict):
 class AnswerQuestionOutputAnswer(TypedDict):
     status: Literal["answered", "not_in_passages", "no_passages", "unavailable"] | str
     statements: list[AnswerQuestionOutputAnswerStatementsItem]
+    not_covered: str | None
     passages_read: float
 
 
@@ -2047,6 +2708,7 @@ class ApplyTableImportInputNewTableColumnsItem(
     primary_key: bool
     unique: bool
     references: ApplyTableImportInputNewTableColumnsItemReferences | None
+    check: str | None
 
 
 class _ApplyTableImportInputRequired(TypedDict):
@@ -2080,6 +2742,87 @@ class ApplyTableImportOutput(TypedDict):
     imported: ApplyTableImportOutputImported
 
 
+class ApproveDeviceAuthorizationInput(TypedDict):
+    user_code: str
+
+
+class ApproveDeviceAuthorizationOutputDeviceAuthorization(TypedDict):
+    id: str
+    client_id: Literal["himring_cli", "himring_mcp_server"] | str
+    client_name: str
+    status: Literal["pending", "approved", "denied"] | str
+    started_at: str
+    expires_at: str
+
+
+class ApproveDeviceAuthorizationOutput(TypedDict):
+    device_authorization: ApproveDeviceAuthorizationOutputDeviceAuthorization
+
+
+class BackUpDatabaseInput(TypedDict):
+    project_id: str
+    database_id: str
+
+
+class BackUpDatabaseOutputChainsItem(TypedDict):
+    chain_id: str
+    full_copy_finished_at: str
+    last_change_captured_at: str | None
+    change_count: float
+
+
+class BackUpDatabaseOutputRestoreError(TypedDict):
+    code: str
+    message: str | None
+
+
+class BackUpDatabaseOutputRestore(TypedDict):
+    database_id: str
+    source_database_id: str
+    moment: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["starting", "full_copy", "changes", "finishing"] | str
+    pieces_fetched: float
+    bytes_fetched: float
+    changes_applied: float
+    changes_total: float
+    error: BackUpDatabaseOutputRestoreError | None
+    started_at: str
+    finished_at: str | None
+
+
+class BackUpDatabaseOutput(TypedDict):
+    database_id: str
+    restore_window_ms: float | None
+    restorable_from: str | None
+    restorable_until: str | None
+    back_up_running: bool
+    stored_bytes: float
+    chains: list[BackUpDatabaseOutputChainsItem]
+    restore: BackUpDatabaseOutputRestore | None
+
+
+class BackUpIndexInput(TypedDict):
+    project_id: str
+    index_id: str
+
+
+class BackUpIndexOutputError(TypedDict):
+    code: str
+    message: str | None
+
+
+class BackUpIndexOutput(TypedDict):
+    index_id: str
+    backup_id: str
+    state: Literal["running", "done", "failed"] | str
+    steps_done: float
+    steps_total: float
+    error: BackUpIndexOutputError | None
+    started_at: str
+    finished_at: str | None
+
+
 class BeginAuthenticatorReplacementInput(TypedDict):
     password: str
     code: str
@@ -2107,6 +2850,280 @@ class BeginSecondFactorSetupInput(TypedDict):
 class BeginSecondFactorSetupOutput(TypedDict):
     totp_uri: str
     backup_codes: list[str]
+
+
+class CancelDatabaseUploadInput(TypedDict):
+    project_id: str
+    upload_id: str
+
+
+class CancelDatabaseUploadOutputError(TypedDict):
+    code: str
+    message: str
+
+
+class CancelDatabaseUploadOutput(TypedDict):
+    id: str
+    project_id: str
+    name: str
+    database_id: str | None
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "building", "done", "failed"] | str
+    phase: Literal["downloading", "checking", "encrypting", "copying"] | str | None
+    bytes_fetched: float
+    waiting_for_room: bool
+    error: CancelDatabaseUploadOutputError | None
+    created_at: str
+    deadline_at: str
+    received_at: str | None
+    finished_at: str | None
+
+
+class CancelPricingTierChangeInput(TypedDict):
+    organization_id: str
+
+
+class CancelPricingTierChangeOutputBillingSelfServePricesPro(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class CancelPricingTierChangeOutputBillingSelfServePricesTeam(TypedDict):
+    monthly_minimum_usd: float
+    annual_fee_usd: float
+
+
+class CancelPricingTierChangeOutputBillingSelfServePrices(TypedDict):
+    pro: CancelPricingTierChangeOutputBillingSelfServePricesPro
+    team: CancelPricingTierChangeOutputBillingSelfServePricesTeam
+
+
+class _CancelPricingTierChangeOutputBillingFeeWaiverRequired(TypedDict):
+    months: float
+    starts_at: str
+    ends_at: str
+
+
+class CancelPricingTierChangeOutputBillingFeeWaiver(
+    _CancelPricingTierChangeOutputBillingFeeWaiverRequired, total=False
+):
+    free_use_usd: float
+
+
+class CancelPricingTierChangeOutputBillingPendingTierChange(TypedDict):
+    pricing_tier: Literal["pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    requested_at: str
+
+
+class CancelPricingTierChangeOutputBillingUnitCapsItem(TypedDict):
+    unit: (
+        Literal[
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_restore_history_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "search_backup_history_byte_months",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    monthly_limit: float
+    action: Literal["stop", "alert"] | str
+    used: float
+    alerted_percent: float
+
+
+class CancelPricingTierChangeOutputBillingSandboxOveragesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    measure: Literal["count", "bytes", "documents"] | str
+    used: float
+    limit: float
+    project_id: str | None
+    resource_id: str | None
+    name: str | None
+
+
+class CancelPricingTierChangeOutputBillingAllowancesItem(TypedDict):
+    allowance: (
+        Literal["projects", "members", "databases", "indexes", "knowledge_bases", "memories"] | str
+    )
+    count: float
+    bytes: float | None
+    used: float
+
+
+class CancelPricingTierChangeOutputBillingResourceLimitsItem(TypedDict):
+    resource: (
+        Literal[
+            "end_users",
+            "end_user_groups",
+            "end_user_organizations",
+            "devices",
+            "api_keys_per_project",
+            "unfinished_database_uploads_per_project",
+            "migrations_per_database",
+            "saved_queries_per_database",
+            "index_documents",
+            "sources_per_knowledge_base",
+            "saved_questions_per_knowledge_base",
+            "corrections_per_knowledge_base",
+            "saved_questions_per_memory",
+            "feedback_per_stored_memory",
+            "groups_per_end_user",
+            "open_uploads_per_project",
+            "syncs_per_source",
+            "sign_ins_per_source",
+            "follow_ups_per_question",
+            "scorecards_per_knowledge_base",
+            "on_demand_backups_per_index",
+            "revoked_api_keys_per_project",
+            "closed_invitations_per_organization",
+            "correction_passes_per_knowledge_base",
+            "learned_changes_per_memory",
+            "versions_per_source_item",
+            "decisions_per_stored_memory",
+            "requests_per_second_per_api_key",
+            "restore_window_days",
+            "audit_log_visible_days",
+            "question_log_retention_days",
+            "memory_retention_days",
+            "idle_pause_days",
+            "idle_delete_days",
+            "changed_passages_retention_days",
+            "erasure_receipts_retention_days",
+        ]
+        | str
+    )
+    limit: float
+
+
+class CancelPricingTierChangeOutputBillingHeldWorkItem(TypedDict):
+    knowledge_base_id: str
+    project_id: str
+    product: Literal["knowledge_base", "memory"] | str
+    name: str
+    waits_on: (
+        Literal[
+            "spend_budget",
+            "payment",
+            "sandbox_allowance",
+            "resource_limit",
+            "database_rows_read",
+            "database_rows_written",
+            "database_open_hours",
+            "database_storage_byte_months",
+            "database_restore_history_byte_months",
+            "database_internet_bytes",
+            "database_change_proposals",
+            "search_searches",
+            "search_documents_written",
+            "search_open_hours",
+            "search_storage_byte_months",
+            "search_document_micromonths",
+            "search_backup_history_byte_months",
+            "knowledge_base_pages_parsed",
+            "knowledge_base_recording_minutes",
+            "knowledge_base_searches",
+            "knowledge_base_written_answers",
+            "knowledge_base_scoring_runs",
+            "knowledge_base_storage_byte_months",
+            "knowledge_base_original_file_byte_months",
+            "knowledge_base_chunks_embedded",
+            "memory_messages_sorted",
+            "memory_memories_stored",
+            "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
+            "memory_raw_messages",
+            "memory_memories_embedded",
+        ]
+        | str
+    )
+    held_at: str
+
+
+class CancelPricingTierChangeOutputBillingIdleResourcesItem(TypedDict):
+    resource_id: str
+    kind: Literal["database", "index", "knowledge_base", "memory"] | str
+    project_id: str
+    name: str
+    paused_at: str
+    deletes_at: str
+
+
+class CancelPricingTierChangeOutputBillingEntitlements(TypedDict):
+    regions: Literal["us_only", "every_region"] | str
+    replicas: bool
+    pauses_idle_resources: bool
+    support: Literal["community", "email", "priority_email", "around_the_clock"] | str
+    member_limit: float
+    project_limit: float
+
+
+class _CancelPricingTierChangeOutputBillingRequired(TypedDict):
+    pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    suspended_for: Literal["late_invoice", "fee_waiver_ended", "contract_ended"] | str | None
+    payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
+    has_payment_method: bool
+    payment_setup_starts_subscription: bool
+    period: str
+    spend_budget_usd: float
+    spent_usd: float
+    held_usd: float
+    monthly_minimum_usd: float
+    annual_fee_usd: float | None
+    self_serve_prices: CancelPricingTierChangeOutputBillingSelfServePrices
+    paid_usd: float
+    credit_usd: float
+    mid_month_threshold_usd: float | None
+    unit_caps: list[CancelPricingTierChangeOutputBillingUnitCapsItem]
+    monthly_limits: dict[str, int]
+    allowances: list[CancelPricingTierChangeOutputBillingAllowancesItem]
+    resource_limits: list[CancelPricingTierChangeOutputBillingResourceLimitsItem]
+    held_work: list[CancelPricingTierChangeOutputBillingHeldWorkItem]
+    idle_resources: list[CancelPricingTierChangeOutputBillingIdleResourcesItem]
+    entitlements: CancelPricingTierChangeOutputBillingEntitlements
+
+
+class CancelPricingTierChangeOutputBilling(
+    _CancelPricingTierChangeOutputBillingRequired, total=False
+):
+    fee_waiver: CancelPricingTierChangeOutputBillingFeeWaiver | None
+    pending_tier_change: CancelPricingTierChangeOutputBillingPendingTierChange | None
+    sandbox_overages: list[CancelPricingTierChangeOutputBillingSandboxOveragesItem]
+
+
+class CancelPricingTierChangeOutput(TypedDict):
+    billing: CancelPricingTierChangeOutputBilling
 
 
 class CancelUploadInput(TypedDict):
@@ -2212,10 +3229,22 @@ class ChangePricingTierOutputBillingSelfServePrices(TypedDict):
     team: ChangePricingTierOutputBillingSelfServePricesTeam
 
 
-class ChangePricingTierOutputBillingFeeWaiver(TypedDict):
+class _ChangePricingTierOutputBillingFeeWaiverRequired(TypedDict):
     months: float
     starts_at: str
     ends_at: str
+
+
+class ChangePricingTierOutputBillingFeeWaiver(
+    _ChangePricingTierOutputBillingFeeWaiverRequired, total=False
+):
+    free_use_usd: float
+
+
+class ChangePricingTierOutputBillingPendingTierChange(TypedDict):
+    pricing_tier: Literal["pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    requested_at: str
 
 
 class ChangePricingTierOutputBillingUnitCapsItem(TypedDict):
@@ -2225,6 +3254,7 @@ class ChangePricingTierOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -2232,6 +3262,7 @@ class ChangePricingTierOutputBillingUnitCapsItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -2243,6 +3274,8 @@ class ChangePricingTierOutputBillingUnitCapsItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -2275,6 +3308,51 @@ class ChangePricingTierOutputBillingAllowancesItem(TypedDict):
     used: float
 
 
+class ChangePricingTierOutputBillingResourceLimitsItem(TypedDict):
+    resource: (
+        Literal[
+            "end_users",
+            "end_user_groups",
+            "end_user_organizations",
+            "devices",
+            "api_keys_per_project",
+            "unfinished_database_uploads_per_project",
+            "migrations_per_database",
+            "saved_queries_per_database",
+            "index_documents",
+            "sources_per_knowledge_base",
+            "saved_questions_per_knowledge_base",
+            "corrections_per_knowledge_base",
+            "saved_questions_per_memory",
+            "feedback_per_stored_memory",
+            "groups_per_end_user",
+            "open_uploads_per_project",
+            "syncs_per_source",
+            "sign_ins_per_source",
+            "follow_ups_per_question",
+            "scorecards_per_knowledge_base",
+            "on_demand_backups_per_index",
+            "revoked_api_keys_per_project",
+            "closed_invitations_per_organization",
+            "correction_passes_per_knowledge_base",
+            "learned_changes_per_memory",
+            "versions_per_source_item",
+            "decisions_per_stored_memory",
+            "requests_per_second_per_api_key",
+            "restore_window_days",
+            "audit_log_visible_days",
+            "question_log_retention_days",
+            "memory_retention_days",
+            "idle_pause_days",
+            "idle_delete_days",
+            "changed_passages_retention_days",
+            "erasure_receipts_retention_days",
+        ]
+        | str
+    )
+    limit: float
+
+
 class ChangePricingTierOutputBillingHeldWorkItem(TypedDict):
     knowledge_base_id: str
     project_id: str
@@ -2285,10 +3363,12 @@ class ChangePricingTierOutputBillingHeldWorkItem(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -2296,6 +3376,7 @@ class ChangePricingTierOutputBillingHeldWorkItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -2307,6 +3388,8 @@ class ChangePricingTierOutputBillingHeldWorkItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -2329,14 +3412,15 @@ class ChangePricingTierOutputBillingEntitlements(TypedDict):
     replicas: bool
     pauses_idle_resources: bool
     support: Literal["community", "email", "priority_email", "around_the_clock"] | str
-    member_limit: float | None
-    project_limit: float | None
+    member_limit: float
+    project_limit: float
 
 
 class _ChangePricingTierOutputBillingRequired(TypedDict):
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     billing_interval: Literal["month", "year"] | str
     payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    suspended_for: Literal["late_invoice", "fee_waiver_ended", "contract_ended"] | str | None
     payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
     has_payment_method: bool
     payment_setup_starts_subscription: bool
@@ -2351,7 +3435,9 @@ class _ChangePricingTierOutputBillingRequired(TypedDict):
     credit_usd: float
     mid_month_threshold_usd: float | None
     unit_caps: list[ChangePricingTierOutputBillingUnitCapsItem]
+    monthly_limits: dict[str, int]
     allowances: list[ChangePricingTierOutputBillingAllowancesItem]
+    resource_limits: list[ChangePricingTierOutputBillingResourceLimitsItem]
     held_work: list[ChangePricingTierOutputBillingHeldWorkItem]
     idle_resources: list[ChangePricingTierOutputBillingIdleResourcesItem]
     entitlements: ChangePricingTierOutputBillingEntitlements
@@ -2359,7 +3445,7 @@ class _ChangePricingTierOutputBillingRequired(TypedDict):
 
 class ChangePricingTierOutputBilling(_ChangePricingTierOutputBillingRequired, total=False):
     fee_waiver: ChangePricingTierOutputBillingFeeWaiver | None
-    sandbox_monthly_units: dict[str, int]
+    pending_tier_change: ChangePricingTierOutputBillingPendingTierChange | None
     sandbox_overages: list[ChangePricingTierOutputBillingSandboxOveragesItem]
 
 
@@ -2588,6 +3674,7 @@ class CheckTableImportInputNewTableColumnsItem(
     primary_key: bool
     unique: bool
     references: CheckTableImportInputNewTableColumnsItemReferences | None
+    check: str | None
 
 
 class _CheckTableImportInputRequired(TypedDict):
@@ -2650,6 +3737,7 @@ class CompactDatabaseOutputSize(TypedDict):
 class CompactDatabaseOutputCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -2983,6 +4071,120 @@ class CompareIndexSearchOutput(TypedDict):
     tuned: CompareIndexSearchOutputTuned
 
 
+class CompleteDatabaseUploadInput(TypedDict):
+    project_id: str
+    upload_id: str
+
+
+class CompleteDatabaseUploadOutputError(TypedDict):
+    code: str
+    message: str
+
+
+class CompleteDatabaseUploadOutput(TypedDict):
+    id: str
+    project_id: str
+    name: str
+    database_id: str | None
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "building", "done", "failed"] | str
+    phase: Literal["downloading", "checking", "encrypting", "copying"] | str | None
+    bytes_fetched: float
+    waiting_for_room: bool
+    error: CompleteDatabaseUploadOutputError | None
+    created_at: str
+    deadline_at: str
+    received_at: str | None
+    finished_at: str | None
+
+
+class CompleteEmailConnectExportInput(TypedDict):
+    token: str
+    export_id: str
+
+
+class CompleteEmailConnectExportOutputError(TypedDict):
+    code: str
+    message: str
+
+
+class CompleteEmailConnectExportOutput(TypedDict):
+    id: str
+    source_id: str
+    file_name: str
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "reading", "done", "failed"] | str
+    bytes_read: float
+    emails_saved: float
+    emails_skipped: float
+    error: CompleteEmailConnectExportOutputError | None
+    created_at: str
+    deadline_at: str
+    finished_at: str | None
+
+
+class CompleteEmailExportInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    source_id: str
+    export_id: str
+
+
+class CompleteEmailExportOutputError(TypedDict):
+    code: str
+    message: str
+
+
+class CompleteEmailExportOutput(TypedDict):
+    id: str
+    source_id: str
+    file_name: str
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "reading", "done", "failed"] | str
+    bytes_read: float
+    emails_saved: float
+    emails_skipped: float
+    error: CompleteEmailExportOutputError | None
+    created_at: str
+    deadline_at: str
+    finished_at: str | None
+
+
+class CompleteMemoryEmailExportInput(TypedDict):
+    project_id: str
+    memory_id: str
+    source_id: str
+    export_id: str
+
+
+class CompleteMemoryEmailExportOutputError(TypedDict):
+    code: str
+    message: str
+
+
+class CompleteMemoryEmailExportOutput(TypedDict):
+    id: str
+    source_id: str
+    file_name: str
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "reading", "done", "failed"] | str
+    bytes_read: float
+    emails_saved: float
+    emails_skipped: float
+    error: CompleteMemoryEmailExportOutputError | None
+    created_at: str
+    deadline_at: str
+    finished_at: str | None
+
+
 class CompleteUploadInput(TypedDict):
     project_id: str
     knowledge_base_id: str
@@ -3081,10 +4283,22 @@ class ConfirmCheckoutOutputBillingSelfServePrices(TypedDict):
     team: ConfirmCheckoutOutputBillingSelfServePricesTeam
 
 
-class ConfirmCheckoutOutputBillingFeeWaiver(TypedDict):
+class _ConfirmCheckoutOutputBillingFeeWaiverRequired(TypedDict):
     months: float
     starts_at: str
     ends_at: str
+
+
+class ConfirmCheckoutOutputBillingFeeWaiver(
+    _ConfirmCheckoutOutputBillingFeeWaiverRequired, total=False
+):
+    free_use_usd: float
+
+
+class ConfirmCheckoutOutputBillingPendingTierChange(TypedDict):
+    pricing_tier: Literal["pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    requested_at: str
 
 
 class ConfirmCheckoutOutputBillingUnitCapsItem(TypedDict):
@@ -3094,6 +4308,7 @@ class ConfirmCheckoutOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -3101,6 +4316,7 @@ class ConfirmCheckoutOutputBillingUnitCapsItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -3112,6 +4328,8 @@ class ConfirmCheckoutOutputBillingUnitCapsItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -3144,6 +4362,51 @@ class ConfirmCheckoutOutputBillingAllowancesItem(TypedDict):
     used: float
 
 
+class ConfirmCheckoutOutputBillingResourceLimitsItem(TypedDict):
+    resource: (
+        Literal[
+            "end_users",
+            "end_user_groups",
+            "end_user_organizations",
+            "devices",
+            "api_keys_per_project",
+            "unfinished_database_uploads_per_project",
+            "migrations_per_database",
+            "saved_queries_per_database",
+            "index_documents",
+            "sources_per_knowledge_base",
+            "saved_questions_per_knowledge_base",
+            "corrections_per_knowledge_base",
+            "saved_questions_per_memory",
+            "feedback_per_stored_memory",
+            "groups_per_end_user",
+            "open_uploads_per_project",
+            "syncs_per_source",
+            "sign_ins_per_source",
+            "follow_ups_per_question",
+            "scorecards_per_knowledge_base",
+            "on_demand_backups_per_index",
+            "revoked_api_keys_per_project",
+            "closed_invitations_per_organization",
+            "correction_passes_per_knowledge_base",
+            "learned_changes_per_memory",
+            "versions_per_source_item",
+            "decisions_per_stored_memory",
+            "requests_per_second_per_api_key",
+            "restore_window_days",
+            "audit_log_visible_days",
+            "question_log_retention_days",
+            "memory_retention_days",
+            "idle_pause_days",
+            "idle_delete_days",
+            "changed_passages_retention_days",
+            "erasure_receipts_retention_days",
+        ]
+        | str
+    )
+    limit: float
+
+
 class ConfirmCheckoutOutputBillingHeldWorkItem(TypedDict):
     knowledge_base_id: str
     project_id: str
@@ -3154,10 +4417,12 @@ class ConfirmCheckoutOutputBillingHeldWorkItem(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -3165,6 +4430,7 @@ class ConfirmCheckoutOutputBillingHeldWorkItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -3176,6 +4442,8 @@ class ConfirmCheckoutOutputBillingHeldWorkItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -3198,14 +4466,15 @@ class ConfirmCheckoutOutputBillingEntitlements(TypedDict):
     replicas: bool
     pauses_idle_resources: bool
     support: Literal["community", "email", "priority_email", "around_the_clock"] | str
-    member_limit: float | None
-    project_limit: float | None
+    member_limit: float
+    project_limit: float
 
 
 class _ConfirmCheckoutOutputBillingRequired(TypedDict):
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     billing_interval: Literal["month", "year"] | str
     payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    suspended_for: Literal["late_invoice", "fee_waiver_ended", "contract_ended"] | str | None
     payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
     has_payment_method: bool
     payment_setup_starts_subscription: bool
@@ -3220,7 +4489,9 @@ class _ConfirmCheckoutOutputBillingRequired(TypedDict):
     credit_usd: float
     mid_month_threshold_usd: float | None
     unit_caps: list[ConfirmCheckoutOutputBillingUnitCapsItem]
+    monthly_limits: dict[str, int]
     allowances: list[ConfirmCheckoutOutputBillingAllowancesItem]
+    resource_limits: list[ConfirmCheckoutOutputBillingResourceLimitsItem]
     held_work: list[ConfirmCheckoutOutputBillingHeldWorkItem]
     idle_resources: list[ConfirmCheckoutOutputBillingIdleResourcesItem]
     entitlements: ConfirmCheckoutOutputBillingEntitlements
@@ -3228,13 +4499,15 @@ class _ConfirmCheckoutOutputBillingRequired(TypedDict):
 
 class ConfirmCheckoutOutputBilling(_ConfirmCheckoutOutputBillingRequired, total=False):
     fee_waiver: ConfirmCheckoutOutputBillingFeeWaiver | None
-    sandbox_monthly_units: dict[str, int]
+    pending_tier_change: ConfirmCheckoutOutputBillingPendingTierChange | None
     sandbox_overages: list[ConfirmCheckoutOutputBillingSandboxOveragesItem]
 
 
 class ConfirmCheckoutOutput(TypedDict):
     billing: ConfirmCheckoutOutputBilling
-    confirmation: Literal["plan_active", "payment_received", "payment_not_received"] | str
+    confirmation: (
+        Literal["plan_active", "plan_requested", "payment_received", "payment_not_received"] | str
+    )
 
 
 class ConfirmEmailInput(TypedDict):
@@ -3244,6 +4517,7 @@ class ConfirmEmailInput(TypedDict):
 
 class ConfirmEmailOutput(TypedDict):
     confirmed: Literal[True]
+    email: str
     next_step: Literal["sign_in"]
 
 
@@ -3291,6 +4565,259 @@ class ConfirmSecondFactorSetupOutputSession(
 class ConfirmSecondFactorSetupOutput(TypedDict):
     session_token: str
     session: ConfirmSecondFactorSetupOutputSession
+
+
+class _ConnectEmailWithForwardingInputRequired(TypedDict):
+    token: str
+    email: str
+
+
+class ConnectEmailWithForwardingInput(_ConnectEmailWithForwardingInputRequired, total=False):
+    provider: Literal[
+        "google", "microsoft", "icloud", "yahoo", "aol", "fastmail", "zoho", "proton", "other"
+    ]
+
+
+_ConnectEmailWithForwardingOutputForwardingConfirmationRequired = TypedDict(
+    "_ConnectEmailWithForwardingOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _ConnectEmailWithForwardingOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class ConnectEmailWithForwardingOutputForwardingConfirmation(
+    _ConnectEmailWithForwardingOutputForwardingConfirmationRequired,
+    _ConnectEmailWithForwardingOutputForwardingConfirmationOptional,
+):
+    pass
+
+
+class ConnectEmailWithForwardingOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: ConnectEmailWithForwardingOutputForwardingConfirmation | None
+
+
+class ConnectEmailWithForwardingOutputExportsItemError(TypedDict):
+    code: str
+    message: str
+
+
+class ConnectEmailWithForwardingOutputExportsItem(TypedDict):
+    id: str
+    source_id: str
+    file_name: str
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "reading", "done", "failed"] | str
+    bytes_read: float
+    emails_saved: float
+    emails_skipped: float
+    error: ConnectEmailWithForwardingOutputExportsItemError | None
+    created_at: str
+    deadline_at: str
+    finished_at: str | None
+
+
+class ConnectEmailWithForwardingOutput(TypedDict):
+    status: Literal["waiting", "waiting_for_email", "connected"] | str
+    organization_name: str
+    email: str | None
+    provider: (
+        Literal[
+            "google", "microsoft", "icloud", "yahoo", "aol", "fastmail", "zoho", "proton", "other"
+        ]
+        | str
+        | None
+    )
+    readers: Literal["owner", "everyone"] | str
+    past_months: float
+    include_attachments: bool
+    for_memory: bool
+    source_id: str | None
+    source_kind: Literal["gmail", "outlook", "imap", "forwarded_mailbox"] | str | None
+    return_url: str | None
+    forwarding: ConnectEmailWithForwardingOutputForwarding | None
+    exports: list[ConnectEmailWithForwardingOutputExportsItem]
+    expires_at: str
+
+
+class _ConnectEmailWithPasswordInputRequired(TypedDict):
+    token: str
+    email: str
+    host: str
+    app_password: str
+
+
+class ConnectEmailWithPasswordInput(_ConnectEmailWithPasswordInputRequired, total=False):
+    provider: Literal[
+        "google", "microsoft", "icloud", "yahoo", "aol", "fastmail", "zoho", "proton", "other"
+    ]
+    port: int
+    username: str
+
+
+_ConnectEmailWithPasswordOutputForwardingConfirmationRequired = TypedDict(
+    "_ConnectEmailWithPasswordOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _ConnectEmailWithPasswordOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class ConnectEmailWithPasswordOutputForwardingConfirmation(
+    _ConnectEmailWithPasswordOutputForwardingConfirmationRequired,
+    _ConnectEmailWithPasswordOutputForwardingConfirmationOptional,
+):
+    pass
+
+
+class ConnectEmailWithPasswordOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: ConnectEmailWithPasswordOutputForwardingConfirmation | None
+
+
+class ConnectEmailWithPasswordOutputExportsItemError(TypedDict):
+    code: str
+    message: str
+
+
+class ConnectEmailWithPasswordOutputExportsItem(TypedDict):
+    id: str
+    source_id: str
+    file_name: str
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "reading", "done", "failed"] | str
+    bytes_read: float
+    emails_saved: float
+    emails_skipped: float
+    error: ConnectEmailWithPasswordOutputExportsItemError | None
+    created_at: str
+    deadline_at: str
+    finished_at: str | None
+
+
+class ConnectEmailWithPasswordOutput(TypedDict):
+    status: Literal["waiting", "waiting_for_email", "connected"] | str
+    organization_name: str
+    email: str | None
+    provider: (
+        Literal[
+            "google", "microsoft", "icloud", "yahoo", "aol", "fastmail", "zoho", "proton", "other"
+        ]
+        | str
+        | None
+    )
+    readers: Literal["owner", "everyone"] | str
+    past_months: float
+    include_attachments: bool
+    for_memory: bool
+    source_id: str | None
+    source_kind: Literal["gmail", "outlook", "imap", "forwarded_mailbox"] | str | None
+    return_url: str | None
+    forwarding: ConnectEmailWithPasswordOutputForwarding | None
+    exports: list[ConnectEmailWithPasswordOutputExportsItem]
+    expires_at: str
+
+
+class _ConnectSignOnInputRequired(TypedDict):
+    organization_id: str
+
+
+class ConnectSignOnInput(_ConnectSignOnInputRequired, total=False):
+    metadata_xml: str
+    entry_point: str
+    issuer: str
+    certificate: str
+    default_role: Literal["member", "viewer", "custom"]
+    default_custom_role_id: str | None
+
+
+class ConnectSignOnOutputServiceProvider(TypedDict):
+    entity_id: str
+    assertion_consumer_service_url: str
+
+
+class ConnectSignOnOutputConnectionCertificatesItem(TypedDict):
+    sha256_fingerprint: str
+    expires_at: str
+
+
+class ConnectSignOnOutputConnection(TypedDict):
+    entry_point: str
+    issuer: str
+    certificates: list[ConnectSignOnOutputConnectionCertificatesItem]
+    default_role: Literal["member", "viewer", "custom"] | str
+    default_custom_role_id: str | None
+    connected_at: str
+    tested_at: str | None
+    required_at: str | None
+
+
+class ConnectSignOnOutput(TypedDict):
+    organization_id: str
+    available: bool
+    service_provider: ConnectSignOnOutputServiceProvider
+    connection: ConnectSignOnOutputConnection | None
+
+
+class CopyCustomRoleInput(TypedDict):
+    organization_id: str
+    custom_role_id: str
+    name: str
+
+
+class CopyCustomRoleOutputPermissionsDatabases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class CopyCustomRoleOutputPermissionsIndexes(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class CopyCustomRoleOutputPermissionsKnowledgeBases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class CopyCustomRoleOutputPermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
+class CopyCustomRoleOutputPermissions(TypedDict):
+    databases: CopyCustomRoleOutputPermissionsDatabases
+    indexes: CopyCustomRoleOutputPermissionsIndexes
+    knowledge_bases: CopyCustomRoleOutputPermissionsKnowledgeBases
+    memory: CopyCustomRoleOutputPermissionsMemory
+    project_ids: list[str] | None
+    manage_members: bool
+    manage_api_keys: bool
+    view_billing: bool
+    change_billing: bool
+    read_audit_log: bool
+
+
+class CopyCustomRoleOutput(TypedDict):
+    id: str
+    organization_id: str
+    name: str
+    permissions: CopyCustomRoleOutputPermissions
+    member_count: float
+    created_at: str
+    updated_at: str
 
 
 class CreateApiKeyInputPermissionsFull(TypedDict):
@@ -3375,13 +4902,13 @@ class CreateApiKeyOutputApiKeyPermissionsKnowledgeBases(TypedDict):
     resource_ids: list[str] | None
 
 
+class CreateApiKeyOutputApiKeyPermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
 class CreateApiKeyOutputApiKeyPermissionsDevices(TypedDict):
     list: bool
     revoke: bool
-
-
-class CreateApiKeyOutputApiKeyPermissionsMemory(TypedDict):
-    level: Literal["none", "read", "write"] | str
 
 
 class _CreateApiKeyOutputApiKeyPermissionsRequired(TypedDict):
@@ -3417,6 +4944,23 @@ class CreateApiKeyOutputApiKey(TypedDict):
 class CreateApiKeyOutput(TypedDict):
     api_key: CreateApiKeyOutputApiKey
     secret: str
+
+
+class _CreateConnectLinkInputRequired(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    source_id: str
+
+
+class CreateConnectLinkInput(_CreateConnectLinkInputRequired, total=False):
+    return_url: str
+    end_user_id: str
+    end_user_organization_id: str
+
+
+class CreateConnectLinkOutput(TypedDict):
+    connect_url: str
+    expires_at: str
 
 
 class CreateCorrectionInputSettingFieldBoost(TypedDict):
@@ -3920,6 +5464,101 @@ class CreateCorrectionOutput(TypedDict):
     decided_at: str | None
 
 
+class _CreateCustomRoleInputPermissionsDatabasesRequired(TypedDict):
+    level: Literal["none", "read", "write"]
+
+
+class CreateCustomRoleInputPermissionsDatabases(
+    _CreateCustomRoleInputPermissionsDatabasesRequired, total=False
+):
+    resource_ids: Sequence[str] | None
+
+
+class _CreateCustomRoleInputPermissionsIndexesRequired(TypedDict):
+    level: Literal["none", "read", "write"]
+
+
+class CreateCustomRoleInputPermissionsIndexes(
+    _CreateCustomRoleInputPermissionsIndexesRequired, total=False
+):
+    resource_ids: Sequence[str] | None
+
+
+class _CreateCustomRoleInputPermissionsKnowledgeBasesRequired(TypedDict):
+    level: Literal["none", "read", "write"]
+
+
+class CreateCustomRoleInputPermissionsKnowledgeBases(
+    _CreateCustomRoleInputPermissionsKnowledgeBasesRequired, total=False
+):
+    resource_ids: Sequence[str] | None
+
+
+class CreateCustomRoleInputPermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"]
+
+
+class CreateCustomRoleInputPermissions(TypedDict, total=False):
+    databases: CreateCustomRoleInputPermissionsDatabases
+    indexes: CreateCustomRoleInputPermissionsIndexes
+    knowledge_bases: CreateCustomRoleInputPermissionsKnowledgeBases
+    memory: CreateCustomRoleInputPermissionsMemory
+    project_ids: Sequence[str] | None
+    manage_members: bool
+    manage_api_keys: bool
+    view_billing: bool
+    change_billing: bool
+    read_audit_log: bool
+
+
+class CreateCustomRoleInput(TypedDict):
+    organization_id: str
+    name: str
+    permissions: CreateCustomRoleInputPermissions
+
+
+class CreateCustomRoleOutputPermissionsDatabases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class CreateCustomRoleOutputPermissionsIndexes(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class CreateCustomRoleOutputPermissionsKnowledgeBases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class CreateCustomRoleOutputPermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
+class CreateCustomRoleOutputPermissions(TypedDict):
+    databases: CreateCustomRoleOutputPermissionsDatabases
+    indexes: CreateCustomRoleOutputPermissionsIndexes
+    knowledge_bases: CreateCustomRoleOutputPermissionsKnowledgeBases
+    memory: CreateCustomRoleOutputPermissionsMemory
+    project_ids: list[str] | None
+    manage_members: bool
+    manage_api_keys: bool
+    view_billing: bool
+    change_billing: bool
+    read_audit_log: bool
+
+
+class CreateCustomRoleOutput(TypedDict):
+    id: str
+    organization_id: str
+    name: str
+    permissions: CreateCustomRoleOutputPermissions
+    member_count: float
+    created_at: str
+    updated_at: str
+
+
 class CreateDatabaseInputMigrationsItem(TypedDict):
     name: str
     sql: str
@@ -3963,6 +5602,7 @@ class CreateDatabaseOutputSize(TypedDict):
 class CreateDatabaseOutputCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -3994,6 +5634,116 @@ class _CreateDatabaseOutputRequired(TypedDict):
 
 class CreateDatabaseOutput(_CreateDatabaseOutputRequired, total=False):
     idle_pause: CreateDatabaseOutputIdlePause | None
+
+
+class CreateDatabaseUploadInput(TypedDict):
+    project_id: str
+    name: str
+    size_bytes: int
+
+
+class CreateDatabaseUploadOutputError(TypedDict):
+    code: str
+    message: str
+
+
+class CreateDatabaseUploadOutput(TypedDict):
+    id: str
+    project_id: str
+    name: str
+    database_id: str | None
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "building", "done", "failed"] | str
+    phase: Literal["downloading", "checking", "encrypting", "copying"] | str | None
+    bytes_fetched: float
+    waiting_for_room: bool
+    error: CreateDatabaseUploadOutputError | None
+    created_at: str
+    deadline_at: str
+    received_at: str | None
+    finished_at: str | None
+
+
+class CreateEmailConnectExportInput(TypedDict):
+    token: str
+    file_name: str
+    size_bytes: int
+
+
+class CreateEmailConnectExportOutputError(TypedDict):
+    code: str
+    message: str
+
+
+class CreateEmailConnectExportOutput(TypedDict):
+    id: str
+    source_id: str
+    file_name: str
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "reading", "done", "failed"] | str
+    bytes_read: float
+    emails_saved: float
+    emails_skipped: float
+    error: CreateEmailConnectExportOutputError | None
+    created_at: str
+    deadline_at: str
+    finished_at: str | None
+
+
+class _CreateEmailConnectLinkInputRequired(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+
+
+class CreateEmailConnectLinkInput(_CreateEmailConnectLinkInputRequired, total=False):
+    return_url: str
+    end_user_id: str
+    end_user_organization_id: str
+    email: str
+    source_name: str
+    readers: Literal["owner", "everyone"]
+    past_months: int
+    include_attachments: bool
+    memory_senders: Sequence[str]
+
+
+class CreateEmailConnectLinkOutput(TypedDict):
+    connect_url: str
+    expires_at: str
+
+
+class CreateEmailExportInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    source_id: str
+    file_name: str
+    size_bytes: int
+
+
+class CreateEmailExportOutputError(TypedDict):
+    code: str
+    message: str
+
+
+class CreateEmailExportOutput(TypedDict):
+    id: str
+    source_id: str
+    file_name: str
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "reading", "done", "failed"] | str
+    bytes_read: float
+    emails_saved: float
+    emails_skipped: float
+    error: CreateEmailExportOutputError | None
+    created_at: str
+    deadline_at: str
+    finished_at: str | None
 
 
 class _CreateEndUserInputRequired(TypedDict):
@@ -4380,10 +6130,12 @@ class CreateKnowledgeBaseOutputBillingHold(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -4391,6 +6143,7 @@ class CreateKnowledgeBaseOutputBillingHold(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -4402,6 +6155,8 @@ class CreateKnowledgeBaseOutputBillingHold(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -4427,7 +6182,7 @@ class _CreateKnowledgeBaseOutputRequired(TypedDict):
     name: str
     language: str
     chunk_tokens: float
-    question_log_retention_days: float | None
+    question_log_retention_days: float
     created_at: str
     created_by: CreateKnowledgeBaseOutputCreatedBy
     deleted_at: str | None
@@ -4441,6 +6196,77 @@ class _CreateKnowledgeBaseOutputRequired(TypedDict):
 
 class CreateKnowledgeBaseOutput(_CreateKnowledgeBaseOutputRequired, total=False):
     idle_pause: CreateKnowledgeBaseOutputIdlePause | None
+
+
+class _CreateMemoryConnectLinkInputRequired(TypedDict):
+    project_id: str
+    memory_id: str
+    source_id: str
+
+
+class CreateMemoryConnectLinkInput(_CreateMemoryConnectLinkInputRequired, total=False):
+    return_url: str
+    end_user_id: str
+    end_user_organization_id: str
+
+
+class CreateMemoryConnectLinkOutput(TypedDict):
+    connect_url: str
+    expires_at: str
+
+
+class _CreateMemoryEmailConnectLinkInputRequired(TypedDict):
+    project_id: str
+    memory_id: str
+
+
+class CreateMemoryEmailConnectLinkInput(_CreateMemoryEmailConnectLinkInputRequired, total=False):
+    return_url: str
+    end_user_id: str
+    end_user_organization_id: str
+    email: str
+    source_name: str
+    readers: Literal["owner", "everyone"]
+    past_months: int
+    include_attachments: bool
+    memory_senders: Sequence[str]
+    group_id: str
+    sorting: Literal["full", "rules_only", "as_given"]
+
+
+class CreateMemoryEmailConnectLinkOutput(TypedDict):
+    connect_url: str
+    expires_at: str
+
+
+class CreateMemoryEmailExportInput(TypedDict):
+    project_id: str
+    memory_id: str
+    source_id: str
+    file_name: str
+    size_bytes: int
+
+
+class CreateMemoryEmailExportOutputError(TypedDict):
+    code: str
+    message: str
+
+
+class CreateMemoryEmailExportOutput(TypedDict):
+    id: str
+    source_id: str
+    file_name: str
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "reading", "done", "failed"] | str
+    bytes_read: float
+    emails_saved: float
+    emails_skipped: float
+    error: CreateMemoryEmailExportOutputError | None
+    created_at: str
+    deadline_at: str
+    finished_at: str | None
 
 
 class _CreateMemorySourceInputRequired(TypedDict):
@@ -4459,6 +6285,11 @@ class _CreateMemorySourceInputRequired(TypedDict):
         "confluence",
         "zendesk_help_center",
         "google_drive",
+        "gmail",
+        "google_calendar",
+        "outlook",
+        "imap",
+        "forwarded_mailbox",
         "agent",
         "database",
     ]
@@ -4466,6 +6297,8 @@ class _CreateMemorySourceInputRequired(TypedDict):
 
 class CreateMemorySourceInput(_CreateMemorySourceInputRequired, total=False):
     sorting: Literal["full", "rules_only", "as_given"]
+    search_conversations: bool
+    knowledge_base_ids: Sequence[str] | None
     settings: Mapping[str, object]
     credentials: Mapping[str, object]
 
@@ -4475,10 +6308,41 @@ class CreateMemorySourceOutputSignIn(TypedDict):
     account: str | None
 
 
+_CreateMemorySourceOutputForwardingConfirmationRequired = TypedDict(
+    "_CreateMemorySourceOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _CreateMemorySourceOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class CreateMemorySourceOutputForwardingConfirmation(
+    _CreateMemorySourceOutputForwardingConfirmationRequired,
+    _CreateMemorySourceOutputForwardingConfirmationOptional,
+):
+    pass
+
+
+class CreateMemorySourceOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: CreateMemorySourceOutputForwardingConfirmation | None
+
+
 class CreateMemorySourceOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
+
+
+class CreateMemorySourceOutputFirstImport(TypedDict):
+    state: Literal["waiting", "listing", "downloading", "finished"] | str
+    documents_found: float
+    documents_done: float
+    finished_at: str | None
 
 
 class CreateMemorySourceOutputLastError(TypedDict):
@@ -4487,7 +6351,7 @@ class CreateMemorySourceOutputLastError(TypedDict):
     at: str
 
 
-class CreateMemorySourceOutput(TypedDict):
+class _CreateMemorySourceOutputRequired(TypedDict):
     id: str
     project_id: str
     knowledge_base_id: str | None
@@ -4506,23 +6370,37 @@ class CreateMemorySourceOutput(TypedDict):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
+            "email",
         ]
         | str
     )
     sorting: Literal["full", "rules_only", "as_given"] | str | None
-    status: Literal["active", "failing", "deleting"] | str
+    status: Literal["active", "rate_limited", "failing", "deleting"] | str
+    rate_limited_until: str | None
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
     sign_in: CreateMemorySourceOutputSignIn | None
+    forwarding: CreateMemorySourceOutputForwarding | None
     created_at: str
     created_by: CreateMemorySourceOutputCreatedBy
     last_synced_at: str | None
     next_sync_at: str | None
+    first_import: CreateMemorySourceOutputFirstImport | None
     last_error: CreateMemorySourceOutputLastError | None
     webhook_secret: str | None
+
+
+class CreateMemorySourceOutput(_CreateMemorySourceOutputRequired, total=False):
+    search_conversations: bool
+    knowledge_base_ids: list[str] | None
 
 
 class CreateOrganizationInput(TypedDict):
@@ -4530,10 +6408,49 @@ class CreateOrganizationInput(TypedDict):
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"]
 
 
+class CreateOrganizationOutputCustomRole(TypedDict):
+    id: str
+    name: str
+
+
+class CreateOrganizationOutputRolePermissionsDatabases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class CreateOrganizationOutputRolePermissionsIndexes(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class CreateOrganizationOutputRolePermissionsKnowledgeBases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class CreateOrganizationOutputRolePermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
+class CreateOrganizationOutputRolePermissions(TypedDict):
+    databases: CreateOrganizationOutputRolePermissionsDatabases
+    indexes: CreateOrganizationOutputRolePermissionsIndexes
+    knowledge_bases: CreateOrganizationOutputRolePermissionsKnowledgeBases
+    memory: CreateOrganizationOutputRolePermissionsMemory
+    project_ids: list[str] | None
+    manage_members: bool
+    manage_api_keys: bool
+    view_billing: bool
+    change_billing: bool
+    read_audit_log: bool
+
+
 class CreateOrganizationOutput(TypedDict):
     id: str
     name: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer", "custom"] | str | None
+    custom_role: CreateOrganizationOutputCustomRole | None
+    role_permissions: CreateOrganizationOutputRolePermissions | None
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
@@ -4545,12 +6462,18 @@ class CreateProjectInput(TypedDict):
     name: str
 
 
+class CreateProjectOutputCustomRole(TypedDict):
+    id: str
+    name: str
+
+
 class CreateProjectOutput(TypedDict):
     organization_id: str
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer", "custom"] | str | None
+    custom_role: CreateProjectOutputCustomRole | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -4574,6 +6497,11 @@ class _CreateSourceInputRequired(TypedDict):
         "confluence",
         "zendesk_help_center",
         "google_drive",
+        "gmail",
+        "google_calendar",
+        "outlook",
+        "imap",
+        "forwarded_mailbox",
         "agent",
         "database",
     ]
@@ -4589,10 +6517,41 @@ class CreateSourceOutputSignIn(TypedDict):
     account: str | None
 
 
+_CreateSourceOutputForwardingConfirmationRequired = TypedDict(
+    "_CreateSourceOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _CreateSourceOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class CreateSourceOutputForwardingConfirmation(
+    _CreateSourceOutputForwardingConfirmationRequired,
+    _CreateSourceOutputForwardingConfirmationOptional,
+):
+    pass
+
+
+class CreateSourceOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: CreateSourceOutputForwardingConfirmation | None
+
+
 class CreateSourceOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
+
+
+class CreateSourceOutputFirstImport(TypedDict):
+    state: Literal["waiting", "listing", "downloading", "finished"] | str
+    documents_found: float
+    documents_done: float
+    finished_at: str | None
 
 
 class CreateSourceOutputLastError(TypedDict):
@@ -4601,7 +6560,7 @@ class CreateSourceOutputLastError(TypedDict):
     at: str
 
 
-class CreateSourceOutput(TypedDict):
+class _CreateSourceOutputRequired(TypedDict):
     id: str
     project_id: str
     knowledge_base_id: str | None
@@ -4620,23 +6579,37 @@ class CreateSourceOutput(TypedDict):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
+            "email",
         ]
         | str
     )
     sorting: Literal["full", "rules_only", "as_given"] | str | None
-    status: Literal["active", "failing", "deleting"] | str
+    status: Literal["active", "rate_limited", "failing", "deleting"] | str
+    rate_limited_until: str | None
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
     sign_in: CreateSourceOutputSignIn | None
+    forwarding: CreateSourceOutputForwarding | None
     created_at: str
     created_by: CreateSourceOutputCreatedBy
     last_synced_at: str | None
     next_sync_at: str | None
+    first_import: CreateSourceOutputFirstImport | None
     last_error: CreateSourceOutputLastError | None
     webhook_secret: str | None
+
+
+class CreateSourceOutput(_CreateSourceOutputRequired, total=False):
+    search_conversations: bool
+    knowledge_base_ids: list[str] | None
 
 
 class CreateTableInputColumnsItemDefaultValue(TypedDict):
@@ -4687,6 +6660,7 @@ class CreateTableInputColumnsItem(_CreateTableInputColumnsItemRequired, total=Fa
     primary_key: bool
     unique: bool
     references: CreateTableInputColumnsItemReferences | None
+    check: str | None
 
 
 class CreateTableInput(TypedDict):
@@ -4806,6 +6780,34 @@ class CreateUploadOutput(TypedDict):
     parts: list[CreateUploadOutputPartsItem]
 
 
+class DeclineInvitationInput(TypedDict):
+    token: str
+
+
+class DeclineInvitationOutput(TypedDict):
+    declined: Literal[True]
+
+
+class DeleteAccountInput(TypedDict):
+    password: str
+    code: str
+
+
+class DeleteAccountOutput(TypedDict):
+    status: Literal["pending", "completed"] | str
+    requested_at: str
+    deadline_at: str
+
+
+class DeleteCustomRoleInput(TypedDict):
+    organization_id: str
+    custom_role_id: str
+
+
+class DeleteCustomRoleOutput(TypedDict):
+    deleted: Literal[True]
+
+
 class DeleteDatabaseInput(TypedDict):
     project_id: str
     database_id: str
@@ -4833,6 +6835,7 @@ class DeleteDatabaseOutputSize(TypedDict):
 class DeleteDatabaseOutputCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -4930,6 +6933,22 @@ class DeleteFileOutput(TypedDict):
     purge_after: str | None
 
 
+class DeleteHeldEmailInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    email_id: str
+
+
+class DeleteHeldEmailOutput(TypedDict):
+    id: str
+    from_email: str
+    accept_email: str
+    subject: str | None
+    size_bytes: float
+    received_at: str
+    expires_at: str
+
+
 class DeleteIndexInput(TypedDict):
     project_id: str
     index_id: str
@@ -5007,10 +7026,12 @@ class DeleteKnowledgeBaseOutputBillingHold(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -5018,6 +7039,7 @@ class DeleteKnowledgeBaseOutputBillingHold(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -5029,6 +7051,8 @@ class DeleteKnowledgeBaseOutputBillingHold(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -5054,7 +7078,7 @@ class _DeleteKnowledgeBaseOutputRequired(TypedDict):
     name: str
     language: str
     chunk_tokens: float
-    question_log_retention_days: float | None
+    question_log_retention_days: float
     created_at: str
     created_by: DeleteKnowledgeBaseOutputCreatedBy
     deleted_at: str | None
@@ -5120,18 +7144,37 @@ class DeleteMemoryOutputSettings(TypedDict):
     recall_fade_days: float
     knowledge_base_choice: Literal["every", "listed"] | str
     checked_knowledge_base_ids: list[str] | None
+    what_to_remember: str | None
     subjects: list[DeleteMemoryOutputSettingsSubjectsItem]
     sources_for_likely: float
     agent_permissions: DeleteMemoryOutputSettingsAgentPermissions
-    dropped_list_days: float | None
-    replaced_retention_days: float | None
-    message_retention_days: float | None
-    personal_retention_days: float | None
-    recall_log_retention_days: float | None
+    dropped_list_days: float
+    replaced_retention_days: float
+    message_retention_days: float
+    personal_retention_days: float
+    recall_log_retention_days: float
     ready_set_size: float
     recall_depth: float
+    save_after_quiet_seconds: float
+    save_after_waiting_messages: float
     cue_weights: DeleteMemoryOutputSettingsCueWeights
     recall_checked_memories: float
+
+
+class DeleteMemoryOutputSaveLimitsSaveAfterQuietSeconds(TypedDict):
+    minimum: float
+    maximum: float
+
+
+class DeleteMemoryOutputSaveLimitsSaveAfterWaitingMessages(TypedDict):
+    minimum: float
+    maximum: float
+
+
+class DeleteMemoryOutputSaveLimits(TypedDict):
+    save_after_quiet_seconds: DeleteMemoryOutputSaveLimitsSaveAfterQuietSeconds
+    save_after_waiting_messages: DeleteMemoryOutputSaveLimitsSaveAfterWaitingMessages
+    people_saved_after_every_message: float | None
 
 
 class DeleteMemoryOutputCheckedKnowledgeBasesLeftOutItem(TypedDict):
@@ -5158,10 +7201,12 @@ class DeleteMemoryOutputBillingHold(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -5169,6 +7214,7 @@ class DeleteMemoryOutputBillingHold(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -5180,6 +7226,8 @@ class DeleteMemoryOutputBillingHold(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -5198,6 +7246,7 @@ class _DeleteMemoryOutputRequired(TypedDict):
     project_id: str
     language: str
     settings: DeleteMemoryOutputSettings
+    save_limits: DeleteMemoryOutputSaveLimits
     checked_knowledge_bases: DeleteMemoryOutputCheckedKnowledgeBases
     created_at: str
     created_by: DeleteMemoryOutputCreatedBy
@@ -5242,10 +7291,41 @@ class DeleteMemorySourceOutputSignIn(TypedDict):
     account: str | None
 
 
+_DeleteMemorySourceOutputForwardingConfirmationRequired = TypedDict(
+    "_DeleteMemorySourceOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _DeleteMemorySourceOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class DeleteMemorySourceOutputForwardingConfirmation(
+    _DeleteMemorySourceOutputForwardingConfirmationRequired,
+    _DeleteMemorySourceOutputForwardingConfirmationOptional,
+):
+    pass
+
+
+class DeleteMemorySourceOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: DeleteMemorySourceOutputForwardingConfirmation | None
+
+
 class DeleteMemorySourceOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
+
+
+class DeleteMemorySourceOutputFirstImport(TypedDict):
+    state: Literal["waiting", "listing", "downloading", "finished"] | str
+    documents_found: float
+    documents_done: float
+    finished_at: str | None
 
 
 class DeleteMemorySourceOutputLastError(TypedDict):
@@ -5254,7 +7334,7 @@ class DeleteMemorySourceOutputLastError(TypedDict):
     at: str
 
 
-class DeleteMemorySourceOutput(TypedDict):
+class _DeleteMemorySourceOutputRequired(TypedDict):
     id: str
     project_id: str
     knowledge_base_id: str | None
@@ -5273,32 +7353,85 @@ class DeleteMemorySourceOutput(TypedDict):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
+            "email",
         ]
         | str
     )
     sorting: Literal["full", "rules_only", "as_given"] | str | None
-    status: Literal["active", "failing", "deleting"] | str
+    status: Literal["active", "rate_limited", "failing", "deleting"] | str
+    rate_limited_until: str | None
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
     sign_in: DeleteMemorySourceOutputSignIn | None
+    forwarding: DeleteMemorySourceOutputForwarding | None
     created_at: str
     created_by: DeleteMemorySourceOutputCreatedBy
     last_synced_at: str | None
     next_sync_at: str | None
+    first_import: DeleteMemorySourceOutputFirstImport | None
     last_error: DeleteMemorySourceOutputLastError | None
+
+
+class DeleteMemorySourceOutput(_DeleteMemorySourceOutputRequired, total=False):
+    search_conversations: bool
+    knowledge_base_ids: list[str] | None
 
 
 class DeleteOrganizationInput(TypedDict):
     organization_id: str
 
 
+class DeleteOrganizationOutputCustomRole(TypedDict):
+    id: str
+    name: str
+
+
+class DeleteOrganizationOutputRolePermissionsDatabases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class DeleteOrganizationOutputRolePermissionsIndexes(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class DeleteOrganizationOutputRolePermissionsKnowledgeBases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class DeleteOrganizationOutputRolePermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
+class DeleteOrganizationOutputRolePermissions(TypedDict):
+    databases: DeleteOrganizationOutputRolePermissionsDatabases
+    indexes: DeleteOrganizationOutputRolePermissionsIndexes
+    knowledge_bases: DeleteOrganizationOutputRolePermissionsKnowledgeBases
+    memory: DeleteOrganizationOutputRolePermissionsMemory
+    project_ids: list[str] | None
+    manage_members: bool
+    manage_api_keys: bool
+    view_billing: bool
+    change_billing: bool
+    read_audit_log: bool
+
+
 class DeleteOrganizationOutput(TypedDict):
     id: str
     name: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer", "custom"] | str | None
+    custom_role: DeleteOrganizationOutputCustomRole | None
+    role_permissions: DeleteOrganizationOutputRolePermissions | None
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
@@ -5309,12 +7442,18 @@ class DeleteProjectInput(TypedDict):
     project_id: str
 
 
+class DeleteProjectOutputCustomRole(TypedDict):
+    id: str
+    name: str
+
+
 class DeleteProjectOutput(TypedDict):
     organization_id: str
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer", "custom"] | str | None
+    custom_role: DeleteProjectOutputCustomRole | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -5359,11 +7498,17 @@ class DeleteSavedQuestionOutputPassageCitationDocument(TypedDict):
     page_sizes: list[DeleteSavedQuestionOutputPassageCitationDocumentPageSizesItem]
 
 
-class DeleteSavedQuestionOutputPassageCitationSpreadsheet(TypedDict):
+class _DeleteSavedQuestionOutputPassageCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class DeleteSavedQuestionOutputPassageCitationSpreadsheet(
+    _DeleteSavedQuestionOutputPassageCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class DeleteSavedQuestionOutputPassageCitationSlides(TypedDict):
@@ -5466,10 +7611,41 @@ class DeleteSourceOutputSignIn(TypedDict):
     account: str | None
 
 
+_DeleteSourceOutputForwardingConfirmationRequired = TypedDict(
+    "_DeleteSourceOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _DeleteSourceOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class DeleteSourceOutputForwardingConfirmation(
+    _DeleteSourceOutputForwardingConfirmationRequired,
+    _DeleteSourceOutputForwardingConfirmationOptional,
+):
+    pass
+
+
+class DeleteSourceOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: DeleteSourceOutputForwardingConfirmation | None
+
+
 class DeleteSourceOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
+
+
+class DeleteSourceOutputFirstImport(TypedDict):
+    state: Literal["waiting", "listing", "downloading", "finished"] | str
+    documents_found: float
+    documents_done: float
+    finished_at: str | None
 
 
 class DeleteSourceOutputLastError(TypedDict):
@@ -5478,7 +7654,7 @@ class DeleteSourceOutputLastError(TypedDict):
     at: str
 
 
-class DeleteSourceOutput(TypedDict):
+class _DeleteSourceOutputRequired(TypedDict):
     id: str
     project_id: str
     knowledge_base_id: str | None
@@ -5497,22 +7673,46 @@ class DeleteSourceOutput(TypedDict):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
+            "email",
         ]
         | str
     )
     sorting: Literal["full", "rules_only", "as_given"] | str | None
-    status: Literal["active", "failing", "deleting"] | str
+    status: Literal["active", "rate_limited", "failing", "deleting"] | str
+    rate_limited_until: str | None
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
     sign_in: DeleteSourceOutputSignIn | None
+    forwarding: DeleteSourceOutputForwarding | None
     created_at: str
     created_by: DeleteSourceOutputCreatedBy
     last_synced_at: str | None
     next_sync_at: str | None
+    first_import: DeleteSourceOutputFirstImport | None
     last_error: DeleteSourceOutputLastError | None
+
+
+class DeleteSourceOutput(_DeleteSourceOutputRequired, total=False):
+    search_conversations: bool
+    knowledge_base_ids: list[str] | None
+
+
+class DeleteSourceEndUserIdentityInput(TypedDict):
+    project_id: str
+    source_id: str
+    external_id: str
+
+
+class DeleteSourceEndUserIdentityOutput(TypedDict):
+    deleted: bool
 
 
 class DeleteTableRowsInputKeysItemItemInteger(TypedDict):
@@ -5542,6 +7742,23 @@ class DeleteTableRowsInput(TypedDict):
 
 class DeleteTableRowsOutput(TypedDict):
     deleted: float
+
+
+class DenyDeviceAuthorizationInput(TypedDict):
+    user_code: str
+
+
+class DenyDeviceAuthorizationOutputDeviceAuthorization(TypedDict):
+    id: str
+    client_id: Literal["himring_cli", "himring_mcp_server"] | str
+    client_name: str
+    status: Literal["pending", "approved", "denied"] | str
+    started_at: str
+    expires_at: str
+
+
+class DenyDeviceAuthorizationOutput(TypedDict):
+    device_authorization: DenyDeviceAuthorizationOutputDeviceAuthorization
 
 
 class _DiscardCorrectionInputRequired(TypedDict):
@@ -5870,6 +8087,38 @@ class DiscardTableImportOutput(TypedDict):
     discarded: Literal[True]
 
 
+class DisconnectSignOnInput(TypedDict):
+    organization_id: str
+
+
+class DisconnectSignOnOutputServiceProvider(TypedDict):
+    entity_id: str
+    assertion_consumer_service_url: str
+
+
+class DisconnectSignOnOutputConnectionCertificatesItem(TypedDict):
+    sha256_fingerprint: str
+    expires_at: str
+
+
+class DisconnectSignOnOutputConnection(TypedDict):
+    entry_point: str
+    issuer: str
+    certificates: list[DisconnectSignOnOutputConnectionCertificatesItem]
+    default_role: Literal["member", "viewer", "custom"] | str
+    default_custom_role_id: str | None
+    connected_at: str
+    tested_at: str | None
+    required_at: str | None
+
+
+class DisconnectSignOnOutput(TypedDict):
+    organization_id: str
+    available: bool
+    service_provider: DisconnectSignOnOutputServiceProvider
+    connection: DisconnectSignOnOutputConnection | None
+
+
 class DismissFlaggedQuestionInput(TypedDict):
     project_id: str
     knowledge_base_id: str
@@ -6068,6 +8317,7 @@ class EnableMemoryInput(_EnableMemoryInputRequired, total=False):
     agreeing_authors_for_confirmed: int | str
     first_pack_tokens: int | str
     recall_fade_days: float | str
+    what_to_remember: str | None
     subjects: Sequence[EnableMemoryInputSubjectsItem]
     sources_for_likely: int | str
     agent_permissions: EnableMemoryInputAgentPermissions
@@ -6078,6 +8328,8 @@ class EnableMemoryInput(_EnableMemoryInputRequired, total=False):
     recall_log_retention_days: int | str | None
     ready_set_size: int | str
     recall_depth: int | str
+    save_after_quiet_seconds: int | str
+    save_after_waiting_messages: int | str
     cue_weights: EnableMemoryInputCueWeights
 
 
@@ -6126,18 +8378,37 @@ class EnableMemoryOutputSettings(TypedDict):
     recall_fade_days: float
     knowledge_base_choice: Literal["every", "listed"] | str
     checked_knowledge_base_ids: list[str] | None
+    what_to_remember: str | None
     subjects: list[EnableMemoryOutputSettingsSubjectsItem]
     sources_for_likely: float
     agent_permissions: EnableMemoryOutputSettingsAgentPermissions
-    dropped_list_days: float | None
-    replaced_retention_days: float | None
-    message_retention_days: float | None
-    personal_retention_days: float | None
-    recall_log_retention_days: float | None
+    dropped_list_days: float
+    replaced_retention_days: float
+    message_retention_days: float
+    personal_retention_days: float
+    recall_log_retention_days: float
     ready_set_size: float
     recall_depth: float
+    save_after_quiet_seconds: float
+    save_after_waiting_messages: float
     cue_weights: EnableMemoryOutputSettingsCueWeights
     recall_checked_memories: float
+
+
+class EnableMemoryOutputSaveLimitsSaveAfterQuietSeconds(TypedDict):
+    minimum: float
+    maximum: float
+
+
+class EnableMemoryOutputSaveLimitsSaveAfterWaitingMessages(TypedDict):
+    minimum: float
+    maximum: float
+
+
+class EnableMemoryOutputSaveLimits(TypedDict):
+    save_after_quiet_seconds: EnableMemoryOutputSaveLimitsSaveAfterQuietSeconds
+    save_after_waiting_messages: EnableMemoryOutputSaveLimitsSaveAfterWaitingMessages
+    people_saved_after_every_message: float | None
 
 
 class EnableMemoryOutputCheckedKnowledgeBasesLeftOutItem(TypedDict):
@@ -6164,10 +8435,12 @@ class EnableMemoryOutputBillingHold(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -6175,6 +8448,7 @@ class EnableMemoryOutputBillingHold(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -6186,6 +8460,8 @@ class EnableMemoryOutputBillingHold(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -6204,6 +8480,7 @@ class _EnableMemoryOutputRequired(TypedDict):
     project_id: str
     language: str
     settings: EnableMemoryOutputSettings
+    save_limits: EnableMemoryOutputSaveLimits
     checked_knowledge_bases: EnableMemoryOutputCheckedKnowledgeBases
     created_at: str
     created_by: EnableMemoryOutputCreatedBy
@@ -6245,6 +8522,30 @@ class _ExportMemoriesInputRequired(TypedDict):
 class ExportMemoriesInput(_ExportMemoriesInputRequired, total=False):
     end_user_id: str
     after: str
+
+
+class _ExportOrganizationAuditEventsInputRequired(TypedDict):
+    organization_id: str
+
+
+_ExportOrganizationAuditEventsInputOptional = TypedDict(
+    "_ExportOrganizationAuditEventsInputOptional",
+    {
+        "actions": str,
+        "outcomes": str,
+        "actor_id": str,
+        "project_id": str,
+        "from": str,
+        "until": str,
+    },
+    total=False,
+)
+
+
+class ExportOrganizationAuditEventsInput(
+    _ExportOrganizationAuditEventsInputRequired, _ExportOrganizationAuditEventsInputOptional
+):
+    pass
 
 
 class ExportTableRowsInputFiltersItemValueInteger(TypedDict):
@@ -6311,6 +8612,191 @@ class ExportTableRowsInput(_ExportTableRowsInputRequired, total=False):
     sorts: Sequence[ExportTableRowsInputSortsItem]
 
 
+class _FindEmailProviderInputRequired(TypedDict):
+    token: str
+    email: str
+
+
+class FindEmailProviderInput(_FindEmailProviderInputRequired, total=False):
+    provider: Literal[
+        "google", "microsoft", "icloud", "yahoo", "aol", "fastmail", "zoho", "proton", "other"
+    ]
+
+
+class FindEmailProviderOutputImapServer(TypedDict):
+    host: str
+    port: float
+    username: str
+
+
+class FindEmailProviderOutput(TypedDict):
+    provider: (
+        Literal[
+            "google", "microsoft", "icloud", "yahoo", "aol", "fastmail", "zoho", "proton", "other"
+        ]
+        | str
+    )
+    provider_name: str | None
+    ways: list[Literal["sign_in", "app_password", "forwarding"] | str]
+    sign_in_platform: Literal["google", "microsoft"] | str | None
+    admin_may_have_to_approve: bool
+    imap_server: FindEmailProviderOutputImapServer | None
+
+
+class FinishCompanySignInInput(TypedDict):
+    code: str
+    sign_in_token: str
+
+
+class FinishCompanySignInOutputSessionAccount(TypedDict):
+    id: str
+    email: str
+    name: str
+    status: Literal["pending", "approved", "rejected"] | str
+    organization_creation_status: Literal["unrequested", "pending", "approved", "rejected"] | str
+    created_at: str
+    decided_at: str | None
+    is_operator: bool
+
+
+class _FinishCompanySignInOutputSessionRequired(TypedDict):
+    account: FinishCompanySignInOutputSessionAccount
+    second_factor_enabled: bool
+    expires_at: str
+
+
+class FinishCompanySignInOutputSession(_FinishCompanySignInOutputSessionRequired, total=False):
+    photo_version: str | None
+
+
+class FinishCompanySignInOutput(TypedDict):
+    session_token: str
+    session: FinishCompanySignInOutputSession
+    organization_id: str
+
+
+class FinishConnectLinkSignInInput(TypedDict):
+    token: str
+    state: str
+    code: str
+
+
+class FinishConnectLinkSignInOutputDrivePicker(TypedDict):
+    client_id: str
+    developer_key: str
+    app_id: str
+
+
+class FinishConnectLinkSignInOutput(TypedDict):
+    status: Literal["waiting", "signed_in"] | str
+    organization_name: str
+    source_id: str
+    source_kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
+            "agent",
+            "database",
+            "email",
+        ]
+        | str
+    )
+    expected_account: str | None
+    return_url: str | None
+    drive_picker: FinishConnectLinkSignInOutputDrivePicker | None
+    picked_file_count: float
+    expires_at: str
+
+
+class FinishEmailConnectSignInInput(TypedDict):
+    token: str
+    state: str
+    code: str
+
+
+_FinishEmailConnectSignInOutputForwardingConfirmationRequired = TypedDict(
+    "_FinishEmailConnectSignInOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _FinishEmailConnectSignInOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class FinishEmailConnectSignInOutputForwardingConfirmation(
+    _FinishEmailConnectSignInOutputForwardingConfirmationRequired,
+    _FinishEmailConnectSignInOutputForwardingConfirmationOptional,
+):
+    pass
+
+
+class FinishEmailConnectSignInOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: FinishEmailConnectSignInOutputForwardingConfirmation | None
+
+
+class FinishEmailConnectSignInOutputExportsItemError(TypedDict):
+    code: str
+    message: str
+
+
+class FinishEmailConnectSignInOutputExportsItem(TypedDict):
+    id: str
+    source_id: str
+    file_name: str
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "reading", "done", "failed"] | str
+    bytes_read: float
+    emails_saved: float
+    emails_skipped: float
+    error: FinishEmailConnectSignInOutputExportsItemError | None
+    created_at: str
+    deadline_at: str
+    finished_at: str | None
+
+
+class FinishEmailConnectSignInOutput(TypedDict):
+    status: Literal["waiting", "waiting_for_email", "connected"] | str
+    organization_name: str
+    email: str | None
+    provider: (
+        Literal[
+            "google", "microsoft", "icloud", "yahoo", "aol", "fastmail", "zoho", "proton", "other"
+        ]
+        | str
+        | None
+    )
+    readers: Literal["owner", "everyone"] | str
+    past_months: float
+    include_attachments: bool
+    for_memory: bool
+    source_id: str | None
+    source_kind: Literal["gmail", "outlook", "imap", "forwarded_mailbox"] | str | None
+    return_url: str | None
+    forwarding: FinishEmailConnectSignInOutputForwarding | None
+    exports: list[FinishEmailConnectSignInOutputExportsItem]
+    expires_at: str
+
+
 class FinishSourceSignInInput(TypedDict):
     state: str
     code: str
@@ -6321,10 +8807,41 @@ class FinishSourceSignInOutputSignIn(TypedDict):
     account: str | None
 
 
+_FinishSourceSignInOutputForwardingConfirmationRequired = TypedDict(
+    "_FinishSourceSignInOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _FinishSourceSignInOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class FinishSourceSignInOutputForwardingConfirmation(
+    _FinishSourceSignInOutputForwardingConfirmationRequired,
+    _FinishSourceSignInOutputForwardingConfirmationOptional,
+):
+    pass
+
+
+class FinishSourceSignInOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: FinishSourceSignInOutputForwardingConfirmation | None
+
+
 class FinishSourceSignInOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
+
+
+class FinishSourceSignInOutputFirstImport(TypedDict):
+    state: Literal["waiting", "listing", "downloading", "finished"] | str
+    documents_found: float
+    documents_done: float
+    finished_at: str | None
 
 
 class FinishSourceSignInOutputLastError(TypedDict):
@@ -6333,7 +8850,7 @@ class FinishSourceSignInOutputLastError(TypedDict):
     at: str
 
 
-class FinishSourceSignInOutput(TypedDict):
+class _FinishSourceSignInOutputRequired(TypedDict):
     id: str
     project_id: str
     knowledge_base_id: str | None
@@ -6352,22 +8869,36 @@ class FinishSourceSignInOutput(TypedDict):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
+            "email",
         ]
         | str
     )
     sorting: Literal["full", "rules_only", "as_given"] | str | None
-    status: Literal["active", "failing", "deleting"] | str
+    status: Literal["active", "rate_limited", "failing", "deleting"] | str
+    rate_limited_until: str | None
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
     sign_in: FinishSourceSignInOutputSignIn | None
+    forwarding: FinishSourceSignInOutputForwarding | None
     created_at: str
     created_by: FinishSourceSignInOutputCreatedBy
     last_synced_at: str | None
     next_sync_at: str | None
+    first_import: FinishSourceSignInOutputFirstImport | None
     last_error: FinishSourceSignInOutputLastError | None
+
+
+class FinishSourceSignInOutput(_FinishSourceSignInOutputRequired, total=False):
+    search_conversations: bool
+    knowledge_base_ids: list[str] | None
 
 
 class _ForgetMemoryInputRequired(TypedDict):
@@ -6399,9 +8930,10 @@ class ForgetMemoryOutput(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     owner_text: str | None
@@ -6453,6 +8985,30 @@ class GetAccountPhotoOutput(TypedDict):
     jpeg: str | None
 
 
+class GetAuditStreamInput(TypedDict):
+    organization_id: str
+
+
+class GetAuditStreamOutput(TypedDict):
+    organization_id: str
+    kind: Literal["https", "s3"] | str
+    url: str | None
+    bucket: str | None
+    region: str | None
+    endpoint: str | None
+    prefix: str | None
+    access_key_id: str | None
+    state: Literal["active", "paused"] | str
+    delivered_through: str | None
+    last_delivered_at: str | None
+    failures: float
+    last_error: str | None
+    last_failed_at: str | None
+    paused_at: str | None
+    created_at: str
+    updated_at: str
+
+
 class _GetBillingInputRequired(TypedDict):
     organization_id: str
 
@@ -6476,10 +9032,20 @@ class GetBillingOutputBillingSelfServePrices(TypedDict):
     team: GetBillingOutputBillingSelfServePricesTeam
 
 
-class GetBillingOutputBillingFeeWaiver(TypedDict):
+class _GetBillingOutputBillingFeeWaiverRequired(TypedDict):
     months: float
     starts_at: str
     ends_at: str
+
+
+class GetBillingOutputBillingFeeWaiver(_GetBillingOutputBillingFeeWaiverRequired, total=False):
+    free_use_usd: float
+
+
+class GetBillingOutputBillingPendingTierChange(TypedDict):
+    pricing_tier: Literal["pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    requested_at: str
 
 
 class GetBillingOutputBillingUnitCapsItem(TypedDict):
@@ -6489,6 +9055,7 @@ class GetBillingOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -6496,6 +9063,7 @@ class GetBillingOutputBillingUnitCapsItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -6507,6 +9075,8 @@ class GetBillingOutputBillingUnitCapsItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -6539,6 +9109,51 @@ class GetBillingOutputBillingAllowancesItem(TypedDict):
     used: float
 
 
+class GetBillingOutputBillingResourceLimitsItem(TypedDict):
+    resource: (
+        Literal[
+            "end_users",
+            "end_user_groups",
+            "end_user_organizations",
+            "devices",
+            "api_keys_per_project",
+            "unfinished_database_uploads_per_project",
+            "migrations_per_database",
+            "saved_queries_per_database",
+            "index_documents",
+            "sources_per_knowledge_base",
+            "saved_questions_per_knowledge_base",
+            "corrections_per_knowledge_base",
+            "saved_questions_per_memory",
+            "feedback_per_stored_memory",
+            "groups_per_end_user",
+            "open_uploads_per_project",
+            "syncs_per_source",
+            "sign_ins_per_source",
+            "follow_ups_per_question",
+            "scorecards_per_knowledge_base",
+            "on_demand_backups_per_index",
+            "revoked_api_keys_per_project",
+            "closed_invitations_per_organization",
+            "correction_passes_per_knowledge_base",
+            "learned_changes_per_memory",
+            "versions_per_source_item",
+            "decisions_per_stored_memory",
+            "requests_per_second_per_api_key",
+            "restore_window_days",
+            "audit_log_visible_days",
+            "question_log_retention_days",
+            "memory_retention_days",
+            "idle_pause_days",
+            "idle_delete_days",
+            "changed_passages_retention_days",
+            "erasure_receipts_retention_days",
+        ]
+        | str
+    )
+    limit: float
+
+
 class GetBillingOutputBillingHeldWorkItem(TypedDict):
     knowledge_base_id: str
     project_id: str
@@ -6549,10 +9164,12 @@ class GetBillingOutputBillingHeldWorkItem(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -6560,6 +9177,7 @@ class GetBillingOutputBillingHeldWorkItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -6571,6 +9189,8 @@ class GetBillingOutputBillingHeldWorkItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -6593,14 +9213,15 @@ class GetBillingOutputBillingEntitlements(TypedDict):
     replicas: bool
     pauses_idle_resources: bool
     support: Literal["community", "email", "priority_email", "around_the_clock"] | str
-    member_limit: float | None
-    project_limit: float | None
+    member_limit: float
+    project_limit: float
 
 
 class _GetBillingOutputBillingRequired(TypedDict):
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     billing_interval: Literal["month", "year"] | str
     payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    suspended_for: Literal["late_invoice", "fee_waiver_ended", "contract_ended"] | str | None
     payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
     has_payment_method: bool
     payment_setup_starts_subscription: bool
@@ -6615,7 +9236,9 @@ class _GetBillingOutputBillingRequired(TypedDict):
     credit_usd: float
     mid_month_threshold_usd: float | None
     unit_caps: list[GetBillingOutputBillingUnitCapsItem]
+    monthly_limits: dict[str, int]
     allowances: list[GetBillingOutputBillingAllowancesItem]
+    resource_limits: list[GetBillingOutputBillingResourceLimitsItem]
     held_work: list[GetBillingOutputBillingHeldWorkItem]
     idle_resources: list[GetBillingOutputBillingIdleResourcesItem]
     entitlements: GetBillingOutputBillingEntitlements
@@ -6623,7 +9246,7 @@ class _GetBillingOutputBillingRequired(TypedDict):
 
 class GetBillingOutputBilling(_GetBillingOutputBillingRequired, total=False):
     fee_waiver: GetBillingOutputBillingFeeWaiver | None
-    sandbox_monthly_units: dict[str, int]
+    pending_tier_change: GetBillingOutputBillingPendingTierChange | None
     sandbox_overages: list[GetBillingOutputBillingSandboxOveragesItem]
 
 
@@ -6639,6 +9262,42 @@ class GetBillingWebhookOutput(TypedDict):
     url: str
     created_at: str
     updated_at: str
+
+
+class GetCompanyDirectoryInput(TypedDict):
+    organization_id: str
+
+
+class GetCompanyDirectoryOutput(TypedDict):
+    organization_id: str
+    available: bool
+    base_url: str
+    token_set: bool
+    token_created_at: str | None
+    people_count: float
+    active_people_count: float
+    group_count: float
+
+
+class GetContractInput(TypedDict):
+    organization_id: str
+
+
+class GetContractOutputContract(TypedDict):
+    starts_on: str
+    ends_on: str
+    monthly_minimum_usd: float
+    spend_budget_usd: float
+    restore_window_days: float
+    audit_log_visible_days: float
+    renews: bool
+    notice_given_by: Literal["customer", "himring"] | str | None
+    notice_given_at: str | None
+    ended_at: str | None
+
+
+class GetContractOutput(TypedDict):
+    contract: GetContractOutputContract | None
 
 
 class GetCorrectionInput(TypedDict):
@@ -6974,6 +9633,122 @@ class GetCorrectionPassOutput(TypedDict):
     finished_at: str | None
 
 
+class GetCurrentApiKeyInput(TypedDict):
+    pass
+
+
+class GetCurrentApiKeyOutputPermissionsDatabases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class GetCurrentApiKeyOutputPermissionsIndexes(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class GetCurrentApiKeyOutputPermissionsKnowledgeBases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class GetCurrentApiKeyOutputPermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
+class GetCurrentApiKeyOutputPermissionsDevices(TypedDict):
+    list: bool
+    revoke: bool
+
+
+class _GetCurrentApiKeyOutputPermissionsRequired(TypedDict):
+    access: Literal["full", "restricted"] | str
+    databases: GetCurrentApiKeyOutputPermissionsDatabases
+    indexes: GetCurrentApiKeyOutputPermissionsIndexes
+    knowledge_bases: GetCurrentApiKeyOutputPermissionsKnowledgeBases
+    memory: GetCurrentApiKeyOutputPermissionsMemory
+
+
+class GetCurrentApiKeyOutputPermissions(_GetCurrentApiKeyOutputPermissionsRequired, total=False):
+    devices: GetCurrentApiKeyOutputPermissionsDevices
+
+
+class GetCurrentApiKeyOutputProjectCustomRole(TypedDict):
+    id: str
+    name: str
+
+
+class GetCurrentApiKeyOutputProject(TypedDict):
+    organization_id: str
+    id: str
+    name: str
+    region: str
+    role: Literal["owner", "member", "viewer", "custom"] | str | None
+    custom_role: GetCurrentApiKeyOutputProjectCustomRole | None
+    created_at: str
+    deleted_at: str | None
+    purge_after: str | None
+    sirannon_url: str
+    narsil_url: str
+
+
+class GetCurrentApiKeyOutput(TypedDict):
+    id: str
+    name: str
+    display_prefix: str
+    permissions: GetCurrentApiKeyOutputPermissions
+    created_at: str
+    expires_at: str | None
+    project: GetCurrentApiKeyOutputProject
+
+
+class GetCustomRoleInput(TypedDict):
+    organization_id: str
+    custom_role_id: str
+
+
+class GetCustomRoleOutputPermissionsDatabases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class GetCustomRoleOutputPermissionsIndexes(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class GetCustomRoleOutputPermissionsKnowledgeBases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class GetCustomRoleOutputPermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
+class GetCustomRoleOutputPermissions(TypedDict):
+    databases: GetCustomRoleOutputPermissionsDatabases
+    indexes: GetCustomRoleOutputPermissionsIndexes
+    knowledge_bases: GetCustomRoleOutputPermissionsKnowledgeBases
+    memory: GetCustomRoleOutputPermissionsMemory
+    project_ids: list[str] | None
+    manage_members: bool
+    manage_api_keys: bool
+    view_billing: bool
+    change_billing: bool
+    read_audit_log: bool
+
+
+class GetCustomRoleOutput(TypedDict):
+    id: str
+    organization_id: str
+    name: str
+    permissions: GetCustomRoleOutputPermissions
+    member_count: float
+    created_at: str
+    updated_at: str
+
+
 class GetDatabaseInput(TypedDict):
     project_id: str
     database_id: str
@@ -7001,6 +9776,7 @@ class GetDatabaseOutputSize(TypedDict):
 class GetDatabaseOutputCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -7034,6 +9810,31 @@ class GetDatabaseOutput(_GetDatabaseOutputRequired, total=False):
     idle_pause: GetDatabaseOutputIdlePause | None
 
 
+class GetDatabaseRestoreInput(TypedDict):
+    project_id: str
+    database_id: str
+
+
+class GetDatabaseRestoreOutputError(TypedDict):
+    code: str
+    message: str | None
+
+
+class GetDatabaseRestoreOutput(TypedDict):
+    database_id: str
+    source_database_id: str
+    moment: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["starting", "full_copy", "changes", "finishing"] | str
+    pieces_fetched: float
+    bytes_fetched: float
+    changes_applied: float
+    changes_total: float
+    error: GetDatabaseRestoreOutputError | None
+    started_at: str
+    finished_at: str | None
+
+
 class _GetDatabaseSyncAccessInputRequired(TypedDict):
     project_id: str
     database_id: str
@@ -7046,6 +9847,52 @@ class GetDatabaseSyncAccessInput(_GetDatabaseSyncAccessInputRequired, total=Fals
 
 class GetDatabaseSyncAccessOutput(TypedDict):
     access: Literal["read_only", "read_write"] | str
+
+
+class GetDatabaseUploadInput(TypedDict):
+    project_id: str
+    upload_id: str
+
+
+class GetDatabaseUploadOutputError(TypedDict):
+    code: str
+    message: str
+
+
+class GetDatabaseUploadOutput(TypedDict):
+    id: str
+    project_id: str
+    name: str
+    database_id: str | None
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "building", "done", "failed"] | str
+    phase: Literal["downloading", "checking", "encrypting", "copying"] | str | None
+    bytes_fetched: float
+    waiting_for_room: bool
+    error: GetDatabaseUploadOutputError | None
+    created_at: str
+    deadline_at: str
+    received_at: str | None
+    finished_at: str | None
+
+
+class GetDeviceAuthorizationInput(TypedDict):
+    user_code: str
+
+
+class GetDeviceAuthorizationOutputDeviceAuthorization(TypedDict):
+    id: str
+    client_id: Literal["himring_cli", "himring_mcp_server"] | str
+    client_name: str
+    status: Literal["pending", "approved", "denied"] | str
+    started_at: str
+    expires_at: str
+
+
+class GetDeviceAuthorizationOutput(TypedDict):
+    device_authorization: GetDeviceAuthorizationOutputDeviceAuthorization
 
 
 class _GetDownloadLinkInputRequired(TypedDict):
@@ -7256,11 +10103,17 @@ class GetFlaggedQuestionOutputReturnedPassagesItemCitationDocument(TypedDict):
     page_sizes: list[GetFlaggedQuestionOutputReturnedPassagesItemCitationDocumentPageSizesItem]
 
 
-class GetFlaggedQuestionOutputReturnedPassagesItemCitationSpreadsheet(TypedDict):
+class _GetFlaggedQuestionOutputReturnedPassagesItemCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class GetFlaggedQuestionOutputReturnedPassagesItemCitationSpreadsheet(
+    _GetFlaggedQuestionOutputReturnedPassagesItemCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class GetFlaggedQuestionOutputReturnedPassagesItemCitationSlides(TypedDict):
@@ -7346,11 +10199,17 @@ class GetFlaggedQuestionOutputCandidatesItemCitationDocument(TypedDict):
     page_sizes: list[GetFlaggedQuestionOutputCandidatesItemCitationDocumentPageSizesItem]
 
 
-class GetFlaggedQuestionOutputCandidatesItemCitationSpreadsheet(TypedDict):
+class _GetFlaggedQuestionOutputCandidatesItemCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class GetFlaggedQuestionOutputCandidatesItemCitationSpreadsheet(
+    _GetFlaggedQuestionOutputCandidatesItemCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class GetFlaggedQuestionOutputCandidatesItemCitationSlides(TypedDict):
@@ -7451,6 +10310,42 @@ class GetFlaggedQuestionOutput(TypedDict):
     answer_read: bool
 
 
+class GetForwardingAddressInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+
+
+class GetForwardingAddressOutput(TypedDict):
+    knowledge_base_id: str
+    name: str | None
+    address: str | None
+    domain: str
+    suggested_name: str | None
+    stores_attachments: bool
+    source_id: str | None
+    held_email_count: float
+    created_at: str | None
+
+
+class GetHeldEmailInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    email_id: str
+
+
+class GetHeldEmailOutput(TypedDict):
+    id: str
+    from_email: str
+    accept_email: str
+    subject: str | None
+    size_bytes: float
+    received_at: str
+    expires_at: str
+    text: str
+    text_is_cut: bool
+    attachment_names: list[str]
+
+
 class GetIndexInput(TypedDict):
     project_id: str
     index_id: str
@@ -7493,6 +10388,52 @@ class _GetIndexOutputRequired(TypedDict):
 
 class GetIndexOutput(_GetIndexOutputRequired, total=False):
     idle_pause: GetIndexOutputIdlePause | None
+
+
+class GetIndexBackupActivityInput(TypedDict):
+    project_id: str
+    index_id: str
+
+
+class GetIndexBackupActivityOutputBackUpError(TypedDict):
+    code: str
+    message: str | None
+
+
+class GetIndexBackupActivityOutputBackUp(TypedDict):
+    index_id: str
+    backup_id: str
+    state: Literal["running", "done", "failed"] | str
+    steps_done: float
+    steps_total: float
+    error: GetIndexBackupActivityOutputBackUpError | None
+    started_at: str
+    finished_at: str | None
+
+
+class GetIndexBackupActivityOutputRestoreError(TypedDict):
+    code: str
+    message: str | None
+
+
+class GetIndexBackupActivityOutputRestore(TypedDict):
+    index_id: str
+    backup_id: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["restoring", "checking", "switching"] | str
+    steps_done: float
+    steps_total: float
+    record_count: float | None
+    error: GetIndexBackupActivityOutputRestoreError | None
+    started_at: str
+    finished_at: str | None
+
+
+class GetIndexBackupActivityOutput(TypedDict):
+    index_id: str
+    back_up_running: bool
+    back_up: GetIndexBackupActivityOutputBackUp | None
+    restore: GetIndexBackupActivityOutputRestore | None
 
 
 class GetIndexRecordInput(TypedDict):
@@ -7556,10 +10497,12 @@ class GetKnowledgeBaseOutputBillingHold(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -7567,6 +10510,7 @@ class GetKnowledgeBaseOutputBillingHold(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -7578,6 +10522,8 @@ class GetKnowledgeBaseOutputBillingHold(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -7613,7 +10559,7 @@ class _GetKnowledgeBaseOutputRequired(TypedDict):
     name: str
     language: str
     chunk_tokens: float
-    question_log_retention_days: float | None
+    question_log_retention_days: float
     created_at: str
     created_by: GetKnowledgeBaseOutputCreatedBy
     deleted_at: str | None
@@ -7628,6 +10574,22 @@ class _GetKnowledgeBaseOutputRequired(TypedDict):
 
 class GetKnowledgeBaseOutput(_GetKnowledgeBaseOutputRequired, total=False):
     idle_pause: GetKnowledgeBaseOutputIdlePause | None
+
+
+class GetMemberApiKeysInput(TypedDict):
+    organization_id: str
+    account_id: str
+
+
+class GetMemberApiKeysOutputProjectsItem(TypedDict):
+    project_id: str
+    project_name: str
+    live_key_count: float
+
+
+class GetMemberApiKeysOutput(TypedDict):
+    live_key_count: float
+    projects: list[GetMemberApiKeysOutputProjectsItem]
 
 
 class _GetMemoryInputRequired(TypedDict):
@@ -7683,18 +10645,37 @@ class GetMemoryOutputSettings(TypedDict):
     recall_fade_days: float
     knowledge_base_choice: Literal["every", "listed"] | str
     checked_knowledge_base_ids: list[str] | None
+    what_to_remember: str | None
     subjects: list[GetMemoryOutputSettingsSubjectsItem]
     sources_for_likely: float
     agent_permissions: GetMemoryOutputSettingsAgentPermissions
-    dropped_list_days: float | None
-    replaced_retention_days: float | None
-    message_retention_days: float | None
-    personal_retention_days: float | None
-    recall_log_retention_days: float | None
+    dropped_list_days: float
+    replaced_retention_days: float
+    message_retention_days: float
+    personal_retention_days: float
+    recall_log_retention_days: float
     ready_set_size: float
     recall_depth: float
+    save_after_quiet_seconds: float
+    save_after_waiting_messages: float
     cue_weights: GetMemoryOutputSettingsCueWeights
     recall_checked_memories: float
+
+
+class GetMemoryOutputSaveLimitsSaveAfterQuietSeconds(TypedDict):
+    minimum: float
+    maximum: float
+
+
+class GetMemoryOutputSaveLimitsSaveAfterWaitingMessages(TypedDict):
+    minimum: float
+    maximum: float
+
+
+class GetMemoryOutputSaveLimits(TypedDict):
+    save_after_quiet_seconds: GetMemoryOutputSaveLimitsSaveAfterQuietSeconds
+    save_after_waiting_messages: GetMemoryOutputSaveLimitsSaveAfterWaitingMessages
+    people_saved_after_every_message: float | None
 
 
 class GetMemoryOutputCheckedKnowledgeBasesLeftOutItem(TypedDict):
@@ -7721,10 +10702,12 @@ class GetMemoryOutputBillingHold(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -7732,6 +10715,7 @@ class GetMemoryOutputBillingHold(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -7743,6 +10727,8 @@ class GetMemoryOutputBillingHold(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -7769,6 +10755,7 @@ class _GetMemoryOutputRequired(TypedDict):
     project_id: str
     language: str
     settings: GetMemoryOutputSettings
+    save_limits: GetMemoryOutputSaveLimits
     checked_knowledge_bases: GetMemoryOutputCheckedKnowledgeBases
     created_at: str
     created_by: GetMemoryOutputCreatedBy
@@ -7794,6 +10781,52 @@ class GetMemoryContextInput(_GetMemoryContextInputRequired, total=False):
     group_id: str
     agent_id: str
     as_of: str
+    minimum_importance: int | str
+    max_tokens: int | str
+
+
+class GetMemoryContextOutputMessagesItemBefore(TypedDict):
+    source_id: str
+    external_id: str
+    conversation_id: str
+    version: float
+    turn: float
+    author: str
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str | None
+    text: str
+    whole: bool
+    sent_at: str
+    pending: bool
+
+
+class GetMemoryContextOutputMessagesItemAfter(TypedDict):
+    source_id: str
+    external_id: str
+    conversation_id: str
+    version: float
+    turn: float
+    author: str
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str | None
+    text: str
+    whole: bool
+    sent_at: str
+    pending: bool
+
+
+class GetMemoryContextOutputMessagesItem(TypedDict):
+    source_id: str
+    external_id: str
+    conversation_id: str
+    version: float
+    turn: float
+    author: str
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str | None
+    text: str
+    whole: bool
+    sent_at: str
+    pending: bool
+    before: GetMemoryContextOutputMessagesItemBefore | None
+    after: GetMemoryContextOutputMessagesItemAfter | None
 
 
 class GetMemoryContextOutputMemoriesItemPlan(TypedDict):
@@ -7844,6 +10877,14 @@ class GetMemoryContextOutputMemoriesItemReplacedBy(TypedDict):
     held_until: str | None
 
 
+class GetMemoryContextOutputMemoriesItemPendingMessagesItem(TypedDict):
+    source_id: str
+    external_id: str
+    author: str
+    sent_at: str
+    text: str
+
+
 class GetMemoryContextOutputMemoriesItemConflictsWithItemMemorySourcesItem(TypedDict):
     source_id: str
     external_id: str
@@ -7883,13 +10924,14 @@ class GetMemoryContextOutputMemoriesItemConflictsWithItemWaitingMessage(TypedDic
     author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
 
 
-class GetMemoryContextOutputMemoriesItem(TypedDict):
+class _GetMemoryContextOutputMemoriesItemRequired(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     subject: str
     subject_owner_id: str | None
     text: str
@@ -7939,10 +10981,31 @@ class GetMemoryContextOutputMemoriesItem(TypedDict):
     sorting_probability: float | None
 
 
-class GetMemoryContextOutput(TypedDict):
+class GetMemoryContextOutputMemoriesItem(_GetMemoryContextOutputMemoriesItemRequired, total=False):
+    pending_messages: list[GetMemoryContextOutputMemoriesItemPendingMessagesItem]
+
+
+class _GetMemoryContextOutputRequired(TypedDict):
     recall_id: str | None
     duration_ms: float
     memories: list[GetMemoryContextOutputMemoriesItem]
+
+
+class GetMemoryContextOutput(_GetMemoryContextOutputRequired, total=False):
+    messages: list[GetMemoryContextOutputMessagesItem]
+    messages_reranked: bool
+
+
+class GetMemoryRulesInput(TypedDict):
+    project_id: str
+    memory_id: str
+    end_user_organization_id: str
+
+
+class GetMemoryRulesOutput(TypedDict):
+    end_user_organization_id: str
+    what_to_remember: str | None
+    updated_at: str | None
 
 
 class GetMemoryScoresInput(TypedDict):
@@ -8000,10 +11063,41 @@ class GetMemorySourceOutputSignIn(TypedDict):
     account: str | None
 
 
+_GetMemorySourceOutputForwardingConfirmationRequired = TypedDict(
+    "_GetMemorySourceOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _GetMemorySourceOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class GetMemorySourceOutputForwardingConfirmation(
+    _GetMemorySourceOutputForwardingConfirmationRequired,
+    _GetMemorySourceOutputForwardingConfirmationOptional,
+):
+    pass
+
+
+class GetMemorySourceOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: GetMemorySourceOutputForwardingConfirmation | None
+
+
 class GetMemorySourceOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
+
+
+class GetMemorySourceOutputFirstImport(TypedDict):
+    state: Literal["waiting", "listing", "downloading", "finished"] | str
+    documents_found: float
+    documents_done: float
+    finished_at: str | None
 
 
 class GetMemorySourceOutputLastError(TypedDict):
@@ -8012,7 +11106,7 @@ class GetMemorySourceOutputLastError(TypedDict):
     at: str
 
 
-class GetMemorySourceOutput(TypedDict):
+class _GetMemorySourceOutputRequired(TypedDict):
     id: str
     project_id: str
     knowledge_base_id: str | None
@@ -8031,22 +11125,36 @@ class GetMemorySourceOutput(TypedDict):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
+            "email",
         ]
         | str
     )
     sorting: Literal["full", "rules_only", "as_given"] | str | None
-    status: Literal["active", "failing", "deleting"] | str
+    status: Literal["active", "rate_limited", "failing", "deleting"] | str
+    rate_limited_until: str | None
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
     sign_in: GetMemorySourceOutputSignIn | None
+    forwarding: GetMemorySourceOutputForwarding | None
     created_at: str
     created_by: GetMemorySourceOutputCreatedBy
     last_synced_at: str | None
     next_sync_at: str | None
+    first_import: GetMemorySourceOutputFirstImport | None
     last_error: GetMemorySourceOutputLastError | None
+
+
+class GetMemorySourceOutput(_GetMemorySourceOutputRequired, total=False):
+    search_conversations: bool
+    knowledge_base_ids: list[str] | None
 
 
 class GetMemoryWebhookInput(TypedDict):
@@ -8086,6 +11194,26 @@ class GetMessageOutputMemoriesItem(TypedDict):
     replaced_by: str | None
 
 
+class GetMessageOutputWrittenFactsItem(TypedDict):
+    turn: float
+    text: str
+    subject: str
+    importance: float
+    outcome: (
+        Literal[
+            "kept",
+            "repeated",
+            "replaced_earlier",
+            "already_replaced",
+            "disputed",
+            "left_out",
+            "unsupported",
+            "held_secret",
+        ]
+        | str
+    )
+
+
 class GetMessageOutput(TypedDict):
     source_id: str
     external_id: str
@@ -8107,24 +11235,81 @@ class GetMessageOutput(TypedDict):
     private: bool
     memories: list[GetMessageOutputMemoriesItem]
     memory_count: float
+    written_facts: list[GetMessageOutputWrittenFactsItem]
 
 
 class GetOrganizationInput(TypedDict):
     organization_id: str
 
 
+class GetOrganizationOutputCustomRole(TypedDict):
+    id: str
+    name: str
+
+
+class GetOrganizationOutputRolePermissionsDatabases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class GetOrganizationOutputRolePermissionsIndexes(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class GetOrganizationOutputRolePermissionsKnowledgeBases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class GetOrganizationOutputRolePermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
+class GetOrganizationOutputRolePermissions(TypedDict):
+    databases: GetOrganizationOutputRolePermissionsDatabases
+    indexes: GetOrganizationOutputRolePermissionsIndexes
+    knowledge_bases: GetOrganizationOutputRolePermissionsKnowledgeBases
+    memory: GetOrganizationOutputRolePermissionsMemory
+    project_ids: list[str] | None
+    manage_members: bool
+    manage_api_keys: bool
+    view_billing: bool
+    change_billing: bool
+    read_audit_log: bool
+
+
 class GetOrganizationOutput(TypedDict):
     id: str
     name: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer", "custom"] | str | None
+    custom_role: GetOrganizationOutputCustomRole | None
+    role_permissions: GetOrganizationOutputRolePermissions | None
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
     deleted_at: str | None
 
 
+class GetOrganizationAuditSettingsInput(TypedDict):
+    organization_id: str
+
+
+class GetOrganizationAuditSettingsOutput(TypedDict):
+    organization_id: str
+    available: bool
+    adjustable: bool
+    visible_days: float
+    maximum_days: float
+
+
 class GetProjectInput(TypedDict):
     project_id: str
+
+
+class GetProjectOutputCustomRole(TypedDict):
+    id: str
+    name: str
 
 
 class GetProjectOutput(TypedDict):
@@ -8132,7 +11317,8 @@ class GetProjectOutput(TypedDict):
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer", "custom"] | str | None
+    custom_role: GetProjectOutputCustomRole | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -8395,11 +11581,17 @@ class GetSavedQuestionOutputPassageCitationDocument(TypedDict):
     page_sizes: list[GetSavedQuestionOutputPassageCitationDocumentPageSizesItem]
 
 
-class GetSavedQuestionOutputPassageCitationSpreadsheet(TypedDict):
+class _GetSavedQuestionOutputPassageCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class GetSavedQuestionOutputPassageCitationSpreadsheet(
+    _GetSavedQuestionOutputPassageCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class GetSavedQuestionOutputPassageCitationSlides(TypedDict):
@@ -8614,6 +11806,38 @@ class GetSessionOutput(_GetSessionOutputRequired, total=False):
     photo_version: str | None
 
 
+class GetSignOnInput(TypedDict):
+    organization_id: str
+
+
+class GetSignOnOutputServiceProvider(TypedDict):
+    entity_id: str
+    assertion_consumer_service_url: str
+
+
+class GetSignOnOutputConnectionCertificatesItem(TypedDict):
+    sha256_fingerprint: str
+    expires_at: str
+
+
+class GetSignOnOutputConnection(TypedDict):
+    entry_point: str
+    issuer: str
+    certificates: list[GetSignOnOutputConnectionCertificatesItem]
+    default_role: Literal["member", "viewer", "custom"] | str
+    default_custom_role_id: str | None
+    connected_at: str
+    tested_at: str | None
+    required_at: str | None
+
+
+class GetSignOnOutput(TypedDict):
+    organization_id: str
+    available: bool
+    service_provider: GetSignOnOutputServiceProvider
+    connection: GetSignOnOutputConnection | None
+
+
 class GetSourceInput(TypedDict):
     project_id: str
     knowledge_base_id: str
@@ -8625,10 +11849,40 @@ class GetSourceOutputSignIn(TypedDict):
     account: str | None
 
 
+_GetSourceOutputForwardingConfirmationRequired = TypedDict(
+    "_GetSourceOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _GetSourceOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class GetSourceOutputForwardingConfirmation(
+    _GetSourceOutputForwardingConfirmationRequired, _GetSourceOutputForwardingConfirmationOptional
+):
+    pass
+
+
+class GetSourceOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: GetSourceOutputForwardingConfirmation | None
+
+
 class GetSourceOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
+
+
+class GetSourceOutputFirstImport(TypedDict):
+    state: Literal["waiting", "listing", "downloading", "finished"] | str
+    documents_found: float
+    documents_done: float
+    finished_at: str | None
 
 
 class GetSourceOutputLastError(TypedDict):
@@ -8637,7 +11891,7 @@ class GetSourceOutputLastError(TypedDict):
     at: str
 
 
-class GetSourceOutput(TypedDict):
+class _GetSourceOutputRequired(TypedDict):
     id: str
     project_id: str
     knowledge_base_id: str | None
@@ -8656,22 +11910,36 @@ class GetSourceOutput(TypedDict):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
+            "email",
         ]
         | str
     )
     sorting: Literal["full", "rules_only", "as_given"] | str | None
-    status: Literal["active", "failing", "deleting"] | str
+    status: Literal["active", "rate_limited", "failing", "deleting"] | str
+    rate_limited_until: str | None
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
     sign_in: GetSourceOutputSignIn | None
+    forwarding: GetSourceOutputForwarding | None
     created_at: str
     created_by: GetSourceOutputCreatedBy
     last_synced_at: str | None
     next_sync_at: str | None
+    first_import: GetSourceOutputFirstImport | None
     last_error: GetSourceOutputLastError | None
+
+
+class GetSourceOutput(_GetSourceOutputRequired, total=False):
+    search_conversations: bool
+    knowledge_base_ids: list[str] | None
 
 
 class GetTableRowInputKeyItemInteger(TypedDict):
@@ -8873,11 +12141,17 @@ class ImportSavedQuestionsOutputSavedQuestionsItemPassageCitationDocument(TypedD
     ]
 
 
-class ImportSavedQuestionsOutputSavedQuestionsItemPassageCitationSpreadsheet(TypedDict):
+class _ImportSavedQuestionsOutputSavedQuestionsItemPassageCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class ImportSavedQuestionsOutputSavedQuestionsItemPassageCitationSpreadsheet(
+    _ImportSavedQuestionsOutputSavedQuestionsItemPassageCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class ImportSavedQuestionsOutputSavedQuestionsItemPassageCitationSlides(TypedDict):
@@ -9011,6 +12285,7 @@ class _IngestItemsInputItemsItemConversationRequired(TypedDict):
 class IngestItemsInputItemsItemConversation(
     _IngestItemsInputItemsItemConversationRequired, total=False
 ):
+    knowledge_base_ids: Sequence[str]
     access_list: Sequence[
         IngestItemsInputItemsItemConversationAccessListItemOption1
         | IngestItemsInputItemsItemConversationAccessListItemOption2
@@ -9046,6 +12321,7 @@ class _IngestItemsInputItemsItemMessageRequired(TypedDict):
 
 
 class IngestItemsInputItemsItemMessage(_IngestItemsInputItemsItemMessageRequired, total=False):
+    knowledge_base_ids: Sequence[str]
     access_list: Sequence[
         IngestItemsInputItemsItemMessageAccessListItemOption1
         | IngestItemsInputItemsItemMessageAccessListItemOption2
@@ -9276,9 +12552,10 @@ class InspectMemoryOutput(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     owner_text: str | None
@@ -9312,7 +12589,14 @@ class _InviteMemberInputRequired(TypedDict):
 
 
 class InviteMemberInput(_InviteMemberInputRequired, total=False):
-    role: Literal["owner", "member"]
+    role: Literal["owner", "member", "viewer", "custom"]
+    custom_role_id: str | None
+    project_ids: Sequence[str] | None
+
+
+class InviteMemberOutputInvitationCustomRole(TypedDict):
+    id: str
+    name: str
 
 
 class InviteMemberOutputInvitation(TypedDict):
@@ -9320,7 +12604,9 @@ class InviteMemberOutputInvitation(TypedDict):
     organization_id: str
     organization_name: str
     email: str
-    role: Literal["owner", "member"] | str
+    role: Literal["owner", "member", "viewer", "custom"] | str
+    custom_role: InviteMemberOutputInvitationCustomRole | None
+    project_ids: list[str] | None
     created_at: str
     expires_at: str
     accepted_at: str | None
@@ -9329,6 +12615,45 @@ class InviteMemberOutputInvitation(TypedDict):
 
 class InviteMemberOutput(TypedDict):
     invitation: InviteMemberOutputInvitation
+
+
+class ListAccountSecurityEventsInput(TypedDict, total=False):
+    cursor: str
+    limit: str
+
+
+class ListAccountSecurityEventsOutputEventsItemActor(TypedDict):
+    kind: Literal["account", "key", "staff", "anonymous", "directory"] | str
+    id: str | None
+    name: str | None
+    email: str | None
+
+
+class ListAccountSecurityEventsOutputEventsItemTarget(TypedDict):
+    kind: str
+    id: str
+    name: str | None
+
+
+class ListAccountSecurityEventsOutputEventsItem(TypedDict):
+    id: str
+    occurred_at: str
+    action: str
+    outcome: Literal["succeeded", "refused", "failed"] | str
+    error_code: str | None
+    organization_id: str | None
+    project_id: str | None
+    actor: ListAccountSecurityEventsOutputEventsItemActor
+    target: ListAccountSecurityEventsOutputEventsItemTarget | None
+    request_id: str
+    ip_address: str | None
+    user_agent: str | None
+
+
+class ListAccountSecurityEventsOutput(TypedDict):
+    events: list[ListAccountSecurityEventsOutputEventsItem]
+    next_cursor: str | None
+    visible_from: str
 
 
 class _ListApiKeyPermissionChangesInputRequired(TypedDict):
@@ -9356,13 +12681,13 @@ class ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeKnowledgeBase
     resource_ids: list[str] | None
 
 
+class ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
 class ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeDevices(TypedDict):
     list: bool
     revoke: bool
-
-
-class ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeMemory(TypedDict):
-    level: Literal["none", "read", "write"] | str
 
 
 class _ListApiKeyPermissionChangesOutputChangesItemPermissionsBeforeRequired(TypedDict):
@@ -9394,13 +12719,13 @@ class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterKnowledgeBases
     resource_ids: list[str] | None
 
 
+class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
 class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterDevices(TypedDict):
     list: bool
     revoke: bool
-
-
-class ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterMemory(TypedDict):
-    level: Literal["none", "read", "write"] | str
 
 
 class _ListApiKeyPermissionChangesOutputChangesItemPermissionsAfterRequired(TypedDict):
@@ -9464,13 +12789,13 @@ class ListApiKeysOutputApiKeysItemPermissionsKnowledgeBases(TypedDict):
     resource_ids: list[str] | None
 
 
+class ListApiKeysOutputApiKeysItemPermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
 class ListApiKeysOutputApiKeysItemPermissionsDevices(TypedDict):
     list: bool
     revoke: bool
-
-
-class ListApiKeysOutputApiKeysItemPermissionsMemory(TypedDict):
-    level: Literal["none", "read", "write"] | str
 
 
 class _ListApiKeysOutputApiKeysItemPermissionsRequired(TypedDict):
@@ -9527,6 +12852,29 @@ class ListBillingWebhookDeliveriesOutputDeliveriesItem(TypedDict):
 
 class ListBillingWebhookDeliveriesOutput(TypedDict):
     deliveries: list[ListBillingWebhookDeliveriesOutputDeliveriesItem]
+
+
+class ListCompanyDirectoryGroupsInput(TypedDict):
+    organization_id: str
+
+
+class ListCompanyDirectoryGroupsOutputGroupsItem(TypedDict):
+    id: str
+    organization_id: str
+    name: str
+    external_id: str | None
+    people_count: float
+    role: Literal["viewer", "member", "custom"] | str | None
+    custom_role_id: str | None
+    custom_role_name: str | None
+    project_ids: list[str] | None
+    priority: float | None
+    created_at: str
+    updated_at: str
+
+
+class ListCompanyDirectoryGroupsOutput(TypedDict):
+    groups: list[ListCompanyDirectoryGroupsOutputGroupsItem]
 
 
 class _ListCorrectionPassesInputRequired(TypedDict):
@@ -9889,6 +13237,99 @@ class ListCorrectionsOutput(TypedDict):
     offset: float
 
 
+class ListCustomRolesInput(TypedDict):
+    organization_id: str
+
+
+class ListCustomRolesOutputCustomRolesItemPermissionsDatabases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class ListCustomRolesOutputCustomRolesItemPermissionsIndexes(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class ListCustomRolesOutputCustomRolesItemPermissionsKnowledgeBases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class ListCustomRolesOutputCustomRolesItemPermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
+class ListCustomRolesOutputCustomRolesItemPermissions(TypedDict):
+    databases: ListCustomRolesOutputCustomRolesItemPermissionsDatabases
+    indexes: ListCustomRolesOutputCustomRolesItemPermissionsIndexes
+    knowledge_bases: ListCustomRolesOutputCustomRolesItemPermissionsKnowledgeBases
+    memory: ListCustomRolesOutputCustomRolesItemPermissionsMemory
+    project_ids: list[str] | None
+    manage_members: bool
+    manage_api_keys: bool
+    view_billing: bool
+    change_billing: bool
+    read_audit_log: bool
+
+
+class ListCustomRolesOutputCustomRolesItem(TypedDict):
+    id: str
+    organization_id: str
+    name: str
+    permissions: ListCustomRolesOutputCustomRolesItemPermissions
+    member_count: float
+    created_at: str
+    updated_at: str
+
+
+class ListCustomRolesOutput(TypedDict):
+    custom_roles: list[ListCustomRolesOutputCustomRolesItem]
+
+
+class ListDatabaseBackupsInput(TypedDict):
+    project_id: str
+    database_id: str
+
+
+class ListDatabaseBackupsOutputChainsItem(TypedDict):
+    chain_id: str
+    full_copy_finished_at: str
+    last_change_captured_at: str | None
+    change_count: float
+
+
+class ListDatabaseBackupsOutputRestoreError(TypedDict):
+    code: str
+    message: str | None
+
+
+class ListDatabaseBackupsOutputRestore(TypedDict):
+    database_id: str
+    source_database_id: str
+    moment: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["starting", "full_copy", "changes", "finishing"] | str
+    pieces_fetched: float
+    bytes_fetched: float
+    changes_applied: float
+    changes_total: float
+    error: ListDatabaseBackupsOutputRestoreError | None
+    started_at: str
+    finished_at: str | None
+
+
+class ListDatabaseBackupsOutput(TypedDict):
+    database_id: str
+    restore_window_ms: float | None
+    restorable_from: str | None
+    restorable_until: str | None
+    back_up_running: bool
+    stored_bytes: float
+    chains: list[ListDatabaseBackupsOutputChainsItem]
+    restore: ListDatabaseBackupsOutputRestore | None
+
+
 class ListDatabaseMigrationsInput(TypedDict):
     project_id: str
     database_id: str
@@ -9947,6 +13388,53 @@ class ListDatabaseTablesOutput(TypedDict):
     tables: list[ListDatabaseTablesOutputTablesItem]
 
 
+class ListDatabaseUploadPartsInput(TypedDict):
+    project_id: str
+    upload_id: str
+
+
+class ListDatabaseUploadPartsOutputPartsItem(TypedDict):
+    part_number: float
+    size_bytes: float
+    sha256: str | None
+
+
+class ListDatabaseUploadPartsOutput(TypedDict):
+    parts: list[ListDatabaseUploadPartsOutputPartsItem]
+
+
+class ListDatabaseUploadsInput(TypedDict):
+    project_id: str
+
+
+class ListDatabaseUploadsOutputUploadsItemError(TypedDict):
+    code: str
+    message: str
+
+
+class ListDatabaseUploadsOutputUploadsItem(TypedDict):
+    id: str
+    project_id: str
+    name: str
+    database_id: str | None
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "building", "done", "failed"] | str
+    phase: Literal["downloading", "checking", "encrypting", "copying"] | str | None
+    bytes_fetched: float
+    waiting_for_room: bool
+    error: ListDatabaseUploadsOutputUploadsItemError | None
+    created_at: str
+    deadline_at: str
+    received_at: str | None
+    finished_at: str | None
+
+
+class ListDatabaseUploadsOutput(TypedDict):
+    uploads: list[ListDatabaseUploadsOutputUploadsItem]
+
+
 class _ListDatabasesInputRequired(TypedDict):
     project_id: str
 
@@ -9985,6 +13473,7 @@ class ListDatabasesOutputDatabasesItemSize(TypedDict):
 class ListDatabasesOutputDatabasesItemCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -10045,6 +13534,38 @@ class ListDevicesOutputDevicesItem(TypedDict):
 
 class ListDevicesOutput(TypedDict):
     devices: list[ListDevicesOutputDevicesItem]
+
+
+class ListEmailExportsInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    source_id: str
+
+
+class ListEmailExportsOutputExportsItemError(TypedDict):
+    code: str
+    message: str
+
+
+class ListEmailExportsOutputExportsItem(TypedDict):
+    id: str
+    source_id: str
+    file_name: str
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "reading", "done", "failed"] | str
+    bytes_read: float
+    emails_saved: float
+    emails_skipped: float
+    error: ListEmailExportsOutputExportsItemError | None
+    created_at: str
+    deadline_at: str
+    finished_at: str | None
+
+
+class ListEmailExportsOutput(TypedDict):
+    exports: list[ListEmailExportsOutputExportsItem]
 
 
 class _ListEndUserGroupMembersInputRequired(TypedDict):
@@ -10435,9 +13956,10 @@ class ListForgettingSuggestionsOutputMemoriesItem(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     owner_text: str | None
@@ -10466,6 +13988,114 @@ class ListForgettingSuggestionsOutput(TypedDict):
     total_count: float
     limit: float
     offset: float
+
+
+class _ListForwardingSendersInputRequired(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+
+
+class ListForwardingSendersInput(_ListForwardingSendersInputRequired, total=False):
+    limit: str
+    offset: str
+
+
+class ListForwardingSendersOutputSendersItem(TypedDict):
+    sender: str
+    kind: Literal["address", "domain"] | str
+    forwarded_by: Literal["gmail", "microsoft"] | str | None
+    forwarding_confirmed_at: str | None
+    created_at: str
+
+
+class ListForwardingSendersOutput(TypedDict):
+    senders: list[ListForwardingSendersOutputSendersItem]
+    total_count: float
+    limit: float
+    offset: float
+
+
+class _ListHeldEmailsInputRequired(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+
+
+class ListHeldEmailsInput(_ListHeldEmailsInputRequired, total=False):
+    limit: str
+    offset: str
+
+
+class ListHeldEmailsOutputEmailsItem(TypedDict):
+    id: str
+    from_email: str
+    accept_email: str
+    subject: str | None
+    size_bytes: float
+    received_at: str
+    expires_at: str
+
+
+class ListHeldEmailsOutput(TypedDict):
+    emails: list[ListHeldEmailsOutputEmailsItem]
+    total_count: float
+    limit: float
+    offset: float
+
+
+class ListIndexBackupsInput(TypedDict):
+    project_id: str
+    index_id: str
+
+
+class ListIndexBackupsOutputBackUpError(TypedDict):
+    code: str
+    message: str | None
+
+
+class ListIndexBackupsOutputBackUp(TypedDict):
+    index_id: str
+    backup_id: str
+    state: Literal["running", "done", "failed"] | str
+    steps_done: float
+    steps_total: float
+    error: ListIndexBackupsOutputBackUpError | None
+    started_at: str
+    finished_at: str | None
+
+
+class ListIndexBackupsOutputRestoreError(TypedDict):
+    code: str
+    message: str | None
+
+
+class ListIndexBackupsOutputRestore(TypedDict):
+    index_id: str
+    backup_id: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["restoring", "checking", "switching"] | str
+    steps_done: float
+    steps_total: float
+    record_count: float | None
+    error: ListIndexBackupsOutputRestoreError | None
+    started_at: str
+    finished_at: str | None
+
+
+class ListIndexBackupsOutputBackupsItem(TypedDict):
+    backup_id: str
+    on_demand: bool
+    started_at: str
+    completed_at: str
+    bytes: float | None
+
+
+class ListIndexBackupsOutput(TypedDict):
+    index_id: str
+    back_up_running: bool
+    back_up: ListIndexBackupsOutputBackUp | None
+    restore: ListIndexBackupsOutputRestore | None
+    restore_window_ms: float | None
+    backups: list[ListIndexBackupsOutputBackupsItem]
 
 
 class _ListIndexRecordsInputRequired(TypedDict):
@@ -10571,12 +14201,19 @@ class ListInvitationsInput(_ListInvitationsInputRequired, total=False):
     offset: str
 
 
+class ListInvitationsOutputInvitationsItemCustomRole(TypedDict):
+    id: str
+    name: str
+
+
 class ListInvitationsOutputInvitationsItem(TypedDict):
     id: str
     organization_id: str
     organization_name: str
     email: str
-    role: Literal["owner", "member"] | str
+    role: Literal["owner", "member", "viewer", "custom"] | str
+    custom_role: ListInvitationsOutputInvitationsItemCustomRole | None
+    project_ids: list[str] | None
     created_at: str
     expires_at: str
     accepted_at: str | None
@@ -10624,10 +14261,12 @@ class ListKnowledgeBasesOutputKnowledgeBasesItemBillingHold(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -10635,6 +14274,7 @@ class ListKnowledgeBasesOutputKnowledgeBasesItemBillingHold(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -10646,6 +14286,8 @@ class ListKnowledgeBasesOutputKnowledgeBasesItemBillingHold(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -10671,7 +14313,7 @@ class _ListKnowledgeBasesOutputKnowledgeBasesItemRequired(TypedDict):
     name: str
     language: str
     chunk_tokens: float
-    question_log_retention_days: float | None
+    question_log_retention_days: float
     created_at: str
     created_by: ListKnowledgeBasesOutputKnowledgeBasesItemCreatedBy
     deleted_at: str | None
@@ -10741,11 +14383,18 @@ class ListMembersInput(_ListMembersInputRequired, total=False):
     offset: str
 
 
+class ListMembersOutputMembersItemCustomRole(TypedDict):
+    id: str
+    name: str
+
+
 class ListMembersOutputMembersItem(TypedDict):
     account_id: str
     email: str
     name: str
-    role: Literal["owner", "member"] | str
+    role: Literal["owner", "member", "viewer", "custom"] | str
+    custom_role: ListMembersOutputMembersItemCustomRole | None
+    project_ids: list[str] | None
     added_at: str
 
 
@@ -10771,6 +14420,7 @@ class ListMemoriesInput(_ListMemoriesInputRequired, total=False):
     type: str
     trust_level: str
     plan_state: str
+    minimum_importance: str
     include_replaced: Literal["true", "false"]
     forgotten: Literal["true", "false"]
     limit: str
@@ -10796,9 +14446,10 @@ class ListMemoriesOutputMemoriesItem(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     owner_text: str | None
@@ -10862,9 +14513,10 @@ class ListMemoryDecisionsOutputDecisionsItemMemory(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     owner_text: str | None
@@ -10944,6 +14596,38 @@ class ListMemoryDecisionsOutput(TypedDict):
     offset: float
 
 
+class ListMemoryEmailExportsInput(TypedDict):
+    project_id: str
+    memory_id: str
+    source_id: str
+
+
+class ListMemoryEmailExportsOutputExportsItemError(TypedDict):
+    code: str
+    message: str
+
+
+class ListMemoryEmailExportsOutputExportsItem(TypedDict):
+    id: str
+    source_id: str
+    file_name: str
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "reading", "done", "failed"] | str
+    bytes_read: float
+    emails_saved: float
+    emails_skipped: float
+    error: ListMemoryEmailExportsOutputExportsItemError | None
+    created_at: str
+    deadline_at: str
+    finished_at: str | None
+
+
+class ListMemoryEmailExportsOutput(TypedDict):
+    exports: list[ListMemoryEmailExportsOutputExportsItem]
+
+
 class _ListMemoryOwnersInputRequired(TypedDict):
     project_id: str
     memory_id: str
@@ -11016,9 +14700,10 @@ class ListMemoryReviewsOutputReviewsItemMemory(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     owner_text: str | None
@@ -11123,10 +14808,41 @@ class ListMemorySourcesOutputSourcesItemSignIn(TypedDict):
     account: str | None
 
 
+_ListMemorySourcesOutputSourcesItemForwardingConfirmationRequired = TypedDict(
+    "_ListMemorySourcesOutputSourcesItemForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _ListMemorySourcesOutputSourcesItemForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class ListMemorySourcesOutputSourcesItemForwardingConfirmation(
+    _ListMemorySourcesOutputSourcesItemForwardingConfirmationRequired,
+    _ListMemorySourcesOutputSourcesItemForwardingConfirmationOptional,
+):
+    pass
+
+
+class ListMemorySourcesOutputSourcesItemForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: ListMemorySourcesOutputSourcesItemForwardingConfirmation | None
+
+
 class ListMemorySourcesOutputSourcesItemCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
+
+
+class ListMemorySourcesOutputSourcesItemFirstImport(TypedDict):
+    state: Literal["waiting", "listing", "downloading", "finished"] | str
+    documents_found: float
+    documents_done: float
+    finished_at: str | None
 
 
 class ListMemorySourcesOutputSourcesItemLastError(TypedDict):
@@ -11135,7 +14851,7 @@ class ListMemorySourcesOutputSourcesItemLastError(TypedDict):
     at: str
 
 
-class ListMemorySourcesOutputSourcesItem(TypedDict):
+class _ListMemorySourcesOutputSourcesItemRequired(TypedDict):
     id: str
     project_id: str
     knowledge_base_id: str | None
@@ -11154,22 +14870,36 @@ class ListMemorySourcesOutputSourcesItem(TypedDict):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
+            "email",
         ]
         | str
     )
     sorting: Literal["full", "rules_only", "as_given"] | str | None
-    status: Literal["active", "failing", "deleting"] | str
+    status: Literal["active", "rate_limited", "failing", "deleting"] | str
+    rate_limited_until: str | None
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
     sign_in: ListMemorySourcesOutputSourcesItemSignIn | None
+    forwarding: ListMemorySourcesOutputSourcesItemForwarding | None
     created_at: str
     created_by: ListMemorySourcesOutputSourcesItemCreatedBy
     last_synced_at: str | None
     next_sync_at: str | None
+    first_import: ListMemorySourcesOutputSourcesItemFirstImport | None
     last_error: ListMemorySourcesOutputSourcesItemLastError | None
+
+
+class ListMemorySourcesOutputSourcesItem(_ListMemorySourcesOutputSourcesItemRequired, total=False):
+    search_conversations: bool
+    knowledge_base_ids: list[str] | None
 
 
 class ListMemorySourcesOutput(TypedDict):
@@ -11321,15 +15051,131 @@ class ListOperationsOutput(TypedDict):
     operations: list[ListOperationsOutputOperationsItem]
 
 
+class _ListOrganizationAuditEventsInputRequired(TypedDict):
+    organization_id: str
+
+
+_ListOrganizationAuditEventsInputOptional = TypedDict(
+    "_ListOrganizationAuditEventsInputOptional",
+    {
+        "actions": str,
+        "outcomes": str,
+        "actor_id": str,
+        "project_id": str,
+        "from": str,
+        "until": str,
+        "cursor": str,
+        "limit": str,
+    },
+    total=False,
+)
+
+
+class ListOrganizationAuditEventsInput(
+    _ListOrganizationAuditEventsInputRequired, _ListOrganizationAuditEventsInputOptional
+):
+    pass
+
+
+class ListOrganizationAuditEventsOutputEventsItemActor(TypedDict):
+    kind: Literal["account", "key", "staff", "anonymous", "directory"] | str
+    id: str | None
+    name: str | None
+    email: str | None
+
+
+class ListOrganizationAuditEventsOutputEventsItemTarget(TypedDict):
+    kind: str
+    id: str
+    name: str | None
+
+
+class ListOrganizationAuditEventsOutputEventsItem(TypedDict):
+    id: str
+    occurred_at: str
+    action: str
+    outcome: Literal["succeeded", "refused", "failed"] | str
+    error_code: str | None
+    organization_id: str | None
+    project_id: str | None
+    actor: ListOrganizationAuditEventsOutputEventsItemActor
+    target: ListOrganizationAuditEventsOutputEventsItemTarget | None
+    request_id: str
+    ip_address: str | None
+    user_agent: str | None
+
+
+class ListOrganizationAuditEventsOutput(TypedDict):
+    events: list[ListOrganizationAuditEventsOutputEventsItem]
+    next_cursor: str | None
+    visible_from: str
+
+
+class ListOrganizationDomainsInput(TypedDict):
+    organization_id: str
+
+
+class ListOrganizationDomainsOutputDomainsItem(TypedDict):
+    domain: str
+    dns_record_name: str
+    dns_record_type: Literal["TXT"]
+    dns_record_value: str
+    added_at: str
+    verified_at: str | None
+
+
+class ListOrganizationDomainsOutput(TypedDict):
+    domains: list[ListOrganizationDomainsOutputDomainsItem]
+
+
 class ListOrganizationsInput(TypedDict, total=False):
     limit: str
     offset: str
 
 
+class ListOrganizationsOutputOrganizationsItemCustomRole(TypedDict):
+    id: str
+    name: str
+
+
+class ListOrganizationsOutputOrganizationsItemRolePermissionsDatabases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class ListOrganizationsOutputOrganizationsItemRolePermissionsIndexes(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class ListOrganizationsOutputOrganizationsItemRolePermissionsKnowledgeBases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class ListOrganizationsOutputOrganizationsItemRolePermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
+class ListOrganizationsOutputOrganizationsItemRolePermissions(TypedDict):
+    databases: ListOrganizationsOutputOrganizationsItemRolePermissionsDatabases
+    indexes: ListOrganizationsOutputOrganizationsItemRolePermissionsIndexes
+    knowledge_bases: ListOrganizationsOutputOrganizationsItemRolePermissionsKnowledgeBases
+    memory: ListOrganizationsOutputOrganizationsItemRolePermissionsMemory
+    project_ids: list[str] | None
+    manage_members: bool
+    manage_api_keys: bool
+    view_billing: bool
+    change_billing: bool
+    read_audit_log: bool
+
+
 class ListOrganizationsOutputOrganizationsItem(TypedDict):
     id: str
     name: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer", "custom"] | str | None
+    custom_role: ListOrganizationsOutputOrganizationsItemCustomRole | None
+    role_permissions: ListOrganizationsOutputOrganizationsItemRolePermissions | None
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
@@ -11341,6 +15187,22 @@ class ListOrganizationsOutput(TypedDict):
     total_count: float
     limit: float
     offset: float
+
+
+class ListPickedFilesInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    source_id: str
+
+
+class ListPickedFilesOutputPickedFilesItem(TypedDict):
+    drive_file_id: str
+    file_id: str | None
+    path: str | None
+
+
+class ListPickedFilesOutput(TypedDict):
+    picked_files: list[ListPickedFilesOutputPickedFilesItem]
 
 
 class ListProjectsInput(TypedDict, total=False):
@@ -11356,12 +15218,18 @@ class ListProjectsInput(TypedDict, total=False):
     offset: str
 
 
+class ListProjectsOutputProjectsItemCustomRole(TypedDict):
+    id: str
+    name: str
+
+
 class ListProjectsOutputProjectsItem(TypedDict):
     organization_id: str
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer", "custom"] | str | None
+    custom_role: ListProjectsOutputProjectsItemCustomRole | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -11417,11 +15285,17 @@ class ListQuestionsOutputQuestionsItemPassagesItemCitationDocument(TypedDict):
     page_sizes: list[ListQuestionsOutputQuestionsItemPassagesItemCitationDocumentPageSizesItem]
 
 
-class ListQuestionsOutputQuestionsItemPassagesItemCitationSpreadsheet(TypedDict):
+class _ListQuestionsOutputQuestionsItemPassagesItemCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class ListQuestionsOutputQuestionsItemPassagesItemCitationSpreadsheet(
+    _ListQuestionsOutputQuestionsItemPassagesItemCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class ListQuestionsOutputQuestionsItemPassagesItemCitationSlides(TypedDict):
@@ -11484,11 +15358,17 @@ class ListQuestionsOutputQuestionsItemPassagesItemMatchCitationDocument(TypedDic
     page_sizes: list[ListQuestionsOutputQuestionsItemPassagesItemMatchCitationDocumentPageSizesItem]
 
 
-class ListQuestionsOutputQuestionsItemPassagesItemMatchCitationSpreadsheet(TypedDict):
+class _ListQuestionsOutputQuestionsItemPassagesItemMatchCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class ListQuestionsOutputQuestionsItemPassagesItemMatchCitationSpreadsheet(
+    _ListQuestionsOutputQuestionsItemPassagesItemMatchCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class ListQuestionsOutputQuestionsItemPassagesItemMatchCitationSlides(TypedDict):
@@ -11530,7 +15410,7 @@ class ListQuestionsOutputQuestionsItemPassagesItemMatchCitationRecording(TypedDi
     frame: float | None
 
 
-class ListQuestionsOutputQuestionsItemPassagesItem(TypedDict):
+class _ListQuestionsOutputQuestionsItemPassagesItemRequired(TypedDict):
     chunk_id: str
     file_id: str
     file_path: str
@@ -11562,6 +15442,12 @@ class ListQuestionsOutputQuestionsItemPassagesItem(TypedDict):
     )
 
 
+class ListQuestionsOutputQuestionsItemPassagesItem(
+    _ListQuestionsOutputQuestionsItemPassagesItemRequired, total=False
+):
+    cited: bool
+
+
 class ListQuestionsOutputQuestionsItemSavedAnswerPassageCitationDocumentAreasItem(TypedDict):
     page: float
     left: float
@@ -11585,11 +15471,17 @@ class ListQuestionsOutputQuestionsItemSavedAnswerPassageCitationDocument(TypedDi
     ]
 
 
-class ListQuestionsOutputQuestionsItemSavedAnswerPassageCitationSpreadsheet(TypedDict):
+class _ListQuestionsOutputQuestionsItemSavedAnswerPassageCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class ListQuestionsOutputQuestionsItemSavedAnswerPassageCitationSpreadsheet(
+    _ListQuestionsOutputQuestionsItemSavedAnswerPassageCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class ListQuestionsOutputQuestionsItemSavedAnswerPassageCitationSlides(TypedDict):
@@ -11739,11 +15631,17 @@ class ListSavedQuestionsOutputSavedQuestionsItemPassageCitationDocument(TypedDic
     page_sizes: list[ListSavedQuestionsOutputSavedQuestionsItemPassageCitationDocumentPageSizesItem]
 
 
-class ListSavedQuestionsOutputSavedQuestionsItemPassageCitationSpreadsheet(TypedDict):
+class _ListSavedQuestionsOutputSavedQuestionsItemPassageCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class ListSavedQuestionsOutputSavedQuestionsItemPassageCitationSpreadsheet(
+    _ListSavedQuestionsOutputSavedQuestionsItemPassageCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class ListSavedQuestionsOutputSavedQuestionsItemPassageCitationSlides(TypedDict):
@@ -12044,6 +15942,25 @@ class ListScorecardsOutput(TypedDict):
     offset: float
 
 
+class ListSignInAppsInput(TypedDict):
+    project_id: str
+
+
+class ListSignInAppsOutputSignInAppsItem(TypedDict):
+    platform: Literal["google", "microsoft", "slack", "notion", "atlassian", "zendesk"] | str
+    provided_by: Literal["project", "himring"] | str | None
+    accepts_own_app: bool
+    client_id: str | None
+    redirect_uri: str
+    events_url: str | None
+    created_at: str | None
+    updated_at: str | None
+
+
+class ListSignInAppsOutput(TypedDict):
+    sign_in_apps: list[ListSignInAppsOutputSignInAppsItem]
+
+
 class _ListSourceEndUserIdentitiesInputRequired(TypedDict):
     project_id: str
     source_id: str
@@ -12057,11 +15974,17 @@ class ListSourceEndUserIdentitiesInput(_ListSourceEndUserIdentitiesInputRequired
 class ListSourceEndUserIdentitiesOutputIdentitiesItem(TypedDict):
     source_id: str
     external_id: str
+    external_name: str | None
     end_user_id: str
+    end_user_organization_id: str
+    matched: bool
 
 
 class ListSourceEndUserIdentitiesOutput(TypedDict):
     identities: list[ListSourceEndUserIdentitiesOutputIdentitiesItem]
+    total_count: float
+    limit: float
+    offset: float
 
 
 class _ListSourceItemsInputRequired(TypedDict):
@@ -12145,10 +16068,41 @@ class ListSourcesOutputSourcesItemSignIn(TypedDict):
     account: str | None
 
 
+_ListSourcesOutputSourcesItemForwardingConfirmationRequired = TypedDict(
+    "_ListSourcesOutputSourcesItemForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _ListSourcesOutputSourcesItemForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class ListSourcesOutputSourcesItemForwardingConfirmation(
+    _ListSourcesOutputSourcesItemForwardingConfirmationRequired,
+    _ListSourcesOutputSourcesItemForwardingConfirmationOptional,
+):
+    pass
+
+
+class ListSourcesOutputSourcesItemForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: ListSourcesOutputSourcesItemForwardingConfirmation | None
+
+
 class ListSourcesOutputSourcesItemCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
+
+
+class ListSourcesOutputSourcesItemFirstImport(TypedDict):
+    state: Literal["waiting", "listing", "downloading", "finished"] | str
+    documents_found: float
+    documents_done: float
+    finished_at: str | None
 
 
 class ListSourcesOutputSourcesItemLastError(TypedDict):
@@ -12157,7 +16111,7 @@ class ListSourcesOutputSourcesItemLastError(TypedDict):
     at: str
 
 
-class ListSourcesOutputSourcesItem(TypedDict):
+class _ListSourcesOutputSourcesItemRequired(TypedDict):
     id: str
     project_id: str
     knowledge_base_id: str | None
@@ -12176,22 +16130,36 @@ class ListSourcesOutputSourcesItem(TypedDict):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
+            "email",
         ]
         | str
     )
     sorting: Literal["full", "rules_only", "as_given"] | str | None
-    status: Literal["active", "failing", "deleting"] | str
+    status: Literal["active", "rate_limited", "failing", "deleting"] | str
+    rate_limited_until: str | None
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
     sign_in: ListSourcesOutputSourcesItemSignIn | None
+    forwarding: ListSourcesOutputSourcesItemForwarding | None
     created_at: str
     created_by: ListSourcesOutputSourcesItemCreatedBy
     last_synced_at: str | None
     next_sync_at: str | None
+    first_import: ListSourcesOutputSourcesItemFirstImport | None
     last_error: ListSourcesOutputSourcesItemLastError | None
+
+
+class ListSourcesOutputSourcesItem(_ListSourcesOutputSourcesItemRequired, total=False):
+    search_conversations: bool
+    knowledge_base_ids: list[str] | None
 
 
 class ListSourcesOutput(TypedDict):
@@ -12420,6 +16388,33 @@ class ListVersionBlocksOutput(TypedDict):
     offset: float
 
 
+class _MatchCompanyDirectoryGroupInputRequired(TypedDict):
+    organization_id: str
+    company_directory_group_id: str
+    role: Literal["viewer", "member", "custom"]
+
+
+class MatchCompanyDirectoryGroupInput(_MatchCompanyDirectoryGroupInputRequired, total=False):
+    custom_role_id: str | None
+    project_ids: Sequence[str] | None
+    priority: int | str
+
+
+class MatchCompanyDirectoryGroupOutput(TypedDict):
+    id: str
+    organization_id: str
+    name: str
+    external_id: str | None
+    people_count: float
+    role: Literal["viewer", "member", "custom"] | str | None
+    custom_role_id: str | None
+    custom_role_name: str | None
+    project_ids: list[str] | None
+    priority: float | None
+    created_at: str
+    updated_at: str
+
+
 class _MintDeviceTokenInputRequired(TypedDict):
     project_id: str
     device_id: str
@@ -12442,17 +16437,148 @@ class MoveProjectInput(TypedDict):
     destination_organization_id: str
 
 
+class MoveProjectOutputCustomRole(TypedDict):
+    id: str
+    name: str
+
+
 class MoveProjectOutput(TypedDict):
     organization_id: str
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer", "custom"] | str | None
+    custom_role: MoveProjectOutputCustomRole | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
     sirannon_url: str
     narsil_url: str
+
+
+class PickConnectLinkFilesInput(TypedDict):
+    token: str
+    file_ids: Sequence[str]
+
+
+class PickConnectLinkFilesOutputDrivePicker(TypedDict):
+    client_id: str
+    developer_key: str
+    app_id: str
+
+
+class PickConnectLinkFilesOutput(TypedDict):
+    status: Literal["waiting", "signed_in"] | str
+    organization_name: str
+    source_id: str
+    source_kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
+            "agent",
+            "database",
+            "email",
+        ]
+        | str
+    )
+    expected_account: str | None
+    return_url: str | None
+    drive_picker: PickConnectLinkFilesOutputDrivePicker | None
+    picked_file_count: float
+    expires_at: str
+
+
+class PollDeviceAuthorizationInput(TypedDict):
+    device_code: str
+    client_id: Literal["himring_cli", "himring_mcp_server"]
+
+
+class PollDeviceAuthorizationOutputSessionAccount(TypedDict):
+    id: str
+    email: str
+    name: str
+    status: Literal["pending", "approved", "rejected"] | str
+    organization_creation_status: Literal["unrequested", "pending", "approved", "rejected"] | str
+    created_at: str
+    decided_at: str | None
+    is_operator: bool
+
+
+class _PollDeviceAuthorizationOutputSessionRequired(TypedDict):
+    account: PollDeviceAuthorizationOutputSessionAccount
+    second_factor_enabled: bool
+    expires_at: str
+
+
+class PollDeviceAuthorizationOutputSession(
+    _PollDeviceAuthorizationOutputSessionRequired, total=False
+):
+    photo_version: str | None
+
+
+class PollDeviceAuthorizationOutput(TypedDict):
+    session_token: str
+    session: PollDeviceAuthorizationOutputSession
+    organization_id: str | None
+
+
+class PreviewConnectLinkInput(TypedDict):
+    token: str
+
+
+class PreviewConnectLinkOutputDrivePicker(TypedDict):
+    client_id: str
+    developer_key: str
+    app_id: str
+
+
+class PreviewConnectLinkOutput(TypedDict):
+    status: Literal["waiting", "signed_in"] | str
+    organization_name: str
+    source_id: str
+    source_kind: (
+        Literal[
+            "push",
+            "vapi",
+            "retell",
+            "elevenlabs",
+            "zendesk",
+            "s3",
+            "slack",
+            "notion",
+            "confluence",
+            "zendesk_help_center",
+            "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
+            "agent",
+            "database",
+            "email",
+        ]
+        | str
+    )
+    expected_account: str | None
+    return_url: str | None
+    drive_picker: PreviewConnectLinkOutputDrivePicker | None
+    picked_file_count: float
+    expires_at: str
 
 
 class PreviewCreateTableInputColumnsItemDefaultValue(TypedDict):
@@ -12503,6 +16629,7 @@ class PreviewCreateTableInputColumnsItem(_PreviewCreateTableInputColumnsItemRequ
     primary_key: bool
     unique: bool
     references: PreviewCreateTableInputColumnsItemReferences | None
+    check: str | None
 
 
 class PreviewCreateTableInput(TypedDict):
@@ -12521,6 +16648,79 @@ class PreviewCreateTableOutputPreview(TypedDict):
 
 class PreviewCreateTableOutput(TypedDict):
     preview: PreviewCreateTableOutputPreview
+
+
+class PreviewEmailConnectLinkInput(TypedDict):
+    token: str
+
+
+_PreviewEmailConnectLinkOutputForwardingConfirmationRequired = TypedDict(
+    "_PreviewEmailConnectLinkOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _PreviewEmailConnectLinkOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class PreviewEmailConnectLinkOutputForwardingConfirmation(
+    _PreviewEmailConnectLinkOutputForwardingConfirmationRequired,
+    _PreviewEmailConnectLinkOutputForwardingConfirmationOptional,
+):
+    pass
+
+
+class PreviewEmailConnectLinkOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: PreviewEmailConnectLinkOutputForwardingConfirmation | None
+
+
+class PreviewEmailConnectLinkOutputExportsItemError(TypedDict):
+    code: str
+    message: str
+
+
+class PreviewEmailConnectLinkOutputExportsItem(TypedDict):
+    id: str
+    source_id: str
+    file_name: str
+    size_bytes: float
+    part_bytes: float
+    part_count: float
+    state: Literal["open", "queued", "reading", "done", "failed"] | str
+    bytes_read: float
+    emails_saved: float
+    emails_skipped: float
+    error: PreviewEmailConnectLinkOutputExportsItemError | None
+    created_at: str
+    deadline_at: str
+    finished_at: str | None
+
+
+class PreviewEmailConnectLinkOutput(TypedDict):
+    status: Literal["waiting", "waiting_for_email", "connected"] | str
+    organization_name: str
+    email: str | None
+    provider: (
+        Literal[
+            "google", "microsoft", "icloud", "yahoo", "aol", "fastmail", "zoho", "proton", "other"
+        ]
+        | str
+        | None
+    )
+    readers: Literal["owner", "everyone"] | str
+    past_months: float
+    include_attachments: bool
+    for_memory: bool
+    source_id: str | None
+    source_kind: Literal["gmail", "outlook", "imap", "forwarded_mailbox"] | str | None
+    return_url: str | None
+    forwarding: PreviewEmailConnectLinkOutputForwarding | None
+    exports: list[PreviewEmailConnectLinkOutputExportsItem]
+    expires_at: str
 
 
 class PreviewIndexSearchInputPinnedItem(TypedDict):
@@ -12700,6 +16900,34 @@ class PreviewIndexSearchOutput(TypedDict):
     next_offset: float | None
     duration_ms: float
     results: list[PreviewIndexSearchOutputResultsItem]
+
+
+class PreviewInvitationInput(TypedDict):
+    token: str
+
+
+class PreviewInvitationOutputInvitationCustomRole(TypedDict):
+    id: str
+    name: str
+
+
+class PreviewInvitationOutputInvitation(TypedDict):
+    id: str
+    organization_id: str
+    organization_name: str
+    email: str
+    role: Literal["owner", "member", "viewer", "custom"] | str
+    custom_role: PreviewInvitationOutputInvitationCustomRole | None
+    project_ids: list[str] | None
+    created_at: str
+    expires_at: str
+    accepted_at: str | None
+    revoked_at: str | None
+
+
+class PreviewInvitationOutput(TypedDict):
+    invitation: PreviewInvitationOutputInvitation
+    project_names: list[str] | None
 
 
 class PreviewTableColumnChangesInputChangesItemAddDefaultValue(TypedDict):
@@ -13206,9 +17434,10 @@ class PromoteMemoryOutput(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     owner_text: str | None
@@ -13286,14 +17515,63 @@ class _RecallMemoriesInputRequired(TypedDict):
 
 
 class RecallMemoriesInput(_RecallMemoriesInputRequired, total=False):
+    with_messages: bool
+    whole_messages: bool
+    rerank_messages: bool
     end_user_id: str
     end_user_organization_id: str
     group_id: str
     agent_id: str
     as_of: str
+    minimum_importance: int | str
+    max_tokens: int | str
     type: str | Sequence[str]
     limit: int | str
     trial: bool
+
+
+class RecallMemoriesOutputMessagesItemBefore(TypedDict):
+    source_id: str
+    external_id: str
+    conversation_id: str
+    version: float
+    turn: float
+    author: str
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str | None
+    text: str
+    whole: bool
+    sent_at: str
+    pending: bool
+
+
+class RecallMemoriesOutputMessagesItemAfter(TypedDict):
+    source_id: str
+    external_id: str
+    conversation_id: str
+    version: float
+    turn: float
+    author: str
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str | None
+    text: str
+    whole: bool
+    sent_at: str
+    pending: bool
+
+
+class RecallMemoriesOutputMessagesItem(TypedDict):
+    source_id: str
+    external_id: str
+    conversation_id: str
+    version: float
+    turn: float
+    author: str
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str | None
+    text: str
+    whole: bool
+    sent_at: str
+    pending: bool
+    before: RecallMemoriesOutputMessagesItemBefore | None
+    after: RecallMemoriesOutputMessagesItemAfter | None
 
 
 class RecallMemoriesOutputMemoriesItemPlan(TypedDict):
@@ -13343,6 +17621,14 @@ class RecallMemoriesOutputMemoriesItemReplacedBy(TypedDict):
     held_until: str | None
 
 
+class RecallMemoriesOutputMemoriesItemPendingMessagesItem(TypedDict):
+    source_id: str
+    external_id: str
+    author: str
+    sent_at: str
+    text: str
+
+
 class RecallMemoriesOutputMemoriesItemConflictsWithItemMemorySourcesItem(TypedDict):
     source_id: str
     external_id: str
@@ -13382,13 +17668,14 @@ class RecallMemoriesOutputMemoriesItemConflictsWithItemWaitingMessage(TypedDict)
     author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
 
 
-class RecallMemoriesOutputMemoriesItem(TypedDict):
+class _RecallMemoriesOutputMemoriesItemRequired(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     subject: str
     subject_owner_id: str | None
     text: str
@@ -13438,10 +17725,19 @@ class RecallMemoriesOutputMemoriesItem(TypedDict):
     sorting_probability: float | None
 
 
-class RecallMemoriesOutput(TypedDict):
+class RecallMemoriesOutputMemoriesItem(_RecallMemoriesOutputMemoriesItemRequired, total=False):
+    pending_messages: list[RecallMemoriesOutputMemoriesItemPendingMessagesItem]
+
+
+class _RecallMemoriesOutputRequired(TypedDict):
     recall_id: str | None
     duration_ms: float
     memories: list[RecallMemoriesOutputMemoriesItem]
+
+
+class RecallMemoriesOutput(_RecallMemoriesOutputRequired, total=False):
+    messages: list[RecallMemoriesOutputMessagesItem]
+    messages_reranked: bool
 
 
 class ReceiveBillingWebhookInput(TypedDict):
@@ -13512,9 +17808,10 @@ class RecoverMemoryOutput(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     owner_text: str | None
@@ -13555,6 +17852,30 @@ class RemoveAccountPhotoOutput(TypedDict):
     saved: Literal[True]
 
 
+class RemoveAuditStreamInput(TypedDict):
+    organization_id: str
+
+
+class RemoveAuditStreamOutput(TypedDict):
+    organization_id: str
+    kind: Literal["https", "s3"] | str
+    url: str | None
+    bucket: str | None
+    region: str | None
+    endpoint: str | None
+    prefix: str | None
+    access_key_id: str | None
+    state: Literal["active", "paused"] | str
+    delivered_through: str | None
+    last_delivered_at: str | None
+    failures: float
+    last_error: str | None
+    last_failed_at: str | None
+    paused_at: str | None
+    created_at: str
+    updated_at: str
+
+
 class RemoveBillingWebhookInput(TypedDict):
     organization_id: str
 
@@ -13563,6 +17884,52 @@ class RemoveBillingWebhookOutput(TypedDict):
     url: str
     created_at: str
     updated_at: str
+
+
+class RemoveCompanyDirectoryTokenInput(TypedDict):
+    organization_id: str
+
+
+class RemoveCompanyDirectoryTokenOutput(TypedDict):
+    organization_id: str
+    available: bool
+    base_url: str
+    token_set: bool
+    token_created_at: str | None
+    people_count: float
+    active_people_count: float
+    group_count: float
+
+
+class RemoveForwardingAddressInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+
+
+class RemoveForwardingAddressOutput(TypedDict):
+    knowledge_base_id: str
+    name: str | None
+    address: str | None
+    domain: str
+    suggested_name: str | None
+    stores_attachments: bool
+    source_id: str | None
+    held_email_count: float
+    created_at: str | None
+
+
+class RemoveForwardingSenderInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    sender: str
+
+
+class RemoveForwardingSenderOutput(TypedDict):
+    sender: str
+    kind: Literal["address", "domain"] | str
+    forwarded_by: Literal["gmail", "microsoft"] | str | None
+    forwarding_confirmed_at: str | None
+    created_at: str
 
 
 class RemoveMemberInput(TypedDict):
@@ -13583,6 +17950,15 @@ class RemoveMemoryWebhookOutput(TypedDict):
     url: str
     created_at: str
     updated_at: str
+
+
+class RemoveOrganizationDomainInput(TypedDict):
+    organization_id: str
+    domain: str
+
+
+class RemoveOrganizationDomainOutput(TypedDict):
+    removed: Literal[True]
 
 
 class RemoveProjectCustomerKeyInput(TypedDict):
@@ -13613,6 +17989,55 @@ class RemoveProjectCustomerKeyOutput(TypedDict):
     encryption_context_key: str
 
 
+class RemoveSignInAppInput(TypedDict):
+    project_id: str
+    platform: Literal["google", "microsoft", "slack", "notion", "zendesk"]
+
+
+class RemoveSignInAppOutput(TypedDict):
+    platform: Literal["google", "microsoft", "slack", "notion", "atlassian", "zendesk"] | str
+    provided_by: Literal["project", "himring"] | str | None
+    accepts_own_app: bool
+    client_id: str | None
+    redirect_uri: str
+    events_url: str | None
+    created_at: str | None
+    updated_at: str | None
+
+
+class RemoveSignOnCertificateInput(TypedDict):
+    organization_id: str
+    sha256_fingerprint: str
+
+
+class RemoveSignOnCertificateOutputServiceProvider(TypedDict):
+    entity_id: str
+    assertion_consumer_service_url: str
+
+
+class RemoveSignOnCertificateOutputConnectionCertificatesItem(TypedDict):
+    sha256_fingerprint: str
+    expires_at: str
+
+
+class RemoveSignOnCertificateOutputConnection(TypedDict):
+    entry_point: str
+    issuer: str
+    certificates: list[RemoveSignOnCertificateOutputConnectionCertificatesItem]
+    default_role: Literal["member", "viewer", "custom"] | str
+    default_custom_role_id: str | None
+    connected_at: str
+    tested_at: str | None
+    required_at: str | None
+
+
+class RemoveSignOnCertificateOutput(TypedDict):
+    organization_id: str
+    available: bool
+    service_provider: RemoveSignOnCertificateOutputServiceProvider
+    connection: RemoveSignOnCertificateOutputConnection | None
+
+
 class RemoveUnitCapInput(TypedDict):
     organization_id: str
     unit: Literal[
@@ -13620,6 +18045,7 @@ class RemoveUnitCapInput(TypedDict):
         "database_rows_written",
         "database_open_hours",
         "database_storage_byte_months",
+        "database_restore_history_byte_months",
         "database_internet_bytes",
         "database_change_proposals",
         "search_searches",
@@ -13627,6 +18053,7 @@ class RemoveUnitCapInput(TypedDict):
         "search_open_hours",
         "search_storage_byte_months",
         "search_document_micromonths",
+        "search_backup_history_byte_months",
         "knowledge_base_pages_parsed",
         "knowledge_base_recording_minutes",
         "knowledge_base_searches",
@@ -13638,6 +18065,8 @@ class RemoveUnitCapInput(TypedDict):
         "memory_messages_sorted",
         "memory_memories_stored",
         "memory_recalls",
+        "memory_reranked_recalls",
+        "memory_message_micromonths",
         "memory_raw_messages",
         "memory_memories_embedded",
     ]
@@ -13658,10 +18087,22 @@ class RemoveUnitCapOutputBillingSelfServePrices(TypedDict):
     team: RemoveUnitCapOutputBillingSelfServePricesTeam
 
 
-class RemoveUnitCapOutputBillingFeeWaiver(TypedDict):
+class _RemoveUnitCapOutputBillingFeeWaiverRequired(TypedDict):
     months: float
     starts_at: str
     ends_at: str
+
+
+class RemoveUnitCapOutputBillingFeeWaiver(
+    _RemoveUnitCapOutputBillingFeeWaiverRequired, total=False
+):
+    free_use_usd: float
+
+
+class RemoveUnitCapOutputBillingPendingTierChange(TypedDict):
+    pricing_tier: Literal["pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    requested_at: str
 
 
 class RemoveUnitCapOutputBillingUnitCapsItem(TypedDict):
@@ -13671,6 +18112,7 @@ class RemoveUnitCapOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -13678,6 +18120,7 @@ class RemoveUnitCapOutputBillingUnitCapsItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -13689,6 +18132,8 @@ class RemoveUnitCapOutputBillingUnitCapsItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -13721,6 +18166,51 @@ class RemoveUnitCapOutputBillingAllowancesItem(TypedDict):
     used: float
 
 
+class RemoveUnitCapOutputBillingResourceLimitsItem(TypedDict):
+    resource: (
+        Literal[
+            "end_users",
+            "end_user_groups",
+            "end_user_organizations",
+            "devices",
+            "api_keys_per_project",
+            "unfinished_database_uploads_per_project",
+            "migrations_per_database",
+            "saved_queries_per_database",
+            "index_documents",
+            "sources_per_knowledge_base",
+            "saved_questions_per_knowledge_base",
+            "corrections_per_knowledge_base",
+            "saved_questions_per_memory",
+            "feedback_per_stored_memory",
+            "groups_per_end_user",
+            "open_uploads_per_project",
+            "syncs_per_source",
+            "sign_ins_per_source",
+            "follow_ups_per_question",
+            "scorecards_per_knowledge_base",
+            "on_demand_backups_per_index",
+            "revoked_api_keys_per_project",
+            "closed_invitations_per_organization",
+            "correction_passes_per_knowledge_base",
+            "learned_changes_per_memory",
+            "versions_per_source_item",
+            "decisions_per_stored_memory",
+            "requests_per_second_per_api_key",
+            "restore_window_days",
+            "audit_log_visible_days",
+            "question_log_retention_days",
+            "memory_retention_days",
+            "idle_pause_days",
+            "idle_delete_days",
+            "changed_passages_retention_days",
+            "erasure_receipts_retention_days",
+        ]
+        | str
+    )
+    limit: float
+
+
 class RemoveUnitCapOutputBillingHeldWorkItem(TypedDict):
     knowledge_base_id: str
     project_id: str
@@ -13731,10 +18221,12 @@ class RemoveUnitCapOutputBillingHeldWorkItem(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -13742,6 +18234,7 @@ class RemoveUnitCapOutputBillingHeldWorkItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -13753,6 +18246,8 @@ class RemoveUnitCapOutputBillingHeldWorkItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -13775,14 +18270,15 @@ class RemoveUnitCapOutputBillingEntitlements(TypedDict):
     replicas: bool
     pauses_idle_resources: bool
     support: Literal["community", "email", "priority_email", "around_the_clock"] | str
-    member_limit: float | None
-    project_limit: float | None
+    member_limit: float
+    project_limit: float
 
 
 class _RemoveUnitCapOutputBillingRequired(TypedDict):
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     billing_interval: Literal["month", "year"] | str
     payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    suspended_for: Literal["late_invoice", "fee_waiver_ended", "contract_ended"] | str | None
     payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
     has_payment_method: bool
     payment_setup_starts_subscription: bool
@@ -13797,7 +18293,9 @@ class _RemoveUnitCapOutputBillingRequired(TypedDict):
     credit_usd: float
     mid_month_threshold_usd: float | None
     unit_caps: list[RemoveUnitCapOutputBillingUnitCapsItem]
+    monthly_limits: dict[str, int]
     allowances: list[RemoveUnitCapOutputBillingAllowancesItem]
+    resource_limits: list[RemoveUnitCapOutputBillingResourceLimitsItem]
     held_work: list[RemoveUnitCapOutputBillingHeldWorkItem]
     idle_resources: list[RemoveUnitCapOutputBillingIdleResourcesItem]
     entitlements: RemoveUnitCapOutputBillingEntitlements
@@ -13805,7 +18303,7 @@ class _RemoveUnitCapOutputBillingRequired(TypedDict):
 
 class RemoveUnitCapOutputBilling(_RemoveUnitCapOutputBillingRequired, total=False):
     fee_waiver: RemoveUnitCapOutputBillingFeeWaiver | None
-    sandbox_monthly_units: dict[str, int]
+    pending_tier_change: RemoveUnitCapOutputBillingPendingTierChange | None
     sandbox_overages: list[RemoveUnitCapOutputBillingSandboxOveragesItem]
 
 
@@ -13843,10 +18341,49 @@ class RenameOrganizationInput(TypedDict):
     name: str
 
 
+class RenameOrganizationOutputCustomRole(TypedDict):
+    id: str
+    name: str
+
+
+class RenameOrganizationOutputRolePermissionsDatabases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class RenameOrganizationOutputRolePermissionsIndexes(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class RenameOrganizationOutputRolePermissionsKnowledgeBases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class RenameOrganizationOutputRolePermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
+class RenameOrganizationOutputRolePermissions(TypedDict):
+    databases: RenameOrganizationOutputRolePermissionsDatabases
+    indexes: RenameOrganizationOutputRolePermissionsIndexes
+    knowledge_bases: RenameOrganizationOutputRolePermissionsKnowledgeBases
+    memory: RenameOrganizationOutputRolePermissionsMemory
+    project_ids: list[str] | None
+    manage_members: bool
+    manage_api_keys: bool
+    view_billing: bool
+    change_billing: bool
+    read_audit_log: bool
+
+
 class RenameOrganizationOutput(TypedDict):
     id: str
     name: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer", "custom"] | str | None
+    custom_role: RenameOrganizationOutputCustomRole | None
+    role_permissions: RenameOrganizationOutputRolePermissions | None
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     required_pricing_tier: Literal["pro", "team", "enterprise"] | str | None
     created_at: str
@@ -13860,6 +18397,38 @@ class RequestPasswordResetInput(TypedDict):
 class RequestPasswordResetOutput(TypedDict):
     requested: Literal[True]
     next_step: Literal["check_email"]
+
+
+class RequireSignOnInput(TypedDict):
+    organization_id: str
+
+
+class RequireSignOnOutputServiceProvider(TypedDict):
+    entity_id: str
+    assertion_consumer_service_url: str
+
+
+class RequireSignOnOutputConnectionCertificatesItem(TypedDict):
+    sha256_fingerprint: str
+    expires_at: str
+
+
+class RequireSignOnOutputConnection(TypedDict):
+    entry_point: str
+    issuer: str
+    certificates: list[RequireSignOnOutputConnectionCertificatesItem]
+    default_role: Literal["member", "viewer", "custom"] | str
+    default_custom_role_id: str | None
+    connected_at: str
+    tested_at: str | None
+    required_at: str | None
+
+
+class RequireSignOnOutput(TypedDict):
+    organization_id: str
+    available: bool
+    service_provider: RequireSignOnOutputServiceProvider
+    connection: RequireSignOnOutputConnection | None
 
 
 class _ResetPasswordInputRequired(TypedDict):
@@ -13903,6 +18472,7 @@ class RestoreDatabaseOutputSize(TypedDict):
 class RestoreDatabaseOutputCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -13934,6 +18504,36 @@ class _RestoreDatabaseOutputRequired(TypedDict):
 
 class RestoreDatabaseOutput(_RestoreDatabaseOutputRequired, total=False):
     idle_pause: RestoreDatabaseOutputIdlePause | None
+
+
+class _RestoreDatabaseToMomentInputRequired(TypedDict):
+    project_id: str
+    database_id: str
+    moment: str
+
+
+class RestoreDatabaseToMomentInput(_RestoreDatabaseToMomentInputRequired, total=False):
+    name: str
+
+
+class RestoreDatabaseToMomentOutputError(TypedDict):
+    code: str
+    message: str | None
+
+
+class RestoreDatabaseToMomentOutput(TypedDict):
+    database_id: str
+    source_database_id: str
+    moment: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["starting", "full_copy", "changes", "finishing"] | str
+    pieces_fetched: float
+    bytes_fetched: float
+    changes_applied: float
+    changes_total: float
+    error: RestoreDatabaseToMomentOutputError | None
+    started_at: str
+    finished_at: str | None
 
 
 class RestoreFileInput(TypedDict):
@@ -14026,6 +18626,30 @@ class RestoreIndexOutput(_RestoreIndexOutputRequired, total=False):
     idle_pause: RestoreIndexOutputIdlePause | None
 
 
+class RestoreIndexFromBackupInput(TypedDict):
+    project_id: str
+    index_id: str
+    backup_id: str
+
+
+class RestoreIndexFromBackupOutputError(TypedDict):
+    code: str
+    message: str | None
+
+
+class RestoreIndexFromBackupOutput(TypedDict):
+    index_id: str
+    backup_id: str
+    state: Literal["running", "done", "failed"] | str
+    phase: Literal["restoring", "checking", "switching"] | str
+    steps_done: float
+    steps_total: float
+    record_count: float | None
+    error: RestoreIndexFromBackupOutputError | None
+    started_at: str
+    finished_at: str | None
+
+
 class RestoreIndexSnapshotInput(TypedDict):
     project_id: str
     index_id: str
@@ -14099,10 +18723,12 @@ class RestoreKnowledgeBaseOutputBillingHold(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -14110,6 +18736,7 @@ class RestoreKnowledgeBaseOutputBillingHold(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -14121,6 +18748,8 @@ class RestoreKnowledgeBaseOutputBillingHold(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -14146,7 +18775,7 @@ class _RestoreKnowledgeBaseOutputRequired(TypedDict):
     name: str
     language: str
     chunk_tokens: float
-    question_log_retention_days: float | None
+    question_log_retention_days: float
     created_at: str
     created_by: RestoreKnowledgeBaseOutputCreatedBy
     deleted_at: str | None
@@ -14212,18 +18841,37 @@ class RestoreMemoryOutputSettings(TypedDict):
     recall_fade_days: float
     knowledge_base_choice: Literal["every", "listed"] | str
     checked_knowledge_base_ids: list[str] | None
+    what_to_remember: str | None
     subjects: list[RestoreMemoryOutputSettingsSubjectsItem]
     sources_for_likely: float
     agent_permissions: RestoreMemoryOutputSettingsAgentPermissions
-    dropped_list_days: float | None
-    replaced_retention_days: float | None
-    message_retention_days: float | None
-    personal_retention_days: float | None
-    recall_log_retention_days: float | None
+    dropped_list_days: float
+    replaced_retention_days: float
+    message_retention_days: float
+    personal_retention_days: float
+    recall_log_retention_days: float
     ready_set_size: float
     recall_depth: float
+    save_after_quiet_seconds: float
+    save_after_waiting_messages: float
     cue_weights: RestoreMemoryOutputSettingsCueWeights
     recall_checked_memories: float
+
+
+class RestoreMemoryOutputSaveLimitsSaveAfterQuietSeconds(TypedDict):
+    minimum: float
+    maximum: float
+
+
+class RestoreMemoryOutputSaveLimitsSaveAfterWaitingMessages(TypedDict):
+    minimum: float
+    maximum: float
+
+
+class RestoreMemoryOutputSaveLimits(TypedDict):
+    save_after_quiet_seconds: RestoreMemoryOutputSaveLimitsSaveAfterQuietSeconds
+    save_after_waiting_messages: RestoreMemoryOutputSaveLimitsSaveAfterWaitingMessages
+    people_saved_after_every_message: float | None
 
 
 class RestoreMemoryOutputCheckedKnowledgeBasesLeftOutItem(TypedDict):
@@ -14250,10 +18898,12 @@ class RestoreMemoryOutputBillingHold(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -14261,6 +18911,7 @@ class RestoreMemoryOutputBillingHold(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -14272,6 +18923,8 @@ class RestoreMemoryOutputBillingHold(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -14290,6 +18943,7 @@ class _RestoreMemoryOutputRequired(TypedDict):
     project_id: str
     language: str
     settings: RestoreMemoryOutputSettings
+    save_limits: RestoreMemoryOutputSaveLimits
     checked_knowledge_bases: RestoreMemoryOutputCheckedKnowledgeBases
     created_at: str
     created_by: RestoreMemoryOutputCreatedBy
@@ -14307,12 +18961,18 @@ class RestoreProjectInput(TypedDict):
     project_id: str
 
 
+class RestoreProjectOutputCustomRole(TypedDict):
+    id: str
+    name: str
+
+
 class RestoreProjectOutput(TypedDict):
     organization_id: str
     id: str
     name: str
     region: str
-    role: Literal["owner", "member"] | str | None
+    role: Literal["owner", "member", "viewer", "custom"] | str | None
+    custom_role: RestoreProjectOutputCustomRole | None
     created_at: str
     deleted_at: str | None
     purge_after: str | None
@@ -14340,10 +19000,22 @@ class ResumeIdleResourceOutputBillingSelfServePrices(TypedDict):
     team: ResumeIdleResourceOutputBillingSelfServePricesTeam
 
 
-class ResumeIdleResourceOutputBillingFeeWaiver(TypedDict):
+class _ResumeIdleResourceOutputBillingFeeWaiverRequired(TypedDict):
     months: float
     starts_at: str
     ends_at: str
+
+
+class ResumeIdleResourceOutputBillingFeeWaiver(
+    _ResumeIdleResourceOutputBillingFeeWaiverRequired, total=False
+):
+    free_use_usd: float
+
+
+class ResumeIdleResourceOutputBillingPendingTierChange(TypedDict):
+    pricing_tier: Literal["pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    requested_at: str
 
 
 class ResumeIdleResourceOutputBillingUnitCapsItem(TypedDict):
@@ -14353,6 +19025,7 @@ class ResumeIdleResourceOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -14360,6 +19033,7 @@ class ResumeIdleResourceOutputBillingUnitCapsItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -14371,6 +19045,8 @@ class ResumeIdleResourceOutputBillingUnitCapsItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -14403,6 +19079,51 @@ class ResumeIdleResourceOutputBillingAllowancesItem(TypedDict):
     used: float
 
 
+class ResumeIdleResourceOutputBillingResourceLimitsItem(TypedDict):
+    resource: (
+        Literal[
+            "end_users",
+            "end_user_groups",
+            "end_user_organizations",
+            "devices",
+            "api_keys_per_project",
+            "unfinished_database_uploads_per_project",
+            "migrations_per_database",
+            "saved_queries_per_database",
+            "index_documents",
+            "sources_per_knowledge_base",
+            "saved_questions_per_knowledge_base",
+            "corrections_per_knowledge_base",
+            "saved_questions_per_memory",
+            "feedback_per_stored_memory",
+            "groups_per_end_user",
+            "open_uploads_per_project",
+            "syncs_per_source",
+            "sign_ins_per_source",
+            "follow_ups_per_question",
+            "scorecards_per_knowledge_base",
+            "on_demand_backups_per_index",
+            "revoked_api_keys_per_project",
+            "closed_invitations_per_organization",
+            "correction_passes_per_knowledge_base",
+            "learned_changes_per_memory",
+            "versions_per_source_item",
+            "decisions_per_stored_memory",
+            "requests_per_second_per_api_key",
+            "restore_window_days",
+            "audit_log_visible_days",
+            "question_log_retention_days",
+            "memory_retention_days",
+            "idle_pause_days",
+            "idle_delete_days",
+            "changed_passages_retention_days",
+            "erasure_receipts_retention_days",
+        ]
+        | str
+    )
+    limit: float
+
+
 class ResumeIdleResourceOutputBillingHeldWorkItem(TypedDict):
     knowledge_base_id: str
     project_id: str
@@ -14413,10 +19134,12 @@ class ResumeIdleResourceOutputBillingHeldWorkItem(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -14424,6 +19147,7 @@ class ResumeIdleResourceOutputBillingHeldWorkItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -14435,6 +19159,8 @@ class ResumeIdleResourceOutputBillingHeldWorkItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -14457,14 +19183,15 @@ class ResumeIdleResourceOutputBillingEntitlements(TypedDict):
     replicas: bool
     pauses_idle_resources: bool
     support: Literal["community", "email", "priority_email", "around_the_clock"] | str
-    member_limit: float | None
-    project_limit: float | None
+    member_limit: float
+    project_limit: float
 
 
 class _ResumeIdleResourceOutputBillingRequired(TypedDict):
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     billing_interval: Literal["month", "year"] | str
     payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    suspended_for: Literal["late_invoice", "fee_waiver_ended", "contract_ended"] | str | None
     payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
     has_payment_method: bool
     payment_setup_starts_subscription: bool
@@ -14479,7 +19206,9 @@ class _ResumeIdleResourceOutputBillingRequired(TypedDict):
     credit_usd: float
     mid_month_threshold_usd: float | None
     unit_caps: list[ResumeIdleResourceOutputBillingUnitCapsItem]
+    monthly_limits: dict[str, int]
     allowances: list[ResumeIdleResourceOutputBillingAllowancesItem]
+    resource_limits: list[ResumeIdleResourceOutputBillingResourceLimitsItem]
     held_work: list[ResumeIdleResourceOutputBillingHeldWorkItem]
     idle_resources: list[ResumeIdleResourceOutputBillingIdleResourcesItem]
     entitlements: ResumeIdleResourceOutputBillingEntitlements
@@ -14487,7 +19216,7 @@ class _ResumeIdleResourceOutputBillingRequired(TypedDict):
 
 class ResumeIdleResourceOutputBilling(_ResumeIdleResourceOutputBillingRequired, total=False):
     fee_waiver: ResumeIdleResourceOutputBillingFeeWaiver | None
-    sandbox_monthly_units: dict[str, int]
+    pending_tier_change: ResumeIdleResourceOutputBillingPendingTierChange | None
     sandbox_overages: list[ResumeIdleResourceOutputBillingSandboxOveragesItem]
 
 
@@ -14524,13 +19253,13 @@ class RevokeApiKeyOutputPermissionsKnowledgeBases(TypedDict):
     resource_ids: list[str] | None
 
 
+class RevokeApiKeyOutputPermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
 class RevokeApiKeyOutputPermissionsDevices(TypedDict):
     list: bool
     revoke: bool
-
-
-class RevokeApiKeyOutputPermissionsMemory(TypedDict):
-    level: Literal["none", "read", "write"] | str
 
 
 class _RevokeApiKeyOutputPermissionsRequired(TypedDict):
@@ -14591,12 +19320,19 @@ class RevokeInvitationInput(TypedDict):
     invitation_id: str
 
 
+class RevokeInvitationOutputCustomRole(TypedDict):
+    id: str
+    name: str
+
+
 class RevokeInvitationOutput(TypedDict):
     id: str
     organization_id: str
     organization_name: str
     email: str
-    role: Literal["owner", "member"] | str
+    role: Literal["owner", "member", "viewer", "custom"] | str
+    custom_role: RevokeInvitationOutputCustomRole | None
+    project_ids: list[str] | None
     created_at: str
     expires_at: str
     accepted_at: str | None
@@ -14675,15 +19411,49 @@ class RunDatabaseSqlOutputNeedsConfirmation(TypedDict):
     expires_at: str
 
 
+class RunDatabaseSqlOutputAppliedResultsItemColumnsItem(TypedDict):
+    name: str
+    declared_type: str | None
+
+
+class RunDatabaseSqlOutputAppliedResultsItemRowsItemItem(TypedDict):
+    type: Literal["integer", "real", "text", "blob"] | str
+    text: str
+    size: float
+    truncated: bool
+
+
+class RunDatabaseSqlOutputAppliedResultsItem(TypedDict):
+    columns: list[RunDatabaseSqlOutputAppliedResultsItemColumnsItem]
+    rows: list[list[float | str | RunDatabaseSqlOutputAppliedResultsItemRowsItemItem | None]]
+    truncated: bool
+    changes: float
+    writes: bool
+
+
 class RunDatabaseSqlOutputApplied(TypedDict):
     outcome: Literal["applied"]
     changes: float
     statement_count: float
+    results: list[RunDatabaseSqlOutputAppliedResultsItem]
+    elapsed_ms: float
 
 
 RunDatabaseSqlOutput: TypeAlias = (
     RunDatabaseSqlOutputRows | RunDatabaseSqlOutputNeedsConfirmation | RunDatabaseSqlOutputApplied
 )
+
+
+class SaveConversationInput(TypedDict):
+    project_id: str
+    memory_id: str
+    source_id: str
+    conversation_id: str
+
+
+class SaveConversationOutput(TypedDict):
+    received: Literal[True]
+    waiting_messages: float
 
 
 class SaveIndexRecordInput(TypedDict):
@@ -14794,11 +19564,17 @@ class SaveQuestionOutputPassageCitationDocument(TypedDict):
     page_sizes: list[SaveQuestionOutputPassageCitationDocumentPageSizesItem]
 
 
-class SaveQuestionOutputPassageCitationSpreadsheet(TypedDict):
+class _SaveQuestionOutputPassageCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class SaveQuestionOutputPassageCitationSpreadsheet(
+    _SaveQuestionOutputPassageCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class SaveQuestionOutputPassageCitationSlides(TypedDict):
@@ -15022,10 +19798,58 @@ class SearchKnowledgeBaseInput(_SearchKnowledgeBaseInputRequired, total=False):
     metadata: Mapping[str, str | Sequence[str]]
     end_user_id: str
     call_id: str
+    with_messages: bool
+    rerank_messages: bool
+    trial: bool
     with_memories: bool
+    minimum_importance: int | str
     end_user_organization_id: str
     group_id: str
     agent_id: str
+
+
+class SearchKnowledgeBaseOutputMessagesItemBefore(TypedDict):
+    source_id: str
+    external_id: str
+    conversation_id: str
+    version: float
+    turn: float
+    author: str
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str | None
+    text: str
+    whole: bool
+    sent_at: str
+    pending: bool
+
+
+class SearchKnowledgeBaseOutputMessagesItemAfter(TypedDict):
+    source_id: str
+    external_id: str
+    conversation_id: str
+    version: float
+    turn: float
+    author: str
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str | None
+    text: str
+    whole: bool
+    sent_at: str
+    pending: bool
+
+
+class SearchKnowledgeBaseOutputMessagesItem(TypedDict):
+    source_id: str
+    external_id: str
+    conversation_id: str
+    version: float
+    turn: float
+    author: str
+    author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str | None
+    text: str
+    whole: bool
+    sent_at: str
+    pending: bool
+    before: SearchKnowledgeBaseOutputMessagesItemBefore | None
+    after: SearchKnowledgeBaseOutputMessagesItemAfter | None
 
 
 class SearchKnowledgeBaseOutputPassagesItemCitationDocumentAreasItem(TypedDict):
@@ -15049,11 +19873,17 @@ class SearchKnowledgeBaseOutputPassagesItemCitationDocument(TypedDict):
     page_sizes: list[SearchKnowledgeBaseOutputPassagesItemCitationDocumentPageSizesItem]
 
 
-class SearchKnowledgeBaseOutputPassagesItemCitationSpreadsheet(TypedDict):
+class _SearchKnowledgeBaseOutputPassagesItemCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class SearchKnowledgeBaseOutputPassagesItemCitationSpreadsheet(
+    _SearchKnowledgeBaseOutputPassagesItemCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class SearchKnowledgeBaseOutputPassagesItemCitationSlides(TypedDict):
@@ -15116,11 +19946,17 @@ class SearchKnowledgeBaseOutputPassagesItemMatchCitationDocument(TypedDict):
     page_sizes: list[SearchKnowledgeBaseOutputPassagesItemMatchCitationDocumentPageSizesItem]
 
 
-class SearchKnowledgeBaseOutputPassagesItemMatchCitationSpreadsheet(TypedDict):
+class _SearchKnowledgeBaseOutputPassagesItemMatchCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class SearchKnowledgeBaseOutputPassagesItemMatchCitationSpreadsheet(
+    _SearchKnowledgeBaseOutputPassagesItemMatchCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class SearchKnowledgeBaseOutputPassagesItemMatchCitationSlides(TypedDict):
@@ -15167,6 +20003,11 @@ class SearchKnowledgeBaseOutputPassagesItemMatchRange(TypedDict):
     end: float
 
 
+class SearchKnowledgeBaseOutputPassagesItemMatchRangesItem(TypedDict):
+    start: float
+    end: float
+
+
 class SearchKnowledgeBaseOutputPassagesItemMatchTermsItem(TypedDict):
     start: float
     end: float
@@ -15182,6 +20023,7 @@ class SearchKnowledgeBaseOutputPassagesItemMatch(TypedDict):
         | SearchKnowledgeBaseOutputPassagesItemMatchCitationRecording
     )
     range: SearchKnowledgeBaseOutputPassagesItemMatchRange
+    ranges: list[SearchKnowledgeBaseOutputPassagesItemMatchRangesItem]
     terms: list[SearchKnowledgeBaseOutputPassagesItemMatchTermsItem]
 
 
@@ -15256,6 +20098,14 @@ class SearchKnowledgeBaseOutputMemoriesItemReplacedBy(TypedDict):
     held_until: str | None
 
 
+class SearchKnowledgeBaseOutputMemoriesItemPendingMessagesItem(TypedDict):
+    source_id: str
+    external_id: str
+    author: str
+    sent_at: str
+    text: str
+
+
 class SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemMemorySourcesItem(TypedDict):
     source_id: str
     external_id: str
@@ -15295,13 +20145,14 @@ class SearchKnowledgeBaseOutputMemoriesItemConflictsWithItemWaitingMessage(Typed
     author_kind: Literal["staff", "agent", "end_user", "outsider", "records", "code"] | str
 
 
-class SearchKnowledgeBaseOutputMemoriesItem(TypedDict):
+class _SearchKnowledgeBaseOutputMemoriesItemRequired(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     subject: str
     subject_owner_id: str | None
     text: str
@@ -15351,12 +20202,39 @@ class SearchKnowledgeBaseOutputMemoriesItem(TypedDict):
     sorting_probability: float | None
 
 
-class SearchKnowledgeBaseOutput(TypedDict):
+class SearchKnowledgeBaseOutputMemoriesItem(
+    _SearchKnowledgeBaseOutputMemoriesItemRequired, total=False
+):
+    pending_messages: list[SearchKnowledgeBaseOutputMemoriesItemPendingMessagesItem]
+
+
+class _SearchKnowledgeBaseOutputRequired(TypedDict):
     question_id: str
     duration_ms: float
     passages: list[SearchKnowledgeBaseOutputPassagesItem]
     memories: list[SearchKnowledgeBaseOutputMemoriesItem]
     recall_id: str | None
+
+
+class SearchKnowledgeBaseOutput(_SearchKnowledgeBaseOutputRequired, total=False):
+    messages: list[SearchKnowledgeBaseOutputMessagesItem]
+    messages_reranked: bool
+
+
+class SearchSourcePeopleInput(TypedDict):
+    project_id: str
+    source_id: str
+    query: str
+
+
+class SearchSourcePeopleOutputPeopleItem(TypedDict):
+    external_id: str
+    name: str
+    email: str | None
+
+
+class SearchSourcePeopleOutput(TypedDict):
+    people: list[SearchSourcePeopleOutputPeopleItem]
 
 
 class _SendMemoryFeedbackInputRequired(TypedDict):
@@ -15385,6 +20263,50 @@ class SetAccountPhotoOutput(TypedDict):
     saved: Literal[True]
 
 
+class SetAuditStreamInputDestinationHttps(TypedDict):
+    kind: Literal["https"]
+    url: str
+
+
+class _SetAuditStreamInputDestinationS3Required(TypedDict):
+    kind: Literal["s3"]
+    bucket: str
+    region: str
+    access_key_id: str
+    secret_access_key: str
+
+
+class SetAuditStreamInputDestinationS3(_SetAuditStreamInputDestinationS3Required, total=False):
+    endpoint: str
+    prefix: str
+
+
+class SetAuditStreamInput(TypedDict):
+    organization_id: str
+    destination: SetAuditStreamInputDestinationHttps | SetAuditStreamInputDestinationS3
+
+
+class SetAuditStreamOutput(TypedDict):
+    organization_id: str
+    kind: Literal["https", "s3"] | str
+    url: str | None
+    bucket: str | None
+    region: str | None
+    endpoint: str | None
+    prefix: str | None
+    access_key_id: str | None
+    state: Literal["active", "paused"] | str
+    delivered_through: str | None
+    last_delivered_at: str | None
+    failures: float
+    last_error: str | None
+    last_failed_at: str | None
+    paused_at: str | None
+    created_at: str
+    updated_at: str
+    signing_secret: str | None
+
+
 class SetBillingWebhookInput(TypedDict):
     organization_id: str
     url: str
@@ -15395,6 +20317,22 @@ class SetBillingWebhookOutput(TypedDict):
     created_at: str
     updated_at: str
     signing_secret: str
+
+
+class SetCompanyDirectoryTokenInput(TypedDict):
+    organization_id: str
+
+
+class SetCompanyDirectoryTokenOutput(TypedDict):
+    organization_id: str
+    available: bool
+    base_url: str
+    token_set: bool
+    token_created_at: str | None
+    people_count: float
+    active_people_count: float
+    group_count: float
+    token: str
 
 
 class _SetDatabaseSyncInputRequired(TypedDict):
@@ -15474,6 +20412,29 @@ class SetFileGrantOutput(TypedDict):
     granted: bool
 
 
+class _SetForwardingAddressInputRequired(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+
+
+class SetForwardingAddressInput(_SetForwardingAddressInputRequired, total=False):
+    name: str
+    stores_attachments: bool
+    senders: Sequence[str]
+
+
+class SetForwardingAddressOutput(TypedDict):
+    knowledge_base_id: str
+    name: str | None
+    address: str | None
+    domain: str
+    suggested_name: str | None
+    stores_attachments: bool
+    source_id: str | None
+    held_email_count: float
+    created_at: str | None
+
+
 class _SetIndexSyncInputRequired(TypedDict):
     project_id: str
     index_id: str
@@ -15502,17 +20463,65 @@ class SetMemoryWebhookOutput(TypedDict):
     signing_secret: str
 
 
-class SetOrganizationMemberRoleInput(TypedDict):
+class _SetOrganizationAuditSettingsInputRequired(TypedDict):
+    organization_id: str
+
+
+class SetOrganizationAuditSettingsInput(_SetOrganizationAuditSettingsInputRequired, total=False):
+    visible_days: int | str
+
+
+class SetOrganizationAuditSettingsOutput(TypedDict):
+    organization_id: str
+    available: bool
+    adjustable: bool
+    visible_days: float
+    maximum_days: float
+
+
+class SetOrganizationMemberProjectsInput(TypedDict):
     organization_id: str
     account_id: str
-    role: Literal["owner", "member"]
+    project_ids: Sequence[str] | None
+
+
+class SetOrganizationMemberProjectsOutputCustomRole(TypedDict):
+    id: str
+    name: str
+
+
+class SetOrganizationMemberProjectsOutput(TypedDict):
+    account_id: str
+    email: str
+    name: str
+    role: Literal["owner", "member", "viewer", "custom"] | str
+    custom_role: SetOrganizationMemberProjectsOutputCustomRole | None
+    project_ids: list[str] | None
+    added_at: str
+
+
+class _SetOrganizationMemberRoleInputRequired(TypedDict):
+    organization_id: str
+    account_id: str
+    role: Literal["owner", "member", "viewer", "custom"]
+
+
+class SetOrganizationMemberRoleInput(_SetOrganizationMemberRoleInputRequired, total=False):
+    custom_role_id: str | None
+
+
+class SetOrganizationMemberRoleOutputCustomRole(TypedDict):
+    id: str
+    name: str
 
 
 class SetOrganizationMemberRoleOutput(TypedDict):
     account_id: str
     email: str
     name: str
-    role: Literal["owner", "member"] | str
+    role: Literal["owner", "member", "viewer", "custom"] | str
+    custom_role: SetOrganizationMemberRoleOutputCustomRole | None
+    project_ids: list[str] | None
     added_at: str
 
 
@@ -15545,6 +20554,65 @@ class SetProjectCustomerKeyOutput(TypedDict):
     encryption_context_key: str
 
 
+class _SetSignInAppInputRequired(TypedDict):
+    project_id: str
+    platform: Literal["google", "microsoft", "slack", "notion", "zendesk"]
+    client_id: str
+    client_secret: str
+
+
+class SetSignInAppInput(_SetSignInAppInputRequired, total=False):
+    signing_secret: str
+
+
+class SetSignInAppOutput(TypedDict):
+    platform: Literal["google", "microsoft", "slack", "notion", "atlassian", "zendesk"] | str
+    provided_by: Literal["project", "himring"] | str | None
+    accepts_own_app: bool
+    client_id: str | None
+    redirect_uri: str
+    events_url: str | None
+    created_at: str | None
+    updated_at: str | None
+
+
+class _SetSignOnDefaultRoleInputRequired(TypedDict):
+    organization_id: str
+
+
+class SetSignOnDefaultRoleInput(_SetSignOnDefaultRoleInputRequired, total=False):
+    default_role: Literal["member", "viewer", "custom"]
+    default_custom_role_id: str | None
+
+
+class SetSignOnDefaultRoleOutputServiceProvider(TypedDict):
+    entity_id: str
+    assertion_consumer_service_url: str
+
+
+class SetSignOnDefaultRoleOutputConnectionCertificatesItem(TypedDict):
+    sha256_fingerprint: str
+    expires_at: str
+
+
+class SetSignOnDefaultRoleOutputConnection(TypedDict):
+    entry_point: str
+    issuer: str
+    certificates: list[SetSignOnDefaultRoleOutputConnectionCertificatesItem]
+    default_role: Literal["member", "viewer", "custom"] | str
+    default_custom_role_id: str | None
+    connected_at: str
+    tested_at: str | None
+    required_at: str | None
+
+
+class SetSignOnDefaultRoleOutput(TypedDict):
+    organization_id: str
+    available: bool
+    service_provider: SetSignOnDefaultRoleOutputServiceProvider
+    connection: SetSignOnDefaultRoleOutputConnection | None
+
+
 class _SetSourceEndUserIdentityInputRequired(TypedDict):
     project_id: str
     source_id: str
@@ -15553,13 +20621,17 @@ class _SetSourceEndUserIdentityInputRequired(TypedDict):
 
 
 class SetSourceEndUserIdentityInput(_SetSourceEndUserIdentityInputRequired, total=False):
+    external_name: str
     end_user_organization_id: str
 
 
 class SetSourceEndUserIdentityOutput(TypedDict):
     source_id: str
     external_id: str
+    external_name: str | None
     end_user_id: str
+    end_user_organization_id: str
+    matched: bool
 
 
 class SetSpendBudgetInput(TypedDict):
@@ -15582,10 +20654,22 @@ class SetSpendBudgetOutputBillingSelfServePrices(TypedDict):
     team: SetSpendBudgetOutputBillingSelfServePricesTeam
 
 
-class SetSpendBudgetOutputBillingFeeWaiver(TypedDict):
+class _SetSpendBudgetOutputBillingFeeWaiverRequired(TypedDict):
     months: float
     starts_at: str
     ends_at: str
+
+
+class SetSpendBudgetOutputBillingFeeWaiver(
+    _SetSpendBudgetOutputBillingFeeWaiverRequired, total=False
+):
+    free_use_usd: float
+
+
+class SetSpendBudgetOutputBillingPendingTierChange(TypedDict):
+    pricing_tier: Literal["pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    requested_at: str
 
 
 class SetSpendBudgetOutputBillingUnitCapsItem(TypedDict):
@@ -15595,6 +20679,7 @@ class SetSpendBudgetOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -15602,6 +20687,7 @@ class SetSpendBudgetOutputBillingUnitCapsItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -15613,6 +20699,8 @@ class SetSpendBudgetOutputBillingUnitCapsItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -15645,6 +20733,51 @@ class SetSpendBudgetOutputBillingAllowancesItem(TypedDict):
     used: float
 
 
+class SetSpendBudgetOutputBillingResourceLimitsItem(TypedDict):
+    resource: (
+        Literal[
+            "end_users",
+            "end_user_groups",
+            "end_user_organizations",
+            "devices",
+            "api_keys_per_project",
+            "unfinished_database_uploads_per_project",
+            "migrations_per_database",
+            "saved_queries_per_database",
+            "index_documents",
+            "sources_per_knowledge_base",
+            "saved_questions_per_knowledge_base",
+            "corrections_per_knowledge_base",
+            "saved_questions_per_memory",
+            "feedback_per_stored_memory",
+            "groups_per_end_user",
+            "open_uploads_per_project",
+            "syncs_per_source",
+            "sign_ins_per_source",
+            "follow_ups_per_question",
+            "scorecards_per_knowledge_base",
+            "on_demand_backups_per_index",
+            "revoked_api_keys_per_project",
+            "closed_invitations_per_organization",
+            "correction_passes_per_knowledge_base",
+            "learned_changes_per_memory",
+            "versions_per_source_item",
+            "decisions_per_stored_memory",
+            "requests_per_second_per_api_key",
+            "restore_window_days",
+            "audit_log_visible_days",
+            "question_log_retention_days",
+            "memory_retention_days",
+            "idle_pause_days",
+            "idle_delete_days",
+            "changed_passages_retention_days",
+            "erasure_receipts_retention_days",
+        ]
+        | str
+    )
+    limit: float
+
+
 class SetSpendBudgetOutputBillingHeldWorkItem(TypedDict):
     knowledge_base_id: str
     project_id: str
@@ -15655,10 +20788,12 @@ class SetSpendBudgetOutputBillingHeldWorkItem(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -15666,6 +20801,7 @@ class SetSpendBudgetOutputBillingHeldWorkItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -15677,6 +20813,8 @@ class SetSpendBudgetOutputBillingHeldWorkItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -15699,14 +20837,15 @@ class SetSpendBudgetOutputBillingEntitlements(TypedDict):
     replicas: bool
     pauses_idle_resources: bool
     support: Literal["community", "email", "priority_email", "around_the_clock"] | str
-    member_limit: float | None
-    project_limit: float | None
+    member_limit: float
+    project_limit: float
 
 
 class _SetSpendBudgetOutputBillingRequired(TypedDict):
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     billing_interval: Literal["month", "year"] | str
     payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    suspended_for: Literal["late_invoice", "fee_waiver_ended", "contract_ended"] | str | None
     payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
     has_payment_method: bool
     payment_setup_starts_subscription: bool
@@ -15721,7 +20860,9 @@ class _SetSpendBudgetOutputBillingRequired(TypedDict):
     credit_usd: float
     mid_month_threshold_usd: float | None
     unit_caps: list[SetSpendBudgetOutputBillingUnitCapsItem]
+    monthly_limits: dict[str, int]
     allowances: list[SetSpendBudgetOutputBillingAllowancesItem]
+    resource_limits: list[SetSpendBudgetOutputBillingResourceLimitsItem]
     held_work: list[SetSpendBudgetOutputBillingHeldWorkItem]
     idle_resources: list[SetSpendBudgetOutputBillingIdleResourcesItem]
     entitlements: SetSpendBudgetOutputBillingEntitlements
@@ -15729,7 +20870,7 @@ class _SetSpendBudgetOutputBillingRequired(TypedDict):
 
 class SetSpendBudgetOutputBilling(_SetSpendBudgetOutputBillingRequired, total=False):
     fee_waiver: SetSpendBudgetOutputBillingFeeWaiver | None
-    sandbox_monthly_units: dict[str, int]
+    pending_tier_change: SetSpendBudgetOutputBillingPendingTierChange | None
     sandbox_overages: list[SetSpendBudgetOutputBillingSandboxOveragesItem]
 
 
@@ -15744,6 +20885,7 @@ class SetUnitCapInput(TypedDict):
         "database_rows_written",
         "database_open_hours",
         "database_storage_byte_months",
+        "database_restore_history_byte_months",
         "database_internet_bytes",
         "database_change_proposals",
         "search_searches",
@@ -15751,6 +20893,7 @@ class SetUnitCapInput(TypedDict):
         "search_open_hours",
         "search_storage_byte_months",
         "search_document_micromonths",
+        "search_backup_history_byte_months",
         "knowledge_base_pages_parsed",
         "knowledge_base_recording_minutes",
         "knowledge_base_searches",
@@ -15762,6 +20905,8 @@ class SetUnitCapInput(TypedDict):
         "memory_messages_sorted",
         "memory_memories_stored",
         "memory_recalls",
+        "memory_reranked_recalls",
+        "memory_message_micromonths",
         "memory_raw_messages",
         "memory_memories_embedded",
     ]
@@ -15784,10 +20929,20 @@ class SetUnitCapOutputBillingSelfServePrices(TypedDict):
     team: SetUnitCapOutputBillingSelfServePricesTeam
 
 
-class SetUnitCapOutputBillingFeeWaiver(TypedDict):
+class _SetUnitCapOutputBillingFeeWaiverRequired(TypedDict):
     months: float
     starts_at: str
     ends_at: str
+
+
+class SetUnitCapOutputBillingFeeWaiver(_SetUnitCapOutputBillingFeeWaiverRequired, total=False):
+    free_use_usd: float
+
+
+class SetUnitCapOutputBillingPendingTierChange(TypedDict):
+    pricing_tier: Literal["pro", "team", "enterprise"] | str
+    billing_interval: Literal["month", "year"] | str
+    requested_at: str
 
 
 class SetUnitCapOutputBillingUnitCapsItem(TypedDict):
@@ -15797,6 +20952,7 @@ class SetUnitCapOutputBillingUnitCapsItem(TypedDict):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -15804,6 +20960,7 @@ class SetUnitCapOutputBillingUnitCapsItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -15815,6 +20972,8 @@ class SetUnitCapOutputBillingUnitCapsItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -15847,6 +21006,51 @@ class SetUnitCapOutputBillingAllowancesItem(TypedDict):
     used: float
 
 
+class SetUnitCapOutputBillingResourceLimitsItem(TypedDict):
+    resource: (
+        Literal[
+            "end_users",
+            "end_user_groups",
+            "end_user_organizations",
+            "devices",
+            "api_keys_per_project",
+            "unfinished_database_uploads_per_project",
+            "migrations_per_database",
+            "saved_queries_per_database",
+            "index_documents",
+            "sources_per_knowledge_base",
+            "saved_questions_per_knowledge_base",
+            "corrections_per_knowledge_base",
+            "saved_questions_per_memory",
+            "feedback_per_stored_memory",
+            "groups_per_end_user",
+            "open_uploads_per_project",
+            "syncs_per_source",
+            "sign_ins_per_source",
+            "follow_ups_per_question",
+            "scorecards_per_knowledge_base",
+            "on_demand_backups_per_index",
+            "revoked_api_keys_per_project",
+            "closed_invitations_per_organization",
+            "correction_passes_per_knowledge_base",
+            "learned_changes_per_memory",
+            "versions_per_source_item",
+            "decisions_per_stored_memory",
+            "requests_per_second_per_api_key",
+            "restore_window_days",
+            "audit_log_visible_days",
+            "question_log_retention_days",
+            "memory_retention_days",
+            "idle_pause_days",
+            "idle_delete_days",
+            "changed_passages_retention_days",
+            "erasure_receipts_retention_days",
+        ]
+        | str
+    )
+    limit: float
+
+
 class SetUnitCapOutputBillingHeldWorkItem(TypedDict):
     knowledge_base_id: str
     project_id: str
@@ -15857,10 +21061,12 @@ class SetUnitCapOutputBillingHeldWorkItem(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -15868,6 +21074,7 @@ class SetUnitCapOutputBillingHeldWorkItem(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -15879,6 +21086,8 @@ class SetUnitCapOutputBillingHeldWorkItem(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -15901,14 +21110,15 @@ class SetUnitCapOutputBillingEntitlements(TypedDict):
     replicas: bool
     pauses_idle_resources: bool
     support: Literal["community", "email", "priority_email", "around_the_clock"] | str
-    member_limit: float | None
-    project_limit: float | None
+    member_limit: float
+    project_limit: float
 
 
 class _SetUnitCapOutputBillingRequired(TypedDict):
     pricing_tier: Literal["sandbox", "pro", "team", "enterprise"] | str
     billing_interval: Literal["month", "year"] | str
     payment_state: Literal["current", "awaiting_first_payment", "charge_failed", "suspended"] | str
+    suspended_for: Literal["late_invoice", "fee_waiver_ended", "contract_ended"] | str | None
     payment_methods: list[Literal["card", "ach_debit", "bank_transfer"] | str]
     has_payment_method: bool
     payment_setup_starts_subscription: bool
@@ -15923,7 +21133,9 @@ class _SetUnitCapOutputBillingRequired(TypedDict):
     credit_usd: float
     mid_month_threshold_usd: float | None
     unit_caps: list[SetUnitCapOutputBillingUnitCapsItem]
+    monthly_limits: dict[str, int]
     allowances: list[SetUnitCapOutputBillingAllowancesItem]
+    resource_limits: list[SetUnitCapOutputBillingResourceLimitsItem]
     held_work: list[SetUnitCapOutputBillingHeldWorkItem]
     idle_resources: list[SetUnitCapOutputBillingIdleResourcesItem]
     entitlements: SetUnitCapOutputBillingEntitlements
@@ -15931,7 +21143,7 @@ class _SetUnitCapOutputBillingRequired(TypedDict):
 
 class SetUnitCapOutputBilling(_SetUnitCapOutputBillingRequired, total=False):
     fee_waiver: SetUnitCapOutputBillingFeeWaiver | None
-    sandbox_monthly_units: dict[str, int]
+    pending_tier_change: SetUnitCapOutputBillingPendingTierChange | None
     sandbox_overages: list[SetUnitCapOutputBillingSandboxOveragesItem]
 
 
@@ -16000,11 +21212,17 @@ class SettleFlaggedQuestionOutputReturnedPassagesItemCitationDocument(TypedDict)
     page_sizes: list[SettleFlaggedQuestionOutputReturnedPassagesItemCitationDocumentPageSizesItem]
 
 
-class SettleFlaggedQuestionOutputReturnedPassagesItemCitationSpreadsheet(TypedDict):
+class _SettleFlaggedQuestionOutputReturnedPassagesItemCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class SettleFlaggedQuestionOutputReturnedPassagesItemCitationSpreadsheet(
+    _SettleFlaggedQuestionOutputReturnedPassagesItemCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class SettleFlaggedQuestionOutputReturnedPassagesItemCitationSlides(TypedDict):
@@ -16090,11 +21308,17 @@ class SettleFlaggedQuestionOutputCandidatesItemCitationDocument(TypedDict):
     page_sizes: list[SettleFlaggedQuestionOutputCandidatesItemCitationDocumentPageSizesItem]
 
 
-class SettleFlaggedQuestionOutputCandidatesItemCitationSpreadsheet(TypedDict):
+class _SettleFlaggedQuestionOutputCandidatesItemCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class SettleFlaggedQuestionOutputCandidatesItemCitationSpreadsheet(
+    _SettleFlaggedQuestionOutputCandidatesItemCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class SettleFlaggedQuestionOutputCandidatesItemCitationSlides(TypedDict):
@@ -16229,9 +21453,10 @@ class SettleMemoryOutput(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     owner_text: str | None
@@ -16302,9 +21527,10 @@ class SettleMemoryReviewOutputMemory(TypedDict):
     id: str
     memory_id: str
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     owner_text: str | None
@@ -16354,6 +21580,80 @@ class SettleMemoryReviewOutput(TypedDict):
     memory: SettleMemoryReviewOutputMemory
 
 
+class SignDatabaseUploadPartsInputPartsItem(TypedDict):
+    part_number: int
+    sha256: str
+
+
+class SignDatabaseUploadPartsInput(TypedDict):
+    project_id: str
+    upload_id: str
+    parts: Sequence[SignDatabaseUploadPartsInputPartsItem]
+
+
+class SignDatabaseUploadPartsOutputPartsItem(TypedDict):
+    part_number: float
+    size_bytes: float
+    method: Literal["PUT"]
+    url: str
+    headers: dict[str, str]
+    expires_at: str
+
+
+class SignDatabaseUploadPartsOutput(TypedDict):
+    parts: list[SignDatabaseUploadPartsOutputPartsItem]
+
+
+class SignEmailConnectExportPartsInputPartsItem(TypedDict):
+    part_number: int
+    sha256: str
+
+
+class SignEmailConnectExportPartsInput(TypedDict):
+    token: str
+    export_id: str
+    parts: Sequence[SignEmailConnectExportPartsInputPartsItem]
+
+
+class SignEmailConnectExportPartsOutputPartsItem(TypedDict):
+    part_number: float
+    size_bytes: float
+    method: Literal["PUT"]
+    url: str
+    headers: dict[str, str]
+    expires_at: str
+
+
+class SignEmailConnectExportPartsOutput(TypedDict):
+    parts: list[SignEmailConnectExportPartsOutputPartsItem]
+
+
+class SignEmailExportPartsInputPartsItem(TypedDict):
+    part_number: int
+    sha256: str
+
+
+class SignEmailExportPartsInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    source_id: str
+    export_id: str
+    parts: Sequence[SignEmailExportPartsInputPartsItem]
+
+
+class SignEmailExportPartsOutputPartsItem(TypedDict):
+    part_number: float
+    size_bytes: float
+    method: Literal["PUT"]
+    url: str
+    headers: dict[str, str]
+    expires_at: str
+
+
+class SignEmailExportPartsOutput(TypedDict):
+    parts: list[SignEmailExportPartsOutputPartsItem]
+
+
 class _SignInInputRequired(TypedDict):
     email: str
     password: str
@@ -16366,16 +21666,46 @@ class SignInInput(_SignInInputRequired, total=False):
 class SignInOutputSecondFactorRequired(TypedDict):
     state: Literal["second_factor_required"]
     challenge_token: str
+    challenge_expires_at: str
     known_device_token: str
+    known_device_expires_at: str
 
 
 class SignInOutputSecondFactorSetupRequired(TypedDict):
     state: Literal["second_factor_setup_required"]
     session_token: str
+    challenge_expires_at: str
     known_device_token: str
+    known_device_expires_at: str
 
 
 SignInOutput: TypeAlias = SignInOutputSecondFactorRequired | SignInOutputSecondFactorSetupRequired
+
+
+class SignMemoryEmailExportPartsInputPartsItem(TypedDict):
+    part_number: int
+    sha256: str
+
+
+class SignMemoryEmailExportPartsInput(TypedDict):
+    project_id: str
+    memory_id: str
+    source_id: str
+    export_id: str
+    parts: Sequence[SignMemoryEmailExportPartsInputPartsItem]
+
+
+class SignMemoryEmailExportPartsOutputPartsItem(TypedDict):
+    part_number: float
+    size_bytes: float
+    method: Literal["PUT"]
+    url: str
+    headers: dict[str, str]
+    expires_at: str
+
+
+class SignMemoryEmailExportPartsOutput(TypedDict):
+    parts: list[SignMemoryEmailExportPartsOutputPartsItem]
 
 
 class SignOutInput(TypedDict):
@@ -16405,9 +21735,13 @@ class SignUpInput(_SignUpInputRequired, total=False):
     organization_invitation: str
 
 
-class SignUpOutput(TypedDict):
+class _SignUpOutputRequired(TypedDict):
     email: str
     next_step: Literal["sign_in"]
+
+
+class SignUpOutput(_SignUpOutputRequired, total=False):
+    invitation_verified: bool
 
 
 class SignUploadPartsInputPartsItem(TypedDict):
@@ -16460,9 +21794,10 @@ class SortMessageOutputMemoriesItemPlan(TypedDict):
 
 class SortMessageOutputMemoriesItem(TypedDict):
     type: Literal["event", "fact", "plan", "procedure"] | str
-    scope: Literal["end_user", "group", "end_user_organization", "company"] | str
-    owner_id: str | None
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
     personal: bool
+    importance: float
     trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
     text: str
     subject: str
@@ -16488,8 +21823,126 @@ class SortMessageOutputMemoriesItem(TypedDict):
     agrees_with: list[str]
 
 
+class SortMessageOutputMoreMemoriesItemPlan(TypedDict):
+    due_at: str | None
+    state: Literal["open", "done", "cancelled", "overdue"] | str
+
+
+class SortMessageOutputMoreMemoriesItem(TypedDict):
+    type: Literal["event", "fact", "plan", "procedure"] | str
+    scope: Literal["end_user", "group", "end_user_organization"] | str
+    owner_id: str
+    personal: bool
+    importance: float
+    trust_level: Literal["confirmed", "likely", "disputed", "not_kept"] | str
+    text: str
+    subject: str
+    values: dict[str, str | float | bool | None]
+    plan: SortMessageOutputMoreMemoriesItemPlan | None
+    sensitive: bool
+    instruction_like: bool
+    sorted_by: Literal["rules", "model", "as_given"] | str
+    review_reason: (
+        Literal[
+            "instruction_like",
+            "sensitive",
+            "disputed",
+            "hard_case",
+            "recheck_unsure",
+            "contradicts_file",
+        ]
+        | str
+        | None
+    )
+    duplicate_of: str | None
+    conflicts_with: list[str]
+    agrees_with: list[str]
+
+
+class SortMessageOutputWrittenFactsItem(TypedDict):
+    turn: float
+    text: str
+    subject: str
+    importance: float
+    outcome: (
+        Literal[
+            "kept",
+            "repeated",
+            "replaced_earlier",
+            "already_replaced",
+            "disputed",
+            "left_out",
+            "unsupported",
+            "held_secret",
+        ]
+        | str
+    )
+
+
 class SortMessageOutput(TypedDict):
     memories: list[SortMessageOutputMemoriesItem]
+    more_memories: list[SortMessageOutputMoreMemoriesItem]
+    written_facts: list[SortMessageOutputWrittenFactsItem]
+
+
+class StartCompanySignInInput(TypedDict):
+    email: str
+
+
+class StartCompanySignInOutput(TypedDict):
+    redirect_url: str
+    sign_in_token: str
+    expires_at: str
+
+
+class StartConnectLinkSignInInput(TypedDict):
+    token: str
+
+
+class StartConnectLinkSignInOutput(TypedDict):
+    sign_in_url: str
+    expires_at: str
+    state: str
+
+
+class StartDeviceAuthorizationInput(TypedDict):
+    client_id: Literal["himring_cli", "himring_mcp_server"]
+
+
+class StartDeviceAuthorizationOutput(TypedDict):
+    device_code: str
+    user_code: str
+    verification_uri: str
+    verification_uri_complete: str
+    expires_in: float
+    interval: float
+
+
+class _StartEmailConnectSignInInputRequired(TypedDict):
+    token: str
+    platform: Literal["google", "microsoft"]
+
+
+class StartEmailConnectSignInInput(_StartEmailConnectSignInInputRequired, total=False):
+    email: str
+
+
+class StartEmailConnectSignInOutput(TypedDict):
+    sign_in_url: str
+    expires_at: str
+    state: str
+
+
+class StartFilePickInput(TypedDict):
+    project_id: str
+    knowledge_base_id: str
+    source_id: str
+
+
+class StartFilePickOutput(TypedDict):
+    client_id: str
+    developer_key: str
+    app_id: str
 
 
 class StartMemorySourceSignInInput(TypedDict):
@@ -16527,6 +21980,38 @@ class StartSourceSignInOutput(TypedDict):
     expires_at: str
 
 
+class StopRequiringSignOnInput(TypedDict):
+    organization_id: str
+
+
+class StopRequiringSignOnOutputServiceProvider(TypedDict):
+    entity_id: str
+    assertion_consumer_service_url: str
+
+
+class StopRequiringSignOnOutputConnectionCertificatesItem(TypedDict):
+    sha256_fingerprint: str
+    expires_at: str
+
+
+class StopRequiringSignOnOutputConnection(TypedDict):
+    entry_point: str
+    issuer: str
+    certificates: list[StopRequiringSignOnOutputConnectionCertificatesItem]
+    default_role: Literal["member", "viewer", "custom"] | str
+    default_custom_role_id: str | None
+    connected_at: str
+    tested_at: str | None
+    required_at: str | None
+
+
+class StopRequiringSignOnOutput(TypedDict):
+    organization_id: str
+    available: bool
+    service_provider: StopRequiringSignOnOutputServiceProvider
+    connection: StopRequiringSignOnOutputConnection | None
+
+
 class _SuggestIndexTermsInputRequired(TypedDict):
     project_id: str
     index_id: str
@@ -16558,10 +22043,41 @@ class SyncMemorySourceOutputSignIn(TypedDict):
     account: str | None
 
 
+_SyncMemorySourceOutputForwardingConfirmationRequired = TypedDict(
+    "_SyncMemorySourceOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _SyncMemorySourceOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class SyncMemorySourceOutputForwardingConfirmation(
+    _SyncMemorySourceOutputForwardingConfirmationRequired,
+    _SyncMemorySourceOutputForwardingConfirmationOptional,
+):
+    pass
+
+
+class SyncMemorySourceOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: SyncMemorySourceOutputForwardingConfirmation | None
+
+
 class SyncMemorySourceOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
+
+
+class SyncMemorySourceOutputFirstImport(TypedDict):
+    state: Literal["waiting", "listing", "downloading", "finished"] | str
+    documents_found: float
+    documents_done: float
+    finished_at: str | None
 
 
 class SyncMemorySourceOutputLastError(TypedDict):
@@ -16570,7 +22086,7 @@ class SyncMemorySourceOutputLastError(TypedDict):
     at: str
 
 
-class SyncMemorySourceOutput(TypedDict):
+class _SyncMemorySourceOutputRequired(TypedDict):
     id: str
     project_id: str
     knowledge_base_id: str | None
@@ -16589,22 +22105,36 @@ class SyncMemorySourceOutput(TypedDict):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
+            "email",
         ]
         | str
     )
     sorting: Literal["full", "rules_only", "as_given"] | str | None
-    status: Literal["active", "failing", "deleting"] | str
+    status: Literal["active", "rate_limited", "failing", "deleting"] | str
+    rate_limited_until: str | None
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
     sign_in: SyncMemorySourceOutputSignIn | None
+    forwarding: SyncMemorySourceOutputForwarding | None
     created_at: str
     created_by: SyncMemorySourceOutputCreatedBy
     last_synced_at: str | None
     next_sync_at: str | None
+    first_import: SyncMemorySourceOutputFirstImport | None
     last_error: SyncMemorySourceOutputLastError | None
+
+
+class SyncMemorySourceOutput(_SyncMemorySourceOutputRequired, total=False):
+    search_conversations: bool
+    knowledge_base_ids: list[str] | None
 
 
 class SyncSourceInput(TypedDict):
@@ -16618,10 +22148,40 @@ class SyncSourceOutputSignIn(TypedDict):
     account: str | None
 
 
+_SyncSourceOutputForwardingConfirmationRequired = TypedDict(
+    "_SyncSourceOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _SyncSourceOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class SyncSourceOutputForwardingConfirmation(
+    _SyncSourceOutputForwardingConfirmationRequired, _SyncSourceOutputForwardingConfirmationOptional
+):
+    pass
+
+
+class SyncSourceOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: SyncSourceOutputForwardingConfirmation | None
+
+
 class SyncSourceOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
+
+
+class SyncSourceOutputFirstImport(TypedDict):
+    state: Literal["waiting", "listing", "downloading", "finished"] | str
+    documents_found: float
+    documents_done: float
+    finished_at: str | None
 
 
 class SyncSourceOutputLastError(TypedDict):
@@ -16630,7 +22190,7 @@ class SyncSourceOutputLastError(TypedDict):
     at: str
 
 
-class SyncSourceOutput(TypedDict):
+class _SyncSourceOutputRequired(TypedDict):
     id: str
     project_id: str
     knowledge_base_id: str | None
@@ -16649,22 +22209,56 @@ class SyncSourceOutput(TypedDict):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
+            "email",
         ]
         | str
     )
     sorting: Literal["full", "rules_only", "as_given"] | str | None
-    status: Literal["active", "failing", "deleting"] | str
+    status: Literal["active", "rate_limited", "failing", "deleting"] | str
+    rate_limited_until: str | None
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
     sign_in: SyncSourceOutputSignIn | None
+    forwarding: SyncSourceOutputForwarding | None
     created_at: str
     created_by: SyncSourceOutputCreatedBy
     last_synced_at: str | None
     next_sync_at: str | None
+    first_import: SyncSourceOutputFirstImport | None
     last_error: SyncSourceOutputLastError | None
+
+
+class SyncSourceOutput(_SyncSourceOutputRequired, total=False):
+    search_conversations: bool
+    knowledge_base_ids: list[str] | None
+
+
+class TestAuditStreamInput(TypedDict):
+    organization_id: str
+
+
+class TestAuditStreamOutput(TypedDict):
+    delivered: bool
+    status: float | None
+    error: str | None
+
+
+class TestSignOnInput(TypedDict):
+    organization_id: str
+
+
+class TestSignOnOutput(TypedDict):
+    redirect_url: str
+    sign_in_token: str
+    expires_at: str
 
 
 class _TryCorrectionsInputRequired(TypedDict):
@@ -16755,6 +22349,26 @@ class UndoLearnedChangeOutput(TypedDict):
     undone_at: str | None
 
 
+class UnmatchCompanyDirectoryGroupInput(TypedDict):
+    organization_id: str
+    company_directory_group_id: str
+
+
+class UnmatchCompanyDirectoryGroupOutput(TypedDict):
+    id: str
+    organization_id: str
+    name: str
+    external_id: str | None
+    people_count: float
+    role: Literal["viewer", "member", "custom"] | str | None
+    custom_role_id: str | None
+    custom_role_name: str | None
+    project_ids: list[str] | None
+    priority: float | None
+    created_at: str
+    updated_at: str
+
+
 class UpdateAccountNameInput(TypedDict):
     name: str
 
@@ -16841,13 +22455,13 @@ class UpdateApiKeyOutputPermissionsKnowledgeBases(TypedDict):
     resource_ids: list[str] | None
 
 
+class UpdateApiKeyOutputPermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
 class UpdateApiKeyOutputPermissionsDevices(TypedDict):
     list: bool
     revoke: bool
-
-
-class UpdateApiKeyOutputPermissionsMemory(TypedDict):
-    level: Literal["none", "read", "write"] | str
 
 
 class _UpdateApiKeyOutputPermissionsRequired(TypedDict):
@@ -16876,6 +22490,102 @@ class UpdateApiKeyOutput(TypedDict):
     expires_at: str | None
     last_used_at: str | None
     revoked_at: str | None
+
+
+class _UpdateCustomRoleInputPermissionsDatabasesRequired(TypedDict):
+    level: Literal["none", "read", "write"]
+
+
+class UpdateCustomRoleInputPermissionsDatabases(
+    _UpdateCustomRoleInputPermissionsDatabasesRequired, total=False
+):
+    resource_ids: Sequence[str] | None
+
+
+class _UpdateCustomRoleInputPermissionsIndexesRequired(TypedDict):
+    level: Literal["none", "read", "write"]
+
+
+class UpdateCustomRoleInputPermissionsIndexes(
+    _UpdateCustomRoleInputPermissionsIndexesRequired, total=False
+):
+    resource_ids: Sequence[str] | None
+
+
+class _UpdateCustomRoleInputPermissionsKnowledgeBasesRequired(TypedDict):
+    level: Literal["none", "read", "write"]
+
+
+class UpdateCustomRoleInputPermissionsKnowledgeBases(
+    _UpdateCustomRoleInputPermissionsKnowledgeBasesRequired, total=False
+):
+    resource_ids: Sequence[str] | None
+
+
+class UpdateCustomRoleInputPermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"]
+
+
+class UpdateCustomRoleInputPermissions(TypedDict, total=False):
+    databases: UpdateCustomRoleInputPermissionsDatabases
+    indexes: UpdateCustomRoleInputPermissionsIndexes
+    knowledge_bases: UpdateCustomRoleInputPermissionsKnowledgeBases
+    memory: UpdateCustomRoleInputPermissionsMemory
+    project_ids: Sequence[str] | None
+    manage_members: bool
+    manage_api_keys: bool
+    view_billing: bool
+    change_billing: bool
+    read_audit_log: bool
+
+
+class UpdateCustomRoleInput(TypedDict):
+    organization_id: str
+    custom_role_id: str
+    name: str
+    permissions: UpdateCustomRoleInputPermissions
+
+
+class UpdateCustomRoleOutputPermissionsDatabases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class UpdateCustomRoleOutputPermissionsIndexes(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class UpdateCustomRoleOutputPermissionsKnowledgeBases(TypedDict):
+    level: Literal["none", "read", "write"] | str
+    resource_ids: list[str] | None
+
+
+class UpdateCustomRoleOutputPermissionsMemory(TypedDict):
+    level: Literal["none", "read", "write"] | str
+
+
+class UpdateCustomRoleOutputPermissions(TypedDict):
+    databases: UpdateCustomRoleOutputPermissionsDatabases
+    indexes: UpdateCustomRoleOutputPermissionsIndexes
+    knowledge_bases: UpdateCustomRoleOutputPermissionsKnowledgeBases
+    memory: UpdateCustomRoleOutputPermissionsMemory
+    project_ids: list[str] | None
+    manage_members: bool
+    manage_api_keys: bool
+    view_billing: bool
+    change_billing: bool
+    read_audit_log: bool
+
+
+class UpdateCustomRoleOutput(TypedDict):
+    id: str
+    organization_id: str
+    name: str
+    permissions: UpdateCustomRoleOutputPermissions
+    member_count: float
+    created_at: str
+    updated_at: str
 
 
 class _UpdateDatabaseInputRequired(TypedDict):
@@ -16910,6 +22620,7 @@ class UpdateDatabaseOutputSize(TypedDict):
 class UpdateDatabaseOutputCompaction(TypedDict):
     state: Literal["running", "finished", "failed"] | str
     started_at: str
+    next_allowed_at: str
     finished_at: str | None
     file_bytes_before: int
     file_bytes_after: int | None
@@ -17165,10 +22876,12 @@ class UpdateKnowledgeBaseOutputBillingHold(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -17176,6 +22889,7 @@ class UpdateKnowledgeBaseOutputBillingHold(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -17187,6 +22901,8 @@ class UpdateKnowledgeBaseOutputBillingHold(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -17212,7 +22928,7 @@ class _UpdateKnowledgeBaseOutputRequired(TypedDict):
     name: str
     language: str
     chunk_tokens: float
-    question_log_retention_days: float | None
+    question_log_retention_days: float
     created_at: str
     created_by: UpdateKnowledgeBaseOutputCreatedBy
     deleted_at: str | None
@@ -17281,6 +22997,7 @@ class UpdateMemoryInput(_UpdateMemoryInputRequired, total=False):
     agreeing_authors_for_confirmed: int | str
     first_pack_tokens: int | str
     recall_fade_days: float | str
+    what_to_remember: str | None
     subjects: Sequence[UpdateMemoryInputSubjectsItem]
     sources_for_likely: int | str
     agent_permissions: UpdateMemoryInputAgentPermissions
@@ -17291,6 +23008,8 @@ class UpdateMemoryInput(_UpdateMemoryInputRequired, total=False):
     recall_log_retention_days: int | str | None
     ready_set_size: int | str
     recall_depth: int | str
+    save_after_quiet_seconds: int | str
+    save_after_waiting_messages: int | str
     cue_weights: UpdateMemoryInputCueWeights
 
 
@@ -17339,18 +23058,37 @@ class UpdateMemoryOutputSettings(TypedDict):
     recall_fade_days: float
     knowledge_base_choice: Literal["every", "listed"] | str
     checked_knowledge_base_ids: list[str] | None
+    what_to_remember: str | None
     subjects: list[UpdateMemoryOutputSettingsSubjectsItem]
     sources_for_likely: float
     agent_permissions: UpdateMemoryOutputSettingsAgentPermissions
-    dropped_list_days: float | None
-    replaced_retention_days: float | None
-    message_retention_days: float | None
-    personal_retention_days: float | None
-    recall_log_retention_days: float | None
+    dropped_list_days: float
+    replaced_retention_days: float
+    message_retention_days: float
+    personal_retention_days: float
+    recall_log_retention_days: float
     ready_set_size: float
     recall_depth: float
+    save_after_quiet_seconds: float
+    save_after_waiting_messages: float
     cue_weights: UpdateMemoryOutputSettingsCueWeights
     recall_checked_memories: float
+
+
+class UpdateMemoryOutputSaveLimitsSaveAfterQuietSeconds(TypedDict):
+    minimum: float
+    maximum: float
+
+
+class UpdateMemoryOutputSaveLimitsSaveAfterWaitingMessages(TypedDict):
+    minimum: float
+    maximum: float
+
+
+class UpdateMemoryOutputSaveLimits(TypedDict):
+    save_after_quiet_seconds: UpdateMemoryOutputSaveLimitsSaveAfterQuietSeconds
+    save_after_waiting_messages: UpdateMemoryOutputSaveLimitsSaveAfterWaitingMessages
+    people_saved_after_every_message: float | None
 
 
 class UpdateMemoryOutputCheckedKnowledgeBasesLeftOutItem(TypedDict):
@@ -17377,10 +23115,12 @@ class UpdateMemoryOutputBillingHold(TypedDict):
             "spend_budget",
             "payment",
             "sandbox_allowance",
+            "resource_limit",
             "database_rows_read",
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -17388,6 +23128,7 @@ class UpdateMemoryOutputBillingHold(TypedDict):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -17399,6 +23140,8 @@ class UpdateMemoryOutputBillingHold(TypedDict):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ]
@@ -17417,6 +23160,7 @@ class _UpdateMemoryOutputRequired(TypedDict):
     project_id: str
     language: str
     settings: UpdateMemoryOutputSettings
+    save_limits: UpdateMemoryOutputSaveLimits
     checked_knowledge_bases: UpdateMemoryOutputCheckedKnowledgeBases
     created_at: str
     created_by: UpdateMemoryOutputCreatedBy
@@ -17430,6 +23174,19 @@ class UpdateMemoryOutput(_UpdateMemoryOutputRequired, total=False):
     idle_pause: UpdateMemoryOutputIdlePause | None
 
 
+class UpdateMemoryRulesInput(TypedDict):
+    project_id: str
+    memory_id: str
+    end_user_organization_id: str
+    what_to_remember: str | None
+
+
+class UpdateMemoryRulesOutput(TypedDict):
+    end_user_organization_id: str
+    what_to_remember: str | None
+    updated_at: str | None
+
+
 class _UpdateMemorySourceInputRequired(TypedDict):
     project_id: str
     memory_id: str
@@ -17439,6 +23196,8 @@ class _UpdateMemorySourceInputRequired(TypedDict):
 class UpdateMemorySourceInput(_UpdateMemorySourceInputRequired, total=False):
     name: str
     sorting: Literal["full", "rules_only", "as_given"]
+    search_conversations: bool
+    knowledge_base_ids: Sequence[str] | None
     settings: Mapping[str, object]
     credentials: Mapping[str, object]
     rotate_webhook_secret: bool
@@ -17449,10 +23208,41 @@ class UpdateMemorySourceOutputSignIn(TypedDict):
     account: str | None
 
 
+_UpdateMemorySourceOutputForwardingConfirmationRequired = TypedDict(
+    "_UpdateMemorySourceOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _UpdateMemorySourceOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class UpdateMemorySourceOutputForwardingConfirmation(
+    _UpdateMemorySourceOutputForwardingConfirmationRequired,
+    _UpdateMemorySourceOutputForwardingConfirmationOptional,
+):
+    pass
+
+
+class UpdateMemorySourceOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: UpdateMemorySourceOutputForwardingConfirmation | None
+
+
 class UpdateMemorySourceOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
+
+
+class UpdateMemorySourceOutputFirstImport(TypedDict):
+    state: Literal["waiting", "listing", "downloading", "finished"] | str
+    documents_found: float
+    documents_done: float
+    finished_at: str | None
 
 
 class UpdateMemorySourceOutputLastError(TypedDict):
@@ -17461,7 +23251,7 @@ class UpdateMemorySourceOutputLastError(TypedDict):
     at: str
 
 
-class UpdateMemorySourceOutput(TypedDict):
+class _UpdateMemorySourceOutputRequired(TypedDict):
     id: str
     project_id: str
     knowledge_base_id: str | None
@@ -17480,23 +23270,37 @@ class UpdateMemorySourceOutput(TypedDict):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
+            "email",
         ]
         | str
     )
     sorting: Literal["full", "rules_only", "as_given"] | str | None
-    status: Literal["active", "failing", "deleting"] | str
+    status: Literal["active", "rate_limited", "failing", "deleting"] | str
+    rate_limited_until: str | None
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
     sign_in: UpdateMemorySourceOutputSignIn | None
+    forwarding: UpdateMemorySourceOutputForwarding | None
     created_at: str
     created_by: UpdateMemorySourceOutputCreatedBy
     last_synced_at: str | None
     next_sync_at: str | None
+    first_import: UpdateMemorySourceOutputFirstImport | None
     last_error: UpdateMemorySourceOutputLastError | None
     webhook_secret: str | None
+
+
+class UpdateMemorySourceOutput(_UpdateMemorySourceOutputRequired, total=False):
+    search_conversations: bool
+    knowledge_base_ids: list[str] | None
 
 
 class _UpdateSavedQuestionInputRequired(TypedDict):
@@ -17535,11 +23339,17 @@ class UpdateSavedQuestionOutputPassageCitationDocument(TypedDict):
     page_sizes: list[UpdateSavedQuestionOutputPassageCitationDocumentPageSizesItem]
 
 
-class UpdateSavedQuestionOutputPassageCitationSpreadsheet(TypedDict):
+class _UpdateSavedQuestionOutputPassageCitationSpreadsheetRequired(TypedDict):
     kind: Literal["spreadsheet"]
     sheet: str | None
     first_row: float
     last_row: float
+
+
+class UpdateSavedQuestionOutputPassageCitationSpreadsheet(
+    _UpdateSavedQuestionOutputPassageCitationSpreadsheetRequired, total=False
+):
+    rows: list[float]
 
 
 class UpdateSavedQuestionOutputPassageCitationSlides(TypedDict):
@@ -17649,10 +23459,41 @@ class UpdateSourceOutputSignIn(TypedDict):
     account: str | None
 
 
+_UpdateSourceOutputForwardingConfirmationRequired = TypedDict(
+    "_UpdateSourceOutputForwardingConfirmationRequired",
+    {"from": str, "subject": str, "text": str, "received_at": str},
+)
+
+
+class _UpdateSourceOutputForwardingConfirmationOptional(TypedDict, total=False):
+    pass
+
+
+class UpdateSourceOutputForwardingConfirmation(
+    _UpdateSourceOutputForwardingConfirmationRequired,
+    _UpdateSourceOutputForwardingConfirmationOptional,
+):
+    pass
+
+
+class UpdateSourceOutputForwarding(TypedDict):
+    address: str
+    first_email_at: str | None
+    last_email_at: str | None
+    confirmation: UpdateSourceOutputForwardingConfirmation | None
+
+
 class UpdateSourceOutputCreatedBy(TypedDict):
     kind: Literal["account", "key"] | str
     id: str
     name: str
+
+
+class UpdateSourceOutputFirstImport(TypedDict):
+    state: Literal["waiting", "listing", "downloading", "finished"] | str
+    documents_found: float
+    documents_done: float
+    finished_at: str | None
 
 
 class UpdateSourceOutputLastError(TypedDict):
@@ -17661,7 +23502,7 @@ class UpdateSourceOutputLastError(TypedDict):
     at: str
 
 
-class UpdateSourceOutput(TypedDict):
+class _UpdateSourceOutputRequired(TypedDict):
     id: str
     project_id: str
     knowledge_base_id: str | None
@@ -17680,23 +23521,37 @@ class UpdateSourceOutput(TypedDict):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
+            "email",
         ]
         | str
     )
     sorting: Literal["full", "rules_only", "as_given"] | str | None
-    status: Literal["active", "failing", "deleting"] | str
+    status: Literal["active", "rate_limited", "failing", "deleting"] | str
+    rate_limited_until: str | None
     settings: dict[str, object]
     credential_names: list[str]
     webhook_url: str | None
     sign_in: UpdateSourceOutputSignIn | None
+    forwarding: UpdateSourceOutputForwarding | None
     created_at: str
     created_by: UpdateSourceOutputCreatedBy
     last_synced_at: str | None
     next_sync_at: str | None
+    first_import: UpdateSourceOutputFirstImport | None
     last_error: UpdateSourceOutputLastError | None
     webhook_secret: str | None
+
+
+class UpdateSourceOutput(_UpdateSourceOutputRequired, total=False):
+    search_conversations: bool
+    knowledge_base_ids: list[str] | None
 
 
 class UpdateTableRowInputKeyItemInteger(TypedDict):
@@ -17839,6 +23694,20 @@ class UploadTableImportOutputTableImport(TypedDict):
 
 class UploadTableImportOutput(TypedDict):
     table_import: UploadTableImportOutputTableImport
+
+
+class VerifyOrganizationDomainInput(TypedDict):
+    organization_id: str
+    domain: str
+
+
+class VerifyOrganizationDomainOutput(TypedDict):
+    domain: str
+    dns_record_name: str
+    dns_record_type: Literal["TXT"]
+    dns_record_value: str
+    added_at: str
+    verified_at: str | None
 
 
 class _VerifySecondFactorInputRequired(TypedDict):

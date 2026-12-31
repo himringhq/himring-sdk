@@ -1,4 +1,5 @@
 import { citationText } from '@himring/sdk'
+import { FIRST_IMPORT_FIELD, firstImportText } from './first-import-text.js'
 import { isCitation, isPassageMatch } from './spec-shapes.js'
 import {
   displayWidth,
@@ -63,6 +64,7 @@ function readableCitation(value: unknown): unknown {
 
 function readableValue(field: string, value: unknown): unknown {
   if (CITATION_FIELDS.has(field)) return readableCitation(value)
+  if (field === FIRST_IMPORT_FIELD) return firstImportText(value) ?? value
   if (field === UNREAD_PARTS_FIELD) return unreadPartsText(value) ?? value
   if (field !== MATCH_FIELD) return value
   return isPassageMatch(value) ? readableCitation(value.citation) : value

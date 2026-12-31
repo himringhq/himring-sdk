@@ -1,4 +1,5 @@
 import type { HimringClient } from '@himring/sdk'
+import { HIMRING_OPERATION_CATALOGUE } from '@himring/sdk/catalogue'
 import type { McpServer } from '@modelcontextprotocol/server'
 import { downloadFileNameSchema, writeDownload } from './downloads.js'
 import { accessSentencesOf } from './operation-descriptions.js'
@@ -16,6 +17,7 @@ export interface FileDownloadToolOptions {
 }
 
 export function registerFileDownloadTool(server: McpServer, options: FileDownloadToolOptions): void {
+  if (!HIMRING_OPERATION_CATALOGUE.get_download_link.mcp) return
   server.registerTool(
     'download_file',
     {

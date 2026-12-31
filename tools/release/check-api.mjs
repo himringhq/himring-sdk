@@ -6,6 +6,7 @@ import { isDeepStrictEqual } from 'node:util'
 
 import { openDocumentResponses } from '../../sdks/typescript/codegen/response-schema.ts'
 import { loadSpecModel } from '../../sdks/typescript/codegen/spec-model.ts'
+import { matchOperationVariants } from './match-variants.mjs'
 
 const [baseline, candidate] = process.argv.slice(2)
 if (!baseline || !candidate) throw new Error('Pass the released and candidate spec directories.')
@@ -50,6 +51,7 @@ try {
           throw new Error(`Changed CLI contract for ${old.operationId}.`)
       }
     }
+    matchOperationVariants(before, after)
     const a = join(scratch, 'released.json')
     const b = join(scratch, 'candidate.json')
     writeFileSync(a, JSON.stringify(before))
