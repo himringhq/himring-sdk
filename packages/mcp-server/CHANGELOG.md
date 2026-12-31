@@ -1,3 +1,10 @@
+## 0.9.0 (2026-12-31)
+
+### Fixes
+
+- **clients:** match examples to the API and share browser sign-in across the CLI and MCP ([b4e1299](https://github.com/himringhq/himring-sdk/commit/b4e1299f992bf43e1261ee093bb8f413808a227d))
+- **mcp-server:** offer the download and upload tools only when the spec exposes their operations to agents ([b3df406](https://github.com/himringhq/himring-sdk/commit/b3df4060e8a2c716b2d67cae09d07fe398f147f6))
+
 ## 0.7.0 (2026-12-13)
 
 This release records no changes to the package.
