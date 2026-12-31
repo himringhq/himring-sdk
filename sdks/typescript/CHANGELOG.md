@@ -1,3 +1,13 @@
+## 0.9.0 (2026-12-31)
+
+### Fixes
+
+- **clients:** match examples to the API and share browser sign-in across the CLI and MCP ([b4e1299](https://github.com/himringhq/himring-sdk/commit/b4e1299f992bf43e1261ee093bb8f413808a227d))
+
+### Other changes
+
+- **spec:** update @himring/openapi from 0\.2\.14 to 0\.2\.26 ([a54ff37](https://github.com/himringhq/himring-sdk/commit/a54ff37a6f8e79fca90bf111ea60017950e971d8))
+
 ## 0.8.0 (2026-12-13)
 
 ### Features
