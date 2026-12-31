@@ -1,3 +1,5 @@
+import { AUDIT_EVENT_PARTY_FIELDS, auditEventPartyText } from './audit-event-text.js'
+import { FIRST_IMPORT_FIELD, firstImportText } from './first-import-text.js'
 import { KEY_PERMISSION_FIELDS, keyPermissionsText } from './key-permissions-text.js'
 import { cellText, displayWidth, isScalar, type JsonRecord, labelOf, padEnd } from './text-cells.js'
 import { UNREAD_PARTS_FIELD, unreadPartsText } from './unread-parts-text.js'
@@ -5,7 +7,18 @@ import { UNREAD_PARTS_FIELD, unreadPartsText } from './unread-parts-text.js'
 const COLUMN_GAP = '  '
 
 const COLUMN_PREFERENCES: Readonly<Record<string, readonly string[]>> = {
-  projects: ['id', 'name', 'role', 'region', 'created_at', 'deleted_at', 'purge_after'],
+  projects: [
+    'id',
+    'project_id',
+    'name',
+    'project_name',
+    'role',
+    'region',
+    'live_key_count',
+    'created_at',
+    'deleted_at',
+    'purge_after',
+  ],
   members: ['account_id', 'name', 'email', 'role', 'added_at'],
   invitations: ['id', 'email', 'role', 'created_at', 'expires_at', 'accepted_at', 'revoked_at'],
   api_keys: [
@@ -51,11 +64,40 @@ const COLUMN_PREFERENCES: Readonly<Record<string, readonly string[]>> = {
   blocks: ['position', 'kind', 'text'],
   questions: ['id', 'asked_at', 'end_user_id', 'question'],
   passages: [],
-  uploads: ['path', 'outcome', 'size_bytes', 'file_id', 'detail'],
+  sources: [
+    'id',
+    'name',
+    'kind',
+    'sorting',
+    'status',
+    FIRST_IMPORT_FIELD,
+    'last_synced_at',
+    'next_sync_at',
+    'webhook_url',
+    'created_at',
+  ],
+  uploads: [
+    'id',
+    'path',
+    'name',
+    'outcome',
+    'state',
+    'phase',
+    'size_bytes',
+    'bytes_fetched',
+    'file_id',
+    'database_id',
+    'detail',
+    'created_at',
+    'finished_at',
+  ],
+  events: ['occurred_at', 'action', 'outcome', 'actor', 'target', 'project_id', 'error_code', 'ip_address'],
 }
 
 function cellOf(column: string, value: unknown): string {
+  if (AUDIT_EVENT_PARTY_FIELDS.has(column)) return auditEventPartyText(value) ?? cellText(value)
   if (KEY_PERMISSION_FIELDS.has(column)) return keyPermissionsText(value) ?? cellText(value)
+  if (column === FIRST_IMPORT_FIELD) return firstImportText(value) ?? cellText(value)
   if (column !== UNREAD_PARTS_FIELD) return cellText(value)
   return unreadPartsText(value) ?? cellText(value)
 }

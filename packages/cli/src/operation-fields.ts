@@ -23,6 +23,9 @@ export interface FieldOption {
 const TEXT_FILE_FIELDS: ReadonlyMap<string, TextFileReading> = new Map([
   ['sql', 'verbatim'],
   ['token', 'trimmed'],
+  ['metadata_xml', 'verbatim'],
+  ['certificate', 'verbatim'],
+  ['what_to_remember', 'trimmed'],
 ])
 const ID_SUFFIX = '_id'
 const PROJECT_FIELD = 'project_id'
@@ -138,7 +141,7 @@ export function addFieldOptions(command: Command, fields: readonly FieldOption[]
     if (field.kind === 'integer') option.argParser(parseInteger)
     if (field.kind === 'boolean') option.argParser(parseBoolean)
     if (field.kind === 'list') option.argParser(parseList)
-    if (field.name === PROJECT_FIELD) option.env(PROJECT_VARIABLE)
+    if (field.name === PROJECT_FIELD && field.required) option.env(PROJECT_VARIABLE)
     command.addOption(option)
     if (field.textFile !== undefined) {
       command.addOption(new Option(`--${field.flag}-file <path>`, `read ${field.name} from a file, or - for stdin`))
