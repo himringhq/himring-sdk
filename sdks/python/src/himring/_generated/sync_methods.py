@@ -7,20 +7,29 @@ from typing import Literal, cast
 from himring._download import Download
 from himring._file_content import FileContent
 from himring._generated.types import (
+    AcceptHeldEmailOutput,
     AcceptInvitationOutput,
     AddDatabaseMigrationOutput,
+    AddForwardingSenderOutput,
     AddMessagesInputItemsItemConversation,
     AddMessagesInputItemsItemDeletion,
     AddMessagesInputItemsItemMessage,
     AddMessagesInputItemsItemRecord,
     AddMessagesOutput,
+    AddOrganizationDomainOutput,
+    AddSignOnCertificateOutput,
     AnswerQuestionOutput,
     ApplyTableImportInputColumnsItem,
     ApplyTableImportInputNewTableColumnsItem,
     ApplyTableImportOutput,
+    ApproveDeviceAuthorizationOutput,
+    BackUpDatabaseOutput,
+    BackUpIndexOutput,
     BeginAuthenticatorReplacementOutput,
     BeginEmailChangeOutput,
     BeginSecondFactorSetupOutput,
+    CancelDatabaseUploadOutput,
+    CancelPricingTierChangeOutput,
     CancelUploadOutput,
     ChangeAccountPasswordOutput,
     ChangePricingTierOutput,
@@ -36,15 +45,24 @@ from himring._generated.types import (
     CompactDatabaseOutput,
     CompareIndexSearchInputBm25,
     CompareIndexSearchOutput,
+    CompleteDatabaseUploadOutput,
+    CompleteEmailConnectExportOutput,
+    CompleteEmailExportOutput,
+    CompleteMemoryEmailExportOutput,
     CompleteUploadOutput,
     ConfirmAuthenticatorReplacementOutput,
     ConfirmCheckoutOutput,
     ConfirmEmailChangeOutput,
     ConfirmEmailOutput,
     ConfirmSecondFactorSetupOutput,
+    ConnectEmailWithForwardingOutput,
+    ConnectEmailWithPasswordOutput,
+    ConnectSignOnOutput,
+    CopyCustomRoleOutput,
     CreateApiKeyInputPermissionsFull,
     CreateApiKeyInputPermissionsRestricted,
     CreateApiKeyOutput,
+    CreateConnectLinkOutput,
     CreateCorrectionInputSettingAgentDepth,
     CreateCorrectionInputSettingBm25,
     CreateCorrectionInputSettingChunking,
@@ -56,14 +74,23 @@ from himring._generated.types import (
     CreateCorrectionInputSettingStopWords,
     CreateCorrectionInputSettingSynonyms,
     CreateCorrectionOutput,
+    CreateCustomRoleInputPermissions,
+    CreateCustomRoleOutput,
     CreateDatabaseInputMigrationsItem,
     CreateDatabaseOutput,
+    CreateDatabaseUploadOutput,
+    CreateEmailConnectExportOutput,
+    CreateEmailConnectLinkOutput,
+    CreateEmailExportOutput,
     CreateEndUserGroupOutput,
     CreateEndUserOrganizationOutput,
     CreateEndUserOutput,
     CreateIndexInputConfig,
     CreateIndexOutput,
     CreateKnowledgeBaseOutput,
+    CreateMemoryConnectLinkOutput,
+    CreateMemoryEmailConnectLinkOutput,
+    CreateMemoryEmailExportOutput,
     CreateMemorySourceOutput,
     CreateOrganizationOutput,
     CreateProjectOutput,
@@ -71,10 +98,14 @@ from himring._generated.types import (
     CreateTableInputColumnsItem,
     CreateTableOutput,
     CreateUploadOutput,
+    DeclineInvitationOutput,
+    DeleteAccountOutput,
+    DeleteCustomRoleOutput,
     DeleteDatabaseOutput,
     DeleteEndUserGroupOutput,
     DeleteEndUserOrganizationOutput,
     DeleteFileOutput,
+    DeleteHeldEmailOutput,
     DeleteIndexOutput,
     DeleteIndexRecordOutput,
     DeleteKnowledgeBaseOutput,
@@ -85,12 +116,15 @@ from himring._generated.types import (
     DeleteProjectOutput,
     DeleteSavedQueryOutput,
     DeleteSavedQuestionOutput,
+    DeleteSourceEndUserIdentityOutput,
     DeleteSourceOutput,
     DeleteTableRowsInputKeysItemItemBlob,
     DeleteTableRowsInputKeysItemItemInteger,
     DeleteTableRowsOutput,
+    DenyDeviceAuthorizationOutput,
     DiscardCorrectionOutput,
     DiscardTableImportOutput,
+    DisconnectSignOnOutput,
     DismissFlaggedQuestionOutput,
     EnableMemoryInputAgentPermissions,
     EnableMemoryInputCueWeights,
@@ -99,16 +133,28 @@ from himring._generated.types import (
     EraseEndUserOutput,
     ExportTableRowsInputFiltersItem,
     ExportTableRowsInputSortsItem,
+    FindEmailProviderOutput,
+    FinishCompanySignInOutput,
+    FinishConnectLinkSignInOutput,
+    FinishEmailConnectSignInOutput,
     FinishSourceSignInOutput,
     ForgetMemoryOutput,
     ForgetOwnerMemoriesOutput,
     GetAccountPhotoOutput,
+    GetAuditStreamOutput,
     GetBillingOutput,
     GetBillingWebhookOutput,
+    GetCompanyDirectoryOutput,
+    GetContractOutput,
     GetCorrectionOutput,
     GetCorrectionPassOutput,
+    GetCurrentApiKeyOutput,
+    GetCustomRoleOutput,
     GetDatabaseOutput,
+    GetDatabaseRestoreOutput,
     GetDatabaseSyncAccessOutput,
+    GetDatabaseUploadOutput,
+    GetDeviceAuthorizationOutput,
     GetDownloadLinkOutput,
     GetEndUserErasureOutput,
     GetEndUserGroupOutput,
@@ -116,16 +162,22 @@ from himring._generated.types import (
     GetEndUserOutput,
     GetFileOutput,
     GetFlaggedQuestionOutput,
+    GetForwardingAddressOutput,
+    GetHeldEmailOutput,
+    GetIndexBackupActivityOutput,
     GetIndexOutput,
     GetIndexRecordOutput,
     GetIndexStatsOutput,
     GetKnowledgeBaseOutput,
+    GetMemberApiKeysOutput,
     GetMemoryContextOutput,
     GetMemoryOutput,
+    GetMemoryRulesOutput,
     GetMemoryScoresOutput,
     GetMemorySourceOutput,
     GetMemoryWebhookOutput,
     GetMessageOutput,
+    GetOrganizationAuditSettingsOutput,
     GetOrganizationOutput,
     GetProjectEncryptionOutput,
     GetProjectOutput,
@@ -133,6 +185,7 @@ from himring._generated.types import (
     GetSavedQuestionOutput,
     GetScorecardOutput,
     GetSessionOutput,
+    GetSignOnOutput,
     GetSourceOutput,
     GetTableRowInputKeyItemBlob,
     GetTableRowInputKeyItemInteger,
@@ -151,15 +204,22 @@ from himring._generated.types import (
     InsertTableRowOutput,
     InspectMemoryOutput,
     InviteMemberOutput,
+    ListAccountSecurityEventsOutput,
     ListApiKeyPermissionChangesOutput,
     ListApiKeysOutput,
     ListBillingWebhookDeliveriesOutput,
+    ListCompanyDirectoryGroupsOutput,
     ListCorrectionPassesOutput,
     ListCorrectionsOutput,
+    ListCustomRolesOutput,
+    ListDatabaseBackupsOutput,
     ListDatabaseMigrationsOutput,
     ListDatabasesOutput,
     ListDatabaseTablesOutput,
+    ListDatabaseUploadPartsOutput,
+    ListDatabaseUploadsOutput,
     ListDevicesOutput,
+    ListEmailExportsOutput,
     ListEndUserGroupMembersOutput,
     ListEndUserGroupsOutput,
     ListEndUserOrganizationsOutput,
@@ -170,6 +230,9 @@ from himring._generated.types import (
     ListFlaggedQuestionsOutput,
     ListFolderOutput,
     ListForgettingSuggestionsOutput,
+    ListForwardingSendersOutput,
+    ListHeldEmailsOutput,
+    ListIndexBackupsOutput,
     ListIndexesOutput,
     ListIndexRecordsOutput,
     ListInvitationsOutput,
@@ -178,6 +241,7 @@ from himring._generated.types import (
     ListMembersOutput,
     ListMemoriesOutput,
     ListMemoryDecisionsOutput,
+    ListMemoryEmailExportsOutput,
     ListMemoryOwnersOutput,
     ListMemoryReviewsOutput,
     ListMemorySavedQuestionsOutput,
@@ -187,13 +251,17 @@ from himring._generated.types import (
     ListMetadataKeysOutput,
     ListMetadataValuesOutput,
     ListOperationsOutput,
+    ListOrganizationAuditEventsOutput,
+    ListOrganizationDomainsOutput,
     ListOrganizationsOutput,
+    ListPickedFilesOutput,
     ListProjectsOutput,
     ListQuestionsOutput,
     ListSavedQueriesOutput,
     ListSavedQuestionsOutput,
     ListScorecardResultsOutput,
     ListScorecardsOutput,
+    ListSignInAppsOutput,
     ListSourceEndUserIdentitiesOutput,
     ListSourceItemsOutput,
     ListSourcesOutput,
@@ -206,13 +274,19 @@ from himring._generated.types import (
     ListTableRowsInputSortsItem,
     ListTableRowsOutput,
     ListVersionBlocksOutput,
+    MatchCompanyDirectoryGroupOutput,
     MintDeviceTokenOutput,
     MoveProjectOutput,
+    PickConnectLinkFilesOutput,
+    PollDeviceAuthorizationOutput,
+    PreviewConnectLinkOutput,
     PreviewCreateTableInputColumnsItem,
     PreviewCreateTableOutput,
+    PreviewEmailConnectLinkOutput,
     PreviewIndexSearchInputFacetRangesValueItem,
     PreviewIndexSearchInputPinnedItem,
     PreviewIndexSearchOutput,
+    PreviewInvitationOutput,
     PreviewTableColumnChangesInputChangesItemAdd,
     PreviewTableColumnChangesInputChangesItemAlter,
     PreviewTableColumnChangesInputChangesItemDrop,
@@ -230,18 +304,28 @@ from himring._generated.types import (
     RecoverMemoryOutput,
     RegenerateBackupCodesOutput,
     RemoveAccountPhotoOutput,
+    RemoveAuditStreamOutput,
     RemoveBillingWebhookOutput,
+    RemoveCompanyDirectoryTokenOutput,
+    RemoveForwardingAddressOutput,
+    RemoveForwardingSenderOutput,
     RemoveMemberOutput,
     RemoveMemoryWebhookOutput,
+    RemoveOrganizationDomainOutput,
     RemoveProjectCustomerKeyOutput,
+    RemoveSignInAppOutput,
+    RemoveSignOnCertificateOutput,
     RemoveUnitCapOutput,
     RenameEndUserGroupOutput,
     RenameEndUserOrganizationOutput,
     RenameOrganizationOutput,
     RequestPasswordResetOutput,
+    RequireSignOnOutput,
     ResetPasswordOutput,
     RestoreDatabaseOutput,
+    RestoreDatabaseToMomentOutput,
     RestoreFileOutput,
+    RestoreIndexFromBackupOutput,
     RestoreIndexOutput,
     RestoreIndexSnapshotOutput,
     RestoreKnowledgeBaseOutput,
@@ -255,6 +339,7 @@ from himring._generated.types import (
     RevokeInvitationOutput,
     RotateProjectKeyOutput,
     RunDatabaseSqlOutput,
+    SaveConversationOutput,
     SaveIndexRecordOutput,
     SaveMemoryQuestionOutput,
     SaveQueryOutput,
@@ -262,44 +347,73 @@ from himring._generated.types import (
     ScoreQuestionSetOutput,
     SearchFoldersOutput,
     SearchKnowledgeBaseOutput,
+    SearchSourcePeopleOutput,
     SendMemoryFeedbackOutput,
     SetAccountPhotoOutput,
+    SetAuditStreamInputDestinationHttps,
+    SetAuditStreamInputDestinationS3,
+    SetAuditStreamOutput,
     SetBillingWebhookOutput,
+    SetCompanyDirectoryTokenOutput,
     SetDatabaseSyncAccessOutput,
     SetDatabaseSyncOutput,
     SetEndUserGroupChildOutput,
     SetEndUserGroupMemberOutput,
     SetFileGrantOutput,
+    SetForwardingAddressOutput,
     SetIndexSyncOutput,
     SetMemoryWebhookOutput,
+    SetOrganizationAuditSettingsOutput,
+    SetOrganizationMemberProjectsOutput,
     SetOrganizationMemberRoleOutput,
     SetProjectCustomerKeyOutput,
+    SetSignInAppOutput,
+    SetSignOnDefaultRoleOutput,
     SetSourceEndUserIdentityOutput,
     SetSpendBudgetOutput,
     SettleFlaggedQuestionOutput,
     SettleMemoryOutput,
     SettleMemoryReviewOutput,
     SetUnitCapOutput,
+    SignDatabaseUploadPartsInputPartsItem,
+    SignDatabaseUploadPartsOutput,
+    SignEmailConnectExportPartsInputPartsItem,
+    SignEmailConnectExportPartsOutput,
+    SignEmailExportPartsInputPartsItem,
+    SignEmailExportPartsOutput,
     SignInOutput,
+    SignMemoryEmailExportPartsInputPartsItem,
+    SignMemoryEmailExportPartsOutput,
     SignOutOtherSessionsOutput,
     SignOutOutput,
     SignUploadPartsInputPartsItem,
     SignUploadPartsOutput,
     SignUpOutput,
     SortMessageOutput,
+    StartCompanySignInOutput,
+    StartConnectLinkSignInOutput,
+    StartDeviceAuthorizationOutput,
+    StartEmailConnectSignInOutput,
+    StartFilePickOutput,
     StartMemorySourceSignInOutput,
     StartPaymentSetupOutput,
     StartSourceSignInOutput,
+    StopRequiringSignOnOutput,
     SuggestIndexTermsOutput,
     SyncMemorySourceOutput,
     SyncSourceOutput,
+    TestAuditStreamOutput,
+    TestSignOnOutput,
     TryCorrectionsOutput,
     TuneMemoryOutput,
     UndoLearnedChangeOutput,
+    UnmatchCompanyDirectoryGroupOutput,
     UpdateAccountNameOutput,
     UpdateApiKeyInputPermissionsFull,
     UpdateApiKeyInputPermissionsRestricted,
     UpdateApiKeyOutput,
+    UpdateCustomRoleInputPermissions,
+    UpdateCustomRoleOutput,
     UpdateDatabaseOutput,
     UpdateIndexInputBm25,
     UpdateIndexInputSearchDefaults,
@@ -311,6 +425,7 @@ from himring._generated.types import (
     UpdateMemoryInputCueWeights,
     UpdateMemoryInputSubjectsItem,
     UpdateMemoryOutput,
+    UpdateMemoryRulesOutput,
     UpdateMemorySourceOutput,
     UpdateSavedQuestionOutput,
     UpdateSourceOutput,
@@ -322,6 +437,7 @@ from himring._generated.types import (
     UpdateTableRowInputValuesValueInteger,
     UpdateTableRowOutput,
     UploadTableImportOutput,
+    VerifyOrganizationDomainOutput,
     VerifySecondFactorOutput,
 )
 from himring._omitted import OMITTED, Omitted
@@ -335,6 +451,27 @@ class SyncOperationMethods(ABC):
         fields: Mapping[str, object],
         timeout_seconds: float | None,
     ) -> object: ...
+
+    def accept_held_email(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        email_id: str,
+        timeout_seconds: float | None = None,
+    ) -> AcceptHeldEmailOutput:
+        return cast(
+            "AcceptHeldEmailOutput",
+            self._call_operation(
+                "accept_held_email",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "email_id": email_id,
+                },
+                timeout_seconds,
+            ),
+        )
 
     def accept_invitation(
         self,
@@ -372,6 +509,27 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def add_forwarding_sender(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        sender: str,
+        timeout_seconds: float | None = None,
+    ) -> AddForwardingSenderOutput:
+        return cast(
+            "AddForwardingSenderOutput",
+            self._call_operation(
+                "add_forwarding_sender",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "sender": sender,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def add_messages(
         self,
         *,
@@ -396,6 +554,38 @@ class SyncOperationMethods(ABC):
                     "source_id": source_id,
                     "items": items,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    def add_organization_domain(
+        self,
+        *,
+        organization_id: str,
+        domain: str,
+        timeout_seconds: float | None = None,
+    ) -> AddOrganizationDomainOutput:
+        return cast(
+            "AddOrganizationDomainOutput",
+            self._call_operation(
+                "add_organization_domain",
+                {"organization_id": organization_id, "domain": domain},
+                timeout_seconds,
+            ),
+        )
+
+    def add_sign_on_certificate(
+        self,
+        *,
+        organization_id: str,
+        certificate: str,
+        timeout_seconds: float | None = None,
+    ) -> AddSignOnCertificateOutput:
+        return cast(
+            "AddSignOnCertificateOutput",
+            self._call_operation(
+                "add_sign_on_certificate",
+                {"organization_id": organization_id, "certificate": certificate},
                 timeout_seconds,
             ),
         )
@@ -466,6 +656,49 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def approve_device_authorization(
+        self,
+        *,
+        user_code: str,
+        timeout_seconds: float | None = None,
+    ) -> ApproveDeviceAuthorizationOutput:
+        return cast(
+            "ApproveDeviceAuthorizationOutput",
+            self._call_operation(
+                "approve_device_authorization", {"user_code": user_code}, timeout_seconds
+            ),
+        )
+
+    def back_up_database(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        timeout_seconds: float | None = None,
+    ) -> BackUpDatabaseOutput:
+        return cast(
+            "BackUpDatabaseOutput",
+            self._call_operation(
+                "back_up_database",
+                {"project_id": project_id, "database_id": database_id},
+                timeout_seconds,
+            ),
+        )
+
+    def back_up_index(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        timeout_seconds: float | None = None,
+    ) -> BackUpIndexOutput:
+        return cast(
+            "BackUpIndexOutput",
+            self._call_operation(
+                "back_up_index", {"project_id": project_id, "index_id": index_id}, timeout_seconds
+            ),
+        )
+
     def begin_authenticator_replacement(
         self,
         *,
@@ -509,6 +742,35 @@ class SyncOperationMethods(ABC):
             "BeginSecondFactorSetupOutput",
             self._call_operation(
                 "begin_second_factor_setup", {"password": password}, timeout_seconds
+            ),
+        )
+
+    def cancel_database_upload(
+        self,
+        *,
+        project_id: str,
+        upload_id: str,
+        timeout_seconds: float | None = None,
+    ) -> CancelDatabaseUploadOutput:
+        return cast(
+            "CancelDatabaseUploadOutput",
+            self._call_operation(
+                "cancel_database_upload",
+                {"project_id": project_id, "upload_id": upload_id},
+                timeout_seconds,
+            ),
+        )
+
+    def cancel_pricing_tier_change(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> CancelPricingTierChangeOutput:
+        return cast(
+            "CancelPricingTierChangeOutput",
+            self._call_operation(
+                "cancel_pricing_tier_change", {"organization_id": organization_id}, timeout_seconds
             ),
         )
 
@@ -706,6 +968,84 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def complete_database_upload(
+        self,
+        *,
+        project_id: str,
+        upload_id: str,
+        timeout_seconds: float | None = None,
+    ) -> CompleteDatabaseUploadOutput:
+        return cast(
+            "CompleteDatabaseUploadOutput",
+            self._call_operation(
+                "complete_database_upload",
+                {"project_id": project_id, "upload_id": upload_id},
+                timeout_seconds,
+            ),
+        )
+
+    def complete_email_connect_export(
+        self,
+        *,
+        token: str,
+        export_id: str,
+        timeout_seconds: float | None = None,
+    ) -> CompleteEmailConnectExportOutput:
+        return cast(
+            "CompleteEmailConnectExportOutput",
+            self._call_operation(
+                "complete_email_connect_export",
+                {"token": token, "export_id": export_id},
+                timeout_seconds,
+            ),
+        )
+
+    def complete_email_export(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        source_id: str,
+        export_id: str,
+        timeout_seconds: float | None = None,
+    ) -> CompleteEmailExportOutput:
+        return cast(
+            "CompleteEmailExportOutput",
+            self._call_operation(
+                "complete_email_export",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "source_id": source_id,
+                    "export_id": export_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def complete_memory_email_export(
+        self,
+        *,
+        project_id: str,
+        memory_id: str,
+        source_id: str,
+        export_id: str,
+        timeout_seconds: float | None = None,
+    ) -> CompleteMemoryEmailExportOutput:
+        return cast(
+            "CompleteMemoryEmailExportOutput",
+            self._call_operation(
+                "complete_memory_email_export",
+                {
+                    "project_id": project_id,
+                    "memory_id": memory_id,
+                    "source_id": source_id,
+                    "export_id": export_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def complete_upload(
         self,
         *,
@@ -810,6 +1150,108 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def connect_email_with_forwarding(
+        self,
+        *,
+        token: str,
+        email: str,
+        provider: Literal[
+            "google", "microsoft", "icloud", "yahoo", "aol", "fastmail", "zoho", "proton", "other"
+        ]
+        | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ConnectEmailWithForwardingOutput:
+        return cast(
+            "ConnectEmailWithForwardingOutput",
+            self._call_operation(
+                "connect_email_with_forwarding",
+                {"token": token, "email": email, "provider": provider},
+                timeout_seconds,
+            ),
+        )
+
+    def connect_email_with_password(
+        self,
+        *,
+        token: str,
+        email: str,
+        host: str,
+        app_password: str,
+        provider: Literal[
+            "google", "microsoft", "icloud", "yahoo", "aol", "fastmail", "zoho", "proton", "other"
+        ]
+        | None = None,
+        port: int | None = None,
+        username: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ConnectEmailWithPasswordOutput:
+        return cast(
+            "ConnectEmailWithPasswordOutput",
+            self._call_operation(
+                "connect_email_with_password",
+                {
+                    "token": token,
+                    "email": email,
+                    "host": host,
+                    "app_password": app_password,
+                    "provider": provider,
+                    "port": port,
+                    "username": username,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def connect_sign_on(
+        self,
+        *,
+        organization_id: str,
+        metadata_xml: str | None = None,
+        entry_point: str | None = None,
+        issuer: str | None = None,
+        certificate: str | None = None,
+        default_role: Literal["member", "viewer", "custom"] | None = None,
+        default_custom_role_id: str | Omitted | None = OMITTED,
+        timeout_seconds: float | None = None,
+    ) -> ConnectSignOnOutput:
+        return cast(
+            "ConnectSignOnOutput",
+            self._call_operation(
+                "connect_sign_on",
+                {
+                    "organization_id": organization_id,
+                    "metadata_xml": metadata_xml,
+                    "entry_point": entry_point,
+                    "issuer": issuer,
+                    "certificate": certificate,
+                    "default_role": default_role,
+                    "default_custom_role_id": default_custom_role_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def copy_custom_role(
+        self,
+        *,
+        organization_id: str,
+        custom_role_id: str,
+        name: str,
+        timeout_seconds: float | None = None,
+    ) -> CopyCustomRoleOutput:
+        return cast(
+            "CopyCustomRoleOutput",
+            self._call_operation(
+                "copy_custom_role",
+                {
+                    "organization_id": organization_id,
+                    "custom_role_id": custom_role_id,
+                    "name": name,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def create_api_key(
         self,
         *,
@@ -828,6 +1270,33 @@ class SyncOperationMethods(ABC):
                     "name": name,
                     "permissions": permissions,
                     "expires_at": expires_at,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def create_connect_link(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        source_id: str,
+        return_url: str | None = None,
+        end_user_id: str | None = None,
+        end_user_organization_id: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> CreateConnectLinkOutput:
+        return cast(
+            "CreateConnectLinkOutput",
+            self._call_operation(
+                "create_connect_link",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "source_id": source_id,
+                    "return_url": return_url,
+                    "end_user_id": end_user_id,
+                    "end_user_organization_id": end_user_organization_id,
                 },
                 timeout_seconds,
             ),
@@ -865,6 +1334,23 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def create_custom_role(
+        self,
+        *,
+        organization_id: str,
+        name: str,
+        permissions: CreateCustomRoleInputPermissions,
+        timeout_seconds: float | None = None,
+    ) -> CreateCustomRoleOutput:
+        return cast(
+            "CreateCustomRoleOutput",
+            self._call_operation(
+                "create_custom_role",
+                {"organization_id": organization_id, "name": name, "permissions": permissions},
+                timeout_seconds,
+            ),
+        )
+
     def create_database(
         self,
         *,
@@ -895,6 +1381,102 @@ class SyncOperationMethods(ABC):
                     "migrations": migrations,
                     "sql_write_preview": sql_write_preview,
                     "sql_changed_rows_limit": sql_changed_rows_limit,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def create_database_upload(
+        self,
+        *,
+        project_id: str,
+        name: str,
+        size_bytes: int,
+        timeout_seconds: float | None = None,
+    ) -> CreateDatabaseUploadOutput:
+        return cast(
+            "CreateDatabaseUploadOutput",
+            self._call_operation(
+                "create_database_upload",
+                {"project_id": project_id, "name": name, "size_bytes": size_bytes},
+                timeout_seconds,
+            ),
+        )
+
+    def create_email_connect_export(
+        self,
+        *,
+        token: str,
+        file_name: str,
+        size_bytes: int,
+        timeout_seconds: float | None = None,
+    ) -> CreateEmailConnectExportOutput:
+        return cast(
+            "CreateEmailConnectExportOutput",
+            self._call_operation(
+                "create_email_connect_export",
+                {"token": token, "file_name": file_name, "size_bytes": size_bytes},
+                timeout_seconds,
+            ),
+        )
+
+    def create_email_connect_link(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        return_url: str | None = None,
+        end_user_id: str | None = None,
+        end_user_organization_id: str | None = None,
+        email: str | None = None,
+        source_name: str | None = None,
+        readers: Literal["owner", "everyone"] | None = None,
+        past_months: int | None = None,
+        include_attachments: bool | None = None,
+        memory_senders: Sequence[str] | None = None,
+        timeout_seconds: float | None = None,
+    ) -> CreateEmailConnectLinkOutput:
+        return cast(
+            "CreateEmailConnectLinkOutput",
+            self._call_operation(
+                "create_email_connect_link",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "return_url": return_url,
+                    "end_user_id": end_user_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "email": email,
+                    "source_name": source_name,
+                    "readers": readers,
+                    "past_months": past_months,
+                    "include_attachments": include_attachments,
+                    "memory_senders": memory_senders,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def create_email_export(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        source_id: str,
+        file_name: str,
+        size_bytes: int,
+        timeout_seconds: float | None = None,
+    ) -> CreateEmailExportOutput:
+        return cast(
+            "CreateEmailExportOutput",
+            self._call_operation(
+                "create_email_export",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "source_id": source_id,
+                    "file_name": file_name,
+                    "size_bytes": size_bytes,
                 },
                 timeout_seconds,
             ),
@@ -1142,6 +1724,99 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def create_memory_connect_link(
+        self,
+        *,
+        project_id: str,
+        memory_id: str,
+        source_id: str,
+        return_url: str | None = None,
+        end_user_id: str | None = None,
+        end_user_organization_id: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> CreateMemoryConnectLinkOutput:
+        return cast(
+            "CreateMemoryConnectLinkOutput",
+            self._call_operation(
+                "create_memory_connect_link",
+                {
+                    "project_id": project_id,
+                    "memory_id": memory_id,
+                    "source_id": source_id,
+                    "return_url": return_url,
+                    "end_user_id": end_user_id,
+                    "end_user_organization_id": end_user_organization_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def create_memory_email_connect_link(
+        self,
+        *,
+        project_id: str,
+        memory_id: str,
+        return_url: str | None = None,
+        end_user_id: str | None = None,
+        end_user_organization_id: str | None = None,
+        email: str | None = None,
+        source_name: str | None = None,
+        readers: Literal["owner", "everyone"] | None = None,
+        past_months: int | None = None,
+        include_attachments: bool | None = None,
+        memory_senders: Sequence[str] | None = None,
+        group_id: str | None = None,
+        sorting: Literal["full", "rules_only", "as_given"] | None = None,
+        timeout_seconds: float | None = None,
+    ) -> CreateMemoryEmailConnectLinkOutput:
+        return cast(
+            "CreateMemoryEmailConnectLinkOutput",
+            self._call_operation(
+                "create_memory_email_connect_link",
+                {
+                    "project_id": project_id,
+                    "memory_id": memory_id,
+                    "return_url": return_url,
+                    "end_user_id": end_user_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "email": email,
+                    "source_name": source_name,
+                    "readers": readers,
+                    "past_months": past_months,
+                    "include_attachments": include_attachments,
+                    "memory_senders": memory_senders,
+                    "group_id": group_id,
+                    "sorting": sorting,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def create_memory_email_export(
+        self,
+        *,
+        project_id: str,
+        memory_id: str,
+        source_id: str,
+        file_name: str,
+        size_bytes: int,
+        timeout_seconds: float | None = None,
+    ) -> CreateMemoryEmailExportOutput:
+        return cast(
+            "CreateMemoryEmailExportOutput",
+            self._call_operation(
+                "create_memory_email_export",
+                {
+                    "project_id": project_id,
+                    "memory_id": memory_id,
+                    "source_id": source_id,
+                    "file_name": file_name,
+                    "size_bytes": size_bytes,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def create_memory_source(
         self,
         *,
@@ -1160,10 +1835,17 @@ class SyncOperationMethods(ABC):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
         ],
         sorting: Literal["full", "rules_only", "as_given"] | None = None,
+        search_conversations: bool | None = None,
+        knowledge_base_ids: Sequence[str] | Omitted | None = OMITTED,
         settings: Mapping[str, object] | None = None,
         credentials: Mapping[str, object] | None = None,
         timeout_seconds: float | None = None,
@@ -1178,6 +1860,8 @@ class SyncOperationMethods(ABC):
                     "name": name,
                     "kind": kind,
                     "sorting": sorting,
+                    "search_conversations": search_conversations,
+                    "knowledge_base_ids": knowledge_base_ids,
                     "settings": settings,
                     "credentials": credentials,
                 },
@@ -1233,6 +1917,11 @@ class SyncOperationMethods(ABC):
             "confluence",
             "zendesk_help_center",
             "google_drive",
+            "gmail",
+            "google_calendar",
+            "outlook",
+            "imap",
+            "forwarded_mailbox",
             "agent",
             "database",
         ],
@@ -1310,6 +1999,47 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def decline_invitation(
+        self,
+        *,
+        token: str,
+        timeout_seconds: float | None = None,
+    ) -> DeclineInvitationOutput:
+        return cast(
+            "DeclineInvitationOutput",
+            self._call_operation("decline_invitation", {"token": token}, timeout_seconds),
+        )
+
+    def delete_account(
+        self,
+        *,
+        password: str,
+        code: str,
+        timeout_seconds: float | None = None,
+    ) -> DeleteAccountOutput:
+        return cast(
+            "DeleteAccountOutput",
+            self._call_operation(
+                "delete_account", {"password": password, "code": code}, timeout_seconds
+            ),
+        )
+
+    def delete_custom_role(
+        self,
+        *,
+        organization_id: str,
+        custom_role_id: str,
+        timeout_seconds: float | None = None,
+    ) -> DeleteCustomRoleOutput:
+        return cast(
+            "DeleteCustomRoleOutput",
+            self._call_operation(
+                "delete_custom_role",
+                {"organization_id": organization_id, "custom_role_id": custom_role_id},
+                timeout_seconds,
+            ),
+        )
+
     def delete_database(
         self,
         *,
@@ -1374,6 +2104,27 @@ class SyncOperationMethods(ABC):
                     "project_id": project_id,
                     "knowledge_base_id": knowledge_base_id,
                     "file_id": file_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def delete_held_email(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        email_id: str,
+        timeout_seconds: float | None = None,
+    ) -> DeleteHeldEmailOutput:
+        return cast(
+            "DeleteHeldEmailOutput",
+            self._call_operation(
+                "delete_held_email",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "email_id": email_id,
                 },
                 timeout_seconds,
             ),
@@ -1565,6 +2316,23 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def delete_source_end_user_identity(
+        self,
+        *,
+        project_id: str,
+        source_id: str,
+        external_id: str,
+        timeout_seconds: float | None = None,
+    ) -> DeleteSourceEndUserIdentityOutput:
+        return cast(
+            "DeleteSourceEndUserIdentityOutput",
+            self._call_operation(
+                "delete_source_end_user_identity",
+                {"project_id": project_id, "source_id": source_id, "external_id": external_id},
+                timeout_seconds,
+            ),
+        )
+
     def delete_table_rows(
         self,
         *,
@@ -1593,6 +2361,19 @@ class SyncOperationMethods(ABC):
                     "keys": keys,
                 },
                 timeout_seconds,
+            ),
+        )
+
+    def deny_device_authorization(
+        self,
+        *,
+        user_code: str,
+        timeout_seconds: float | None = None,
+    ) -> DenyDeviceAuthorizationOutput:
+        return cast(
+            "DenyDeviceAuthorizationOutput",
+            self._call_operation(
+                "deny_device_authorization", {"user_code": user_code}, timeout_seconds
             ),
         )
 
@@ -1633,6 +2414,19 @@ class SyncOperationMethods(ABC):
                 "discard_table_import",
                 {"project_id": project_id, "database_id": database_id, "import_id": import_id},
                 timeout_seconds,
+            ),
+        )
+
+    def disconnect_sign_on(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> DisconnectSignOnOutput:
+        return cast(
+            "DisconnectSignOnOutput",
+            self._call_operation(
+                "disconnect_sign_on", {"organization_id": organization_id}, timeout_seconds
             ),
         )
 
@@ -1792,6 +2586,7 @@ class SyncOperationMethods(ABC):
         agreeing_authors_for_confirmed: int | str | None = None,
         first_pack_tokens: int | str | None = None,
         recall_fade_days: float | str | None = None,
+        what_to_remember: str | Omitted | None = OMITTED,
         subjects: Sequence[EnableMemoryInputSubjectsItem] | None = None,
         sources_for_likely: int | str | None = None,
         agent_permissions: EnableMemoryInputAgentPermissions | None = None,
@@ -1802,6 +2597,8 @@ class SyncOperationMethods(ABC):
         recall_log_retention_days: int | str | Omitted | None = OMITTED,
         ready_set_size: int | str | None = None,
         recall_depth: int | str | None = None,
+        save_after_quiet_seconds: int | str | None = None,
+        save_after_waiting_messages: int | str | None = None,
         cue_weights: EnableMemoryInputCueWeights | None = None,
         timeout_seconds: float | None = None,
     ) -> EnableMemoryOutput:
@@ -1819,6 +2616,7 @@ class SyncOperationMethods(ABC):
                     "agreeing_authors_for_confirmed": agreeing_authors_for_confirmed,
                     "first_pack_tokens": first_pack_tokens,
                     "recall_fade_days": recall_fade_days,
+                    "what_to_remember": what_to_remember,
                     "subjects": subjects,
                     "sources_for_likely": sources_for_likely,
                     "agent_permissions": agent_permissions,
@@ -1829,6 +2627,8 @@ class SyncOperationMethods(ABC):
                     "recall_log_retention_days": recall_log_retention_days,
                     "ready_set_size": ready_set_size,
                     "recall_depth": recall_depth,
+                    "save_after_quiet_seconds": save_after_quiet_seconds,
+                    "save_after_waiting_messages": save_after_waiting_messages,
                     "cue_weights": cue_weights,
                 },
                 timeout_seconds,
@@ -1890,6 +2690,35 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def export_organization_audit_events(
+        self,
+        *,
+        organization_id: str,
+        actions: str | None = None,
+        outcomes: str | None = None,
+        actor_id: str | None = None,
+        project_id: str | None = None,
+        from_: str | None = None,
+        until: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> Download:
+        return cast(
+            "Download",
+            self._call_operation(
+                "export_organization_audit_events",
+                {
+                    "organization_id": organization_id,
+                    "actions": actions,
+                    "outcomes": outcomes,
+                    "actor_id": actor_id,
+                    "project_id": project_id,
+                    "from": from_,
+                    "until": until,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def export_table_rows(
         self,
         *,
@@ -1913,6 +2742,76 @@ class SyncOperationMethods(ABC):
                     "filters": filters,
                     "sorts": sorts,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    def find_email_provider(
+        self,
+        *,
+        token: str,
+        email: str,
+        provider: Literal[
+            "google", "microsoft", "icloud", "yahoo", "aol", "fastmail", "zoho", "proton", "other"
+        ]
+        | None = None,
+        timeout_seconds: float | None = None,
+    ) -> FindEmailProviderOutput:
+        return cast(
+            "FindEmailProviderOutput",
+            self._call_operation(
+                "find_email_provider",
+                {"token": token, "email": email, "provider": provider},
+                timeout_seconds,
+            ),
+        )
+
+    def finish_company_sign_in(
+        self,
+        *,
+        code: str,
+        sign_in_token: str,
+        timeout_seconds: float | None = None,
+    ) -> FinishCompanySignInOutput:
+        return cast(
+            "FinishCompanySignInOutput",
+            self._call_operation(
+                "finish_company_sign_in",
+                {"code": code, "sign_in_token": sign_in_token},
+                timeout_seconds,
+            ),
+        )
+
+    def finish_connect_link_sign_in(
+        self,
+        *,
+        token: str,
+        state: str,
+        code: str,
+        timeout_seconds: float | None = None,
+    ) -> FinishConnectLinkSignInOutput:
+        return cast(
+            "FinishConnectLinkSignInOutput",
+            self._call_operation(
+                "finish_connect_link_sign_in",
+                {"token": token, "state": state, "code": code},
+                timeout_seconds,
+            ),
+        )
+
+    def finish_email_connect_sign_in(
+        self,
+        *,
+        token: str,
+        state: str,
+        code: str,
+        timeout_seconds: float | None = None,
+    ) -> FinishEmailConnectSignInOutput:
+        return cast(
+            "FinishEmailConnectSignInOutput",
+            self._call_operation(
+                "finish_email_connect_sign_in",
+                {"token": token, "state": state, "code": code},
                 timeout_seconds,
             ),
         )
@@ -1990,6 +2889,19 @@ class SyncOperationMethods(ABC):
             "GetAccountPhotoOutput", self._call_operation("get_account_photo", {}, timeout_seconds)
         )
 
+    def get_audit_stream(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetAuditStreamOutput:
+        return cast(
+            "GetAuditStreamOutput",
+            self._call_operation(
+                "get_audit_stream", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
     def get_billing(
         self,
         *,
@@ -2016,6 +2928,32 @@ class SyncOperationMethods(ABC):
             "GetBillingWebhookOutput",
             self._call_operation(
                 "get_billing_webhook", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
+    def get_company_directory(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetCompanyDirectoryOutput:
+        return cast(
+            "GetCompanyDirectoryOutput",
+            self._call_operation(
+                "get_company_directory", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
+    def get_contract(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetContractOutput:
+        return cast(
+            "GetContractOutput",
+            self._call_operation(
+                "get_contract", {"organization_id": organization_id}, timeout_seconds
             ),
         )
 
@@ -2061,6 +2999,32 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def get_current_api_key(
+        self,
+        *,
+        timeout_seconds: float | None = None,
+    ) -> GetCurrentApiKeyOutput:
+        return cast(
+            "GetCurrentApiKeyOutput",
+            self._call_operation("get_current_api_key", {}, timeout_seconds),
+        )
+
+    def get_custom_role(
+        self,
+        *,
+        organization_id: str,
+        custom_role_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetCustomRoleOutput:
+        return cast(
+            "GetCustomRoleOutput",
+            self._call_operation(
+                "get_custom_role",
+                {"organization_id": organization_id, "custom_role_id": custom_role_id},
+                timeout_seconds,
+            ),
+        )
+
     def get_database(
         self,
         *,
@@ -2072,6 +3036,22 @@ class SyncOperationMethods(ABC):
             "GetDatabaseOutput",
             self._call_operation(
                 "get_database",
+                {"project_id": project_id, "database_id": database_id},
+                timeout_seconds,
+            ),
+        )
+
+    def get_database_restore(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetDatabaseRestoreOutput:
+        return cast(
+            "GetDatabaseRestoreOutput",
+            self._call_operation(
+                "get_database_restore",
                 {"project_id": project_id, "database_id": database_id},
                 timeout_seconds,
             ),
@@ -2097,6 +3077,35 @@ class SyncOperationMethods(ABC):
                     "end_user_organization_id": end_user_organization_id,
                 },
                 timeout_seconds,
+            ),
+        )
+
+    def get_database_upload(
+        self,
+        *,
+        project_id: str,
+        upload_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetDatabaseUploadOutput:
+        return cast(
+            "GetDatabaseUploadOutput",
+            self._call_operation(
+                "get_database_upload",
+                {"project_id": project_id, "upload_id": upload_id},
+                timeout_seconds,
+            ),
+        )
+
+    def get_device_authorization(
+        self,
+        *,
+        user_code: str,
+        timeout_seconds: float | None = None,
+    ) -> GetDeviceAuthorizationOutput:
+        return cast(
+            "GetDeviceAuthorizationOutput",
+            self._call_operation(
+                "get_device_authorization", {"user_code": user_code}, timeout_seconds
             ),
         )
 
@@ -2237,6 +3246,43 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def get_forwarding_address(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetForwardingAddressOutput:
+        return cast(
+            "GetForwardingAddressOutput",
+            self._call_operation(
+                "get_forwarding_address",
+                {"project_id": project_id, "knowledge_base_id": knowledge_base_id},
+                timeout_seconds,
+            ),
+        )
+
+    def get_held_email(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        email_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetHeldEmailOutput:
+        return cast(
+            "GetHeldEmailOutput",
+            self._call_operation(
+                "get_held_email",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "email_id": email_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def get_index(
         self,
         *,
@@ -2248,6 +3294,22 @@ class SyncOperationMethods(ABC):
             "GetIndexOutput",
             self._call_operation(
                 "get_index", {"project_id": project_id, "index_id": index_id}, timeout_seconds
+            ),
+        )
+
+    def get_index_backup_activity(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetIndexBackupActivityOutput:
+        return cast(
+            "GetIndexBackupActivityOutput",
+            self._call_operation(
+                "get_index_backup_activity",
+                {"project_id": project_id, "index_id": index_id},
+                timeout_seconds,
             ),
         )
 
@@ -2298,6 +3360,22 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def get_member_api_keys(
+        self,
+        *,
+        organization_id: str,
+        account_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetMemberApiKeysOutput:
+        return cast(
+            "GetMemberApiKeysOutput",
+            self._call_operation(
+                "get_member_api_keys",
+                {"organization_id": organization_id, "account_id": account_id},
+                timeout_seconds,
+            ),
+        )
+
     def get_memory(
         self,
         *,
@@ -2322,6 +3400,8 @@ class SyncOperationMethods(ABC):
         group_id: str | None = None,
         agent_id: str | None = None,
         as_of: str | None = None,
+        minimum_importance: int | str | None = None,
+        max_tokens: int | str | None = None,
         timeout_seconds: float | None = None,
     ) -> GetMemoryContextOutput:
         return cast(
@@ -2336,6 +3416,29 @@ class SyncOperationMethods(ABC):
                     "group_id": group_id,
                     "agent_id": agent_id,
                     "as_of": as_of,
+                    "minimum_importance": minimum_importance,
+                    "max_tokens": max_tokens,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def get_memory_rules(
+        self,
+        *,
+        project_id: str,
+        memory_id: str,
+        end_user_organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetMemoryRulesOutput:
+        return cast(
+            "GetMemoryRulesOutput",
+            self._call_operation(
+                "get_memory_rules",
+                {
+                    "project_id": project_id,
+                    "memory_id": memory_id,
+                    "end_user_organization_id": end_user_organization_id,
                 },
                 timeout_seconds,
             ),
@@ -2428,6 +3531,21 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def get_organization_audit_settings(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetOrganizationAuditSettingsOutput:
+        return cast(
+            "GetOrganizationAuditSettingsOutput",
+            self._call_operation(
+                "get_organization_audit_settings",
+                {"organization_id": organization_id},
+                timeout_seconds,
+            ),
+        )
+
     def get_project(
         self,
         *,
@@ -2516,6 +3634,19 @@ class SyncOperationMethods(ABC):
         timeout_seconds: float | None = None,
     ) -> GetSessionOutput:
         return cast("GetSessionOutput", self._call_operation("get_session", {}, timeout_seconds))
+
+    def get_sign_on(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> GetSignOnOutput:
+        return cast(
+            "GetSignOnOutput",
+            self._call_operation(
+                "get_sign_on", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
 
     def get_source(
         self,
@@ -2735,15 +3866,37 @@ class SyncOperationMethods(ABC):
         *,
         organization_id: str,
         email: str,
-        role: Literal["owner", "member"] | None = None,
+        role: Literal["owner", "member", "viewer", "custom"] | None = None,
+        custom_role_id: str | Omitted | None = OMITTED,
+        project_ids: Sequence[str] | Omitted | None = OMITTED,
         timeout_seconds: float | None = None,
     ) -> InviteMemberOutput:
         return cast(
             "InviteMemberOutput",
             self._call_operation(
                 "invite_member",
-                {"organization_id": organization_id, "email": email, "role": role},
+                {
+                    "organization_id": organization_id,
+                    "email": email,
+                    "role": role,
+                    "custom_role_id": custom_role_id,
+                    "project_ids": project_ids,
+                },
                 timeout_seconds,
+            ),
+        )
+
+    def list_account_security_events(
+        self,
+        *,
+        cursor: str | None = None,
+        limit: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListAccountSecurityEventsOutput:
+        return cast(
+            "ListAccountSecurityEventsOutput",
+            self._call_operation(
+                "list_account_security_events", {"cursor": cursor, "limit": limit}, timeout_seconds
             ),
         )
 
@@ -2813,6 +3966,21 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def list_company_directory_groups(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListCompanyDirectoryGroupsOutput:
+        return cast(
+            "ListCompanyDirectoryGroupsOutput",
+            self._call_operation(
+                "list_company_directory_groups",
+                {"organization_id": organization_id},
+                timeout_seconds,
+            ),
+        )
+
     def list_correction_passes(
         self,
         *,
@@ -2869,6 +4037,35 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def list_custom_roles(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListCustomRolesOutput:
+        return cast(
+            "ListCustomRolesOutput",
+            self._call_operation(
+                "list_custom_roles", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
+    def list_database_backups(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListDatabaseBackupsOutput:
+        return cast(
+            "ListDatabaseBackupsOutput",
+            self._call_operation(
+                "list_database_backups",
+                {"project_id": project_id, "database_id": database_id},
+                timeout_seconds,
+            ),
+        )
+
     def list_database_migrations(
         self,
         *,
@@ -2898,6 +4095,35 @@ class SyncOperationMethods(ABC):
                 "list_database_tables",
                 {"project_id": project_id, "database_id": database_id},
                 timeout_seconds,
+            ),
+        )
+
+    def list_database_upload_parts(
+        self,
+        *,
+        project_id: str,
+        upload_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListDatabaseUploadPartsOutput:
+        return cast(
+            "ListDatabaseUploadPartsOutput",
+            self._call_operation(
+                "list_database_upload_parts",
+                {"project_id": project_id, "upload_id": upload_id},
+                timeout_seconds,
+            ),
+        )
+
+    def list_database_uploads(
+        self,
+        *,
+        project_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListDatabaseUploadsOutput:
+        return cast(
+            "ListDatabaseUploadsOutput",
+            self._call_operation(
+                "list_database_uploads", {"project_id": project_id}, timeout_seconds
             ),
         )
 
@@ -2958,6 +4184,27 @@ class SyncOperationMethods(ABC):
                     "search": search,
                     "status": status,
                     "limit": limit,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def list_email_exports(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        source_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListEmailExportsOutput:
+        return cast(
+            "ListEmailExportsOutput",
+            self._call_operation(
+                "list_email_exports",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "source_id": source_id,
                 },
                 timeout_seconds,
             ),
@@ -3217,6 +4464,68 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def list_forwarding_senders(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        limit: str | None = None,
+        offset: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListForwardingSendersOutput:
+        return cast(
+            "ListForwardingSendersOutput",
+            self._call_operation(
+                "list_forwarding_senders",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "limit": limit,
+                    "offset": offset,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def list_held_emails(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        limit: str | None = None,
+        offset: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListHeldEmailsOutput:
+        return cast(
+            "ListHeldEmailsOutput",
+            self._call_operation(
+                "list_held_emails",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "limit": limit,
+                    "offset": offset,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def list_index_backups(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListIndexBackupsOutput:
+        return cast(
+            "ListIndexBackupsOutput",
+            self._call_operation(
+                "list_index_backups",
+                {"project_id": project_id, "index_id": index_id},
+                timeout_seconds,
+            ),
+        )
+
     def list_index_records(
         self,
         *,
@@ -3421,6 +4730,7 @@ class SyncOperationMethods(ABC):
         type: str | None = None,
         trust_level: str | None = None,
         plan_state: str | None = None,
+        minimum_importance: str | None = None,
         include_replaced: Literal["true", "false"] | None = None,
         forgotten: Literal["true", "false"] | None = None,
         limit: str | None = None,
@@ -3443,6 +4753,7 @@ class SyncOperationMethods(ABC):
                     "type": type,
                     "trust_level": trust_level,
                     "plan_state": plan_state,
+                    "minimum_importance": minimum_importance,
                     "include_replaced": include_replaced,
                     "forgotten": forgotten,
                     "limit": limit,
@@ -3479,6 +4790,23 @@ class SyncOperationMethods(ABC):
                     "limit": limit,
                     "offset": offset,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    def list_memory_email_exports(
+        self,
+        *,
+        project_id: str,
+        memory_id: str,
+        source_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListMemoryEmailExportsOutput:
+        return cast(
+            "ListMemoryEmailExportsOutput",
+            self._call_operation(
+                "list_memory_email_exports",
+                {"project_id": project_id, "memory_id": memory_id, "source_id": source_id},
                 timeout_seconds,
             ),
         )
@@ -3702,6 +5030,52 @@ class SyncOperationMethods(ABC):
             "ListOperationsOutput", self._call_operation("list_operations", {}, timeout_seconds)
         )
 
+    def list_organization_audit_events(
+        self,
+        *,
+        organization_id: str,
+        actions: str | None = None,
+        outcomes: str | None = None,
+        actor_id: str | None = None,
+        project_id: str | None = None,
+        from_: str | None = None,
+        until: str | None = None,
+        cursor: str | None = None,
+        limit: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> ListOrganizationAuditEventsOutput:
+        return cast(
+            "ListOrganizationAuditEventsOutput",
+            self._call_operation(
+                "list_organization_audit_events",
+                {
+                    "organization_id": organization_id,
+                    "actions": actions,
+                    "outcomes": outcomes,
+                    "actor_id": actor_id,
+                    "project_id": project_id,
+                    "from": from_,
+                    "until": until,
+                    "cursor": cursor,
+                    "limit": limit,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def list_organization_domains(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListOrganizationDomainsOutput:
+        return cast(
+            "ListOrganizationDomainsOutput",
+            self._call_operation(
+                "list_organization_domains", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
     def list_organizations(
         self,
         *,
@@ -3713,6 +5087,27 @@ class SyncOperationMethods(ABC):
             "ListOrganizationsOutput",
             self._call_operation(
                 "list_organizations", {"limit": limit, "offset": offset}, timeout_seconds
+            ),
+        )
+
+    def list_picked_files(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        source_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListPickedFilesOutput:
+        return cast(
+            "ListPickedFilesOutput",
+            self._call_operation(
+                "list_picked_files",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "source_id": source_id,
+                },
+                timeout_seconds,
             ),
         )
 
@@ -3889,6 +5284,17 @@ class SyncOperationMethods(ABC):
                 },
                 timeout_seconds,
             ),
+        )
+
+    def list_sign_in_apps(
+        self,
+        *,
+        project_id: str,
+        timeout_seconds: float | None = None,
+    ) -> ListSignInAppsOutput:
+        return cast(
+            "ListSignInAppsOutput",
+            self._call_operation("list_sign_in_apps", {"project_id": project_id}, timeout_seconds),
         )
 
     def list_source_end_user_identities(
@@ -4073,6 +5479,33 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def match_company_directory_group(
+        self,
+        *,
+        organization_id: str,
+        company_directory_group_id: str,
+        role: Literal["viewer", "member", "custom"],
+        custom_role_id: str | Omitted | None = OMITTED,
+        project_ids: Sequence[str] | Omitted | None = OMITTED,
+        priority: int | str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> MatchCompanyDirectoryGroupOutput:
+        return cast(
+            "MatchCompanyDirectoryGroupOutput",
+            self._call_operation(
+                "match_company_directory_group",
+                {
+                    "organization_id": organization_id,
+                    "company_directory_group_id": company_directory_group_id,
+                    "role": role,
+                    "custom_role_id": custom_role_id,
+                    "project_ids": project_ids,
+                    "priority": priority,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def mint_device_token(
         self,
         *,
@@ -4119,6 +5552,47 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def pick_connect_link_files(
+        self,
+        *,
+        token: str,
+        file_ids: Sequence[str],
+        timeout_seconds: float | None = None,
+    ) -> PickConnectLinkFilesOutput:
+        return cast(
+            "PickConnectLinkFilesOutput",
+            self._call_operation(
+                "pick_connect_link_files", {"token": token, "file_ids": file_ids}, timeout_seconds
+            ),
+        )
+
+    def poll_device_authorization(
+        self,
+        *,
+        device_code: str,
+        client_id: Literal["himring_cli", "himring_mcp_server"],
+        timeout_seconds: float | None = None,
+    ) -> PollDeviceAuthorizationOutput:
+        return cast(
+            "PollDeviceAuthorizationOutput",
+            self._call_operation(
+                "poll_device_authorization",
+                {"device_code": device_code, "client_id": client_id},
+                timeout_seconds,
+            ),
+        )
+
+    def preview_connect_link(
+        self,
+        *,
+        token: str,
+        timeout_seconds: float | None = None,
+    ) -> PreviewConnectLinkOutput:
+        return cast(
+            "PreviewConnectLinkOutput",
+            self._call_operation("preview_connect_link", {"token": token}, timeout_seconds),
+        )
+
     def preview_create_table(
         self,
         *,
@@ -4140,6 +5614,17 @@ class SyncOperationMethods(ABC):
                 },
                 timeout_seconds,
             ),
+        )
+
+    def preview_email_connect_link(
+        self,
+        *,
+        token: str,
+        timeout_seconds: float | None = None,
+    ) -> PreviewEmailConnectLinkOutput:
+        return cast(
+            "PreviewEmailConnectLinkOutput",
+            self._call_operation("preview_email_connect_link", {"token": token}, timeout_seconds),
         )
 
     def preview_index_search(
@@ -4218,6 +5703,17 @@ class SyncOperationMethods(ABC):
                 },
                 timeout_seconds,
             ),
+        )
+
+    def preview_invitation(
+        self,
+        *,
+        token: str,
+        timeout_seconds: float | None = None,
+    ) -> PreviewInvitationOutput:
+        return cast(
+            "PreviewInvitationOutput",
+            self._call_operation("preview_invitation", {"token": token}, timeout_seconds),
         )
 
     def preview_table_column_changes(
@@ -4338,11 +5834,16 @@ class SyncOperationMethods(ABC):
         project_id: str,
         memory_id: str,
         query: str,
+        with_messages: bool | None = None,
+        whole_messages: bool | None = None,
+        rerank_messages: bool | None = None,
         end_user_id: str | None = None,
         end_user_organization_id: str | None = None,
         group_id: str | None = None,
         agent_id: str | None = None,
         as_of: str | None = None,
+        minimum_importance: int | str | None = None,
+        max_tokens: int | str | None = None,
         type: str | Sequence[str] | None = None,
         limit: int | str | None = None,
         trial: bool | None = None,
@@ -4356,11 +5857,16 @@ class SyncOperationMethods(ABC):
                     "project_id": project_id,
                     "memory_id": memory_id,
                     "query": query,
+                    "with_messages": with_messages,
+                    "whole_messages": whole_messages,
+                    "rerank_messages": rerank_messages,
                     "end_user_id": end_user_id,
                     "end_user_organization_id": end_user_organization_id,
                     "group_id": group_id,
                     "agent_id": agent_id,
                     "as_of": as_of,
+                    "minimum_importance": minimum_importance,
+                    "max_tokens": max_tokens,
                     "type": type,
                     "limit": limit,
                     "trial": trial,
@@ -4448,6 +5954,19 @@ class SyncOperationMethods(ABC):
             self._call_operation("remove_account_photo", {}, timeout_seconds),
         )
 
+    def remove_audit_stream(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RemoveAuditStreamOutput:
+        return cast(
+            "RemoveAuditStreamOutput",
+            self._call_operation(
+                "remove_audit_stream", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
     def remove_billing_webhook(
         self,
         *,
@@ -4458,6 +5977,58 @@ class SyncOperationMethods(ABC):
             "RemoveBillingWebhookOutput",
             self._call_operation(
                 "remove_billing_webhook", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
+    def remove_company_directory_token(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RemoveCompanyDirectoryTokenOutput:
+        return cast(
+            "RemoveCompanyDirectoryTokenOutput",
+            self._call_operation(
+                "remove_company_directory_token",
+                {"organization_id": organization_id},
+                timeout_seconds,
+            ),
+        )
+
+    def remove_forwarding_address(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RemoveForwardingAddressOutput:
+        return cast(
+            "RemoveForwardingAddressOutput",
+            self._call_operation(
+                "remove_forwarding_address",
+                {"project_id": project_id, "knowledge_base_id": knowledge_base_id},
+                timeout_seconds,
+            ),
+        )
+
+    def remove_forwarding_sender(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        sender: str,
+        timeout_seconds: float | None = None,
+    ) -> RemoveForwardingSenderOutput:
+        return cast(
+            "RemoveForwardingSenderOutput",
+            self._call_operation(
+                "remove_forwarding_sender",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "sender": sender,
+                },
+                timeout_seconds,
             ),
         )
 
@@ -4493,6 +6064,22 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def remove_organization_domain(
+        self,
+        *,
+        organization_id: str,
+        domain: str,
+        timeout_seconds: float | None = None,
+    ) -> RemoveOrganizationDomainOutput:
+        return cast(
+            "RemoveOrganizationDomainOutput",
+            self._call_operation(
+                "remove_organization_domain",
+                {"organization_id": organization_id, "domain": domain},
+                timeout_seconds,
+            ),
+        )
+
     def remove_project_customer_key(
         self,
         *,
@@ -4506,6 +6093,38 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def remove_sign_in_app(
+        self,
+        *,
+        project_id: str,
+        platform: Literal["google", "microsoft", "slack", "notion", "zendesk"],
+        timeout_seconds: float | None = None,
+    ) -> RemoveSignInAppOutput:
+        return cast(
+            "RemoveSignInAppOutput",
+            self._call_operation(
+                "remove_sign_in_app",
+                {"project_id": project_id, "platform": platform},
+                timeout_seconds,
+            ),
+        )
+
+    def remove_sign_on_certificate(
+        self,
+        *,
+        organization_id: str,
+        sha256_fingerprint: str,
+        timeout_seconds: float | None = None,
+    ) -> RemoveSignOnCertificateOutput:
+        return cast(
+            "RemoveSignOnCertificateOutput",
+            self._call_operation(
+                "remove_sign_on_certificate",
+                {"organization_id": organization_id, "sha256_fingerprint": sha256_fingerprint},
+                timeout_seconds,
+            ),
+        )
+
     def remove_unit_cap(
         self,
         *,
@@ -4515,6 +6134,7 @@ class SyncOperationMethods(ABC):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -4522,6 +6142,7 @@ class SyncOperationMethods(ABC):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -4533,6 +6154,8 @@ class SyncOperationMethods(ABC):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ],
@@ -4612,6 +6235,19 @@ class SyncOperationMethods(ABC):
             self._call_operation("request_password_reset", {"email": email}, timeout_seconds),
         )
 
+    def require_sign_on(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RequireSignOnOutput:
+        return cast(
+            "RequireSignOnOutput",
+            self._call_operation(
+                "require_sign_on", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
     def reset_password(
         self,
         *,
@@ -4641,6 +6277,29 @@ class SyncOperationMethods(ABC):
             self._call_operation(
                 "restore_database",
                 {"project_id": project_id, "database_id": database_id},
+                timeout_seconds,
+            ),
+        )
+
+    def restore_database_to_moment(
+        self,
+        *,
+        project_id: str,
+        database_id: str,
+        moment: str,
+        name: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> RestoreDatabaseToMomentOutput:
+        return cast(
+            "RestoreDatabaseToMomentOutput",
+            self._call_operation(
+                "restore_database_to_moment",
+                {
+                    "project_id": project_id,
+                    "database_id": database_id,
+                    "moment": moment,
+                    "name": name,
+                },
                 timeout_seconds,
             ),
         )
@@ -4677,6 +6336,23 @@ class SyncOperationMethods(ABC):
             "RestoreIndexOutput",
             self._call_operation(
                 "restore_index", {"project_id": project_id, "index_id": index_id}, timeout_seconds
+            ),
+        )
+
+    def restore_index_from_backup(
+        self,
+        *,
+        project_id: str,
+        index_id: str,
+        backup_id: str,
+        timeout_seconds: float | None = None,
+    ) -> RestoreIndexFromBackupOutput:
+        return cast(
+            "RestoreIndexFromBackupOutput",
+            self._call_operation(
+                "restore_index_from_backup",
+                {"project_id": project_id, "index_id": index_id, "backup_id": backup_id},
+                timeout_seconds,
             ),
         )
 
@@ -4870,6 +6546,29 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def save_conversation(
+        self,
+        *,
+        project_id: str,
+        memory_id: str,
+        source_id: str,
+        conversation_id: str,
+        timeout_seconds: float | None = None,
+    ) -> SaveConversationOutput:
+        return cast(
+            "SaveConversationOutput",
+            self._call_operation(
+                "save_conversation",
+                {
+                    "project_id": project_id,
+                    "memory_id": memory_id,
+                    "source_id": source_id,
+                    "conversation_id": conversation_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def save_index_record(
         self,
         *,
@@ -5036,7 +6735,11 @@ class SyncOperationMethods(ABC):
         metadata: Mapping[str, str | Sequence[str]] | None = None,
         end_user_id: str | None = None,
         call_id: str | None = None,
+        with_messages: bool | None = None,
+        rerank_messages: bool | None = None,
+        trial: bool | None = None,
         with_memories: bool | None = None,
+        minimum_importance: int | str | None = None,
         end_user_organization_id: str | None = None,
         group_id: str | None = None,
         agent_id: str | None = None,
@@ -5055,11 +6758,32 @@ class SyncOperationMethods(ABC):
                     "metadata": metadata,
                     "end_user_id": end_user_id,
                     "call_id": call_id,
+                    "with_messages": with_messages,
+                    "rerank_messages": rerank_messages,
+                    "trial": trial,
                     "with_memories": with_memories,
+                    "minimum_importance": minimum_importance,
                     "end_user_organization_id": end_user_organization_id,
                     "group_id": group_id,
                     "agent_id": agent_id,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    def search_source_people(
+        self,
+        *,
+        project_id: str,
+        source_id: str,
+        query: str,
+        timeout_seconds: float | None = None,
+    ) -> SearchSourcePeopleOutput:
+        return cast(
+            "SearchSourcePeopleOutput",
+            self._call_operation(
+                "search_source_people",
+                {"project_id": project_id, "source_id": source_id, "query": query},
                 timeout_seconds,
             ),
         )
@@ -5100,6 +6824,22 @@ class SyncOperationMethods(ABC):
             self._call_operation("set_account_photo", {"photo": photo}, timeout_seconds),
         )
 
+    def set_audit_stream(
+        self,
+        *,
+        organization_id: str,
+        destination: SetAuditStreamInputDestinationHttps | SetAuditStreamInputDestinationS3,
+        timeout_seconds: float | None = None,
+    ) -> SetAuditStreamOutput:
+        return cast(
+            "SetAuditStreamOutput",
+            self._call_operation(
+                "set_audit_stream",
+                {"organization_id": organization_id, "destination": destination},
+                timeout_seconds,
+            ),
+        )
+
     def set_billing_webhook(
         self,
         *,
@@ -5113,6 +6853,19 @@ class SyncOperationMethods(ABC):
                 "set_billing_webhook",
                 {"organization_id": organization_id, "url": url},
                 timeout_seconds,
+            ),
+        )
+
+    def set_company_directory_token(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> SetCompanyDirectoryTokenOutput:
+        return cast(
+            "SetCompanyDirectoryTokenOutput",
+            self._call_operation(
+                "set_company_directory_token", {"organization_id": organization_id}, timeout_seconds
             ),
         )
 
@@ -5245,6 +6998,31 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def set_forwarding_address(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        name: str | None = None,
+        stores_attachments: bool | None = None,
+        senders: Sequence[str] | None = None,
+        timeout_seconds: float | None = None,
+    ) -> SetForwardingAddressOutput:
+        return cast(
+            "SetForwardingAddressOutput",
+            self._call_operation(
+                "set_forwarding_address",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "name": name,
+                    "stores_attachments": stores_attachments,
+                    "senders": senders,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def set_index_sync(
         self,
         *,
@@ -5285,19 +7063,62 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def set_organization_audit_settings(
+        self,
+        *,
+        organization_id: str,
+        visible_days: int | str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> SetOrganizationAuditSettingsOutput:
+        return cast(
+            "SetOrganizationAuditSettingsOutput",
+            self._call_operation(
+                "set_organization_audit_settings",
+                {"organization_id": organization_id, "visible_days": visible_days},
+                timeout_seconds,
+            ),
+        )
+
+    def set_organization_member_projects(
+        self,
+        *,
+        organization_id: str,
+        account_id: str,
+        project_ids: Sequence[str] | None,
+        timeout_seconds: float | None = None,
+    ) -> SetOrganizationMemberProjectsOutput:
+        return cast(
+            "SetOrganizationMemberProjectsOutput",
+            self._call_operation(
+                "set_organization_member_projects",
+                {
+                    "organization_id": organization_id,
+                    "account_id": account_id,
+                    "project_ids": project_ids,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def set_organization_member_role(
         self,
         *,
         organization_id: str,
         account_id: str,
-        role: Literal["owner", "member"],
+        role: Literal["owner", "member", "viewer", "custom"],
+        custom_role_id: str | Omitted | None = OMITTED,
         timeout_seconds: float | None = None,
     ) -> SetOrganizationMemberRoleOutput:
         return cast(
             "SetOrganizationMemberRoleOutput",
             self._call_operation(
                 "set_organization_member_role",
-                {"organization_id": organization_id, "account_id": account_id, "role": role},
+                {
+                    "organization_id": organization_id,
+                    "account_id": account_id,
+                    "role": role,
+                    "custom_role_id": custom_role_id,
+                },
                 timeout_seconds,
             ),
         )
@@ -5318,6 +7139,52 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def set_sign_in_app(
+        self,
+        *,
+        project_id: str,
+        platform: Literal["google", "microsoft", "slack", "notion", "zendesk"],
+        client_id: str,
+        client_secret: str,
+        signing_secret: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> SetSignInAppOutput:
+        return cast(
+            "SetSignInAppOutput",
+            self._call_operation(
+                "set_sign_in_app",
+                {
+                    "project_id": project_id,
+                    "platform": platform,
+                    "client_id": client_id,
+                    "client_secret": client_secret,
+                    "signing_secret": signing_secret,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def set_sign_on_default_role(
+        self,
+        *,
+        organization_id: str,
+        default_role: Literal["member", "viewer", "custom"] | None = None,
+        default_custom_role_id: str | Omitted | None = OMITTED,
+        timeout_seconds: float | None = None,
+    ) -> SetSignOnDefaultRoleOutput:
+        return cast(
+            "SetSignOnDefaultRoleOutput",
+            self._call_operation(
+                "set_sign_on_default_role",
+                {
+                    "organization_id": organization_id,
+                    "default_role": default_role,
+                    "default_custom_role_id": default_custom_role_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def set_source_end_user_identity(
         self,
         *,
@@ -5325,6 +7192,7 @@ class SyncOperationMethods(ABC):
         source_id: str,
         external_id: str,
         end_user_id: str,
+        external_name: str | None = None,
         end_user_organization_id: str | None = None,
         timeout_seconds: float | None = None,
     ) -> SetSourceEndUserIdentityOutput:
@@ -5337,6 +7205,7 @@ class SyncOperationMethods(ABC):
                     "source_id": source_id,
                     "external_id": external_id,
                     "end_user_id": end_user_id,
+                    "external_name": external_name,
                     "end_user_organization_id": end_user_organization_id,
                 },
                 timeout_seconds,
@@ -5368,6 +7237,7 @@ class SyncOperationMethods(ABC):
             "database_rows_written",
             "database_open_hours",
             "database_storage_byte_months",
+            "database_restore_history_byte_months",
             "database_internet_bytes",
             "database_change_proposals",
             "search_searches",
@@ -5375,6 +7245,7 @@ class SyncOperationMethods(ABC):
             "search_open_hours",
             "search_storage_byte_months",
             "search_document_micromonths",
+            "search_backup_history_byte_months",
             "knowledge_base_pages_parsed",
             "knowledge_base_recording_minutes",
             "knowledge_base_searches",
@@ -5386,6 +7257,8 @@ class SyncOperationMethods(ABC):
             "memory_messages_sorted",
             "memory_memories_stored",
             "memory_recalls",
+            "memory_reranked_recalls",
+            "memory_message_micromonths",
             "memory_raw_messages",
             "memory_memories_embedded",
         ],
@@ -5500,6 +7373,65 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def sign_database_upload_parts(
+        self,
+        *,
+        project_id: str,
+        upload_id: str,
+        parts: Sequence[SignDatabaseUploadPartsInputPartsItem],
+        timeout_seconds: float | None = None,
+    ) -> SignDatabaseUploadPartsOutput:
+        return cast(
+            "SignDatabaseUploadPartsOutput",
+            self._call_operation(
+                "sign_database_upload_parts",
+                {"project_id": project_id, "upload_id": upload_id, "parts": parts},
+                timeout_seconds,
+            ),
+        )
+
+    def sign_email_connect_export_parts(
+        self,
+        *,
+        token: str,
+        export_id: str,
+        parts: Sequence[SignEmailConnectExportPartsInputPartsItem],
+        timeout_seconds: float | None = None,
+    ) -> SignEmailConnectExportPartsOutput:
+        return cast(
+            "SignEmailConnectExportPartsOutput",
+            self._call_operation(
+                "sign_email_connect_export_parts",
+                {"token": token, "export_id": export_id, "parts": parts},
+                timeout_seconds,
+            ),
+        )
+
+    def sign_email_export_parts(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        source_id: str,
+        export_id: str,
+        parts: Sequence[SignEmailExportPartsInputPartsItem],
+        timeout_seconds: float | None = None,
+    ) -> SignEmailExportPartsOutput:
+        return cast(
+            "SignEmailExportPartsOutput",
+            self._call_operation(
+                "sign_email_export_parts",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "source_id": source_id,
+                    "export_id": export_id,
+                    "parts": parts,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def sign_in(
         self,
         *,
@@ -5513,6 +7445,31 @@ class SyncOperationMethods(ABC):
             self._call_operation(
                 "sign_in",
                 {"email": email, "password": password, "known_device_token": known_device_token},
+                timeout_seconds,
+            ),
+        )
+
+    def sign_memory_email_export_parts(
+        self,
+        *,
+        project_id: str,
+        memory_id: str,
+        source_id: str,
+        export_id: str,
+        parts: Sequence[SignMemoryEmailExportPartsInputPartsItem],
+        timeout_seconds: float | None = None,
+    ) -> SignMemoryEmailExportPartsOutput:
+        return cast(
+            "SignMemoryEmailExportPartsOutput",
+            self._call_operation(
+                "sign_memory_email_export_parts",
+                {
+                    "project_id": project_id,
+                    "memory_id": memory_id,
+                    "source_id": source_id,
+                    "export_id": export_id,
+                    "parts": parts,
+                },
                 timeout_seconds,
             ),
         )
@@ -5623,6 +7580,79 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def start_company_sign_in(
+        self,
+        *,
+        email: str,
+        timeout_seconds: float | None = None,
+    ) -> StartCompanySignInOutput:
+        return cast(
+            "StartCompanySignInOutput",
+            self._call_operation("start_company_sign_in", {"email": email}, timeout_seconds),
+        )
+
+    def start_connect_link_sign_in(
+        self,
+        *,
+        token: str,
+        timeout_seconds: float | None = None,
+    ) -> StartConnectLinkSignInOutput:
+        return cast(
+            "StartConnectLinkSignInOutput",
+            self._call_operation("start_connect_link_sign_in", {"token": token}, timeout_seconds),
+        )
+
+    def start_device_authorization(
+        self,
+        *,
+        client_id: Literal["himring_cli", "himring_mcp_server"],
+        timeout_seconds: float | None = None,
+    ) -> StartDeviceAuthorizationOutput:
+        return cast(
+            "StartDeviceAuthorizationOutput",
+            self._call_operation(
+                "start_device_authorization", {"client_id": client_id}, timeout_seconds
+            ),
+        )
+
+    def start_email_connect_sign_in(
+        self,
+        *,
+        token: str,
+        platform: Literal["google", "microsoft"],
+        email: str | None = None,
+        timeout_seconds: float | None = None,
+    ) -> StartEmailConnectSignInOutput:
+        return cast(
+            "StartEmailConnectSignInOutput",
+            self._call_operation(
+                "start_email_connect_sign_in",
+                {"token": token, "platform": platform, "email": email},
+                timeout_seconds,
+            ),
+        )
+
+    def start_file_pick(
+        self,
+        *,
+        project_id: str,
+        knowledge_base_id: str,
+        source_id: str,
+        timeout_seconds: float | None = None,
+    ) -> StartFilePickOutput:
+        return cast(
+            "StartFilePickOutput",
+            self._call_operation(
+                "start_file_pick",
+                {
+                    "project_id": project_id,
+                    "knowledge_base_id": knowledge_base_id,
+                    "source_id": source_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def start_memory_source_sign_in(
         self,
         *,
@@ -5682,6 +7712,19 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def stop_requiring_sign_on(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> StopRequiringSignOnOutput:
+        return cast(
+            "StopRequiringSignOnOutput",
+            self._call_operation(
+                "stop_requiring_sign_on", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
     def suggest_index_terms(
         self,
         *,
@@ -5735,6 +7778,32 @@ class SyncOperationMethods(ABC):
                     "source_id": source_id,
                 },
                 timeout_seconds,
+            ),
+        )
+
+    def test_audit_stream(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> TestAuditStreamOutput:
+        return cast(
+            "TestAuditStreamOutput",
+            self._call_operation(
+                "test_audit_stream", {"organization_id": organization_id}, timeout_seconds
+            ),
+        )
+
+    def test_sign_on(
+        self,
+        *,
+        organization_id: str,
+        timeout_seconds: float | None = None,
+    ) -> TestSignOnOutput:
+        return cast(
+            "TestSignOnOutput",
+            self._call_operation(
+                "test_sign_on", {"organization_id": organization_id}, timeout_seconds
             ),
         )
 
@@ -5792,6 +7861,25 @@ class SyncOperationMethods(ABC):
             ),
         )
 
+    def unmatch_company_directory_group(
+        self,
+        *,
+        organization_id: str,
+        company_directory_group_id: str,
+        timeout_seconds: float | None = None,
+    ) -> UnmatchCompanyDirectoryGroupOutput:
+        return cast(
+            "UnmatchCompanyDirectoryGroupOutput",
+            self._call_operation(
+                "unmatch_company_directory_group",
+                {
+                    "organization_id": organization_id,
+                    "company_directory_group_id": company_directory_group_id,
+                },
+                timeout_seconds,
+            ),
+        )
+
     def update_account_name(
         self,
         *,
@@ -5816,6 +7904,29 @@ class SyncOperationMethods(ABC):
             self._call_operation(
                 "update_api_key",
                 {"project_id": project_id, "key_id": key_id, "permissions": permissions},
+                timeout_seconds,
+            ),
+        )
+
+    def update_custom_role(
+        self,
+        *,
+        organization_id: str,
+        custom_role_id: str,
+        name: str,
+        permissions: UpdateCustomRoleInputPermissions,
+        timeout_seconds: float | None = None,
+    ) -> UpdateCustomRoleOutput:
+        return cast(
+            "UpdateCustomRoleOutput",
+            self._call_operation(
+                "update_custom_role",
+                {
+                    "organization_id": organization_id,
+                    "custom_role_id": custom_role_id,
+                    "name": name,
+                    "permissions": permissions,
+                },
                 timeout_seconds,
             ),
         )
@@ -6025,6 +8136,7 @@ class SyncOperationMethods(ABC):
         agreeing_authors_for_confirmed: int | str | None = None,
         first_pack_tokens: int | str | None = None,
         recall_fade_days: float | str | None = None,
+        what_to_remember: str | Omitted | None = OMITTED,
         subjects: Sequence[UpdateMemoryInputSubjectsItem] | None = None,
         sources_for_likely: int | str | None = None,
         agent_permissions: UpdateMemoryInputAgentPermissions | None = None,
@@ -6035,6 +8147,8 @@ class SyncOperationMethods(ABC):
         recall_log_retention_days: int | str | Omitted | None = OMITTED,
         ready_set_size: int | str | None = None,
         recall_depth: int | str | None = None,
+        save_after_quiet_seconds: int | str | None = None,
+        save_after_waiting_messages: int | str | None = None,
         cue_weights: UpdateMemoryInputCueWeights | None = None,
         timeout_seconds: float | None = None,
     ) -> UpdateMemoryOutput:
@@ -6052,6 +8166,7 @@ class SyncOperationMethods(ABC):
                     "agreeing_authors_for_confirmed": agreeing_authors_for_confirmed,
                     "first_pack_tokens": first_pack_tokens,
                     "recall_fade_days": recall_fade_days,
+                    "what_to_remember": what_to_remember,
                     "subjects": subjects,
                     "sources_for_likely": sources_for_likely,
                     "agent_permissions": agent_permissions,
@@ -6062,7 +8177,32 @@ class SyncOperationMethods(ABC):
                     "recall_log_retention_days": recall_log_retention_days,
                     "ready_set_size": ready_set_size,
                     "recall_depth": recall_depth,
+                    "save_after_quiet_seconds": save_after_quiet_seconds,
+                    "save_after_waiting_messages": save_after_waiting_messages,
                     "cue_weights": cue_weights,
+                },
+                timeout_seconds,
+            ),
+        )
+
+    def update_memory_rules(
+        self,
+        *,
+        project_id: str,
+        memory_id: str,
+        end_user_organization_id: str,
+        what_to_remember: str | None,
+        timeout_seconds: float | None = None,
+    ) -> UpdateMemoryRulesOutput:
+        return cast(
+            "UpdateMemoryRulesOutput",
+            self._call_operation(
+                "update_memory_rules",
+                {
+                    "project_id": project_id,
+                    "memory_id": memory_id,
+                    "end_user_organization_id": end_user_organization_id,
+                    "what_to_remember": what_to_remember,
                 },
                 timeout_seconds,
             ),
@@ -6076,6 +8216,8 @@ class SyncOperationMethods(ABC):
         source_id: str,
         name: str | None = None,
         sorting: Literal["full", "rules_only", "as_given"] | None = None,
+        search_conversations: bool | None = None,
+        knowledge_base_ids: Sequence[str] | Omitted | None = OMITTED,
         settings: Mapping[str, object] | None = None,
         credentials: Mapping[str, object] | None = None,
         rotate_webhook_secret: bool | None = None,
@@ -6091,6 +8233,8 @@ class SyncOperationMethods(ABC):
                     "source_id": source_id,
                     "name": name,
                     "sorting": sorting,
+                    "search_conversations": search_conversations,
+                    "knowledge_base_ids": knowledge_base_ids,
                     "settings": settings,
                     "credentials": credentials,
                     "rotate_webhook_secret": rotate_webhook_secret,
@@ -6223,6 +8367,22 @@ class SyncOperationMethods(ABC):
                     "table_name": table_name,
                     "content": content,
                 },
+                timeout_seconds,
+            ),
+        )
+
+    def verify_organization_domain(
+        self,
+        *,
+        organization_id: str,
+        domain: str,
+        timeout_seconds: float | None = None,
+    ) -> VerifyOrganizationDomainOutput:
+        return cast(
+            "VerifyOrganizationDomainOutput",
+            self._call_operation(
+                "verify_organization_domain",
+                {"organization_id": organization_id, "domain": domain},
                 timeout_seconds,
             ),
         )
