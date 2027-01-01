@@ -1,3 +1,11 @@
+## 0.9.0 (2027-01-01)
+
+### Other changes
+
+- **spec:** update @himring/openapi from 0\.2\.14 to 0\.2\.26 ([a54ff37](https://github.com/himringhq/himring-sdk/commit/a54ff37a6f8e79fca90bf111ea60017950e971d8))
+- **spec:** update @himring/openapi from 0\.2\.10 to 0\.2\.14 ([6590aae](https://github.com/himringhq/himring-sdk/commit/6590aae68783a73e718880b0d160b99e8e8d5824))
+- **spec:** update @himring/openapi from 0\.2\.8 to 0\.2\.10 ([34e306b](https://github.com/himringhq/himring-sdk/commit/34e306bbe8bb520cbffada99e92ded387ae515a4))
+
 ## 0.2.0 (2026-12-08)
 
 ### Features
