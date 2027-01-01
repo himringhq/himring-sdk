@@ -58,17 +58,34 @@ jobs:
         if: steps.busy.outputs.skip == 'false'
         run: node tools/release/src/pending-client-releases.ts
 
-      - name: Start a minor release of the first client, which stages an npm package for a maintainer to approve
+      - name: Setup Go with actions/setup-go v7.0.0
+        if: steps.busy.outputs.skip == 'false' && steps.plan.outputs.releases != '[]'
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version-file: sdks/go/go.mod
+          cache: false
+
+      - name: Choose a version that shares its first two numbers with every other client
+        id: version
+        if: steps.busy.outputs.skip == 'false' && steps.plan.outputs.releases != '[]'
+        env:
+          RELEASES: ${{ steps.plan.outputs.releases }}
+        run: |
+          go install github.com/oasdiff/oasdiff@v1.41.0
+          node tools/release/src/next-client-version.ts --project "$(jq --raw-output '.[0].client' <<< "$RELEASES")"
+
+      - name: Start the release of the first client, which stages an npm package for a maintainer to approve
         if: steps.busy.outputs.skip == 'false' && steps.plan.outputs.releases != '[]'
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASES: ${{ steps.plan.outputs.releases }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           workflow="$(jq --raw-output '.[0].workflow' <<< "$RELEASES")"
           project="$(jq --raw-output '.[0].project' <<< "$RELEASES")"
           if [[ -n "$project" ]]; then
-            gh workflow run "$workflow" --ref main -f project="$project" -f version=minor -f dry-run=false
+            gh workflow run "$workflow" --ref main -f project="$project" -f version="$VERSION" -f dry-run=false
           else
-            gh workflow run "$workflow" --ref main -f version=minor -f dry-run=false
+            gh workflow run "$workflow" --ref main -f version="$VERSION" -f dry-run=false
           fi
-          echo "Started $workflow ${project}. The run after it starts the next client, because each release pushes a commit to main."
+          echo "Started $workflow ${project} at $VERSION. The run after it starts the next client, because each release pushes a commit to main."
