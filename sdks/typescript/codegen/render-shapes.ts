@@ -15,6 +15,8 @@ const UNCHECKABLE_KEYWORDS = [
   'unevaluatedProperties',
 ]
 
+const SHAPES_PER_TYPE_CHECKED_ARRAY = 250
+
 type Side = 'input' | 'output'
 
 function isLiteral(value: unknown): boolean {
@@ -81,6 +83,14 @@ function outputShapeOf(operation: OperationModel, model: SpecModel, table: Shape
   return table.add(schema, 'output', `${operation.id} output`)
 }
 
+function shapeGroupsOf(shapes: readonly string[]): string[][] {
+  const groups: string[][] = []
+  for (let start = 0; start < shapes.length; start += SHAPES_PER_TYPE_CHECKED_ARRAY) {
+    groups.push(shapes.slice(start, start + SHAPES_PER_TYPE_CHECKED_ARRAY))
+  }
+  return groups
+}
+
 export function renderShapes(model: SpecModel): string {
   const table = new ShapeTable()
   const operations = model.operations.map(operation => ({
@@ -88,12 +98,19 @@ export function renderShapes(model: SpecModel): string {
     input: inputShapeOf(operation, model, table),
     output: outputShapeOf(operation, model, table),
   }))
+  const groups = shapeGroupsOf(table.shapes)
   const lines = [
     `import type { HimringOperationShapes, HimringShape } from '../core/shape-check.js'`,
     `import type { HimringOperationId } from './operations.js'`,
     '',
+    ...groups.flatMap((shapes, position) => [
+      `const SHAPE_GROUP_${position}: readonly HimringShape[] = [`,
+      ...shapes.map(shape => `  ${shape},`),
+      ']',
+      '',
+    ]),
     'export const HIMRING_SHAPES: readonly HimringShape[] = [',
-    ...table.shapes.map(shape => `  ${shape},`),
+    ...groups.map((_, position) => `  ...SHAPE_GROUP_${position},`),
     ']',
     '',
     'export const HIMRING_OPERATION_SHAPES: Readonly<Record<HimringOperationId, HimringOperationShapes>> = {',

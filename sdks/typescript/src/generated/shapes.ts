@@ -1,7 +1,7 @@
 import type { HimringOperationShapes, HimringShape } from '../core/shape-check.js'
 import type { HimringOperationId } from './operations.js'
 
-export const HIMRING_SHAPES: readonly HimringShape[] = [
+const SHAPE_GROUP_0: readonly HimringShape[] = [
   {"type":"string","pattern":"^prj_[0-9a-f]{32}$"},
   {"type":"string","pattern":"^kb_[0-9a-f]{32}$"},
   {"type":"string","pattern":"^eml_[0-9a-f]{64}$"},
@@ -252,6 +252,9 @@ export const HIMRING_SHAPES: readonly HimringShape[] = [
   {"type":"array","items":246},
   {"anyOf":[247,5]},
   {"type":"object","properties":{"field":4,"count":26,"field_length":26},"required":["field","count","field_length"]},
+]
+
+const SHAPE_GROUP_1: readonly HimringShape[] = [
   {"type":"array","items":249},
   {"type":"object","properties":{"term":4,"weight":26,"fields":250},"required":["term","weight","fields"]},
   {"type":"array","items":251},
@@ -502,6 +505,9 @@ export const HIMRING_SHAPES: readonly HimringShape[] = [
   {"type":"array","items":496},
   {"type":"array","items":497},
   {"type":"object","properties":{"project_id":0,"database_id":20,"table_name":4,"keys":498},"required":["project_id","database_id","table_name","keys"],"additional":false},
+]
+
+const SHAPE_GROUP_2: readonly HimringShape[] = [
   {"type":"object","properties":{"deleted":26},"required":["deleted"]},
   {"type":"string","pattern":"^cor_[0-9a-f]{32}$"},
   {"type":"object","properties":{"project_id":0,"knowledge_base_id":1,"correction_id":501,"note":4},"required":["project_id","knowledge_base_id","correction_id"],"additional":false},
@@ -752,6 +758,9 @@ export const HIMRING_SHAPES: readonly HimringShape[] = [
   {"type":"object","properties":{"passes":746,"total_count":26,"limit":26,"offset":26},"required":["passes","total_count","limit","offset"]},
   {"type":"object","properties":{"project_id":0,"knowledge_base_id":1,"pass_id":568,"status":4,"kind":4,"direction":530,"limit":23,"offset":23},"required":["project_id","knowledge_base_id"],"additional":false},
   {"type":"array","items":367},
+]
+
+const SHAPE_GROUP_3: readonly HimringShape[] = [
   {"type":"object","properties":{"corrections":749,"total_count":26,"limit":26,"offset":26},"required":["corrections","total_count","limit","offset"]},
   {"type":"array","items":298},
   {"type":"object","properties":{"custom_roles":751},"required":["custom_roles"]},
@@ -1002,6 +1011,9 @@ export const HIMRING_SHAPES: readonly HimringShape[] = [
   {"type":"object","properties":{"project_id":0,"knowledge_base_id":1,"origin":992,"events":996},"required":["project_id","knowledge_base_id","events"],"additional":false},
   {"type":"object","properties":{"question_id":4,"outcome":4},"required":["question_id","outcome"]},
   {"type":"array","items":998},
+]
+
+const SHAPE_GROUP_4: readonly HimringShape[] = [
   {"type":"object","properties":{"results":999,"recorded_count":26},"required":["results","recorded_count"]},
   {"type":"object","properties":{"backup_codes":12},"required":["backup_codes"]},
   {"type":"object","properties":{"removed":183},"required":["removed"]},
@@ -1180,6 +1192,14 @@ export const HIMRING_SHAPES: readonly HimringShape[] = [
   {"type":"object","properties":{"table_import":1174},"required":["table_import"]},
   {"type":"string","enum":["totp","backup_code"]},
   {"type":"object","properties":{"account_invitation":4,"challenge_token":8,"method":1176,"code":139},"required":["challenge_token","code"],"additional":false},
+]
+
+export const HIMRING_SHAPES: readonly HimringShape[] = [
+  ...SHAPE_GROUP_0,
+  ...SHAPE_GROUP_1,
+  ...SHAPE_GROUP_2,
+  ...SHAPE_GROUP_3,
+  ...SHAPE_GROUP_4,
 ]
 
 export const HIMRING_OPERATION_SHAPES: Readonly<Record<HimringOperationId, HimringOperationShapes>> = {
